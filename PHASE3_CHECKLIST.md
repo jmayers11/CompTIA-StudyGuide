@@ -70,9 +70,14 @@ Order follows risk: user-data safety and technical correctness first, then exam 
 - [x] 4 Investigations weighted to domains 2 and 4 (18 total)
 - [x] PBQ workout mode (Exam Mode quick start and planner)
 
+## Abbreviations and question expansion (2026-11-29)
+- [x] Show abbreviation meanings in questions, options and feedback (toggle; no answer giveaways; off in Cold Runs and fixed exams)
+- [x] 120 new CySA+ application questions, kept clear of Validation Exam content
+
 ## Session log
 - 2026-11-28 session 1: baseline recount, checkpoint, checklist created.
 - 2026-11-28 session 1: P14 complete and deployed. 29 test files pass.
+- 2026-11-29 session 10: abbreviation meanings and 120 application questions deployed. 40 test files pass.
 - 2026-11-28 session 9: CySA+ depth round deployed. 39 test files pass.
 - 2026-11-28 session 8: Phase 4 follow-ups deployed. 38 test files and 808 checks pass.
 - 2026-11-28 session 7: P12, P13 and P15 done, and backups now cover all user data. 38 test files and 805 checks pass. All 15 phases are complete; remaining follow-ups are listed in FINAL_REPORT.md.
@@ -82,3 +87,4 @@ Order follows risk: user-data safety and technical correctness first, then exam 
 - 2026-11-28 session 3: P4 Validation Exams 16-18 deployed. 32 test files pass. Priority 2 complete. Next: P5 adaptive engine and confidence ratings.
 - 2026-11-28 session 2: P2 matrix, explorer and gap fill, plus the P3 AI module, deployed. 31 test files pass. Next: P4 validation exams 16-18.
 - 2026-11-28 session 1: P1 automated and manual audit complete, 5 fixes, Advanced exams excluded from readiness. Deployed.
+- 2026-11-29: Gauntlet Exams 19-20 deployed (162 MC, 8 PBQs, excluded from readiness). 41 test files, 857 checks pass.

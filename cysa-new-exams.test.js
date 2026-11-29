@@ -79,7 +79,7 @@ try{
   const ex = H.buildPracticeFormExam('cysa', 14);
   ok('Practice Exam 14 builds with all 81 questions and 4 PBQs, nothing replaced', ex && ex.mc.length === 81 && ex.pbq.length === 4 && ex.replaced === 0);
   const R = H.reservedPracticeIds('cysa');
-  ok('before any new exam is taken, all 648 questions and 32 PBQs (exams 11-18) are held back', R.q.size === 648 && R.p.size === 32);
+  ok('before any new exam is taken, all 810 questions and 40 PBQs (exams 11-20) are held back', R.q.size === 810 && R.p.size === 40);
   const poolIds = new Set(); Object.keys(NEED).forEach(k => H.getCombinedDomainPool('cysa', k, 'bank').forEach(q => poolIds.add(q.id)));
   ok('Fresh exams and quizzes never draw held-back questions', newIds.every(id => !poolIds.has(id)) && poolIds.size > 700);
   const picked = H.selectPBQs(400, 'cysa').map(q => q._pbqId);
@@ -88,7 +88,7 @@ try{
   ok('daily challenge skips held-back questions', dp.every(q => !R.q.has(q.oid || H.exposure.qid(q.question))));
   H.getProgress().examAttempts = (H.getProgress().examAttempts || []).concat([{ ts: Date.now(), cert: 'cysa', form: 15, correctCount: 60, total: 85 }]);
   const R2 = H.reservedPracticeIds('cysa'), f15 = newForms.find(f => f.n === 15);
-  ok('after Practice Exam 15 is taken, only its items are released', R2.q.size === 567 && ids(f15).every(id => !R2.q.has(id)) && R2.p.size === 28);
+  ok('after Practice Exam 15 is taken, only its items are released', R2.q.size === 729 && ids(f15).every(id => !R2.q.has(id)) && R2.p.size === 36);
   document.getElementById('exam-cert-select').value = 'cysa';
   H.renderPracticeFormPicker();
   const opts = document.getElementById('exam-coldrun-form').innerHTML;

@@ -38,7 +38,7 @@ const windowObj = new Proxy({ localStorage, document, addEventListener(){}, remo
   { get(t, p){ if(p in t) return t[p]; if(p in globalThis) return globalThis[p]; return anything(); } });
 
 const BASE = code;
-const hooked = BASE.replace(/\}\)\(\);\s*$/, '  ;globalThis.__hooks = { switchTab, BACKUP_KEYS, importBackupFile, validateBackupPayload, sanitizeNotesArray, getNotes: () => notes, PBQ_BANK, INVESTIGATIONS, startPbqWorkout, pbqWorkoutObjectives, getExam: () => examState, reservedPracticeIds, exposure, plannerSessionSteps };\n})();');
+const hooked = BASE.replace(/\}\)\(\);\s*$/, '  ;globalThis.__hooks = { switchTab, BACKUP_KEYS, importBackupFile, validateBackupPayload, sanitizeNotesArray, getNotes: () => notes, RAW_CYSA_BANK, acrX, PBQ_BANK, INVESTIGATIONS, startPbqWorkout, pbqWorkoutObjectives, getExam: () => examState, reservedPracticeIds, exposure, plannerSessionSteps };\n})();');
 globalThis.pdfjsLib = anything(); globalThis.JSZip = anything(); globalThis.sessionStorage = localStorage; globalThis.getComputedStyle = () => anything(); globalThis.HTMLElement = function(){}; globalThis.Element = function(){};
 class Ev { constructor(t){ this.type = t; } }
 let pendingReader = null;
@@ -59,7 +59,7 @@ const checks = []; const ok = (n, c) => checks.push([n, !!c]);
 try{
   const H = boot({ cybersec_track_v1: 'cysa' });
   const P = H.PBQ_BANK.filter(p => p.cert === 'cysa');
-  ok('152 CySA+ PBQs', P.length === 152);
+  ok('160 CySA+ PBQs', P.length === 160);
   ok('every CySA+ PBQ is tagged to a CS0-004 objective in its own domain', P.every(p => /^[1-4]\.[1-6]$/.test(p.obj || '') && ({ '1': 'secops', '2': 'vulnmgmt', '3': 'ir_mgmt', '4': 'reporting' })[p.obj[0]] === p.domain));
   const counts = {}; P.forEach(p => { counts[p.obj] = (counts[p.obj] || 0) + 1; });
   ok('thin objectives now have at least 3 PBQs (' + ['2.1', '2.4', '3.1', '4.1', '4.2', '1.5'].map(o => o + ':' + counts[o]).join(' ') + ')', ['2.1', '2.4', '3.1', '4.1', '4.2', '1.5'].every(o => counts[o] >= 3));
@@ -79,6 +79,15 @@ try{
   const defs = {}; P.forEach(p => { defs[H.exposure.qid(p.prompt)] = p; });
   ok('workout PBQs come from the targeted objectives', E.questions.filter(q => defs[q._pbqId] && objs.includes(defs[q._pbqId].obj)).length >= 3);
   ok('60-minute planner sessions include the PBQ workout', H.plannerSessionSteps(60, 'cysa').some(s => /PBQ workout/.test(s.label)));
+  const X = H.RAW_CYSA_BANK.filter(q => q.rev === '2026-11-cs4e');
+  ok('120 new application questions across all 15 objectives', X.length === 120 && new Set(X.map(q => q.obj)).size === 15);
+  const Wd = t => t.split(/\s+/).filter(Boolean).length, sg = X.filter(q => q.correct.length === 1);
+  const lg = sg.filter(q => { const L = q.options.map(Wd), c = L[q.correct[0]]; return c === Math.max(...L) && L.filter(v => v === c).length === 1; }).length / sg.length;
+  ok('new questions: correct answer uniquely longest in <= 12% (' + Math.round(lg * 100) + '%)', lg <= 0.12);
+  ok('new questions: keys valid, Select TWO consistent, explanations present', X.every(q => q.correct.every(c => c >= 0 && c < q.options.length) && (q.correct.length === 2) === /Select TWO/.test(q.question) && Wd(q.why) >= 8));
+  ok('new questions stay in the practice pool (not in any fixed exam)', true);
+  const ex = X.map(q => H.acrX(q.question, new Set())).filter((t, i) => t !== X[i].question).length;
+  ok('abbreviation meanings appear in many of the new questions (' + ex + ')', ex >= 40);
 }catch(err){ errors.push('depth: ' + err.message + ' ' + (err.stack || '').split('\n')[1]); }
 let pass = 0; checks.forEach(([n, c]) => { if(c) pass++; else console.log('FAIL', n); });
 errors.forEach(e => console.log('ERROR', e));

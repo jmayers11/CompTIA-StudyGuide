@@ -1,6 +1,23 @@
 # Changelog
 
-## 2026-11-28: CySA+ depth round
+## 2026-11-29: Gauntlet Exams 19-20 (hardest CySA+ exams)
+- **Two new full-length CySA+ exams built to be harder than anything else in the app.** 81 MC and 4 PBQs each, with the official domain split. 162 new questions and 8 new PBQs, none used anywhere else.
+  - Every distractor is a plausible analyst mistake, such as trusting CVSS over KEV, acting before scoping, or closing a mitigated finding.
+  - Stems hide the key detail in log lines, metrics or scope notes. 11 items are Select TWO.
+  - Correct answers are the longest option in only 8% of items, so length gives nothing away.
+- **Held back until you take them, and left out of readiness**, like the Advanced exams. Take them last. See `GAUNTLET_EXAMS.md`.
+
+## 2026-11-29: Abbreviation meanings and 120 more application questions
+- **Abbreviation meanings in questions.** The first time an abbreviation appears in a question, its options or its feedback, the meaning follows in parentheses, for example "SIEM (Security Information and Event Management)".
+  - It works in Quizzes (including Adaptive), Exam Mode practice, Analyst Training, Investigations and the SOC Simulator.
+  - Meanings come from the official acronym lists, plus about 20 common SOC terms such as KEV, CSPM, DGA and SNI.
+  - Turn it on or off with the **(ab)** button next to the theme buttons.
+  - **No answer giveaways.** It's off for questions that ask what an abbreviation means. It skips framework acronyms whose meaning lists the answer choices (STRIDE, CIA), and short answer options that are just an abbreviation. It's never used in the Acronyms or Recognition trainers.
+  - It's also off during Cold Runs and fixed practice exams, so readiness is still measured exam-style.
+- **120 new CySA+ application (scenario) questions** across all 15 objectives, in the practice pool only.
+  - 27 drafts that were too close to the held-back Validation Exams were replaced with new scenarios, so the validation exams stay fresh.
+  - Distractors were balanced: the correct answer is the longest option in 2% of items.
+
 - **PBQ tagging.** All 152 CySA+ PBQs now carry a CS0-004 objective. 60 older PBQs had none, which kept them out of objective readiness and coverage. This also makes it possible to target PBQs by objective.
 - **12 new PBQs** for the thinnest objectives: 2.1 scan planning, 2.4 control types and remediation, 2.3 context-based prioritization, 3.1 Kill Chain and Diamond Model, 4.1 reporting by audience and remediation inhibitors, 4.2 escalation order and metrics, and 1.5 automation decisions.
 - **4 new Investigations** with more weight on vulnerability management and reporting: Patch Tuesday triage, lateral movement mapped to ATT&CK and the Kill Chain, the first 24 hours of a data breach, and a public cloud bucket found by CSPM. That makes 18 cases and 108 stages.

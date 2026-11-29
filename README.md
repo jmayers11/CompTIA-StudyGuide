@@ -725,6 +725,10 @@ Tracked in `PHASE3_CHECKLIST.md`. This step hardens how the app handles saved an
   - A 🤖 Analyst Training module with 4 drills.
   - 2 Investigations.
   - A 🤖 Recognition type with 20 items.
+- **Abbreviation meanings and more application questions (2026-11-29).**
+  - Questions now show what abbreviations stand for, for example "EDR (Endpoint Detection and Response)", the first time each one appears. The **(ab)** button turns this off for exam-style practice.
+  - It's switched off automatically wherever it could give away an answer, and during Cold Runs and fixed practice exams.
+  - 120 more CySA+ scenario questions were added to the practice pool.
 - **CySA+ depth round (2026-11-28).**
   - All CySA+ PBQs are now tagged to an objective.
   - 12 new PBQs for the thinnest objectives.
@@ -762,6 +766,7 @@ Tracked in `PHASE3_CHECKLIST.md`. This step hardens how the app handles saved an
   - **🎯 Adaptive · 15** (CySA+ Quizzes) weights questions toward your weakest objectives and recent misses. It never uses questions held back for exams you haven't taken.
   - The Readiness tab reports **certification readiness** (never-seen exam questions) and **analyst proficiency** (first-try drill and case accuracy) separately, each with a list of evidence checks and a "How these are calculated" note.
   - The **📓 Personal Weakness Notebook** lists confident misses first (likely misconceptions), keeps your own notes, has a practice button, and clears an entry after two correct answers in a row.
+- **Gauntlet Exams 19-20.** The two hardest CySA+ exams: 162 new questions and 8 new PBQs, built so that a typical shortcut or analyst mistake leads to a wrong answer. Held back until taken and left out of readiness. Take them last. See `GAUNTLET_EXAMS.md`.
 - **Validation Exams 16-18 (P4).** Three new full-length CySA+ exams: 243 new questions and 12 new PBQs, Standard profile. Each is held back until you take it. A separate check pass and its limits are described in `VALIDATION_EXAMS.md`.
 - **Readiness excludes Advanced exams.** Practice Exams 14–15 (Advanced Analyst profile) no longer count toward the certification readiness estimate. They are listed separately on the Readiness tab.
 - **Not done.** A Content-Security-Policy header is not set. The app is one offline file with inline scripts, so a strict CSP would need a build step. The mitigations above rely on escaping and validation instead.

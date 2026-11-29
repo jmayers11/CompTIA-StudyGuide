@@ -6,7 +6,7 @@ Everything here is a practice indicator. CompTIA does not publish how raw answer
 - **Points.** Multiple-choice questions are worth 1 point. PBQs are worth 3-6 points with partial credit per part. The practice estimate maps the points percentage straight onto 100-900, so 750 is about 81% of points. This is a simple convention, not CompTIA's scaling.
 - **Fresh vs repeat.** Every question you're served is recorded. Accuracy on questions you've **never seen before** is the main readiness signal, because accuracy on repeats is inflated by memory.
 - **Held-back exams.** Exams 11-18 keep their questions out of all other modes until you take them, so the first attempt is a clean measurement.
-- **Profiles.** Standard (11-13) and Validation (16-18) exams follow the official domain weights and a per-objective quota. Advanced Analyst exams (14-15) are deliberately harder and are left out of readiness.
+- **Profiles.** Standard (11-13) and Validation (16-18) exams follow the official domain weights and a per-objective quota. Advanced Analyst exams (14-15) are deliberately harder and are left out of readiness. Gauntlet exams (19-20) are the hardest and are also left out.
 
 ## Certification readiness
 - Uses never-seen questions from your last five full-length exams (40+ questions each).

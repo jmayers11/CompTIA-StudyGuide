@@ -13,7 +13,7 @@ const checks = []; const ok = (n, c) => checks.push([n, !!c]);
 const bank = lit('RAW_CYSA_BANK'), pbqs = lit('PBQ_BANK').filter(p => p.cert === 'cysa'), PF = lit('PRACTICE_FORMS');
 const byId = {}; bank.forEach(q => { byId[q.oid || qid(q.question)] = q; });
 const pById = {}; pbqs.forEach(p => { pById[qid(p.prompt)] = p; });
-const V = PF.cysa.filter(f => f.n >= 16);
+const V = PF.cysa.filter(f => f.n >= 16 && f.n <= 18);
 ok('three validation exams numbered 16-18', V.length === 3 && V.map(f => f.n).join() === '16,17,18');
 ok('all reserved until taken, labelled validation', V.every(f => f.reserved && f.format === 'validation'));
 ok('81 MC per exam with the 28/21/19/13 domain split', V.every(f => f.mc.secops.length === 28 && f.mc.vulnmgmt.length === 21 && f.mc.ir_mgmt.length === 19 && f.mc.reporting.length === 13));
@@ -44,6 +44,6 @@ const near = items.filter(q => { const a = T(q.question); return restT.some(t =>
 ok('no stem is a near copy of an existing bank question (word overlap >= 0.7: ' + near.length + ')', near.length === 0);
 ok('4 new PBQs per exam, one per domain, none used elsewhere', V.every(f => f.pbq.length === 4 && new Set(f.pbq.map(id => pById[id] && pById[id].domain)).size === 4) && V.flatMap(f => f.pbq).every(id => pById[id] && pById[id].rev === '2026-11-cs4v' && !PF.cysa.filter(f => f.n < 16).some(g => g.pbq.includes(id))));
 ok('validation PBQs need no terminal typing', V.flatMap(f => f.pbq).every(id => !['cli', 'terminal'].includes(pById[id].type)));
-ok('readiness excludes only Advanced exams, so validation exams count', /filter\(f => f\.format === 'advanced'\)\.map\(f => f\.n\)/.test(html));
+ok('readiness excludes only Advanced exams, so validation exams count', /filter\(f => f\.format === 'advanced' \|\| f\.format === 'gauntlet'\)\.map\(f => f\.n\)/.test(html));
 let failed = 0; checks.forEach(([n, c]) => { console.log((c ? '  ok   ' : '  FAIL ') + n); if(!c) failed++; });
 console.log(`validation-exams: ${checks.length - failed} passed, ${failed} failed`); process.exit(failed ? 1 : 0);

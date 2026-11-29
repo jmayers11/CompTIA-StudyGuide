@@ -1,12 +1,13 @@
 # Testing
 
-39 Node test files, 819 checks, all passing as of 2026-11-28 (CySA+ depth round). There are no dependencies: every test reads the real `index.html`, and most run the actual application script against a small mock DOM and a fake `localStorage`.
+41 Node test files, 857 checks, all passing as of 2026-11-29. There are no dependencies: every test reads the real `index.html`, and most run the actual application script against a small mock DOM and a fake `localStorage`.
 
 Run one file with `node tests/<name>.test.js [path/to/index.html]`. Run them all with `for f in tests/*.test.js; do node "$f" || echo "FAIL $f"; done`.
 
 | Test file | Checks | Covers |
 |---|---|---|
 | `accessibility.test.js` | 28 | contrast, labels, focus, motion, landmarks, 320px fixes |
+| `acronym-expand.test.js` | 16 | abbreviation meanings in questions (display only, no answer giveaways) |
 | `acronyms.test.js` | 25 | acronym trainer |
 | `ai-secops.test.js` | 15 | objective 1.6 module content and structure |
 | `analyst-training.test.js` | 24 | Analyst Training drills and sessions |
@@ -21,7 +22,7 @@ Run one file with `node tests/<name>.test.js [path/to/index.html]`. Run them all
 | `coldrun-selection.test.js` | 26 | fresh/repeat exam selection |
 | `coverage.test.js` | 13 | subobjective coverage explorer |
 | `cysa-bank-quality.test.js` | 18 | CySA+ rewritten pool quality (length cues, keys, objectives) |
-| `cysa-depth.test.js` | 11 | PBQ objective tags, depth PBQs and cases, PBQ workout |
+| `cysa-depth.test.js` | 16 | PBQ objective tags, depth PBQs and cases, PBQ workout |
 | `cysa-new-exams.test.js` | 21 | Exams 11-15 and held-back logic |
 | `cysa-pbq-v2.test.js` | 8 | CySA+ PBQ set v2 |
 | `evidence.test.js` | 23 | evidence log, confidence, adaptive, notebook, readiness, report |

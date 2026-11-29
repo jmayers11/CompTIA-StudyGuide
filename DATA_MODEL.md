@@ -5,9 +5,9 @@ All user data lives in `localStorage` on the device. Keys are versioned (`_v1`).
 ## Content (inside index.html)
 | Structure | Shape (simplified) |
 |---|---|
-| `RAW_CYSA_BANK` (2,426 MC) | `{domain, question, options[], correct[idx], why, obj:'1.1'..'4.2', rev, lvl:'s'|'a', oid?}` (`rev` = rewrite or new-item batch; no `rev` = supplemental) |
-| `PBQ_BANK` (359, 140 CySA+) | `{type, cert, domain, prompt, obj?, rev?, ...type fields}`. Types: match, order, zones, evidence, config, build, cli, terminal (plus calc and macid for Network+) |
-| `PRACTICE_FORMS[cert]` | `[{n, reserved?, format:'standard'|'advanced'|'validation', mc:{domain:[ids]}, pbq:[ids]}]` |
+| `RAW_CYSA_BANK` (2,708 MC) | `{domain, question, options[], correct[idx], why, obj:'1.1'..'4.2', rev, lvl:'s'|'a', oid?}` (`rev` = rewrite or new-item batch; no `rev` = supplemental) |
+| `PBQ_BANK` (379, 160 CySA+) | `{type, cert, domain, prompt, obj?, rev?, ...type fields}`. Types: match, order, zones, evidence, config, build, cli, terminal (plus calc and macid for Network+) |
+| `PRACTICE_FORMS[cert]` | `[{n, reserved?, format:'standard'|'advanced'|'validation'|'gauntlet', mc:{domain:[ids]}, pbq:[ids]}]` |
 | `ATC_DRILLS` | `{id, mod, obj, level, title, art, qs:[{q, o[] (first n correct), n, why}]}` |
 | `INVESTIGATIONS` | `{id, title, objs[], brief, stages:[{lvl:'b'|'i'|'a', art, q, o[], n, why, hint}]}` |
 | `SOC_SHIFTS` | `{id, title, level, objs[], alerts:[{id, sev, src, tele[], key, disp:'esc'|'btp'|'fp', pri:1-4, why, t2?}]}` |
@@ -27,7 +27,7 @@ All user data lives in `localStorage` on the device. Keys are versioned (`_v1`).
 | `cybersec_study_planner_v1`, `cybersec_exam_date_v1` | Planner settings | ✓ |
 | `cybersec_exam_inprogress_v1` | A paused untimed exam | ✓ |
 | `cybersec_xp_v1`, `cybersec_badges_seen_v1`, `cybersec_activity_log_v1`, `cybersec_daily_challenge_v1` | Light gamification | ✓ |
-| `cybersec_track_v1`, `cybersec_theme_v1`, `cybersec_sound_v1`, text size, density, dyslexia font | Preferences | ✓ |
+| `cybersec_track_v1`, `cybersec_theme_v1`, `cybersec_sound_v1`, text size, density, dyslexia font, `cybersec_acr_expand_v1` (abbreviation meanings on/off) | Preferences | ✓ |
 | `cybersec_restore_undo_v1` | Data replaced by the last backup restore | ✗ (local safety copy) |
 | `cybersec_quarantine_v1` | Values set aside by storage repair | ✗ |
 
