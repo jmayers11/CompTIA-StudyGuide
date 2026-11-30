@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-11-30: Quiz-only questions rewritten
+- **All 869 older quiz-only ("supplemental") CySA+ questions reworked** so they can't be answered by test-taking tricks:
+  - Before, the correct answer was the longest option in 93% of them. It's now the longest in 28%, close to chance, and almost never by a wide margin (0.9% are 3+ words longer than every wrong answer).
+  - Long correct answers were tightened, and wrong answers were rewritten as plausible mistakes of similar length.
+  - Premise-denying wrong answers such as "They're the same", "Nothing", "It has no effect" or "No risk" were replaced, here and in 31 exam questions.
+- Question IDs and progress are unchanged. Items already in your review queue keep the wording they had when you missed them.
+- `tests/distractor-quality.test.js` now also checks the quiz-only set (no throwaway answers, length cues within limits).
+
+## 2026-11-30: Throwaway wrong answers rewritten
+- **About 680 wrong answers in 357 CySA+ questions rewritten** as realistic analyst mistakes. Before, some could be ruled out with no CySA+ knowledge: "the desktop wallpaper", "a larger font", "the marketing intern", "guarantees no breaches", "delete the logs", "post it on social media", "pay the ransom".
+  - Scope: every question that can appear in an exam (Practice Exams 1-20 and the exam pool), plus 9 quiz-only questions.
+  - Question IDs and progress are unchanged; only wrong options changed. Trap tags were updated to match.
+  - The correct answer is now the longest option in 5.7% of exam-eligible questions (correct/wrong length ratio 0.96).
+- **New test** `tests/distractor-quality.test.js` fails if a throwaway wrong answer or a length giveaway comes back.
+- **Known limit:** the 869 older quiz-only "supplemental" questions (off in exams by default) still often have the correct answer as the longest option. They're recall questions and weren't part of this pass.
+
 ## 2026-11-29: Exam-day rehearsal, trap report and messy PBQs
 - **🗓 Exam-day rehearsal** (Exam Mode quick start). A full exam under real conditions: 165 minutes and up to 85 questions for CySA+, PBQs first, results only at the end, no pausing and no abbreviation help.
   - Use a fresh mixed exam or any practice exam, including the Gauntlet exams.
