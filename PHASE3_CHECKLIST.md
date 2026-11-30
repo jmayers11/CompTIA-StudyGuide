@@ -88,3 +88,4 @@ Order follows risk: user-data safety and technical correctness first, then exam 
 - 2026-11-28 session 2: P2 matrix, explorer and gap fill, plus the P3 AI module, deployed. 31 test files pass. Next: P4 validation exams 16-18.
 - 2026-11-28 session 1: P1 automated and manual audit complete, 5 fixes, Advanced exams excluded from readiness. Deployed.
 - 2026-11-29: Gauntlet Exams 19-20 deployed (162 MC, 8 PBQs, excluded from readiness). 41 test files, 857 checks pass.
+- 2026-11-29: Exam-day rehearsal, trap tagging (282 questions) and 8 messy PBQs deployed. 42 test files, 882 checks pass.

@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-11-29: Exam-day rehearsal, trap report and messy PBQs
+- **🗓 Exam-day rehearsal** (Exam Mode quick start). A full exam under real conditions: 165 minutes and up to 85 questions for CySA+, PBQs first, results only at the end, no pausing and no abbreviation help.
+  - Use a fresh mixed exam or any practice exam, including the Gauntlet exams.
+  - Choose a PBQ strategy: do them in order, or skip, flag and come back (adds a "Skip this PBQ" button and a reminder at the last question).
+  - Pace checks at 25%, 50% and 75% of the time say whether you're on pace.
+  - The pacing report shows time used, average time per PBQ and per multiple-choice question, questions over 2.5 minutes, blanks, how many flagged items you got right, and changed answers (wrong to right, right to wrong), with advice.
+- **🪤 Which traps you fall for.** Every wrong answer in the Gauntlet exams and the newest 120 practice questions is tagged with a mistake type: score over context, acting before verifying, losing evidence, overreacting, trusting the surface, misleading metrics, skipping governance, or right goal with the wrong method.
+  - Missed questions show the trap and a tip. Exam results and the Readiness tab show your trap rates. Saved in Backup/Restore.
+  - The tags are the app's own judgement of each wrong answer, not CompTIA's.
+- **🧱 Messy PBQs.** 8 new CySA+ PBQs (2 per domain) with long, cluttered, tabbed exhibits: proxy, DNS and EDR logs; sign-in, audit and mailbox logs; scan exports with asset inventory and advisories; containment rules with chat noise; custody records; a draft executive update; board metrics. They're in the practice pool and in the new **Messy PBQs · 4** quick start.
+
 ## 2026-11-29: Gauntlet Exams 19-20 (hardest CySA+ exams)
 - **Two new full-length CySA+ exams built to be harder than anything else in the app.** 81 MC and 4 PBQs each, with the official domain split. 162 new questions and 8 new PBQs, none used anywhere else.
   - Every distractor is a plausible analyst mistake, such as trusting CVSS over KEV, acting before scoping, or closing a mitigated finding.

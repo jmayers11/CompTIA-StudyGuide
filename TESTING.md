@@ -1,6 +1,6 @@
 # Testing
 
-41 Node test files, 857 checks, all passing as of 2026-11-29. There are no dependencies: every test reads the real `index.html`, and most run the actual application script against a small mock DOM and a fake `localStorage`.
+42 Node test files, 882 checks, all passing as of 2026-11-29. There are no dependencies: every test reads the real `index.html`, and most run the actual application script against a small mock DOM and a fake `localStorage`.
 
 Run one file with `node tests/<name>.test.js [path/to/index.html]`. Run them all with `for f in tests/*.test.js; do node "$f" || echo "FAIL $f"; done`.
 

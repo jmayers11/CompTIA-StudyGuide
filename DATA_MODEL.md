@@ -5,8 +5,8 @@ All user data lives in `localStorage` on the device. Keys are versioned (`_v1`).
 ## Content (inside index.html)
 | Structure | Shape (simplified) |
 |---|---|
-| `RAW_CYSA_BANK` (2,708 MC) | `{domain, question, options[], correct[idx], why, obj:'1.1'..'4.2', rev, lvl:'s'|'a', oid?}` (`rev` = rewrite or new-item batch; no `rev` = supplemental) |
-| `PBQ_BANK` (379, 160 CySA+) | `{type, cert, domain, prompt, obj?, rev?, ...type fields}`. Types: match, order, zones, evidence, config, build, cli, terminal (plus calc and macid for Network+) |
+| `RAW_CYSA_BANK` (2,708 MC) | `{domain, question, options[], correct[idx], why, obj:'1.1'..'4.2', rev, lvl:'s'|'a', oid?, trap?}` (`trap` = one mistake-type letter per option: '-' correct, S/A/E/O/T/M/G/W trap types, x knowledge slip) (`rev` = rewrite or new-item batch; no `rev` = supplemental) |
+| `PBQ_BANK` (387, 168 CySA+) | `{type, cert, domain, prompt, obj?, rev?, ...type fields}`. Types: match, order, zones, evidence, config, build, cli, terminal (plus calc and macid for Network+) |
 | `PRACTICE_FORMS[cert]` | `[{n, reserved?, format:'standard'|'advanced'|'validation'|'gauntlet', mc:{domain:[ids]}, pbq:[ids]}]` |
 | `ATC_DRILLS` | `{id, mod, obj, level, title, art, qs:[{q, o[] (first n correct), n, why}]}` |
 | `INVESTIGATIONS` | `{id, title, objs[], brief, stages:[{lvl:'b'|'i'|'a', art, q, o[], n, why, hint}]}` |
@@ -20,6 +20,7 @@ All user data lives in `localStorage` on the device. Keys are versioned (`_v1`).
 | `cybersec_progress_v1` | Quiz and exam attempts (points, domains, fresh/repeat, form) | ✓ |
 | `cybersec_exposure_v1` | Per-question `[seen, lastRun, ?, right, wrong]` per certification, plus run history | ✓ |
 | `cybersec_evidence_v1` | `{ev:[[ts, src, cert, id, obj, credit, first, conf]], notes, resolved}`, capped at 6,000 rows | ✓ |
+| `cybersec_traps_v1` | Trap counts: `{t:{S:[hits, times offered], ...}, n, k}` | ✓ |
 | `cybersec_missed_queue_v1` | Spaced-review queue of missed questions | ✓ |
 | `cybersec_flashcard_mastery_v1`, `cybersec_cmd_cards_v1`, `cybersec_acronyms_v1` | Card scheduling (SM-2 / Leitner) | ✓ |
 | `cybersec_atc_v1`, `cybersec_invest_v1`, `cybersec_recognition_v1`, `cybersec_cmdquery_v1`, `cybersec_soc_v1`, `cybersec_qsb_v1` | Module progress | ✓ |

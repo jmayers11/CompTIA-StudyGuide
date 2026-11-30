@@ -59,7 +59,7 @@ const checks = []; const ok = (n, c) => checks.push([n, !!c]);
 try{
   const H = boot({ cybersec_track_v1: 'cysa' });
   const P = H.PBQ_BANK.filter(p => p.cert === 'cysa');
-  ok('160 CySA+ PBQs', P.length === 160);
+  ok('168 CySA+ PBQs', P.length === 168);
   ok('every CySA+ PBQ is tagged to a CS0-004 objective in its own domain', P.every(p => /^[1-4]\.[1-6]$/.test(p.obj || '') && ({ '1': 'secops', '2': 'vulnmgmt', '3': 'ir_mgmt', '4': 'reporting' })[p.obj[0]] === p.domain));
   const counts = {}; P.forEach(p => { counts[p.obj] = (counts[p.obj] || 0) + 1; });
   ok('thin objectives now have at least 3 PBQs (' + ['2.1', '2.4', '3.1', '4.1', '4.2', '1.5'].map(o => o + ':' + counts[o]).join(' ') + ')', ['2.1', '2.4', '3.1', '4.1', '4.2', '1.5'].every(o => counts[o] >= 3));
