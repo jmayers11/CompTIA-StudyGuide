@@ -120,3 +120,8 @@ The sample is 60 items from the 2,111-item CySA+ multiple-choice bank. It was dr
 - Tool facts (Nmap flags, Wireshark filters, SPL and KQL syntax) were checked only where they appear in the sampled items. The Commands & Queries data needs its own pass.
 - Security+, Network+ and A+ banks were not part of this audit.
 - Explanations were not systematically given source references. References were added only where an item was nuanced or corrected (A1, A4, A5).
+
+
+## Phase 7 follow-up scope (2026-12-02)
+
+The Phase 4-6 additions still need full regression and device review. A first-pass author review of the new content checked the eight terminal lab scenarios, the six-alert cloud/SaaS shift, and the four capstones. It corrected the Linux service example to pair `systemctl cat` with unit-file output and keeps the package-backport exercise explicitly synthetic. The SOC telemetry uses documentation IP ranges and fictional organizations. This review is self-review, not independent validation. The full 44-file suite passed after the revisions; real-browser/mobile and offline-use checks remain outstanding.

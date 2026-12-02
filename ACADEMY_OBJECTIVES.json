@@ -1,0 +1,1602 @@
+{
+  "version": 1,
+  "exam": "CompTIA CySA+ CS0-004 (V4)",
+  "source": "Objective titles and domain weights verified on comptia.org (CySA+ V4 page) on 2026-12-01. Subobjective bullets come from the CS0-004 objectives document v2.0, as used for COVERAGE_MATRIX.md; the labels here are short paraphrases.",
+  "domains": [
+    {
+      "id": "1.0",
+      "key": "secops",
+      "name": "Security Operations",
+      "weight": 0.34,
+      "objectives": [
+        {
+          "id": "1.1",
+          "description": "Explain system and network architecture concepts in security operations",
+          "subobjectives": [
+            {
+              "name": "Logging: ingestion",
+              "lessons": [
+                "m02-l1",
+                "m02-l5"
+              ]
+            },
+            {
+              "name": "Logging: configuration",
+              "lessons": [
+                "m02-l2"
+              ]
+            },
+            {
+              "name": "Logging: integrity and security",
+              "lessons": [
+                "m02-l4"
+              ]
+            },
+            {
+              "name": "Logging: time synchronization",
+              "lessons": [
+                "m02-l3"
+              ]
+            },
+            {
+              "name": "Logging: retention",
+              "lessons": [
+                "m02-l4"
+              ]
+            },
+            {
+              "name": "OS: system hardening",
+              "lessons": [
+                "m03-l1"
+              ]
+            },
+            {
+              "name": "OS: file structure / critical files",
+              "lessons": [
+                "m02-l5",
+                "m03-l1"
+              ]
+            },
+            {
+              "name": "OS: system processes",
+              "lessons": [
+                "m03-l1"
+              ]
+            },
+            {
+              "name": "Architecture: cloud native",
+              "lessons": [
+                "m03-l3",
+                "m03-l4"
+              ]
+            },
+            {
+              "name": "Architecture: virtualization",
+              "lessons": [
+                "m03-l2"
+              ]
+            },
+            {
+              "name": "Architecture: containerization",
+              "lessons": [
+                "m03-l3"
+              ]
+            },
+            {
+              "name": "Architecture: APIs",
+              "lessons": [
+                "m03-l5"
+              ]
+            },
+            {
+              "name": "Device management: mobile",
+              "lessons": [
+                "m04-l5"
+              ]
+            },
+            {
+              "name": "Device management: endpoint",
+              "lessons": [
+                "m04-l5"
+              ]
+            },
+            {
+              "name": "Network: ZTNA / zero trust",
+              "lessons": [
+                "m04-l3"
+              ]
+            },
+            {
+              "name": "Network: SASE",
+              "lessons": [
+                "m04-l3"
+              ]
+            },
+            {
+              "name": "Network: hybrid cloud",
+              "lessons": [
+                "m03-l4"
+              ]
+            },
+            {
+              "name": "IAM: PAM",
+              "lessons": [
+                "m04-l2"
+              ]
+            },
+            {
+              "name": "IAM: authentication and authorization methods",
+              "lessons": [
+                "m04-l1"
+              ]
+            },
+            {
+              "name": "IAM: secrets management",
+              "lessons": [
+                "m04-l2"
+              ]
+            },
+            {
+              "name": "Encryption techniques",
+              "lessons": [
+                "m04-l4"
+              ]
+            },
+            {
+              "name": "Data protection concepts",
+              "lessons": [
+                "m04-l5"
+              ]
+            },
+            {
+              "name": "Critical infrastructure: OT/ICS/SCADA",
+              "lessons": [
+                "m03-l6"
+              ]
+            }
+          ],
+          "lessons": {
+            "built": [
+              "m01-l4",
+              "m02-l1",
+              "m02-l2",
+              "m02-l3",
+              "m02-l4",
+              "m02-l5",
+              "m03-l1",
+              "m03-l2",
+              "m03-l3",
+              "m03-l4",
+              "m03-l5",
+              "m03-l6",
+              "m04-l1",
+              "m04-l2",
+              "m04-l3",
+              "m04-l4",
+              "m04-l5"
+            ],
+            "planned": 20
+          },
+          "assessments": {
+            "mc": 125,
+            "pbq": 12,
+            "drills": 5,
+            "investigations": 3
+          },
+          "mastery": "nodata"
+        },
+        {
+          "id": "1.2",
+          "description": "Analyze indicators of potential malicious activity",
+          "subobjectives": [
+            {
+              "name": "Network: rogue devices",
+              "lessons": [
+                "m05-l1"
+              ]
+            },
+            {
+              "name": "Network: enumeration",
+              "lessons": [
+                "m05-l1"
+              ]
+            },
+            {
+              "name": "Network: anomalous activity",
+              "lessons": [
+                "m05-l1"
+              ]
+            },
+            {
+              "name": "Network: unexpected ports",
+              "lessons": [
+                "m05-l1"
+              ]
+            },
+            {
+              "name": "Host: resource consumption",
+              "lessons": [
+                "m05-l2"
+              ]
+            },
+            {
+              "name": "Host: unauthorized software",
+              "lessons": [
+                "m05-l2"
+              ]
+            },
+            {
+              "name": "Host: suspicious/rogue processes",
+              "lessons": [
+                "m05-l2"
+              ]
+            },
+            {
+              "name": "Host: LOLBins and scripts",
+              "lessons": [
+                "m05-l2"
+              ]
+            },
+            {
+              "name": "Host: file system changes",
+              "lessons": [
+                "m05-l3"
+              ]
+            },
+            {
+              "name": "Host: data exfiltration",
+              "lessons": [
+                "m05-l7"
+              ]
+            },
+            {
+              "name": "Host: unauthorized configuration",
+              "lessons": [
+                "m05-l3"
+              ]
+            },
+            {
+              "name": "Application: service disruption",
+              "lessons": [
+                "m05-l4"
+              ]
+            },
+            {
+              "name": "Application: anomalous activity",
+              "lessons": [
+                "m05-l4"
+              ]
+            },
+            {
+              "name": "Cloud: anomalous activity / resource compromise",
+              "lessons": [
+                "m05-l4"
+              ]
+            },
+            {
+              "name": "Social engineering: typosquatting",
+              "lessons": [
+                "m05-l6"
+              ]
+            },
+            {
+              "name": "Social engineering: URL shorteners",
+              "lessons": [
+                "m05-l6"
+              ]
+            },
+            {
+              "name": "Identity: IAM account compromise",
+              "lessons": [
+                "m05-l5"
+              ]
+            },
+            {
+              "name": "Identity: unauthorized access",
+              "lessons": [
+                "m05-l5"
+              ]
+            },
+            {
+              "name": "Identity: impossible travel",
+              "lessons": [
+                "m05-l5"
+              ]
+            },
+            {
+              "name": "Email: BEC",
+              "lessons": [
+                "m05-l6"
+              ]
+            }
+          ],
+          "lessons": {
+            "built": [
+              "m05-l1",
+              "m05-l2",
+              "m05-l3",
+              "m05-l4",
+              "m05-l5",
+              "m05-l6",
+              "m05-l7"
+            ],
+            "planned": 7
+          },
+          "assessments": {
+            "mc": 151,
+            "pbq": 20,
+            "drills": 13,
+            "investigations": 8
+          },
+          "mastery": "nodata"
+        },
+        {
+          "id": "1.3",
+          "description": "Use tools to determine malicious activity",
+          "subobjectives": [
+            {
+              "name": "Tool: CyberChef / decoding",
+              "lessons": [
+                "m06-l7"
+              ]
+            },
+            {
+              "name": "Tool: Wireshark",
+              "lessons": [
+                "m06-l3"
+              ]
+            },
+            {
+              "name": "Tool: tcpdump",
+              "lessons": [
+                "m06-l3"
+              ]
+            },
+            {
+              "name": "Tool: Snort / Suricata",
+              "lessons": [
+                "m06-l4"
+              ]
+            },
+            {
+              "name": "Tool: Zeek",
+              "lessons": [
+                "m06-l4"
+              ]
+            },
+            {
+              "name": "Tool: SIEM",
+              "lessons": [
+                "m01-l1",
+                "m01-l2",
+                "m06-l1"
+              ]
+            },
+            {
+              "name": "Tool: threat intel platforms (OTX/MISP/OpenCTI)",
+              "lessons": [
+                "m06-l5"
+              ]
+            },
+            {
+              "name": "Tool: EDR / XDR",
+              "lessons": [
+                "m01-l1",
+                "m06-l2"
+              ]
+            },
+            {
+              "name": "Tool: MDM",
+              "lessons": [
+                "m06-l2"
+              ]
+            },
+            {
+              "name": "Tool: WHOIS / AbuseIPDB / GeoIP",
+              "lessons": [
+                "m06-l5"
+              ]
+            },
+            {
+              "name": "Tool: strings",
+              "lessons": [
+                "m06-l6"
+              ]
+            },
+            {
+              "name": "Tool: VirusTotal",
+              "lessons": [
+                "m06-l5"
+              ]
+            },
+            {
+              "name": "Tool: YARA",
+              "lessons": [
+                "m06-l6"
+              ]
+            },
+            {
+              "name": "Tool: sandboxing (Joe/Cuckoo)",
+              "lessons": [
+                "m06-l6"
+              ]
+            },
+            {
+              "name": "Pattern recognition: regular expressions",
+              "lessons": [
+                "m01-l3",
+                "m06-l7"
+              ]
+            },
+            {
+              "name": "Interpreting suspicious commands",
+              "lessons": [
+                "m06-l8"
+              ]
+            },
+            {
+              "name": "Tool: MXToolbox / email analysis",
+              "lessons": [
+                "m05-l6"
+              ]
+            },
+            {
+              "name": "Tool: UEBA",
+              "lessons": [
+                "m06-l1"
+              ]
+            },
+            {
+              "name": "File formats: JSON/XML/YAML/EVTX",
+              "lessons": [
+                "m01-l3",
+                "m06-l8"
+              ]
+            },
+            {
+              "name": "Scripting: Python / PowerShell / shell",
+              "lessons": [
+                "m06-l8"
+              ]
+            }
+          ],
+          "lessons": {
+            "built": [
+              "m01-l1",
+              "m01-l2",
+              "m01-l3",
+              "m06-l1",
+              "m06-l2",
+              "m06-l3",
+              "m06-l4",
+              "m06-l5",
+              "m06-l6",
+              "m06-l7",
+              "m06-l8"
+            ],
+            "planned": 12
+          },
+          "assessments": {
+            "mc": 167,
+            "pbq": 20,
+            "drills": 8,
+            "investigations": 4
+          },
+          "mastery": "nodata"
+        },
+        {
+          "id": "1.4",
+          "description": "Explain threat intelligence and threat-hunting concepts",
+          "subobjectives": [
+            {
+              "name": "Threat actors: APT",
+              "lessons": [
+                "m07-l1"
+              ]
+            },
+            {
+              "name": "Threat actors: insider threat",
+              "lessons": [
+                "m07-l1"
+              ]
+            },
+            {
+              "name": "TTPs",
+              "lessons": [
+                "m07-l1"
+              ]
+            },
+            {
+              "name": "Heat maps",
+              "lessons": [
+                "m07-l4"
+              ]
+            },
+            {
+              "name": "Pyramid of Pain",
+              "lessons": [
+                "m07-l3"
+              ]
+            },
+            {
+              "name": "MITRE ATT&CK (TTP mapping)",
+              "lessons": [
+                "m07-l4"
+              ]
+            },
+            {
+              "name": "Attribution",
+              "lessons": [
+                "m07-l1"
+              ]
+            },
+            {
+              "name": "Confidence: timeliness / relevance / accuracy",
+              "lessons": [
+                "m07-l2"
+              ]
+            },
+            {
+              "name": "Collection: OSINT",
+              "lessons": [
+                "m07-l2"
+              ]
+            },
+            {
+              "name": "Collection: closed-source intelligence",
+              "lessons": [
+                "m07-l2"
+              ]
+            },
+            {
+              "name": "Threat intelligence sharing",
+              "lessons": [
+                "m07-l2"
+              ]
+            },
+            {
+              "name": "IoC collection / analysis / usage",
+              "lessons": [
+                "m07-l3"
+              ]
+            },
+            {
+              "name": "IoC types: atomic vs behavioral",
+              "lessons": [
+                "m07-l3"
+              ]
+            },
+            {
+              "name": "Threat modeling: STRIDE",
+              "lessons": [
+                "m07-l4"
+              ]
+            },
+            {
+              "name": "Threat mapping",
+              "lessons": [
+                "m07-l4"
+              ]
+            },
+            {
+              "name": "Cyber deception",
+              "lessons": [
+                "m07-l6"
+              ]
+            },
+            {
+              "name": "Threat hunting",
+              "lessons": [
+                "m07-l5"
+              ]
+            }
+          ],
+          "lessons": {
+            "built": [
+              "m07-l1",
+              "m07-l2",
+              "m07-l3",
+              "m07-l4",
+              "m07-l5",
+              "m07-l6"
+            ],
+            "planned": 6
+          },
+          "assessments": {
+            "mc": 103,
+            "pbq": 10,
+            "drills": 9,
+            "investigations": 3
+          },
+          "mastery": "nodata"
+        },
+        {
+          "id": "1.5",
+          "description": "Describe efficiency and process improvement in security operations",
+          "subobjectives": [
+            {
+              "name": "Standardize: team coordination",
+              "lessons": [
+                "m08-l1"
+              ]
+            },
+            {
+              "name": "Playbook / runbook creation",
+              "lessons": [
+                "m08-l1"
+              ]
+            },
+            {
+              "name": "Automation and orchestration: SOAR",
+              "lessons": [
+                "m08-l2"
+              ]
+            },
+            {
+              "name": "Infrastructure as code",
+              "lessons": [
+                "m08-l2"
+              ]
+            },
+            {
+              "name": "Data enrichment",
+              "lessons": [
+                "m08-l3"
+              ]
+            },
+            {
+              "name": "Rule / alert tuning",
+              "lessons": [
+                "m08-l3"
+              ]
+            },
+            {
+              "name": "Dashboard creation",
+              "lessons": [
+                "m08-l3"
+              ]
+            },
+            {
+              "name": "Integration: APIs / webhooks / plug-ins",
+              "lessons": [
+                "m08-l2"
+              ]
+            }
+          ],
+          "lessons": {
+            "built": [
+              "m08-l1",
+              "m08-l2",
+              "m08-l3"
+            ],
+            "planned": 5
+          },
+          "assessments": {
+            "mc": 51,
+            "pbq": 3,
+            "drills": 1,
+            "investigations": 0
+          },
+          "mastery": "nodata"
+        },
+        {
+          "id": "1.6",
+          "description": "Summarize concepts related to the use of AI in security operations",
+          "subobjectives": [
+            {
+              "name": "AI risk: hallucinations",
+              "lessons": [
+                "m08-l5"
+              ]
+            },
+            {
+              "name": "AI risk: data exposure",
+              "lessons": [
+                "m08-l5"
+              ]
+            },
+            {
+              "name": "AI risk: model poisoning",
+              "lessons": [
+                "m08-l5"
+              ]
+            },
+            {
+              "name": "AI risk: malicious prompts",
+              "lessons": [
+                "m08-l5"
+              ]
+            },
+            {
+              "name": "AI governance: compliance / usage policy",
+              "lessons": [
+                "m08-l5"
+              ]
+            },
+            {
+              "name": "AI use cases (artifacts/logs/docs/investigation/correlation/automation)",
+              "lessons": [
+                "m08-l4"
+              ]
+            }
+          ],
+          "lessons": {
+            "built": [
+              "m08-l4",
+              "m08-l5"
+            ],
+            "planned": 5
+          },
+          "assessments": {
+            "mc": 66,
+            "pbq": 8,
+            "drills": 4,
+            "investigations": 2
+          },
+          "mastery": "nodata"
+        }
+      ]
+    },
+    {
+      "id": "2.0",
+      "key": "vulnmgmt",
+      "name": "Vulnerability Management",
+      "weight": 0.26,
+      "objectives": [
+        {
+          "id": "2.1",
+          "description": "Implement the appropriate vulnerability scanning method",
+          "subobjectives": [
+            {
+              "name": "Asset inventory",
+              "lessons": [
+                "m09-l1"
+              ]
+            },
+            {
+              "name": "Planning: scheduling / operations / performance",
+              "lessons": [
+                "m09-l2"
+              ]
+            },
+            {
+              "name": "Planning: sensitivity levels / segmentation",
+              "lessons": [
+                "m09-l2"
+              ]
+            },
+            {
+              "name": "Planning: regulatory requirements",
+              "lessons": [
+                "m09-l5"
+              ]
+            },
+            {
+              "name": "Scan: internal vs external",
+              "lessons": [
+                "m09-l3"
+              ]
+            },
+            {
+              "name": "Scan: agent vs agentless",
+              "lessons": [
+                "m09-l3"
+              ]
+            },
+            {
+              "name": "Scan: credentialed vs non-credentialed",
+              "lessons": [
+                "m09-l3"
+              ]
+            },
+            {
+              "name": "Scan: passive vs active",
+              "lessons": [
+                "m09-l4"
+              ]
+            },
+            {
+              "name": "Discovery: mapping / device fingerprinting",
+              "lessons": [
+                "m09-l1"
+              ]
+            },
+            {
+              "name": "Baseline scanning: PCI DSS / CIS / ISO 27000",
+              "lessons": [
+                "m09-l5"
+              ]
+            }
+          ],
+          "lessons": {
+            "built": [
+              "m09-l1",
+              "m09-l2",
+              "m09-l3",
+              "m09-l4",
+              "m09-l5"
+            ],
+            "planned": 5
+          },
+          "assessments": {
+            "mc": 89,
+            "pbq": 6,
+            "drills": 2,
+            "investigations": 3
+          },
+          "mastery": "nodata"
+        },
+        {
+          "id": "2.2",
+          "description": "Analyze output from vulnerability assessment tools",
+          "subobjectives": [
+            {
+              "name": "Network scanning: Angry IP / Masscan",
+              "lessons": [
+                "m10-l1"
+              ]
+            },
+            {
+              "name": "Nmap output",
+              "lessons": [
+                "m10-l1"
+              ]
+            },
+            {
+              "name": "Metasploit Framework",
+              "lessons": [
+                "m10-l5"
+              ]
+            },
+            {
+              "name": "Maltego / Recon-ng",
+              "lessons": [
+                "m10-l5"
+              ]
+            },
+            {
+              "name": "Web app scanners: Burp / ZAP / Nikto",
+              "lessons": [
+                "m10-l3"
+              ]
+            },
+            {
+              "name": "Vuln scanners: Nessus / Nuclei / OpenVAS",
+              "lessons": [
+                "m10-l2"
+              ]
+            },
+            {
+              "name": "Cloud assessment: ScoutSuite / Prowler / Trivy / Checkov",
+              "lessons": [
+                "m10-l4"
+              ]
+            },
+            {
+              "name": "BAS: Atomic Red Team / Caldera",
+              "lessons": [
+                "m10-l5"
+              ]
+            },
+            {
+              "name": "Scanner output interpretation",
+              "lessons": [
+                "m10-l2",
+                "m10-l6"
+              ]
+            }
+          ],
+          "lessons": {
+            "built": [
+              "m10-l1",
+              "m10-l2",
+              "m10-l3",
+              "m10-l4",
+              "m10-l5",
+              "m10-l6"
+            ],
+            "planned": 6
+          },
+          "assessments": {
+            "mc": 109,
+            "pbq": 9,
+            "drills": 5,
+            "investigations": 2
+          },
+          "mastery": "nodata"
+        },
+        {
+          "id": "2.3",
+          "description": "Prioritize and mitigate vulnerabilities",
+          "subobjectives": [
+            {
+              "name": "Criteria: exploitability",
+              "lessons": [
+                "m11-l1",
+                "m11-l5"
+              ]
+            },
+            {
+              "name": "Criteria: active exploitation / threat intel",
+              "lessons": [
+                "m11-l1",
+                "m11-l6"
+              ]
+            },
+            {
+              "name": "Criteria: asset value / impact",
+              "lessons": [
+                "m11-l1",
+                "m11-l3"
+              ]
+            },
+            {
+              "name": "Criteria: patch / remediation availability",
+              "lessons": [
+                "m11-l5"
+              ]
+            },
+            {
+              "name": "Criteria: true/false positives",
+              "lessons": [
+                "m10-l6",
+                "m11-l4"
+              ]
+            },
+            {
+              "name": "Criteria: true/false negatives",
+              "lessons": [
+                "m10-l6",
+                "m11-l4"
+              ]
+            },
+            {
+              "name": "Scoring: CVSS metrics",
+              "lessons": [
+                "m11-l1",
+                "m11-l2"
+              ]
+            },
+            {
+              "name": "Scoring: EPSS",
+              "lessons": [
+                "m11-l1",
+                "m11-l6"
+              ]
+            },
+            {
+              "name": "Context awareness: internal / external / isolated",
+              "lessons": [
+                "m11-l1",
+                "m11-l3"
+              ]
+            },
+            {
+              "name": "Mitigation: attack surface management",
+              "lessons": [
+                "m11-l5"
+              ]
+            },
+            {
+              "name": "Mitigation: secure coding best practices",
+              "lessons": [
+                "m12-l3"
+              ]
+            },
+            {
+              "name": "Mitigation: patching and configuration management",
+              "lessons": [
+                "m12-l1"
+              ]
+            },
+            {
+              "name": "Mitigation: exceptions",
+              "lessons": [
+                "m12-l2"
+              ]
+            },
+            {
+              "name": "Mitigation: compensating controls",
+              "lessons": [
+                "m12-l2"
+              ]
+            },
+            {
+              "name": "Validation of remediation",
+              "lessons": [
+                "m12-l4"
+              ]
+            },
+            {
+              "name": "Web vulns (LFI/RFI/injection/XSS)",
+              "lessons": [
+                "m12-l3"
+              ]
+            }
+          ],
+          "lessons": {
+            "built": [
+              "m11-l1",
+              "m11-l2",
+              "m11-l3",
+              "m11-l4",
+              "m11-l5",
+              "m11-l6",
+              "m12-l1",
+              "m12-l2",
+              "m12-l3",
+              "m12-l4"
+            ],
+            "planned": 10
+          },
+          "assessments": {
+            "mc": 172,
+            "pbq": 11,
+            "drills": 4,
+            "investigations": 3
+          },
+          "mastery": "nodata"
+        },
+        {
+          "id": "2.4",
+          "description": "Explain concepts related to control types, risks, and vulnerability management",
+          "subobjectives": [
+            {
+              "name": "Control types: administrative / technical / physical",
+              "lessons": [
+                "m13-l1"
+              ]
+            },
+            {
+              "name": "Control functions: preventative / detective / responsive / corrective",
+              "lessons": [
+                "m13-l1"
+              ]
+            },
+            {
+              "name": "Risk: appetite / residual / inherent",
+              "lessons": [
+                "m13-l2"
+              ]
+            },
+            {
+              "name": "Risk strategies: accept / transfer / avoid / mitigate",
+              "lessons": [
+                "m13-l2"
+              ]
+            },
+            {
+              "name": "Policies, governance and SLOs",
+              "lessons": [
+                "m13-l3"
+              ]
+            },
+            {
+              "name": "AppSec: SAST",
+              "lessons": [
+                "m13-l4"
+              ]
+            },
+            {
+              "name": "AppSec: DAST",
+              "lessons": [
+                "m13-l4"
+              ]
+            },
+            {
+              "name": "AppSec: SAMM",
+              "lessons": [
+                "m13-l4"
+              ]
+            },
+            {
+              "name": "Third-party: supply chain",
+              "lessons": [
+                "m13-l5"
+              ]
+            },
+            {
+              "name": "Third-party: SCA",
+              "lessons": [
+                "m13-l5"
+              ]
+            },
+            {
+              "name": "Third-party: SBOM",
+              "lessons": [
+                "m13-l5"
+              ]
+            }
+          ],
+          "lessons": {
+            "built": [
+              "m13-l1",
+              "m13-l2",
+              "m13-l3",
+              "m13-l4",
+              "m13-l5"
+            ],
+            "planned": 5
+          },
+          "assessments": {
+            "mc": 93,
+            "pbq": 6,
+            "drills": 2,
+            "investigations": 1
+          },
+          "mastery": "nodata"
+        }
+      ]
+    },
+    {
+      "id": "3.0",
+      "key": "ir_mgmt",
+      "name": "Incident Response & Management",
+      "weight": 0.24,
+      "objectives": [
+        {
+          "id": "3.1",
+          "description": "Summarize concepts related to attack methodology frameworks",
+          "subobjectives": [
+            {
+              "name": "Cyber Kill Chain",
+              "lessons": [
+                "m14-l1"
+              ]
+            },
+            {
+              "name": "Diamond Model",
+              "lessons": [
+                "m14-l2"
+              ]
+            },
+            {
+              "name": "MITRE ATT&CK framework",
+              "lessons": [
+                "m14-l3"
+              ]
+            },
+            {
+              "name": "OSSTMM / OWASP testing frameworks",
+              "lessons": [
+                "m14-l4"
+              ]
+            }
+          ],
+          "lessons": {
+            "built": [
+              "m14-l1",
+              "m14-l2",
+              "m14-l3",
+              "m14-l4"
+            ],
+            "planned": 4
+          },
+          "assessments": {
+            "mc": 67,
+            "pbq": 4,
+            "drills": 2,
+            "investigations": 2
+          },
+          "mastery": "nodata"
+        },
+        {
+          "id": "3.2",
+          "description": "Outline the incident response process",
+          "subobjectives": [
+            {
+              "name": "IR: preparation",
+              "lessons": [
+                "m15-l1"
+              ]
+            },
+            {
+              "name": "IR: detection",
+              "lessons": [
+                "m15-l2"
+              ]
+            },
+            {
+              "name": "IR: analysis",
+              "lessons": [
+                "m15-l2"
+              ]
+            },
+            {
+              "name": "IR: containment",
+              "lessons": [
+                "m15-l3"
+              ]
+            },
+            {
+              "name": "IR: eradication",
+              "lessons": [
+                "m15-l4"
+              ]
+            },
+            {
+              "name": "IR: recovery",
+              "lessons": [
+                "m15-l5"
+              ]
+            },
+            {
+              "name": "IR: post-incident",
+              "lessons": [
+                "m15-l6"
+              ]
+            }
+          ],
+          "lessons": {
+            "built": [
+              "m15-l1",
+              "m15-l2",
+              "m15-l3",
+              "m15-l4",
+              "m15-l5",
+              "m15-l6"
+            ],
+            "planned": 6
+          },
+          "assessments": {
+            "mc": 189,
+            "pbq": 28,
+            "drills": 4,
+            "investigations": 7
+          },
+          "mastery": "nodata"
+        },
+        {
+          "id": "3.3",
+          "description": "Implement incident response techniques",
+          "subobjectives": [
+            {
+              "name": "Developing plans: IR plan / communication plan",
+              "lessons": [
+                "m16-l1"
+              ]
+            },
+            {
+              "name": "Creating playbooks",
+              "lessons": [
+                "m16-l1"
+              ]
+            },
+            {
+              "name": "Defining roles",
+              "lessons": [
+                "m16-l1"
+              ]
+            },
+            {
+              "name": "Training: tabletop / simulation",
+              "lessons": [
+                "m16-l2"
+              ]
+            },
+            {
+              "name": "Log collection",
+              "lessons": [
+                "m16-l3"
+              ]
+            },
+            {
+              "name": "Log correlation",
+              "lessons": [
+                "m16-l3"
+              ]
+            },
+            {
+              "name": "Log augmentation and enrichment",
+              "lessons": [
+                "m16-l3"
+              ]
+            },
+            {
+              "name": "Alerts and notifications",
+              "lessons": [
+                "m16-l3"
+              ]
+            },
+            {
+              "name": "Triage",
+              "lessons": [
+                "m16-l4"
+              ]
+            },
+            {
+              "name": "Establishing a timeline",
+              "lessons": [
+                "m16-l5"
+              ]
+            },
+            {
+              "name": "Determining severity and impact",
+              "lessons": [
+                "m16-l5"
+              ]
+            },
+            {
+              "name": "Prioritization (incidents)",
+              "lessons": [
+                "m16-l4"
+              ]
+            },
+            {
+              "name": "Evidence: chain of custody",
+              "lessons": [
+                "m17-l1",
+                "m17-l7"
+              ]
+            },
+            {
+              "name": "Evidence: data integrity validation",
+              "lessons": [
+                "m17-l2"
+              ]
+            },
+            {
+              "name": "Evidence: preservation",
+              "lessons": [
+                "m17-l2",
+                "m17-l7"
+              ]
+            },
+            {
+              "name": "Evidence: legal hold",
+              "lessons": [
+                "m17-l1"
+              ]
+            },
+            {
+              "name": "Isolating affected targets",
+              "lessons": [
+                "m17-l3"
+              ]
+            },
+            {
+              "name": "Escalation",
+              "lessons": [
+                "m16-l6"
+              ]
+            },
+            {
+              "name": "Remediation and verification",
+              "lessons": [
+                "m17-l4"
+              ]
+            },
+            {
+              "name": "Release from isolation",
+              "lessons": [
+                "m17-l3"
+              ]
+            },
+            {
+              "name": "Performing restoration",
+              "lessons": [
+                "m17-l4"
+              ]
+            },
+            {
+              "name": "Root cause analysis",
+              "lessons": [
+                "m17-l5"
+              ]
+            },
+            {
+              "name": "Corrective action development",
+              "lessons": [
+                "m17-l6"
+              ]
+            }
+          ],
+          "lessons": {
+            "built": [
+              "m16-l1",
+              "m16-l2",
+              "m16-l3",
+              "m16-l4",
+              "m16-l5",
+              "m16-l6",
+              "m17-l1",
+              "m17-l2",
+              "m17-l3",
+              "m17-l4",
+              "m17-l5",
+              "m17-l6",
+              "m17-l7"
+            ],
+            "planned": 13
+          },
+          "assessments": {
+            "mc": 164,
+            "pbq": 12,
+            "drills": 5,
+            "investigations": 9
+          },
+          "mastery": "nodata"
+        }
+      ]
+    },
+    {
+      "id": "4.0",
+      "key": "reporting",
+      "name": "Reporting & Communication",
+      "weight": 0.16,
+      "objectives": [
+        {
+          "id": "4.1",
+          "description": "Explain vulnerability management reporting and communication",
+          "subobjectives": [
+            {
+              "name": "Vulnerability scan reports",
+              "lessons": [
+                "m18-l1"
+              ]
+            },
+            {
+              "name": "Compliance findings",
+              "lessons": [
+                "m18-l1"
+              ]
+            },
+            {
+              "name": "Risk scorecards",
+              "lessons": [
+                "m18-l2"
+              ]
+            },
+            {
+              "name": "Action plans: escalation / dependencies",
+              "lessons": [
+                "m18-l3"
+              ]
+            },
+            {
+              "name": "Inhibitors: contractual / governance",
+              "lessons": [
+                "m18-l4"
+              ]
+            },
+            {
+              "name": "Inhibitors: business process interruption / degrading functionality",
+              "lessons": [
+                "m18-l4"
+              ]
+            },
+            {
+              "name": "Inhibitors: legacy / proprietary systems",
+              "lessons": [
+                "m18-l4"
+              ]
+            },
+            {
+              "name": "Inhibitors: patch availability",
+              "lessons": [
+                "m18-l4"
+              ]
+            },
+            {
+              "name": "Stakeholder identification and communication",
+              "lessons": [
+                "m18-l5"
+              ]
+            },
+            {
+              "name": "Metrics/KPIs: trends / top risks / SLA",
+              "lessons": [
+                "m18-l2"
+              ]
+            }
+          ],
+          "lessons": {
+            "built": [
+              "m18-l1",
+              "m18-l2",
+              "m18-l3",
+              "m18-l4",
+              "m18-l5",
+              "m20-l3",
+              "m20-l4"
+            ],
+            "planned": 9
+          },
+          "assessments": {
+            "mc": 138,
+            "pbq": 8,
+            "drills": 4,
+            "investigations": 4
+          },
+          "mastery": "nodata"
+        },
+        {
+          "id": "4.2",
+          "description": "Describe security operations, incident response reporting, and communication",
+          "subobjectives": [
+            {
+              "name": "Incident declaration and escalation",
+              "lessons": [
+                "m19-l1"
+              ]
+            },
+            {
+              "name": "Executive summary",
+              "lessons": [
+                "m19-l2"
+              ]
+            },
+            {
+              "name": "Communication plan: legal / PR / regulators / law enforcement / customers",
+              "lessons": [
+                "m19-l3"
+              ]
+            },
+            {
+              "name": "Operational security awareness: communication channels",
+              "lessons": [
+                "m19-l3"
+              ]
+            },
+            {
+              "name": "Post-incident reporting: after action / lessons learned / RCA",
+              "lessons": [
+                "m19-l4"
+              ]
+            },
+            {
+              "name": "Shift / incident handover",
+              "lessons": [
+                "m19-l5"
+              ]
+            },
+            {
+              "name": "Internal threat intelligence report",
+              "lessons": [
+                "m19-l5"
+              ]
+            },
+            {
+              "name": "Metrics: alert volume / FP rate / TP rate",
+              "lessons": [
+                "m19-l6"
+              ]
+            },
+            {
+              "name": "Metrics: MTTD / MTTR / mean time to close / remediate",
+              "lessons": [
+                "m19-l6"
+              ]
+            },
+            {
+              "name": "Metrics: phishing click rate",
+              "lessons": [
+                "m19-l6"
+              ]
+            }
+          ],
+          "lessons": {
+            "built": [
+              "m19-l1",
+              "m19-l2",
+              "m19-l3",
+              "m19-l4",
+              "m19-l5",
+              "m19-l6",
+              "m20-l1",
+              "m20-l2"
+            ],
+            "planned": 10
+          },
+          "assessments": {
+            "mc": 155,
+            "pbq": 11,
+            "drills": 6,
+            "investigations": 6
+          },
+          "mastery": "nodata"
+        }
+      ]
+    }
+  ]
+}
