@@ -1,0 +1,13 @@
+=== lessons_m13.py
+<<< ["Senior leadership or the board", "The SOC's Tier 1 analysts", "The vulnerability scanner", "Each system administrator"]
+>>> ["Senior leadership or the board", "The CISO acting on their own", "The internal audit function", "Each business system's owner"]
+<<< "Appetite is a leadership decision."
+>>> "Appetite is a leadership decision. The CISO advises, audit checks adherence, and owners act within the appetite set for them."
+<<< ["It shifts financial impact, not accountability", "It removes the risk from the organization", "It lowers the likelihood of an incident", "It's only possible with government help"]
+>>> ["It shifts financial impact, not accountability", "It removes the risk from the organization", "It lowers the likelihood of an incident", "It makes the insurer liable to customers"]
+<<< ["Required SBOM delivery and breach notification", "A discount for multi-year renewals", "Vendor branding on the product's login page", "Unlimited support calls during business hours"]
+>>> ["Required SBOM delivery and breach notification", "A 99.9% uptime SLA with service credits", "Annual vendor self-attestation of security", "Free upgrades to every new major version"]
+<<< "These give visibility and timely warning."
+>>> "These give visibility and timely warning. Uptime SLAs cover availability, self-attestation is weak evidence, and free upgrades don't guarantee secure components."
+<<< ["Dependencies of your direct dependencies", "Libraries compiled into the OS kernel", "Components replaced during each update", "Packages installed only in test builds"]
+>>> ["Dependencies of your direct dependencies", "Libraries declared in your manifest file", "Components replaced during each update", "Packages installed only in test builds"]

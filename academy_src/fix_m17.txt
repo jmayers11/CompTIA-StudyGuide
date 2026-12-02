@@ -1,0 +1,107 @@
+=== lessons_m17.py
+<<< ["When litigation is reasonably anticipated", "Only after a lawsuit has been filed", "At the end of every security incident", "When the evidence locker is full"], 0,
+>>> ["When litigation is reasonably anticipated", "Only once a lawsuit has formally been filed", "At the close of every security incident", "When a regulator formally requests records"], 0,
+<<< ["Correct. The duty to preserve starts with reasonable anticipation.", "Waiting for filing can mean evidence is already gone.", "Not every incident needs a hold.", "Storage has nothing to do with holds."],
+>>> ["Correct. The duty to preserve starts with reasonable anticipation.", "Waiting for filing can mean evidence is already gone.", "Not every incident needs a hold, and it may be too late by then.", "A regulator's request can trigger a hold, but the duty can start earlier."],
+<<< ["The chain of custody form", "The drive's SHA-256 hash", "The forensic image's filename", "The SIEM case ticket"], 0,
+>>> ["The chain of custody form", "The drive's SHA-256 hash", "The evidence locker's access log", "The incident's case ticket notes"], 0,
+<<< ["Correct. It records every handler and transfer.", "Hashes prove integrity, not who held it.", "Filenames prove nothing about handling.", "Tickets track work, not physical custody."])])],
+>>> ["Correct. It records every handler and transfer.", "Hashes prove integrity, not who held it.", "The locker log shows access to the locker, not every transfer outside it.", "Tickets track work, not physical custody."])])],
+<<< ["Destruction or loss of relevant evidence", "Copying evidence to a second drive", "Hashing evidence before analysis", "Labelling evidence with a tag"]
+>>> ["Destruction or loss of relevant evidence", "Failing to hash evidence on collection", "Analyzing the original instead of a copy", "Breaking a seal during a transfer"]
+<<< "Spoliation can lead to legal sanctions."
+>>> "Spoliation is destruction or loss of relevant evidence and can lead to sanctions. The other options are handling errors that weaken evidence."
+<<< ["Relevant email, files, logs and backups", "Only paper documents in the office", "Only the attacker's malware samples", "Only data stored on personal phones"]
+>>> ["Relevant email, files, logs and backups", "Only records the custodians nominate", "Only data stored on company servers", "Only the data seized by the SOC team"]
+<<< ["Who, when, why and both signatures", "Only the new holder's name", "The evidence's purchase price", "The case's expected outcome"]
+>>> ["Who, when, why and both signatures", "The new holder's name and the time", "The evidence's hash and the location", "The reason for transfer and the date"]
+<<< ["Memory and network connections", "A full image of the disk", "Last month's backup tapes", "The network topology diagram"], 0,
+>>> ["Memory and network connections", "A full forensic image of its disk", "The server's swap and page files", "The firewall logs for its subnet"], 0,
+<<< ["Correct. RAM and connections are most volatile.", "Disk is less volatile than memory.", "Archives are the least volatile.", "Physical configuration is among the least volatile."],
+>>> ["Correct. RAM and connections are most volatile.", "Disk is less volatile than memory.", "Swap and page files are less volatile than live memory.", "Remote logs are less volatile, though they should be exported early."],
+<<< ["Compare its current SHA-256 with the recorded hash", "Check the image file's size in the evidence store", "Open the image and look at the file list", "Confirm the drive still boots in a VM"], 0,
+>>> ["Compare its SHA-256 with the recorded hash", "Check the image's size against the drive's size", "Open the image and check the file list matches", "Confirm the chain of custody form is complete"], 0,
+<<< ["Correct. Matching hashes prove integrity.", "Same size doesn't mean same content.", "Viewing contents doesn't prove nothing changed.", "Booting can change the image."])])],
+>>> ["Correct. Matching hashes prove integrity.", "Same size doesn't mean same content.", "A matching file list doesn't prove contents are unchanged.", "Custody records show handling, not that the content is unchanged."])])],
+<<< ["Running process list", "Disk contents", "Backup tapes", "Network diagrams"]
+>>> ["Running process list", "Disk file contents", "Swap file contents", "Remote syslog data"]
+<<< ["Prevents changes to the original drive", "Encrypts the drive during imaging", "Speeds up the imaging process", "Wipes the drive after imaging"]
+>>> ["Prevents changes to the original drive", "Hashes the drive while it's being imaged", "Copies only the allocated sectors", "Records chain of custody details"]
+<<< ["SHA-256", "MD5", "CRC32", "Base64"]
+>>> ["SHA-256", "MD5", "CRC32", "SHA-1"]
+<<< "SHA-256 is collision-resistant."
+>>> "SHA-256 is collision-resistant; MD5 and SHA-1 have practical collisions, and CRC32 is a checksum, not a cryptographic hash."
+<<< ["Mistakes won't alter the evidence", "Copies are faster to analyze", "Originals can't be hashed", "Copies need no custody record"]
+>>> ["Mistakes won't alter the evidence", "Copies load faster in analysis tools", "Originals may be needed by other teams", "Copies can be shared without approval"]
+<<< ["Snapshot its volumes and export logs", "Change its region to isolate it", "Resize it to save costs", "Delete its security group first"]
+>>> ["Snapshot its volumes and export logs", "Stop it to preserve its current disk", "Detach its IAM role to stop misuse", "Apply a deny-all security group"]
+<<< "Termination may destroy evidence."
+>>> "Termination may destroy evidence. Stopping loses memory, detaching the role and applying a deny-all group are containment steps, not preservation."
+<<< ["Attach a deny-all quarantine security group", "Rename the instance in the cloud console", "Move it to a different billing account", "Reduce its CPU and memory allocation"]
+>>> ["Attach a deny-all quarantine security group", "Stop the instance and detach its volumes", "Remove its public IP but keep its rules", "Detach the instance's IAM role entirely"]
+<<< "Restrictive security groups cut its network access."
+>>> "Restrictive security groups cut its network access while keeping it running for evidence. Stopping loses memory, removing a public IP leaves internal paths open, and detaching the role doesn't block network traffic."
+<<< ["The incident commander and business owner", "Any analyst on the next shift", "The server's antivirus vendor", "The users who need the server"]
+>>> ["The incident commander and business owner", "The technical lead who rebuilt the server", "The SOC manager on the next day shift", "The server's system administrator team"]
+<<< "Accountable roles approve and record release."
+>>> "Accountable roles approve and record release; the people who did the work provide evidence but shouldn't approve their own release."
+<<< ["To catch reinfection with limited exposure", "To make the business wait longer", "Because networks can't reconnect fast", "To shorten the lessons-learned review"]
+>>> ["To catch reinfection with limited exposure", "To give users time to test the system", "To spread the network load of reconnecting", "To let the SIEM rebuild its baselines"]
+<<< ["Revoking sessions and tokens", "Changing the user's job title", "Moving their mailbox to archive", "Removing their desk phone"]
+>>> ["Revoking sessions and tokens", "Forcing a password change at next logon", "Moving the account to a new OU", "Removing the user's licence"]
+<<< ["Pre-built quarantine VLANs and groups", "A larger SIEM licence", "More frequent phishing tests", "Longer password expiry"]
+>>> ["Pre-built quarantine VLANs and groups", "A written host isolation policy", "More EDR licences for servers", "An IR retainer with a vendor"]
+<<< ["Review sign-in logs for attacker IPs and devices", "Ask users whether they changed their passwords", "Confirm the reset email was sent to each user", "Check that the password policy was updated"], 0,
+>>> ["Review sign-in logs for attacker IPs and devices", "Ask each user to confirm they changed passwords", "Confirm the identity system recorded each reset", "Check that MFA is enabled on every account"], 0,
+<<< ["Correct. Logs show whether the attacker still signs in.", "Users' answers aren't evidence.", "Sending an email doesn't prove a reset or stop token use.", "Policy changes don't verify these accounts."],
+>>> ["Correct. Logs show whether the attacker still signs in.", "Users' answers aren't evidence.", "A recorded reset doesn't prove old tokens stopped working.", "MFA helps, but it doesn't show whether the attacker is still using the accounts."],
+<<< ["Directory and DNS services", "The marketing website", "Archived project files", "Printer management"], 0,
+>>> ["Directory and DNS services", "The ERP finance system", "Email and collaboration", "File shares for staff"], 0,
+<<< ["Correct. Other services depend on them.", "It depends on core services.", "Archives are lower priority.", "Printing depends on core services."])])],
+>>> ["Correct. Other services depend on them.", "ERP depends on directory and DNS.", "Email depends on directory and DNS.", "File shares depend on directory and DNS."])])],
+<<< ["An EDR hunt for its artefacts finds nothing", "The system owner says it's been removed", "The host rebooted without any errors", "The ticket was moved to the done column"]
+>>> ["An EDR hunt for its artefacts finds nothing", "The owner confirms the task was deleted", "Antivirus reports no detections on the host", "The host's last vulnerability scan was clean"]
+<<< ["Business owners and key users", "The attacker's ransom note", "The SIEM's dashboard", "The backup vendor"]
+>>> ["Business owners and key users", "The incident commander", "The backup administrator", "The SOC's Tier 2 analyst"]
+<<< ["Restored data may be incomplete or corrupt", "Backups always need re-encrypting", "It's required to close the SIEM alert", "It shortens the recovery time"]
+>>> ["Restored data may be incomplete or corrupt", "Restores always change file permissions", "Backups may contain the attacker's tools", "It's needed to calculate the RPO achieved"]
+<<< ["An owner, due date and verification evidence", "A CVSS score and an EPSS score", "A ransom amount and a payment date", "A vendor and a licence number"]
+>>> ["An owner, due date and proof of completion", "A severity rating and a ticket category", "A link to the RCA and the IR playbook", "A risk score and an approval signature"]
+<<< ["Fishbone (Ishikawa) diagram", "The 5 Whys technique", "A super timeline", "A CVSS calculator"], 0,
+>>> ["Fishbone (Ishikawa) diagram", "The 5 Whys technique", "Fault tree analysis", "Timeline comparison"], 0,
+<<< ["Correct. Fishbones organize causes by category.", "5 Whys follows a single chain.", "Timelines order events.", "CVSS scores vulnerabilities."])])],
+>>> ["Correct. Fishbones organize causes by category.", "5 Whys follows a single chain.", "Fault trees use AND/OR logic, not categories.", "Timeline comparison checks what should have happened at each step."])])],
+<<< ["The event that directly triggered the incident", "The underlying design flaw behind it", "A factor that made the incident worse", "The attacker's ultimate motive"]
+>>> ["The event that directly triggered it", "The underlying design flaw behind it", "A factor that made the incident worse", "The control that failed to detect it"]
+<<< ["Fault tree analysis", "5 Whys", "Fishbone diagram", "Brainstorming"]
+>>> ["Fault tree analysis", "5 Whys", "Fishbone diagram", "Pareto chart"]
+<<< ["Systems should limit the impact of errors", "Users can't make security mistakes", "Regulators forbid naming users", "It makes reports too short"]
+>>> ["Systems should limit the impact of errors", "Training already covers user errors", "HR handles user errors separately", "It can't be proven from the logs"]
+<<< ["IAM lead enforces VPN MFA for all users by 31 Jan", "Improve the company's remote access security", "Ask staff to be more careful with emails", "Consider buying a better firewall next year"], 0,
+>>> ["IAM lead enforces VPN MFA for all by 31 Jan", "Improve the company's remote access security", "Security team reviews VPN logs more often", "Purchase an MFA product in the next budget"], 0,
+<<< ["Correct. Specific, owned, measurable and dated.", "Too vague to act on or measure.", "Not specific, owned or measurable.", "No owner, no measure, and it may not address the cause."],
+>>> ["Correct. Specific, owned, measurable and dated.", "Too vague to act on or measure.", "Vague frequency, no measure or date, and it doesn't fix the cause.", "Buying isn't enforcing; no owner, date or measure of use."],
+<<< ["Verify that it actually reduced the risk", "Close it without further checks", "Assign it to a different owner", "Move it to next year's budget"], 0,
+>>> ["Verify that it actually reduced the risk", "Close it and report it to leadership", "Hand it to operations to maintain it", "Add it to the next audit's scope"], 0,
+<<< ["Correct. Effectiveness checks confirm the fix works.", "Closing without verification risks false confidence.", "Ownership doesn't change once done.", "It's already implemented."])])],
+>>> ["Correct. Effectiveness checks confirm the fix works.", "Closing without verification risks false confidence.", "Handover matters, but effectiveness should be checked first.", "Audit is later and periodic; check effectiveness now."])])],
+<<< ["A clear way to show it's achieved", "A large budget assigned to it", "A senior executive's approval", "A link to a vendor product"]
+>>> ["A clear way to show it's achieved", "A named owner with authority", "A due date and review points", "A link to the root cause found"]
+<<< "You must be able to show completion."
+>>> "Measurable means you can show it's achieved. An owner is 'assigned', a date is 'time-bound', and a link to the cause is 'relevant'."
+<<< ["A short-term action", "A long-term action", "A root cause", "A legal hold"]
+>>> ["A short-term action", "A long-term action", "A preventive action", "A process action"]
+<<< ["Root causes and contributing factors", "The attacker's ransom note", "The previous year's audit", "The SIEM licence renewal"]
+>>> ["Root causes and contributing factors", "The incident's timeline of events", "The highest-severity alerts raised", "The audit findings from last year"]
+<<< ["Volatility", "Nmap", "Checkov", "Nikto"], 0,
+>>> ["Volatility", "Autopsy", "Plaso", "KAPE"], 0,
+<<< ["Correct. Volatility analyzes memory images, including malfind for injected code.", "Nmap scans networks.", "Checkov scans IaC.", "Nikto scans web servers."],
+>>> ["Correct. Volatility analyzes memory images, including malfind for injected code.", "Autopsy examines disk images.", "Plaso builds timelines from artefacts.", "KAPE collects and parses triage artefacts, not deep memory analysis."],
+<<< ["The USBSTOR registry key", "The hosts file", "The Prefetch folder", "The Recycle Bin"]
+>>> ["The USBSTOR registry key", "The Prefetch folder", "The Amcache hive", "The $MFT records"]
+<<< "USBSTOR records device history."
+>>> "USBSTOR records USB storage device history. Prefetch and Amcache show program execution, and the MFT records file metadata."
+<<< ["KAPE", "Volatility", "Masscan", "Prowler"]
+>>> ["KAPE", "Volatility", "Autopsy", "Plaso"]
+<<< "KAPE targets and collects artefacts fast."
+>>> "KAPE targets and collects artefacts fast. Volatility analyzes memory, Autopsy examines full disk images, and Plaso builds timelines."

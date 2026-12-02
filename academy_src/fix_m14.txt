@@ -1,0 +1,9 @@
+=== lessons_m14.py
+<<< ["It measures operational security", "It only lists web app flaws", "It scores CVEs from 0 to 10", "It maps attacker groups"]
+>>> ["It measures operational security", "It catalogues web app test cases", "It sets app requirements by level", "It maps attacker techniques by ID"]
+<<< "OSSTMM quantifies attack surface and controls."
+>>> "OSSTMM quantifies attack surface and controls across channels. Web test cases are WSTG, leveled requirements are ASVS, and technique IDs are ATT&CK."
+<<< ["ATT&CK Navigator", "Recon-ng", "Maltego", "OpenVAS"]
+>>> ["ATT&CK Navigator", "MITRE Caldera", "Atomic Red Team", "OpenCTI graph view"]
+<<< "Navigator builds and overlays layers."
+>>> "Navigator builds and overlays layers. Caldera and Atomic Red Team run tests, and OpenCTI stores intelligence."

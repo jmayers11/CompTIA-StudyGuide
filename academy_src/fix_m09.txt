@@ -1,0 +1,15 @@
+=== lessons_m09.py
+<<< ["Misuse of the scan account's credentials", "Scans taking longer to finish", "More open ports on each host", "Higher false negative rates"]
+>>> ["Misuse of the scan account's credentials", "Crashing hosts with authenticated checks", "Missing issues that banners would reveal", "Locking out users during the scan window"]
+<<< ["Printers and network appliances", "Remote Windows laptops", "Developer MacBooks", "Cloud Linux servers"]
+>>> ["Printers and network appliances", "Remote Windows 11 laptops", "Developers' macOS laptops", "Cloud Linux VM instances"]
+<<< ["Business criticality", "Hostname format", "Rack location", "Purchase date"]
+>>> ["Business criticality", "Operating system", "Number of users", "Network segment"]
+<<< "Criticality drives remediation priority."
+>>> "Criticality drives remediation priority. OS, user count and segment add context, but the business impact of compromise matters most."
+<<< ["Unknown assets can't be scanned or patched", "Scanners won't run without a CMDB", "It's needed for CVSS scoring", "It replaces the need for scanning"]
+>>> ["Unknown assets can't be scanned or patched", "Scanners need the CMDB to load plug-ins", "CVSS base scores depend on asset data", "Regulators require it before any scan"]
+<<< ["Firewalls between zones block or filter probes", "Scanners can only scan one subnet each", "It makes scan reports smaller", "It removes the need for credentials"]
+>>> ["Firewalls between zones block or filter probes", "Scanners can only reach one subnet at a time", "It lets each zone use a different plug-in set", "It removes the need for scan credentials"]
+<<< ["Internet-facing and critical systems", "Printers and kiosks in lobbies", "Lab systems with no data", "Decommissioned servers"]
+>>> ["Internet-facing and critical systems", "Internal file servers with backups", "Developer workstations in the lab", "Systems behind the internal firewall"]

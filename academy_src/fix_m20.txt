@@ -1,0 +1,23 @@
+=== lessons_m20.py
+<<< ["A compensating control as the fix", "The correct root-cause fix", "An action outside your role", "The right audience for detail"]
+>>> ["A compensating control as the fix", "The correct root-cause remediation", "An action outside the analyst's role", "Right action at the wrong time"]
+<<< ["Known exploitation and exposure", "The scanner's plugin ID", "The finding's first-seen date", "The CVSS version used"]
+>>> ["Known exploitation and exposure", "The highest CVSS base score", "The asset owner's department", "How long it's been open"]
+<<< ["Read the task and every exhibit", "Start with the hardest part", "Guess and move on quickly", "Re-read the previous question"]
+>>> ["Read the task and every exhibit", "Start with the parts you know", "Note the time you started it", "Flag it in case you run short"]
+<<< ["Exam-day rehearsal", "Flashcards", "Acronym trainer", "Notes"]
+>>> ["Exam-day rehearsal", "Gauntlet exams", "Messy PBQs set", "Quick quizzes"]
+<<< "It runs timed, full-length practice."
+>>> "It runs timed, full-length practice under exam conditions. Gauntlet exams and Messy PBQs build difficulty, and quizzes are short."
+<<< ["Vulnerability management", "Security operations", "Incident response", "Reporting"]
+>>> ["Vulnerability management", "Security operations", "Incident response", "Reporting and comms"]
+<<< ["Scoping of all affected systems", "The post-incident report", "The executive scorecard", "The regulator notification"]
+>>> ["Scoping of all affected systems", "A full memory capture of FS-02", "The executive summary for leaders", "Rebuilding the VPN appliance first"]
+<<< ["It links the incident to a process gap", "It shows the scanner worked correctly", "It's required to close the ticket", "It proves the attacker's identity"]
+>>> ["It links the incident to a process gap", "It shows the scanner had found the flaw", "It supports the cyber insurance claim", "It explains the incident's severity level"]
+<<< ["Your weakest objectives in the readiness data", "The order of chapters in a study guide", "The objectives you enjoy most", "The most recent news headlines"], 0,
+>>> ["Your weakest objectives in the readiness data", "The order of chapters in your study guide", "The domains with the highest exam weight", "Your score on the most recent practice exam"], 0,
+<<< ["Correct. Target measured weak spots.", "Book order isn't tailored to you.", "Preference doesn't reveal gaps.", "News isn't aligned to your gaps."])])],
+>>> ["Correct. Target measured weak spots.", "Book order isn't tailored to you.", "Weights matter, but your own gaps matter more for the time you have.", "One overall score doesn't show which objectives are weak."])])],
+<<< ["As study estimates, not predictions", "As your official exam result", "As proof you'll pass the exam", "As irrelevant to preparation"]
+>>> ["As study estimates, not predictions", "As a close match to the real score", "As proof of readiness above 80%", "As a measure of exam difficulty"]

@@ -1,0 +1,31 @@
+=== lessons_m03.py
+<<< ["Adding a second antivirus product", "Disabling unused services and closing unused ports", "Increasing the log retention period", "Moving the server to a faster network link"]
+>>> ["Adding a second antivirus engine to the server", "Disabling unused services and closing unused ports", "Putting a web application firewall in front of it", "Running the web service under a dedicated account"]
+<<< ["~/.ssh/authorized_keys", "~/.bash_history", "/etc/hostname", "~/.ssh/known_hosts"]
+>>> ["~/.ssh/authorized_keys", "~/.ssh/known_hosts", "/etc/ssh/ssh_config", "~/.ssh/id_rsa.pub"]
+<<< "Keys in authorized_keys are accepted for logon; known_hosts only lists servers the user has connected to."
+>>> "Keys in authorized_keys are accepted for logon. known_hosts lists servers the user has connected to, ssh_config is the client configuration, and id_rsa.pub is the user's own public key."
+<<< ["Nothing, because snapshots are an exact known-good copy", "Re-apply missing patches and rescan before returning it to service", "Delete every other snapshot to save storage space", "Convert it from a Type 1 to a Type 2 hypervisor"], 1,
+>>> ["Return it to service, since the snapshot was a known-good state", "Re-apply missing patches and rescan before returning it to service", "Delete the older snapshots so the rollback can't be repeated", "Run a full antivirus scan inside the guest and then reconnect it"], 1,
+<<< ["Known-good three months ago isn't current; the restore removed later patches.", "Correct. Rolling back undoes fixes, so patch and verify first.", "Other snapshots may be needed for recovery and evidence.", "Hypervisor type isn't changed per VM and doesn't address the gap."],
+>>> ["Known-good three months ago isn't current; the restore removed later patches.", "Correct. Rolling back undoes fixes, so patch and verify first.", "Other snapshots may be needed for recovery and evidence, and this doesn't fix the missing patches.", "Antivirus finds malware, not missing patches; the vulnerabilities would remain."],
+<<< ["A dedicated management network reachable only through an MFA-protected jump host", "Installing antivirus inside every guest VM", "Giving every administrator a shared admin account", "Taking daily snapshots of every guest"], 0,
+>>> ["An isolated management network reached only via an MFA jump host", "Endpoint protection agents installed inside every guest VM", "A single shared admin account with a long, complex password", "Daily snapshots of every guest stored on the same cluster"], 0,
+<<< ["A VM migrating to another host", "Guest code breaking out to the hypervisor or other guests", "A VM losing its network connection", "Copying a VM image to a USB drive"]
+>>> ["A running VM being live-migrated to another host", "Guest code breaking out to the hypervisor or other guests", "A guest reaching the internet around the host firewall", "An attacker copying a VM's disk image off the cluster"]
+<<< ["It deletes malware from the guest", "It preserves running processes and connections without logging on", "It permanently encrypts the VM's disk", "It resets the VM to its original install"]
+>>> ["It removes the malware's persistence from the guest", "It preserves running processes and connections without logging on", "It makes the guest's disk read-only for the investigation", "It lets you replay the attack step by step from the start"]
+<<< ["It slows down image pulls on that node", "Control of the runtime socket effectively gives root on the host", "It disables the pod's network policy", "It prevents the pod from writing logs"], 1,
+>>> ["It exposes the node's container images to the public registry", "Control of the runtime socket effectively gives root on the host", "It lets the pod bypass Kubernetes network policies to the internet", "It stops the kubelet from collecting the pod's logs centrally"], 1,
+<<< ["Performance isn't the concern here.", "Correct. Anyone controlling the socket can start privileged containers on the host.", "Network policy is unaffected by a socket mount.", "Logging isn't affected."],
+>>> ["The socket controls the local runtime; it doesn't publish images anywhere.", "Correct. Anyone controlling the socket can start privileged containers on the host.", "Network policy is unaffected by a socket mount, though the host takeover makes it moot.", "Logging isn't affected by the mount."],
+<<< ["Containers can't produce any logs at all", "Containers are short-lived, so local evidence disappears unless it's shipped off", "Containers always run with encrypted memory", "Containers can't be inspected with command-line tools"], 1,
+>>> ["Container logs are written in a binary format SIEMs can't parse", "They're short-lived, so local evidence vanishes unless shipped off", "Container memory is encrypted, so it can't be captured or analyzed", "Containers have no process IDs, so EDR tools can't see them"], 1,
+<<< ["Containers log to stdout and stderr, which can be collected.", "Correct. Ephemeral workloads need central logging in place before an incident.", "Memory isn't encrypted by default.", "docker and kubectl provide inspection commands."])])],
+>>> ["Containers usually log plain text or JSON to stdout and stderr, which can be collected.", "Correct. Ephemeral workloads need central logging in place before an incident.", "Container memory isn't encrypted by default.", "Container processes have PIDs on the host and are visible to EDR."])])],
+<<< ["Their own separate kernels", "The host operating system kernel", "One shared root password", "A single process ID"]
+>>> ["A hypervisor that isolates them", "The host operating system kernel", "One copy of each app's libraries", "A single shared IP address"]
+<<< ["Encrypted with AES-256", "Base64-encoded unless encryption at rest is configured", "Hashed with SHA-256", "Stored only in the pod's memory"]
+>>> ["Encrypted with a key held by the API server", "Base64-encoded, unless encryption at rest is set", "Hashed with SHA-256 so they can't be read back", "Kept only in node memory and never written to disk"]
+<<< ["The kubelet's health check", "The container's stdout", "The Kubernetes API server audit log", "The image registry's storage"]
+>>> ["The kubelet's node log", "The container's stdout", "The API server audit log", "The image registry's pull log"]

@@ -1,0 +1,55 @@
+=== lessons_m08.py
+<<< ["The incident response plan", "A runbook for session revocation", "The ransomware playbook", "The communication plan"], 1,
+>>> ["The organization's incident response plan", "A runbook for session revocation", "The account compromise playbook", "The SOC's escalation matrix"], 1,
+<<< ["The IR plan sets overall policy and roles, not console steps.", "Correct. Runbooks give step-by-step technical instructions.", "A scenario playbook would point to the runbook, not replace it.", "The communication plan covers who to inform."],
+>>> ["The IR plan sets overall policy and roles, not console steps.", "Correct. Runbooks give step-by-step technical instructions.", "The playbook decides when to revoke sessions and points to the runbook for how.", "The escalation matrix says who to contact, not how to do the task."],
+<<< ["Who is responsible, accountable, consulted, informed", "Which alerts are routed to which SIEM index", "Which runbooks are automated by SOAR", "Which systems are in scope for scanning"]
+>>> ["Who is responsible, accountable, consulted, informed", "Which alerts are routed to which SIEM index and team", "Which runbook steps are automated and which are manual", "Which risks are accepted, avoided, transferred or reduced"]
+<<< ["Open incidents and pending actions", "The outgoing analyst's lunch break", "The SIEM's licence expiry date", "The office seating plan"]
+>>> ["Open incidents and pending actions", "A count of all alerts closed this shift", "The list of rules tuned in the last month", "The analyst's notes on resolved tickets"]
+<<< ["After major incidents and at regular intervals", "Only when an auditor asks for them", "Only when the SOC buys new tools", "Never, once they've been approved"]
+>>> ["After major incidents and at set intervals", "When an auditor requests evidence of them", "When the SOC replaces its SIEM or EDR tool", "Only when an analyst reports a step failing"]
+<<< ["Automation needs consistent, well-defined steps", "SOAR tools only accept written playbooks", "Standards make automation unnecessary", "Automated steps can't be changed later"]
+>>> ["Automation needs consistent, well-defined steps", "SOAR platforms only import approved playbook files", "Standard steps run faster than automated ones", "Automated steps are harder to change than manual ones"]
+<<< ["Connecting tools so they work together", "Writing new detection signatures", "Encrypting data between tools", "Replacing the SIEM entirely"]
+>>> ["Connecting tools so they work together", "Running a task with no human effort", "Recording every response in a case", "Scoring alerts with machine learning"]
+<<< ["Running resources differing from their IaC definition", "Clock skew between servers and DCs", "Gradual growth in alert volume", "API rate limits being reached"]
+>>> ["Resources differing from their IaC definition", "A template deployed to the wrong cloud region", "IaC files changed without a pull request review", "A newer provider version breaking old templates"]
+<<< ["Analysts becoming desensitized by too many alerts", "SIEM servers running out of disk space", "Users ignoring phishing training", "Sensors dropping packets under load"]
+>>> ["Analysts desensitized by too many alerts", "Detection rules decaying as attackers adapt", "Analysts working too many overnight shifts", "Users ignoring warnings in their mail client"]
+<<< ["Excluding all activity by IT admin accounts", "Excluding one documented scanner IP", "Grouping duplicate alerts for an hour", "Requiring a parent process match"]
+>>> ["Excluding all activity by IT admin accounts", "Excluding one documented scanner's IP address", "Grouping duplicate alerts per host for an hour", "Requiring a matching parent process for alerts"]
+<<< ["Trend in high-severity incidents over quarters", "Raw count of firewall log lines per day", "Number of SIEM correlation rules", "Average CPU use of the SIEM servers"]
+>>> ["Trend in high-severity incidents by quarter", "Count of alerts closed by each analyst", "Number of SIEM correlation rules in use", "Daily volume of firewall events collected"]
+<<< ["Test that it still detects the target behaviour", "Delete the rule's history to save space", "Raise its severity to compensate", "Disable related rules to avoid overlap"]
+>>> ["Test that it still detects the target behaviour", "Raise the rule's severity to compensate for tuning", "Disable overlapping rules so alerts aren't duplicated", "Reset the rule's false positive counters to zero"]
+<<< ["The server's business criticality from the CMDB", "The server's hardware warranty end date", "The colour of its rack in the data centre", "The number of fans in its chassis"]
+>>> ["The server's business criticality from the CMDB", "The server's last patch date from the WSUS report", "The server's operating system version and build", "The number of users who logged on to it this week"]
+<<< ["Correct. Criticality shapes priority.", "Warranty status doesn't change incident urgency.", "Rack colour is irrelevant.", "Hardware details don't affect priority."])])],
+>>> ["Correct. Criticality shapes priority most directly.", "Patch date helps judge exposure but not business impact.", "OS version helps judge exposure but not business impact.", "Logon counts give some context but not how critical the server is."])])],
+<<< ["HR data showing their resignation date", "The building's visitor sign-in log", "The SIEM's licence usage", "The network switch's firmware version"]
+>>> ["HR data showing their resignation date", "GeoIP data for the download's source", "The file share's backup schedule", "The user's MFA registration history"]
+<<< ["UEBA scoring a user's anomalous behaviour", "An assistant drafting a report", "A runbook stored in a wiki", "A manual YARA rule"]
+>>> ["UEBA scoring a user's unusual behaviour", "An LLM drafting the weekly SOC report", "A SOAR playbook that enriches alerts", "A correlation rule with a fixed count"]
+<<< ["As a draft to verify against evidence", "As final, since AI makes no mistakes", "As a replacement for logs and EDR", "As legal advice for notifications"]
+>>> ["As a draft to verify against evidence", "As final if the tool is approved by IT", "As reliable if it cites ATT&CK IDs", "As correct if two prompts agree"]
+<<< ["Drafting a shift handover summary", "Signing a chain of custody form", "Approving an exception request", "Declaring a major incident"]
+>>> ["Drafting a shift handover summary", "Signing a chain of custody form", "Approving a patch exception request", "Declaring a major incident to leaders"]
+<<< ["Explaining and decoding the script", "Increasing the SIEM's retention", "Rotating service account keys", "Scheduling vulnerability scans"]
+>>> ["Explaining and decoding the script", "Correlating it with UEBA risk scores", "Writing a SOAR playbook to block it", "Running it in the analyst's own shell"]
+<<< ["They may be syntactically valid but logically wrong", "AI tools can't produce query syntax", "Tested queries cost less to run", "SIEMs reject untested queries"]
+>>> ["They may run but return the wrong results", "AI tools often invent query languages", "Untested queries can't be saved as rules", "SIEMs charge more for AI-written queries"]
+<<< ["Limiting the agent's permissions and requiring approval", "Using a larger language model", "Writing longer prompts for the agent", "Turning off logging of AI activity"]
+>>> ["Least privilege and human approval for actions", "Moving to a larger, newer language model", "A system prompt telling it to ignore injections", "Lowering the model's temperature setting"]
+<<< "Least privilege limits what an injected instruction can do."
+>>> "Least privilege limits what an injected instruction can do. Bigger models, instructions to ignore injections and temperature settings don't reliably stop it."
+<<< ["Tampering with training data to change behaviour", "Overloading the model with requests", "Inventing facts in responses", "Stealing the model's API key"]
+>>> ["Tampering with training data to change behaviour", "Hiding instructions in content the model reads", "Extracting training data through crafted prompts", "Flooding the model's API to deny service"]
+<<< "Poisoning corrupts training or fine-tuning data."
+>>> "Poisoning corrupts training or fine-tuning data. Hidden instructions are prompt injection; extraction and flooding are other AI attacks."
+<<< ["Approved tools and permitted data types", "The SIEM's correlation rules", "Firewall port numbers", "Backup rotation schedules"]
+>>> ["Approved tools and permitted data types", "The model's training data sources", "Which prompts analysts should use", "The vendor's model version numbers"]
+<<< ["An AI usage policy with an approved tool and DLP", "Longer passwords for the employee's account", "A faster internet connection for staff", "More storage for the SIEM's logs"], 0,
+>>> ["An AI usage policy, approved tool and DLP", "Blocking the chatbot's domain at the proxy only", "Annual security awareness training on AI", "Logging every prompt the employee submits"], 0,
+<<< ["Correct. Policy, approved tools and DLP address data exposure.", "Password length doesn't stop data being pasted.", "Bandwidth isn't related.", "SIEM storage doesn't prevent the exposure."])])],
+>>> ["Correct. Policy, an approved alternative and DLP address data exposure together.", "Blocking one site alone pushes staff to other unapproved tools.", "Training helps but doesn't prevent a determined or careless paste.", "Logging records the exposure after it happens rather than preventing it."])])],

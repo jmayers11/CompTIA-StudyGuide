@@ -1,0 +1,53 @@
+=== lessons_m18.py
+<<< ["Findings grouped by fix with host lists and due dates", "Every finding sorted by its plugin ID number", "A one-page chart of overall risk trends", "Raw scanner output exported as a CSV file"], 0,
+>>> ["Findings grouped by fix, with hosts and due dates", "Every finding sorted by severity, then by host name", "A one-page chart of overall risk trends by quarter", "The scanner's full PDF export with remediation notes"], 0,
+<<< ["Correct. Owners act on specific fixes and deadlines.", "Plugin order hides what to do.", "Trends suit managers, not hands-on work.", "Raw output needs analysis before action."],
+>>> ["Correct. Owners act on specific fixes and deadlines.", "Severity order still scatters one fix across thousands of rows.", "Trends suit managers, not hands-on work.", "Full exports bury the actions in detail."],
+<<< ["A host is missing a critical patch", "Scans weren't done last quarter", "No exception register exists", "Scan policy wasn't approved"]
+>>> ["A host is missing a critical patch", "Scans weren't run in the last quarter", "No exception register is maintained", "The scan policy was never approved"]
+<<< ["It rewards closing, not fixing", "It's too hard to calculate", "Tickets can't be exported", "It only counts Tier 1 work"]
+>>> ["It rewards closing, not fixing", "It ignores how severe each item was", "It can't be broken down by team", "It counts reopened tickets twice"]
+<<< ["Clear thresholds and the trend", "The scanner's version number", "A list of every finding", "The analyst's name"]
+>>> ["Clear thresholds and the trend", "The raw count behind each colour", "The owner of each metric shown", "A note on the data's source tool"]
+<<< ["A decision or request", "A list of plugin IDs", "Every open finding", "The scan schedule"]
+>>> ["A decision or request", "The next quarter's targets", "A summary of all KPIs", "Thanks to each team lead"]
+<<< ["Escalate to that team's manager with the facts", "Wait until the environment becomes available", "Patch production without testing it at all", "Lower the finding's tier to match the delay"], 0,
+>>> ["Escalate to that team's manager with the facts", "Wait until the test environment becomes free", "Patch production now and test it afterwards", "Request a formal exception for the finding"], 0,
+<<< ["Correct. Cross-team blockers need management decisions.", "Waiting lets the SLA breach grow.", "Skipping testing risks outages.", "Changing the tier hides the risk."],
+>>> ["Correct. Cross-team blockers need management decisions.", "Waiting lets the SLA breach grow.", "Skipping testing risks outages.", "An exception is for when a fix isn't feasible; this one is blocked only by scheduling."],
+<<< ["So blocked steps are visible and accountable", "So the plan has more items to report on", "So the vendor can approve the overall plan", "So the scanner can track every dependency"], 0,
+>>> ["So blocked steps are visible and accountable", "So the plan shows more progress each week", "So the vendor can sign off the overall plan", "So SLA clocks pause while dependencies wait"], 0,
+<<< ["Correct. Unowned dependencies stall silently.", "Item count isn't the goal.", "Vendors own their parts, not the plan.", "Scanners don't track plans."])])],
+>>> ["Correct. Unowned dependencies stall silently.", "Showing progress isn't the purpose.", "Vendors own their parts, not the plan.", "SLA clocks keep running; dependencies don't pause risk."])])],
+<<< ["A vendor patch not yet released", "The finding's CVSS score", "The host's asset tag", "The scanner's plugin ID"]
+>>> ["A vendor patch not yet released", "The finding's assigned risk tier", "The system owner's sign-off date", "The rescan scheduled after the fix"]
+<<< ["A missed milestone", "A clean rescan", "A closed ticket", "A new scan policy"]
+>>> ["A missed milestone", "A change approval", "A vendor update", "A rescheduled test"]
+<<< ["Apply interim compensating controls", "Remove the finding from reports", "Lower the finding's priority", "Stop scanning the affected host"]
+>>> ["Apply interim compensating controls", "Mark the finding as risk accepted", "Pause the SLA clock for the item", "Reassign the item to the vendor"]
+<<< ["Facts, impact and a clear ask", "Strong language and urgency", "Copying every team on email", "Waiting for a second breach"]
+>>> ["Facts, impact and a clear ask", "Copying senior leaders on it", "A full history of the delays", "Marking the email high priority"]
+<<< ["Segment and monitor the controller until then", "Apply the patch during production anyway", "Ignore the finding until the shutdown", "Replace the controller this week"], 0,
+>>> ["Segment and monitor the controller until then", "Apply the patch during a quiet production shift", "Record the finding as accepted until shutdown", "Ask the vendor to patch it remotely tonight"], 0,
+<<< ["Correct. Reduce risk until the planned window.", "Interrupting production may be unacceptable or unsafe.", "Ignoring leaves risk unmanaged.", "Emergency replacement is usually impractical."])])],
+>>> ["Correct. Reduce risk until the planned window.", "Patching during production may be unsafe even on quiet shifts.", "Acceptance without controls leaves risk unmanaged.", "Remote vendor patching still interrupts production and adds access risk."])])],
+<<< ["Degrading functionality", "Patch availability", "Contractual", "Governance"]
+>>> ["Degrading functionality", "Patch availability", "Legacy or proprietary", "Business interruption"]
+<<< ["Use the emergency change process", "Wait until the freeze ends", "Patch without any approval", "Remove the host from scanning"]
+>>> ["Use the emergency change process", "Wait until the change freeze ends", "Request a risk exception instead", "Apply only a WAF rule for now"]
+<<< ["Segment it and request a vendor update", "Install the OS patch yourself", "Disconnect it from patients", "Run aggressive scans weekly"]
+>>> ["Segment it and request a vendor update", "Install the OS vendor's patch directly", "Replace it with a newer model at once", "Scan it actively to track the flaw"]
+<<< ["It explains delays and guides escalation", "It removes the finding from SLA metrics", "It's needed to calculate the CVSS score", "It closes the finding automatically"]
+>>> ["It explains delays and guides escalation", "It pauses the finding's SLA clock", "It's needed to calculate the risk tier", "It satisfies the auditor's evidence need"]
+<<< ["The system's business owner", "The vulnerability analyst", "The scanner vendor", "The end users"], 0,
+>>> ["The system's business owner", "The vulnerability manager", "The change advisory board", "The IT operations lead"], 0,
+<<< ["Correct. The owner balances risk and business impact.", "Analysts recommend; they don't own the system.", "Vendors don't decide your outages.", "Users need notice but don't approve."],
+>>> ["Correct. The owner balances risk and business impact.", "The vulnerability manager recommends; they don't own the service.", "The CAB reviews the change, but the owner agrees the business timing.", "IT operations schedules work but doesn't own the business impact."],
+<<< ["Business risk, impact and the decision needed", "The full list of affected package versions", "Command-line steps for the patch", "The scanner's plugin output text"], 0,
+>>> ["Business risk, impact and the decision needed", "A detailed list of affected hosts and versions", "The technical root cause of the vulnerability", "The full remediation plan with each milestone"], 0,
+<<< ["Correct. Executives decide based on risk and impact.", "Technical detail belongs with technical teams.", "Steps are for implementers.", "Raw output isn't useful to executives."])])],
+>>> ["Correct. Executives decide based on risk and impact.", "Host detail belongs with technical teams.", "Root cause detail matters to engineers more than executives.", "The full plan is for managers and teams; executives need the decision."])])],
+<<< ["Advance notice of timing and duration", "The CVSS vector of the flaw", "The scanner's raw output", "The rollback commands"]
+>>> ["Advance notice of timing and duration", "An explanation of the vulnerability", "Instructions for testing afterwards", "A request to approve the change"]
+<<< ["Busy readers may stop after two lines", "It makes the message sound urgent", "Auditors require that format", "It hides the technical detail"]
+>>> ["Busy readers may stop after two lines", "It makes the message sound more urgent", "It's the format auditors expect to see", "It keeps technical detail out entirely"]

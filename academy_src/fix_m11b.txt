@@ -1,0 +1,5 @@
+=== lessons_m11.py
+<<< ["Compromising it gives control over other systems", "Domain controllers take longest to patch safely", "They're usually reachable from every VLAN and site", "They store the password hashes for every service"], 0,
+>>> ["Compromising it gives control over other systems", "Domain controllers take longest to patch safely", "They're usually reachable from every VLAN and site", "They run more services than typical member servers"], 0,
+<<< "They hold domain account hashes, but the key point is the control those accounts give over everything else."])])],
+>>> "Running more services adds attack surface, not business value."])])],

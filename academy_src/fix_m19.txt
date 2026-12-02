@@ -1,0 +1,37 @@
+=== lessons_m19.py
+<<< ["Notification deadlines can run from that time", "It's needed to calculate the CVSS score", "It determines who the attacker was", "It shortens the containment phase"], 0,
+>>> ["Notification deadlines can run from that time", "It sets the start of the incident's timeline", "It shows when the attacker first got access", "It decides which severity level applies"], 0,
+<<< ["Correct. Many obligations count from awareness.", "CVSS is unrelated.", "Timing doesn't identify the attacker.", "Recording time doesn't change containment."])])],
+>>> ["Correct. Many obligations count from awareness.", "The timeline starts at first attacker activity, which is usually earlier.", "Awareness is when you knew, not when they got in.", "Severity comes from impact, not from when you found out."])])],
+<<< ["The IR plan, roles and communications", "Automatic regulatory notification", "A full shutdown of the network", "Deletion of affected user accounts"]
+>>> ["The IR plan, roles and communications", "Automatic notification of regulators", "Isolation of every affected system", "A request for the IR retainer's team"]
+<<< ["Legal and leadership", "The SOC analyst", "The IR retainer", "The cyber insurer"]
+>>> ["Legal and leadership", "The incident commander", "The IR retainer firm", "The privacy officer"]
+<<< "External notification is a legal decision."
+>>> "External notification is a legal and leadership decision. The IC escalates, the privacy officer advises, and the retainer supports the investigation."
+<<< ["The bottom line: what happened and its impact", "A detailed timeline with every event ID", "A list of indicators of compromise found", "The analysts who worked the incident"], 0,
+>>> ["The bottom line: what happened and its impact", "A short timeline of the key attack stages", "The current containment status by system", "The decisions leadership must make today"], 0,
+<<< ["Correct. Leaders need the key message immediately.", "Timelines belong in the full report.", "IoCs are for technical teams.", "Names of staff aren't the priority."],
+>>> ["Correct. Leaders need the key message immediately.", "A timeline helps, but after the bottom line.", "Status matters, but the bottom line comes first.", "Decisions are essential, but they follow the bottom line that explains why."],
+<<< ["Decisions needed from leadership", "SHA-256 hashes of malware", "Sysmon event IDs observed", "Firewall rule numbers changed"]
+>>> ["Decisions needed from leadership", "The ATT&CK techniques observed", "The list of affected host names", "The containment runbooks used"]
+<<< ["They're forwarded widely and may become evidence", "Executives aren't interested in attackers", "Attribution is always impossible", "Regulators forbid mentioning attackers"]
+>>> ["They're forwarded widely and may become evidence", "Executives rarely need to know who attacked", "Attribution takes too long for an executive", "Naming an actor can alarm the board members"]
+<<< ["To avoid obvious references attackers can find", "To make reports shorter", "Because regulators require them", "To hide incidents from auditors"]
+>>> ["To avoid obvious references attackers can find", "To keep incident names consistent in reports", "To separate incidents in the ticketing system", "To meet the communication plan's naming rule"]
+<<< ["A pre-arranged separate messaging group", "The company's main chat tenant", "Email with encryption enabled", "A shared document on the intranet"]
+>>> ["A pre-arranged separate messaging group", "The main chat tenant, in a private channel", "Corporate email with message encryption", "A new channel in the existing chat tenant"]
+<<< ["To keep effective practices", "To shorten the report", "To satisfy the insurer", "To avoid naming gaps"]
+>>> ["To keep effective practices", "To balance the report's tone", "To show the team worked hard", "To satisfy the insurer's form"]
+<<< ["Track corrective actions to completion", "Delete the incident's evidence", "Close all related tickets at once", "Archive it and stop reviewing it"]
+>>> ["Track corrective actions to completion", "Share it with every affected employee", "Present it at the next board meeting", "Archive it in the evidence repository"]
+<<< ["Observed TTPs and recommended actions", "Every log line from the incident", "The analysts' shift schedules", "The vendor's marketing material"], 0,
+>>> ["Observed TTPs and recommended actions", "The full timeline of every related event", "A list of all IoCs from external feeds", "The CVSS scores of exploited flaws"], 0,
+<<< ["Correct. Intelligence should drive action.", "Raw logs aren't intelligence.", "Schedules are irrelevant.", "Marketing isn't intelligence."])])],
+>>> ["Correct. Intelligence should drive action.", "Detailed timelines belong in the incident report.", "External IoCs aren't specific to what targeted you.", "CVSS scores describe flaws, not the threat's behaviour."])])],
+<<< ["It can mean respond, recover or repair", "It's always calculated in days", "Regulators require the definition", "It replaces MTTD in most SOCs"]
+>>> ["It can mean respond, recover or repair", "It's measured differently by each tool", "Auditors require definitions for each", "It overlaps with mean time to close"]
+<<< ["Users are reporting more", "More users are clicking", "Fewer emails were sent", "The filter blocked more"]
+>>> ["Users are reporting more", "Fewer users are clicking", "Training hours went up", "The filter blocked more"]
+<<< ["One long incident can skew the mean", "Medians are required by NIST", "Means can't be calculated for time", "Medians always look better"]
+>>> ["One long incident can skew the mean", "Medians are easier to compare yearly", "Means hide how many incidents occurred", "Medians include the outliers as well"]

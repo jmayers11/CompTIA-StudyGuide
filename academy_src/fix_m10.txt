@@ -1,0 +1,23 @@
+=== lessons_m10.py
+<<< ["SMB is running and accepting connections", "A firewall is dropping the probes to that port", "The host is offline and didn't answer at all", "SMB is installed but the service is stopped"], 1,
+>>> ["SMB is running and accepting new connections", "A firewall is dropping probes to that port", "The host went offline and didn't answer at all", "SMB is installed but its service is stopped"], 1,
+<<< ["Masscan with a controlled rate", "Nmap with -A on every host", "Angry IP Scanner ping sweep", "Nikto against each address"]
+>>> ["Masscan with a controlled rate", "Nmap with -A against every host", "An Angry IP Scanner ping sweep", "Nikto run against each address"]
+<<< ["Skips discovery and treats hosts as up", "Pings hosts before every port probe", "Prints only open ports in the output", "Runs the scan in paranoid timing mode"]
+>>> ["Skips discovery and treats hosts as up", "Pings each host before every port probe", "Prints only the open ports in the output", "Runs the scan in paranoid timing mode"]
+<<< ["The installed package version read with credentials", "A version number taken from the service banner", "The vendor's advisory listing affected versions", "An Nmap -sV guess of the running version"]
+>>> ["The installed package version, read with credentials", "A version number taken from the service's login banner", "The vendor's advisory listing all affected versions", "An Nmap -sV guess at the running service version"]
+<<< ["To see new, fixed and recurring findings", "To recalculate every CVSS base score", "To remove findings older than 90 days", "To reset all remediation deadlines"]
+>>> ["To see new, fixed and recurring findings", "To recalculate every finding's CVSS score", "To close findings older than ninety days", "To reset every remediation SLA deadline"]
+<<< ["Most functions are behind login", "They run faster than others", "They avoid all false positives", "They don't send any payloads"]
+>>> ["Most functions are behind login", "They can test the login page's TLS", "They avoid nearly all false positives", "They don't need a crawl of the site"]
+<<< ["So the issue isn't redeployed later", "Because live fixes aren't allowed", "To make the scanner run faster", "So the finding stays in the report"]
+>>> ["So the issue isn't redeployed later", "Because the console can't change ACLs", "So Prowler stops checking that bucket", "Because Checkov can only scan templates"]
+<<< ["Atomic Red Team", "Maltego", "Nessus", "Masscan"], 0,
+>>> ["Atomic Red Team", "Maltego transforms", "Nessus Professional", "Metasploit Framework"], 0,
+<<< ["Correct. Atomic tests are mapped to ATT&CK techniques for detection testing.", "Maltego is for OSINT link analysis.", "Nessus scans for vulnerabilities, not detection coverage.", "Masscan scans ports."],
+>>> ["Correct. Atomic tests are mapped to ATT&CK techniques for detection testing.", "Maltego is for OSINT link analysis.", "Nessus scans for vulnerabilities, not detection coverage.", "Metasploit validates exploitability; it isn't organized around testing detections technique by technique."],
+<<< ["Missed findings (false negatives)", "More false positive findings", "Higher CVSS scores reported", "The hosts being locked out"]
+>>> ["Missed findings (false negatives)", "More false positive findings reported", "Inflated CVSS scores on those hosts", "Duplicate findings across the hosts"]
+<<< ["A storage bucket open to the public", "A missing Windows security update", "SQL injection in a login form", "A weak Wi-Fi password at an office"]
+>>> ["A storage bucket open to the public", "A missing Windows security update", "SQL injection in an app's login form", "An outdated OpenSSL library in an image"]
