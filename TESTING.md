@@ -1,6 +1,6 @@
 # Testing
 
-45 Node test files, 943 checks; all pass against the Phase 7 build (2026-12-02), including `academy-phases-4-6.test.js` (28 checks). Real iPhone/iPad and installed-offline checks remain outstanding. There are no dependencies: every test reads the real `index.html`, and most run the actual application script against a small mock DOM and a fake `localStorage`.
+46 Node test files, all passing against the 2026-12-05 build (46 terminal labs, 101 command steps; the lab quality gate in `academy-phases-4-6.test.js` covers every lab). Real iPhone/iPad and installed-offline checks remain outstanding. There are no dependencies: every test reads the real `index.html`, and most run the actual application script against a small mock DOM and a fake `localStorage`.
 
 Run one file with `node tests/<name>.test.js [path/to/index.html]`. Run them all with `for f in tests/*.test.js; do node "$f" || echo "FAIL $f"; done`.
 
@@ -25,6 +25,7 @@ Run one file with `node tests/<name>.test.js [path/to/index.html]`. Run them all
 | `cysa-depth.test.js` | 16 | PBQ objective tags, depth PBQs and cases, PBQ workout |
 | `cysa-new-exams.test.js` | 21 | Exams 11-15 and held-back logic |
 | `cysa-pbq-v2.test.js` | 8 | CySA+ PBQ set v2 |
+| `cysa-port-anomaly.test.js` | 13 | odd-process/port scenario set (structure, giveaway gates) |
 | `evidence.test.js` | 23 | evidence log, confidence, adaptive, notebook, readiness, report |
 | `exam-save.test.js` | 15 | pause and resume exams |
 | `instant-submit.test.js` | 14 | instant feedback mode |

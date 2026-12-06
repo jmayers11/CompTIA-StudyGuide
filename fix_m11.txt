@@ -1,0 +1,65 @@
+=== lessons_m11.py
+<<< ["A user must take an action, such as opening a file", "The attacker needs remote network access", "The flaw requires root privileges first", "The impact reaches other components"], 0,
+>>> ["A user must act, such as opening a file", "The attacker needs remote network access", "The attack needs a privileged account first", "The impact reaches other components too"], 0,
+<<< ["Environmental", "Base", "Temporal", "Supplemental"], 0,
+>>> ["Environmental", "Base metrics", "Temporal", "Supplemental"], 0,
+<<< ["Impact extends beyond the vulnerable component", "The vendor changed the vulnerability details", "The score was recalculated by the scanner", "A user must change a setting to be vulnerable"]
+>>> ["Impact extends beyond the vulnerable component", "The vendor changed the vulnerability's details", "The scanner recalculated the score for this host", "A user must change a setting to become vulnerable"]
+<<< ["Attack Requirements (AT)", "Report Confidence (RC)", "Remediation Level (RL)", "Collateral Damage (CDP)"]
+>>> ["Attack Requirements (AT)", "Report Confidence (RC)", "Remediation Level (RL)", "Collateral Damage Potential"]
+<<< ["Environmental", "Base", "Threat", "Supplemental"]
+>>> ["Environmental", "Base metrics", "Threat", "Supplemental"]
+<<< ["An internet-facing customer portal with payment data", "An internal print server used by one department", "A verified air-gapped lab machine with test data", "A decommissioned server still in the asset list"], 0,
+>>> ["An internet-facing portal with payment data", "An internal print server used by one department", "A verified air-gapped lab machine with test data", "A domain-joined developer laptop on the office LAN"], 0,
+<<< ["Correct. External exposure plus high value make it the top priority.", "Internal and low value.", "Isolated and low value.", "Decommissioned systems should be removed, not patched first."],
+>>> ["Correct. External exposure plus high value make it the top priority.", "Internal and low value.", "Isolated and low value.", "Internal and reachable after phishing, but lower exposure and value than the portal."],
+<<< ["Compromising it gives control over many other systems", "Domain controllers can't be patched quickly", "They're always directly exposed to the internet", "They hold all the company's customer records"], 0,
+>>> ["Compromising it gives control over other systems", "Domain controllers take longest to patch safely", "They're usually reachable from every VLAN and site", "They store the password hashes for every service"], 0,
+<<< ["Correct. Identity infrastructure controls access to everything else.", "Patch speed doesn't make it more valuable.", "Domain controllers shouldn't be internet-facing.", "They hold identity data, not usually customer records."])])],
+>>> ["Correct. Identity infrastructure controls access to everything else.", "Patch effort doesn't make an asset more valuable.", "Wide reachability affects exposure, not the asset's value.", "They hold domain account hashes, but the key point is the control those accounts give over everything else."])])],
+<<< ["Internet-facing", "Internal only", "Air-gapped", "Lab-only"]
+>>> ["Internet-facing", "Internal only", "Air-gapped", "Partner VPN-only"]
+<<< ["Treat it as internal and reprioritize", "Keep it at the isolated priority", "Delete its findings from the report", "Lower its CVSS base score"]
+>>> ["Treat it as internal and reprioritize", "Keep it at the isolated priority level", "Remove the NIC and keep the priority low", "Raise only its environmental CVSS score"]
+<<< ["Validate and measure false positives, then fix the noisy checks", "Escalate the owners' managers for not patching", "Send every finding as critical to force action", "Stop scanning those systems for a quarter"], 0,
+>>> ["Measure and fix the checks causing false positives", "Escalate to the owners' managers for missed SLAs", "Mark all their findings critical to force action", "Pause scans of those systems until trust returns"], 0,
+<<< ["Percentage of assets scanned with successful credentials", "Total number of critical findings per quarter", "Average CVSS score of all reported findings", "Number of tickets closed by system owners"], 0,
+>>> ["Share of assets scanned with working credentials", "Total number of critical findings each quarter", "Average CVSS score across all reported findings", "Number of tickets closed by system owners monthly"], 0,
+<<< ["Owners stop trusting and acting on findings", "Scanners slow down on every later scan", "CVSS scores rise across the whole report", "Assets drop out of the inventory list"]
+>>> ["Owners stop trusting and acting on findings", "Scan windows overrun as false checks pile up", "Real findings get lower CVSS scores over time", "Exception lists grow faster than finding lists"]
+<<< ["It shows how far the findings can be trusted", "It's required to calculate CVSS scores", "It reduces the number of findings shown", "It replaces the need for validation"]
+>>> ["It shows how far the findings can be trusted", "It proves remediation SLAs are being met", "It shows which owners respond most quickly", "It's needed to calculate environmental CVSS"]
+<<< ["Another check covers the same issue", "The owner agrees to suppress it", "The finding is older than 90 days", "The check has a low CVSS score"]
+>>> ["Another check covers the same issue", "The system owner agrees to suppress it", "The finding has been open over 90 days", "The check's findings are mostly low risk"]
+<<< ["Apply the vendor mitigation and restrict access to the service", "Wait for the patch, since no fix exists yet", "Lower its priority until a patch is released", "Run a credentialed scan to confirm the CVE"], 0,
+>>> ["Apply the vendor mitigation and restrict access", "Wait for the patch, then fast-track its deployment", "Add a WAF signature and keep normal access open", "Run a credentialed scan first to confirm the CVE"], 0,
+<<< ["Correct. Reduce exposure now and watch for exploitation.", "Waiting leaves an exploited flaw exposed.", "Active exploitation raises priority, not lowers it.", "Confirmation can come later; the advisory already confirms the risk."],
+>>> ["Correct. Reduce exposure now and watch for exploitation.", "Waiting leaves an exploited flaw exposed in the meantime.", "A virtual patch helps, but attackers may use variants; access should still be restricted.", "Confirmation can come later; the advisory and exposure already justify acting."],
+<<< ["One exploited before a fix is released", "One with a CVSS score of zero", "One fixed on the day it was found", "One that only affects test systems"]
+>>> ["One exploited before a fix is released", "One disclosed on the day it was found", "One with no CVE number assigned yet", "One fixed within a day of disclosure"]
+<<< ["Restricting access to the vulnerable service", "Raising the finding's severity rating", "Adding the CVE to the risk register", "Scheduling a scan for next quarter"]
+>>> ["Restricting access to the vulnerable service", "Increasing logging on the vulnerable host", "Hunting for signs of earlier exploitation", "Adding the CVE to the SOC's watch list"]
+<<< "Fewer people can reach it, so fewer can exploit it."
+>>> "Fewer people can reach it, so fewer can exploit it. Logging, hunting and watch lists detect exploitation but don't reduce exposure."
+<<< ["A WAF or IPS rule blocking exploit patterns", "A vendor patch installed in a VM", "A patch applied only to backups", "A CVSS score change in the scanner"]
+>>> ["A WAF or IPS rule blocking exploit patterns", "A vendor hotfix applied to a test VM first", "A config workaround from the vendor advisory", "A patch applied to the hypervisor, not guests"]
+<<< "It blocks exploit traffic without changing the code."
+>>> "It blocks exploit traffic without changing the vulnerable code. A vendor configuration workaround is a mitigation, but not a 'virtual patch' in the usual sense."
+<<< ["External attack surface management", "Static application testing", "Data loss prevention", "Endpoint detection and response"]
+>>> ["External attack surface management", "Internal credentialed vulnerability scans", "A cloud configuration audit with Prowler", "Endpoint detection and response agents"]
+<<< "EASM continuously discovers external exposure."
+>>> "EASM continuously discovers external exposure, including assets nobody recorded. Internal scans, cloud audits and EDR only see assets you already know about or manage."
+<<< ["It may have been exploited before disclosure", "Mitigations always fail within a week", "Hunting is needed to get the patch", "CISA requires a hunt before patching"]
+>>> ["It may have been exploited before disclosure", "The vendor mitigation removes earlier evidence", "Hunting confirms that the mitigation worked", "Patches can't be applied to compromised hosts"]
+<<< ["The business owner with authority over the system", "The analyst who found the vulnerability", "The scanner vendor's support team", "Any member of the help desk"], 0,
+>>> ["The business owner with authority over it", "The vulnerability manager who triaged it", "The CISO's deputy on behalf of security", "The system administrator who maintains it"], 0,
+<<< ["Correct. Risk acceptance belongs to an accountable business owner.", "Analysts recommend; they don't own business risk.", "Vendors don't accept your risk.", "The help desk has no authority over business risk."])])],
+>>> ["Correct. Risk acceptance belongs to an accountable business owner.", "The vulnerability manager recommends and records, but doesn't own the business risk.", "Security advises on risk, but the business owner of the system accepts it.", "Administrators run the system but usually lack authority to accept business risk."])])],
+<<< ["Listing in CISA's KEV catalog", "A CVSS base score of 7.0", "A plugin ID starting with 1", "A first-seen date last week"]
+>>> ["Listing in CISA's KEV catalog", "A CVSS base score above 9.0", "A public proof-of-concept", "An EPSS score of 0.15"]
+<<< "KEV shows confirmed exploitation."
+>>> "KEV shows confirmed exploitation. High CVSS, a PoC or a moderate EPSS raise priority but don't show attacks are actually happening."
+<<< ["Reason, controls and an expiry date", "Only the analyst's signature", "The scanner's raw output only", "A promise to patch eventually"]
+>>> ["Reason, controls and an expiry date", "The CVSS score and owner's sign-off", "The scan evidence and the CVE list", "The ticket number and a patch target"]
+<<< ["It focuses effort where risk is highest", "It reduces the number of scans needed", "It removes the need for patching", "It makes CVSS scores more accurate"]
+>>> ["It focuses effort where risk is highest", "It reduces how often scans must be run", "It lets low tiers skip patching entirely", "It makes each CVSS score more accurate"]

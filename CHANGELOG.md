@@ -1,5 +1,51 @@
 # Changelog
 
+## 2026-12-05: UI round 9 (exam results, light theme)
+- Exam results now open with a summary card: the unofficial estimate ring, a pass-line verdict, chips for right, missed, time used (and the time limit on timed exams), average time per question and PBQ points.
+- New buttons: "Practise the N missed" (multiple-choice misses as a quiz), "New exam" and "See readiness". The long scoring explanation moved into "How this score is calculated". The review list opens on Missed, with an All filter.
+- The official-score disclaimer and banner wording are unchanged.
+- Light theme: the Home Continue button, Settings toggles and results filters now use white text on the accent colour for contrast.
+
+## 2026-12-05: UI round 8 (spaced review on Home, shared results header)
+- The review queue already scheduled misses with spaced repetition; it's now visible. Home shows a "🔁 N reviews due" chip (tap to start), and Continue switches to "Review missed questions" when 5 or more are due (after a saved exam or an Academy lesson in progress).
+- The Quizzes quick start shows "Review · N due" with how many are in the queue, and highlights it when reviews are due.
+- Command Quiz, Ports, Attacks, Acronyms, Recognition, Commands & Queries, Sim Command Recognition, Analyst Training and the Help Drill now open their results with the same score ring, verdict and right/missed chips as the main quiz. Six test files were updated for the new wording.
+
+## 2026-12-05: UI round 7 (results and 30-day trend)
+- New quiz results screen: score ring and verdict, chips for right, missed, time taken and XP earned, a by-domain breakdown (weakest first), a "Practise the N missed" button that starts a quiz with just those questions, and a Missed/All filter on the review list (Missed shown first).
+- Readiness now opens with "Last 30 days": answers, accuracy, active days, change against the previous 30 days, a bar for each day coloured by accuracy, and every objective you practised ranked weakest first with a trend arrow. It reads the existing evidence log, so past answers already count.
+- Fix: the Academy no longer appears in the Practice chips, and the bottom bar highlights Learn while you're in it.
+
+## 2026-12-05: UI round 6 (Home hero and Settings)
+- Home now opens with a daily-goal ring (XP earned today against your goal), your streak and level, and one big Continue button. Continue resumes, in order: a saved untimed exam, the Academy lesson you're partway through, the next lesson on your pathway (CySA+), or the app's usual recommendation.
+- Daily goal of 50, 100, 200 or 300 XP (default 100). XP earned today is tracked from now on; the goal is included in Backup/Restore.
+- New Settings sheet (⚙️ in the phone top bar, and "⚙️ Settings" in the sidebar): daily goal, track, abbreviation meanings, theme, text size, compact layout, dyslexia-friendly font, sound, backup/restore, notes import/export and the app tour. It uses the same functions as the sidebar icon row, so both stay in sync.
+
+## 2026-12-05: UI round 5 (app-style navigation on phones)
+- New bottom navigation bar on phones and narrow tablets: Home, Learn (Academy), Practice, Exams, Progress. It hides during exams and while the menu is open; tapping the current tab scrolls back to the top.
+- Practice and Progress pages get a swipeable row of section chips (for example Quizzes, Flashcards, Acronyms, Recognition, Analyst Training, Investigations, SOC Simulator, CLI Mastery), built from the active track's menu.
+- Changing section now starts at the top of the page.
+- Buttons give a slight press response on touch screens (off with reduced motion).
+- Study-Bot and the Academy's Previous/Next bar sit above the new bar; the floating Focus mode pill is hidden on phones unless Focus mode is on.
+
+## 2026-12-05: UI round 4 (phone layout)
+- Academy: section tabs on one swipeable row; lessons numbered inside their cards; pathway buttons in a 2x2 grid; Previous/Next now stays pinned at the bottom of the screen while you read; less-used lesson tools (narration, full screen, summary, print) moved under "More".
+- Fixed broken characters in the Academy ("??" icons, a stray replacement character, a duplicated Bookmarks section) and in the planner's Academy step.
+- Home: Today's plan buttons sit under their text instead of squeezing it; the "New in this update" card lists the current features.
+- Menu drawer: left-aligned, larger nav labels.
+- Stat tiles use three columns on phones (two when there are 2 or 4), so no tile sits alone; Investigation levels fit on one row; CLI Mastery and Job Sim filters scroll sideways instead of stacking.
+- Text fixes: CLI Mastery no longer mentions SY0-701 on the CySA+ track; Recognition and Investigations intros no longer quote out-of-date counts; Readiness says "no first attempts yet" instead of a stray dash; Windows Event IDs icon replaced with one older iPhones can show.
+
+## 2026-12-05: Odd-process scenario questions
+- 15 new original CySA+ exam-pool questions (rev `2026-12-cs4p`, objectives 1.2, 1.3 and 3.2). Each gives EDR, netstat/ss, Sysmon, IDS or Zeek output and asks which process, port or session doesn't fit. Three are Select TWO. Added after comparing the bank with CompTIA's official V4 sample questions, where this pattern was under-represented.
+- Question review lists now keep line breaks, so log lines stay on separate lines.
+- New test file `tests/cysa-port-anomaly.test.js` (13 checks).
+
+## 2026-12-05: Terminal lab quality and six new labs
+- All 58 multiple-choice steps in the original terminal labs rewritten so the correct answer no longer stands out by length or always sits in position A or B.
+- Six new CySA+ terminal labs: outbound shell on Linux, web shell drop, SSH key leak review, unexpected local admin, ransomware precursors, dropped file and persistence. Labs now total 46 with 101 command steps.
+- The lab quality gate in `tests/academy-phases-4-6.test.js` now covers every lab.
+
 ## 2026-12-02: Phase 7 QA
 - Fixed answer-length giveaways and throwaway distractors in the internship capstones, SOC shift 7 Tier 2 questions and the new CySA+ terminal labs (33-40); lab answer positions now spread across A-D.
 - New test file `tests/academy-phases-4-6.test.js` (28 checks) covering Phases 4-6 features and quality gates.

@@ -1,0 +1,41 @@
+=== lessons_m09.py
+<<< ["An unmanaged asset that needs an owner", "A DHCP server configuration error", "An EDR licensing problem", "A normal guest device on the VPN"], 0,
+>>> ["An unmanaged asset that needs an owner", "A stale DHCP lease for a retired device", "An EDR agent that failed its last update", "A guest device that joined the wrong VLAN"], 0,
+<<< ["Correct. Missing from management sources means it's unmanaged and probably unscanned.", "DHCP recorded a real device.", "Licensing doesn't explain its absence from the CMDB.", "Guest devices should be on a separate network, not mixed with managed assets."]
+>>> ["Correct. Missing from management sources means it's unmanaged and probably unscanned.", "DHCP recorded a device this month, so it isn't simply retired.", "A failed update wouldn't remove the asset from the CMDB.", "Even if misplaced, the device still needs an owner and a decision; 'unmanaged' is the finding."]
+<<< ["Business criticality", "Operating system", "Number of users", "Network segment"]
+>>> ["Business criticality", "Its operating system", "Its number of users", "Its network segment"]
+<<< ["Using safe checks and throttling", "Scanning during peak hours", "Adding more scanner appliances", "Running the scan twice in a row"]
+>>> ["Using safe checks and throttling", "Scanning only at lunchtime peaks", "Adding more scanner appliances", "Scanning with domain admin rights"]
+<<< ["So scan traffic isn't mistaken for an attack", "So the SOC can disable all its detections", "Because the SOC runs every scan", "To get the scanner's licence approved"]
+>>> ["So scan traffic isn't mistaken for an attack", "So the SOC can pause its scan detections", "So the SOC can fix findings during the scan", "So the SOC can approve the change ticket"]
+<<< "Expected scans shouldn't trigger incident response."
+>>> "Expected scans shouldn't trigger incident response. Detections for scanning should stay on, since attackers scan too."
+<<< ["A second non-credentialed scan with more plug-ins", "A credentialed scan that reads installed package versions", "An external scan from the internet", "A ping sweep of the subnet"], 1,
+>>> ["A repeat non-credentialed scan using more plug-ins", "A credentialed scan reading installed packages", "An external scan of the server from the internet", "A web application scan of the Apache site"], 1,
+<<< ["It would still rely on the banner.", "Correct. Reading the package version shows whether the fix is installed.", "An external scan sees the same banner.", "A ping sweep doesn't check vulnerabilities."],
+>>> ["It would still rely on the banner.", "Correct. Reading the package version shows whether the fix is installed.", "An external scan sees the same banner.", "A web app scan tests the site's code, not the installed server package version."],
+<<< ["They read installed versions directly", "They scan fewer ports per host", "They run only during business hours", "They skip checks for Linux hosts"]
+>>> ["They read installed versions directly", "They scan fewer ports on each host", "They use more plug-ins than other scans", "They skip checks that need banners"]
+<<< ["Printers and network appliances", "Remote Windows 11 laptops", "Developers' macOS laptops", "Cloud Linux VM instances"]
+>>> ["Printers and network appliances", "Remote Windows 11 laptops", "Developers' macOS laptops", "Cloud Linux virtual machines"]
+<<< ["A full active scan during the day shift", "Passive monitoring of the devices' network traffic", "A credentialed scan using shared admin accounts", "An external scan from the internet"], 1,
+>>> ["A full active scan during the quiet day shift", "Passive monitoring of the devices' traffic", "A credentialed scan using shared admin accounts", "An external scan of the hospital's public IPs"], 1,
+<<< ["It only sees what devices already send", "It crashes fragile devices more often", "It needs credentials on every host", "It only works on internet traffic"]
+>>> ["It only sees what devices already send", "It crashes fragile devices more often", "It needs credentials on every target host", "It only works on unencrypted traffic"]
+<<< ["An OT network running a chemical process", "A standard office workstation VLAN", "A developer test environment", "A guest Wi-Fi network"]
+>>> ["An OT network running a chemical process", "A standard office workstation VLAN", "A developer test environment with VMs", "A guest Wi-Fi network for visitors"]
+<<< ["Apply compensating controls such as segmentation", "Run aggressive scans weekly to watch it", "Ignore it until the shutdown begins", "Disconnect the PLC permanently"]
+>>> ["Apply compensating controls such as segmentation", "Scan it actively each week to track the risk", "Record the risk and wait for the shutdown", "Ask the vendor for an emergency hotfix now"]
+<<< "Compensating controls reduce risk until patching."
+>>> "Compensating controls reduce risk until patching. Active scans risk disruption, waiting leaves the risk unmanaged, and emergency fixes still need a safe outage."
+<<< ["A credentialed configuration compliance scan", "A non-credentialed external port scan", "A passive network traffic scan", "An unauthenticated web application scan"], 0,
+>>> ["A credentialed compliance scan", "A non-credentialed external port scan", "A passive network traffic scan", "An unauthenticated web application scan"], 0,
+<<< ["Every three months", "Every year", "Every six months", "Every month"]
+>>> ["Every three months", "Every twelve months", "Every six months", "Every single month"]
+<<< ["A consensus secure configuration guide", "A list of actively exploited CVEs", "A scoring system for vulnerabilities", "A certification for security staff"]
+>>> ["A consensus secure configuration guide", "A list of actively exploited CVEs", "A scoring system for vulnerabilities", "A framework of security control families"]
+<<< ["To read local configuration settings", "To bypass the host firewall", "To scan faster across WAN links", "To meet ASV rules"]
+>>> ["To read local configuration settings", "To bypass the host's firewall rules", "To scan faster across slow WAN links", "To satisfy the ASV's scanning rules"]
+<<< ["Fix the findings and rescan until passing", "Submit the failed report as evidence", "Switch to an internal scan instead", "Request an exception from the ASV"]
+>>> ["Fix the findings and rescan until passing", "Submit the failed report with a fix plan", "Replace it with an internal authenticated scan", "Ask the ASV to mark the findings as accepted"]

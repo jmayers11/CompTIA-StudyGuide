@@ -1,0 +1,45 @@
+=== lessons_m12.py
+<<< ["Deploy in rings starting with a pilot group", "Push to all 5,000 at once to save time", "Wait for other companies to report issues", "Let each user install it when they choose"], 0,
+>>> ["Deploy in rings, starting with a pilot group", "Push to all 5,000 at once to save time", "Wait a week for other firms to report issues", "Let each user install it whenever they choose"], 0,
+<<< ["Enforce the setting with a configuration tool", "Ask admins to recheck the setting monthly", "Add the setting to the next risk register", "Rescan the servers more often to catch it"], 0,
+>>> ["Enforce the setting with a config tool", "Ask admins to recheck the setting every month", "Record the drift as a risk in the register", "Rescan the servers more often to catch it fast"], 0,
+<<< ["To catch problems before broad rollout", "To skip testing for critical patches", "To delay patching for low-risk hosts", "To give users a choice to opt out"]
+>>> ["To catch problems before broad rollout", "To skip lab testing for critical patches", "To delay patching for lower-risk hosts", "To let users choose a convenient time"]
+<<< ["A fix released outside the normal schedule", "A patch installed over a separate network", "A patch applied only to backup systems", "A patch tested in an isolated lab only"]
+>>> ["A fix released outside the normal schedule", "A patch delivered over a separate network", "A hotfix applied only to backup servers", "A patch that skips the change process"]
+<<< ["A change advisory board", "The scanner's vendor", "Each affected end user", "The external auditor"]
+>>> ["A change advisory board", "The vulnerability manager", "The affected system admin", "The external auditor"]
+<<< ["Restrict network access to the service with segmentation", "Install a second antivirus product on the host", "Require staff to take security awareness training", "Lengthen the retention period for the host's logs"], 0,
+>>> ["Restrict access to the service with segmentation", "Install a second antivirus product on the host", "Enable verbose logging and alert on the service", "Move the host to a newer hypervisor cluster"], 0,
+<<< ["Correct. Fewer reachable attackers means less exploitation risk.", "Antivirus doesn't stop exploitation of a network service well.", "Training doesn't affect remote exploitation of a service.", "Retention helps investigations, not prevention."],
+>>> ["Correct. Fewer reachable attackers means less exploitation risk.", "Antivirus doesn't stop exploitation of a network service well.", "Monitoring helps detect exploitation but doesn't reduce the chance of it.", "The hypervisor doesn't change the vulnerable service's exposure."],
+<<< ["Meet the intent and rigor of the requirement", "Be cheaper than the original requirement", "Replace at least two other requirements", "Be approved by the card brand directly"]
+>>> ["Meet the intent and rigor of the requirement", "Use controls that other requirements already demand", "Be approved by the acquiring bank in advance", "Be re-validated by the ASV each quarter"]
+<<< ["To stop them becoming permanent hidden risk", "Because auditors can't read old records", "To reduce the number of open findings", "So scanners can ignore the host for good"]
+>>> ["To stop them becoming permanent hidden risk", "So the finding is removed from future scans", "To meet the scanner vendor's licence terms", "So SLA metrics exclude the host afterwards"]
+<<< ["RFI; disable remote includes and allow-list pages", "SSRF; block outbound traffic to the internet", "XSS; encode the page parameter on output", "SQLi; switch to parameterized database queries"], 0,
+>>> ["RFI; disable remote includes, allow-list pages", "SSRF; block the server's outbound web traffic", "LFI; restrict includes to the web root folder", "Command injection; avoid calling the shell"], 0,
+<<< ["Correct. Including and executing a remote file is RFI.", "SSRF makes the server fetch a URL, but here the file is included and executed as code.", "Nothing is being reflected into a browser.", "No database query is involved."],
+>>> ["Correct. Including and executing a remote file is RFI.", "SSRF makes the server fetch a URL, but here the file is included and executed as code.", "LFI includes local files; this one comes from a remote server.", "No shell command is built from the input."],
+<<< ["Use safe APIs instead of shell commands", "Encode output in the HTML response", "Add a CSP header to every page", "Use HttpOnly flags on cookies"]
+>>> ["Use safe APIs instead of shell commands", "Escape the input with HTML encoding first", "Run the web server as a non-root account", "Block semicolons in the input with a WAF"]
+<<< "Avoid passing input to a shell."
+>>> "Avoid passing input to a shell. HTML encoding doesn't stop shell metacharacters, a non-root account only limits damage, and WAF blocks are easy to bypass with other separators."
+<<< ["Parameterized queries", "A WAF signature", "Rate limiting", "IP blocking"]
+>>> ["Parameterized queries", "A WAF SQLi signature", "Stored procedures only", "Input length limits"]
+<<< "Parameterization fixes the code; the others reduce exposure."
+>>> "Parameterization fixes the code. WAF signatures and length limits reduce exposure, and stored procedures can still be injectable if they build SQL from input."
+<<< ["The service wasn't restarted after patching", "The scanner's CVSS score was set too high", "The vulnerability was a zero-day all along", "The finding belongs to a different owner"], 0,
+>>> ["The service wasn't restarted after patching", "The scan ran before the patch finished", "The app bundles its own copy of the library", "The scanner's plug-in is a false positive"], 0,
+<<< ["Correct. Running processes can keep the old library loaded.", "Severity scoring doesn't affect detection.", "A patch existed, so it isn't a zero-day.", "Ownership doesn't explain persistence."],
+>>> ["Correct. Running processes can keep the old library loaded; it's the quickest thing to check.", "Possible, but the next scan still flagged it, so timing is unlikely.", "Possible and worth checking next, but a missed restart is more common and quicker to confirm.", "Assume it's real until a credentialed check shows otherwise."],
+<<< ["Update the golden image they launch from", "Patch each new instance as it appears", "Exclude new instances from scanning", "Lower the finding's priority tier"], 0,
+>>> ["Update the golden image they launch from", "Patch each new instance as it appears", "Add a startup script that runs updates", "Shorten the instances' maximum lifetime"], 0,
+<<< ["Correct. Fix the source so new instances start patched.", "Manual patching after launch is slow and error-prone.", "Excluding them hides the problem.", "The risk is unchanged."])])],
+>>> ["Correct. Fix the source so new instances start patched.", "Manual patching after launch is slow and error-prone.", "Startup updates leave a vulnerable window and can fail; fixing the image is cleaner.", "Short lifetimes don't help if every replacement starts vulnerable."])])],
+<<< ["The service is still running old code", "The CVSS vector was mistyped", "The host is in the wrong tier", "The finding has an exception"]
+>>> ["The service is still running old code", "The host's patch agent is out of date", "The patch was rolled back by the CAB", "The finding has an active exception"]
+<<< ["Repeat the original test safely", "Check the server's OS version", "Ask the developer to confirm", "Restart the web server twice"]
+>>> ["Repeat the original test safely", "Check the server's OS patch level", "Ask the developer to confirm it", "Review the commit that fixed it"]
+<<< ["New systems would otherwise start vulnerable", "Images must match the CMDB's records", "Scanners only scan image files", "It shortens future patch windows"]
+>>> ["New systems would otherwise start vulnerable", "Images must match the CMDB's software records", "Scanners can't assess hosts built from old images", "It shortens future patch windows for each host"]

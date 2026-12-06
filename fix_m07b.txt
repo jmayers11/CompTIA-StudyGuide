@@ -1,0 +1,45 @@
+=== lessons_m07.py
+<<< ["A hacktivist group", "An advanced persistent threat", "An unskilled attacker", "A ransomware affiliate"], 1,
+>>> ["A politically motivated hacktivist group", "An advanced persistent threat", "An unskilled attacker using public tools", "A ransomware-as-a-service affiliate"], 1,
+<<< ["Hacktivist", "Organized crime", "Nation-state", "Researcher"]
+>>> ["Hacktivist group", "Organized crime", "Nation-state APT", "Disgruntled insider"]
+<<< ["Anyone, including public websites", "The recipient's organization and clients who need it", "Only the named individual recipients", "Any member of the wider security community"], 1,
+>>> ["Anyone, including posting on public websites", "The recipient's organization and clients who need it", "Only the individual people named as recipients", "Members of the wider community, but not publicly"], 1,
+<<< ["Blocking the malware's SHA-256 hash", "Blocking the attacker's C2 IP address", "Detecting credential dumping from lsass by any tool", "Blocking the phishing domain used last week"], 2,
+>>> ["Blocking the malware dropper's SHA-256 hash value", "Blocking the attacker's current C2 IP addresses", "Detecting lsass credential dumping by any tool", "Blocking every phishing domain used in the campaign"], 2,
+<<< ["A process reading lsass memory right now", "A known-bad hash found on disk", "A domain from last month's report", "An IP on a public blocklist"]
+>>> ["A process reading lsass memory right now", "A known-bad hash found on a server's disk", "A C2 domain from last month's intel report", "An IP address listed on a public blocklist"]
+<<< ["Detecting a technique regardless of tool", "Blocking this week's C2 domains", "Blocking the dropper's file hash", "Alerting on one known user agent"]
+>>> ["Detecting a technique regardless of tool", "Blocking all of this week's C2 domains", "Blocking every known hash for the dropper", "Alerting on the malware's known user agent"]
+<<< ["Spoofing", "Tampering", "Elevation of privilege", "Repudiation"]
+>>> ["Spoofing identity", "Tampering with data", "Elevation of privilege", "Information disclosure"]
+<<< ["Audit logging with integrity protection", "Rate limiting on the login page", "Encryption of data at rest", "Input length validation"]
+>>> ["Audit logging with integrity protection", "Rate limiting on the login API endpoint", "Encrypting stored data with AES-256", "Strict server-side input validation"]
+<<< ["On trust boundaries", "On the user interface colours", "On the server's hardware brand", "On the license agreement"]
+>>> ["On trust boundaries", "On the largest database", "On the newest code files", "On the user interface"]
+<<< ["Our network may contain some malware", "An attacker uses WMI for remote execution on servers", "We should review all logs from last year", "Our firewall rules could be improved"], 1,
+>>> ["Malware may be hiding somewhere on our network", "An attacker uses WMI for remote execution on servers", "We should review every log we kept from last year", "Our perimeter firewall rules may have gaps attackers use"], 1,
+<<< ["Document results, fix gaps and add useful detections", "Delete the queries, since nothing was found", "Assume the hypothesis was wrong forever", "Repeat the same hunt daily by hand"], 0,
+>>> ["Document results, fix gaps and add useful detections", "Close the hunt and discard the queries, since it found nothing", "Record the hypothesis as disproven so it's never revisited", "Re-run the same hunt by hand every day for a month"], 0,
+<<< ["Some attackers evaded existing detections", "All attacks generate SIEM alerts", "Firewalls stop external attackers", "Only insiders cause incidents"]
+>>> ["Some attackers evaded existing detections", "Every real attack eventually triggers an alert", "Most compromises start from insider activity", "Perimeter controls stop external attackers"]
+<<< ["Process creation events with command lines", "DHCP lease logs", "Printer audit logs", "Wi-Fi association logs"]
+>>> ["Process creation events with command lines", "Proxy logs of the workstations' web traffic", "Windows logon events (4624) from the hosts", "DNS query logs from the internal resolvers"]
+<<< "Command lines show encoded PowerShell."
+>>> "Command lines show encoded PowerShell. Proxy, logon and DNS logs might show side effects, but not the encoded command itself."
+<<< ["A new detection or closed visibility gap", "Proof that the network is fully secure", "Permission to disable logging", "A lower SIEM license cost"]
+>>> ["A new detection or closed visibility gap", "Proof that the network is fully secure", "Evidence that the hypothesis was wrong", "A shorter list of systems to monitor"]
+<<< ["An intelligence-driven sweep", "A penetration test", "A tabletop exercise", "A vulnerability scan"]
+>>> ["An intel-driven sweep", "A baselining exercise", "A purple-team exercise", "A stacking analysis"]
+<<< ["Legitimate users have no reason to touch them", "They block every attack automatically", "They only run during business hours", "They're invisible to all network scans"], 0,
+>>> ["Legitimate users have no reason to touch them", "They're tuned by machine learning to the environment", "They only alert on known malware signatures", "They're placed outside the firewall, away from users"], 0,
+<<< ["Correct. Any interaction is unexpected, so it's suspicious.", "Decoys detect; they don't block by themselves.", "They run continuously.", "They're designed to be found by attackers."])])],
+>>> ["Correct. Any interaction is unexpected, so it's suspicious.", "Decoys don't need learning; the lack of legitimate use is what makes them precise.", "Decoys alert on any interaction, not just known signatures.", "Internal placement is usually best; external decoys see constant noise."])])],
+<<< ["A bait document that alerts when opened", "A file that encrypts other files", "A log file kept for compliance", "A backup of the honeypot's disk"]
+>>> ["A bait document that alerts when opened", "A fake credential stored in a config file", "A decoy server that emulates file sharing", "A file that sandboxes attachments on open"]
+<<< ["Attackers could use it to pivot", "It generates too few alerts", "It can't run real software", "It needs no monitoring"]
+>>> ["Attackers could use it to pivot", "It produces many false positives", "It reveals little about attackers", "It can only emulate a few banners"]
+<<< ["Kerberoasting reconnaissance", "A normal backup job", "A Windows update", "Time sync drift"]
+>>> ["Kerberoasting reconnaissance", "A golden ticket being forged", "A password spraying attack", "Pass-the-hash to a server"]
+<<< ["High-confidence alerts with few false positives", "Automatic patching of real systems", "Encryption of sensitive data", "Faster user logons"]
+>>> ["High-confidence alerts, few false positives", "Blocking attackers before they reach real systems", "Complete coverage of all ATT&CK techniques", "Replacing EDR on servers that can't run it"]

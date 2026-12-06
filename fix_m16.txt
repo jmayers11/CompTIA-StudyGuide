@@ -1,0 +1,63 @@
+=== lessons_m16.py
+<<< ["The incident commander", "The technical lead", "The scribe", "Legal counsel"]
+>>> ["The incident commander", "The technical lead", "The CISO's deputy", "The SOC shift lead"]
+<<< "The IC leads and decides."
+>>> "The IC leads and decides. The CISO or shift lead may be the IC in some plans, but the role, not the job title, is what coordinates."
+<<< ["Designated spokespeople", "Host isolation steps", "SIEM correlation rules", "Backup schedules"]
+>>> ["Designated spokespeople", "Host isolation runbook steps", "Severity level definitions", "Evidence handling procedures"]
+<<< ["It must be usable under pressure", "Regulators limit plan length", "Playbooks can't be linked to it", "Long plans can't be printed"]
+>>> ["It must be usable under pressure", "Auditors prefer shorter plan documents", "Details change too often to keep current", "Legal review is faster for short plans"]
+<<< ["An executive sponsor", "A Tier 1 analyst", "The scribe", "The scanner vendor"]
+>>> ["An executive sponsor", "The technical lead", "The incident's scribe", "The IT operations lead"]
+<<< ["A new piece of scenario information", "A test payload sent to an endpoint", "A command run in the SIEM console", "A change to the IR plan's text"], 0,
+>>> ["A new piece of scenario information", "A test payload sent to an endpoint", "A question the facilitator scores", "A planned break between exercise phases"], 0,
+<<< ["Correct. Injects introduce developments the team must respond to.", "That's closer to BAS testing.", "SIEM commands aren't injects.", "Plan changes come after the exercise."])])],
+>>> ["Correct. Injects introduce developments the team must respond to.", "That's closer to BAS testing.", "Injects aren't scored questions; they move the scenario forward.", "Injects add information; they aren't pauses."])])],
+<<< ["Functional / simulation", "Tabletop", "Walkthrough", "Lecture"]
+>>> ["Functional / simulation", "Tabletop discussion", "Plan walkthrough", "Seminar workshop"]
+<<< ["The facilitator", "The scribe", "The attacker", "The insurer"]
+>>> ["The facilitator", "The IC on duty", "The red team", "The CISO"]
+<<< ["An after-action report with actions", "A signed IR plan for auditors", "A list of participants' scores", "A new SIEM correlation rule"]
+>>> ["An after-action report with actions", "A signed attestation for auditors", "A grade for each participant's role", "An updated SIEM correlation rule"]
+<<< ["Purple team", "Tabletop", "Full-scale", "Lecture"]
+>>> ["Purple team", "Tabletop", "Full-scale", "Red team only"]
+<<< ["They make key business decisions", "They configure the EDR policies", "They run the forensic tools", "They write the playbooks"]
+>>> ["They make key business decisions", "They approve the exercise budget", "They grade the technical teams", "They sign off the IR playbooks"]
+<<< ["Synchronized time across sources", "A single vendor for all logs", "Encrypted log transport", "Daily log rotation"]
+>>> ["Synchronized time across sources", "One vendor for every log source", "Encrypted transport for all logs", "Identical log formats everywhere"]
+<<< ["It escalates to a backup responder", "It's closed after an hour", "It's downgraded to SEV3", "It's emailed to all staff"]
+>>> ["It escalates to a backup responder", "It repeats to the same responder", "It's logged for the shift review", "It's reassigned to the SOC queue"]
+<<< ["Provider retention may be short", "Cloud logs can't be searched", "It's required to isolate hosts", "It speeds up recovery"]
+>>> ["Provider retention may be short", "Console searches are too slow", "Attackers can't delete exports", "It's required to file a claim"]
+<<< ["Credential dumping on a domain controller", "A lost laptop with full-disk encryption", "Spam reaching a few user mailboxes", "A blocked port scan from the internet"], 0,
+>>> ["Credential dumping on a domain controller", "A lost laptop with full-disk encryption", "Phishing that reached 300 user mailboxes", "Malware quarantined on two workstations"], 0,
+<<< ["Correct. It threatens every account in the domain.", "Encryption greatly reduces the risk.", "Spam is low impact.", "Blocked scans are routine."],
+>>> ["Correct. It threatens every account in the domain.", "Encryption greatly reduces the risk.", "Important, but delivery alone is lower impact than domain-level credential theft.", "Quarantined malware is already contained."],
+<<< ["High impact and high urgency", "Low impact and high urgency", "High impact and low urgency", "Low impact and low urgency"]
+>>> ["High impact and high urgency", "Low impact and high urgency", "High impact and low urgency", "Medium impact, medium urgency"]
+<<< ["To avoid spending resources on false alarms", "To calculate the incident's CVSS score", "To choose the backup restore point", "To notify regulators immediately"]
+>>> ["To avoid spending resources on false alarms", "To decide which playbook will be used", "To meet the regulator's reporting deadline", "To set the incident's final severity level"]
+<<< "Validation confirms the incident is real."
+>>> "Validation confirms the incident is real first. Playbook choice and severity follow from categorizing a confirmed incident."
+<<< ["Ransomware spreading on servers", "A resolved phishing report", "A user's forgotten password", "A routine vulnerability scan"]
+>>> ["Ransomware spreading on servers", "A phishing campaign being purged", "A contained malware detection", "A lost but encrypted laptop"]
+<<< ["So different people rate incidents consistently", "So regulators can set the severity themselves", "So the SIEM can calculate CVSS automatically", "So fewer incidents need to be documented"], 0,
+>>> ["So different people rate incidents consistently", "So regulators accept the organization's ratings", "So the SIEM can assign severity automatically", "So incident reports can skip the impact section"], 0,
+<<< ["Correct. Shared definitions produce consistent ratings and escalation.", "Regulators don't set your internal severity.", "CVSS is for vulnerabilities, not incidents.", "Documentation needs don't shrink."])])],
+>>> ["Correct. Shared definitions produce consistent ratings and escalation.", "Regulators have their own criteria; internal definitions are for consistency.", "Automation can help, but definitions are for people's consistent judgement.", "Impact still needs describing in reports."])])],
+<<< ["Many artefact and log types in one order", "Only the firewall's connection logs", "Each analyst's personal notes", "The CVSS scores of findings"]
+>>> ["Many artefact and log types in one order", "Every log from the SIEM for the period", "All EDR telemetry from affected hosts", "Each analyst's notes merged by time"]
+<<< ["Reports and legal reviews need the distinction", "Facts take less space in the report", "Assessments can't be stored in a SIEM", "It's required by the CVSS standard"]
+>>> ["Reports and legal reviews need the distinction", "Assessments are only shared with leadership", "Facts must be stored separately as evidence", "Insurers require two separate timelines"]
+<<< ["The dwell time and investigation window", "The incident's final severity level", "The attacker's country of origin", "The ransom amount to expect"]
+>>> ["The dwell time and investigation window", "The incident's final severity level", "That the first alert was a false negative", "That backups from that period are clean"]
+<<< ["Regulatory and legal", "Business operations", "Reputational", "Financial"]
+>>> ["Regulatory and legal", "Business operations", "Reputational impact", "Financial impact"]
+<<< ["Hierarchical", "Functional", "Technical", "Horizontal"]
+>>> ["Hierarchical", "Functional", "Technical", "Operational"]
+<<< ["Suspected employee wrongdoing", "A blocked port scan", "An expired TLS certificate", "A failed backup job"]
+>>> ["Suspected employee wrongdoing", "A compromised contractor account", "A phishing email to the HR team", "Malware on an HR department laptop"]
+<<< "Insider cases need HR and legal."
+>>> "Insider cases need HR and legal. A contractor account, a phish to HR or malware on an HR laptop are handled by the SOC unless employee conduct is involved."
+<<< ["They matter for regulatory timelines", "They're used to calculate CVSS", "They decide the analyst's bonus", "They replace the timeline"]
+>>> ["They matter for regulatory timelines", "They prove the analyst followed policy", "They're needed to close the ticket", "They set the incident's final severity"]

@@ -37,7 +37,7 @@ Read this first when continuing the Academy in a new session.
 - [x] Phase 4 (2026-12-02): Command Center guided, practice and assessment modes; 40 terminal labs; 7 SOC shifts.
 - [x] Phase 5 (2026-12-02): lesson mastery states, four course pathways, Academy-wide notes, and Academy lesson recommendations in the Study Planner. Existing Academy storage key retained; v1-to-v2 migration adds capstone progress.
 - [x] Phase 6 (2026-12-02): JIRSN Cyber Defense Internship view, four original capstones, and Markdown portfolio export clearly labelled simulated.
-- [ ] Phase 7: QA mostly done (2026-12-02): giveaways fixed in capstones, SOC shift 7 and labs 33-40; new test file; self-audit in `ACADEMY_SELF_AUDIT.md`. Remaining: rebalance the 58 older lab questions, add CLI steps to reach 100+, real-device and offline checks.
+- [ ] Phase 7: QA done except device checks (2026-12-05): giveaways fixed in capstones, SOC shift 7 and all 46 labs; labs at 101 command steps; self-audit in `ACADEMY_SELF_AUDIT.md`. Remaining: the owner's iPhone/iPad and offline checks (checklist in the self-audit).
 
 ## Lessons built
 | Id | Module | Title | Slides | Objective | Subobjectives covered |

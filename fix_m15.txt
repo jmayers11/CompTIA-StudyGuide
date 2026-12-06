@@ -1,0 +1,51 @@
+=== lessons_m15.py
+<<< ["Only one person can access the backups", "The SOC dashboard lacks a dark mode", "Phishing training happens yearly", "The SIEM has too many saved searches"]
+>>> ["Only one person can access the backups", "Phishing training only happens once a year", "The IR plan lists the CISO's office phone", "EDR alerts go to a shared mailbox at night"]
+<<< ["Recoverability", "Functional", "Information", "Exposure"]
+>>> ["Recoverability", "Functional", "Information", "Operational"]
+<<< ["It defines the investigation window", "It identifies the attacker's name", "It shortens the containment phase", "It proves the alert was correct"]
+>>> ["It defines the investigation window", "It identifies the initial access broker", "It sets the incident's severity rating", "It proves the first alert was correct"]
+<<< ["Moving systems to a quarantine VLAN", "Pulling a network cable right now", "Blocking a C2 domain at DNS", "Isolating a host with EDR"]
+>>> ["Moving systems to a quarantine VLAN", "Pulling the host's network cable now", "Blocking the C2 domain at the resolver", "Isolating the host through the EDR"]
+<<< ["Some actions destroy volatile evidence", "Memory capture blocks the attacker", "It speeds up backup restoration", "It's required before isolating hosts"]
+>>> ["Some actions destroy volatile evidence", "Memory capture also blocks the attacker", "It shows which backups are still clean", "EDR can't isolate hosts until it's done"]
+<<< ["Potential damage", "Effectiveness", "Duration", "Resources"]
+>>> ["Potential damage", "Effectiveness", "Time required", "Resources needed"]
+<<< ["After or at the same time", "Days before removal", "Only after recovery ends", "Only if data was stolen"]
+>>> ["After or at the same time", "Days before access removal", "Only after recovery ends", "Before scoping is finished"]
+<<< ["Stolen tokens stop granting access", "Users can't reset their passwords", "MFA is disabled for all users", "Kerberos tickets are renewed"]
+>>> ["Stolen tokens stop granting access", "Users must re-enroll their MFA device", "Passwords are reset for affected users", "Kerberos golden tickets are invalidated"]
+<<< "Tokens can outlive password changes."
+>>> "Tokens can outlive password changes. Revocation doesn't force MFA re-enrollment or password resets, and golden tickets need the krbtgt reset."
+<<< ["So the attacker can't react between steps", "So fewer staff need to be involved", "So logs are smaller to review later", "So the insurer approves the plan faster"]
+>>> ["So the attacker can't react between steps", "So fewer staff need to be called in at night", "So the eviction happens outside work hours", "So each team can confirm the previous step"]
+<<< ["Use an earlier clean backup or rebuild and scan the data", "Restore the newest backup to minimize lost data", "Restore the newest backup and delete the web shell", "Skip restoring and rebuild the data from memory"], 0,
+>>> ["Use an earlier clean backup, or rebuild and scan data", "Restore the newest backup to minimize lost data", "Restore the newest backup, then delete the web shell", "Restore the newest backup into a quarantine VLAN"], 0,
+<<< ["Correct. Avoid reintroducing the attacker's foothold.", "That restores the web shell too.", "Other persistence from the same period may be missed.", "Data can't be rebuilt that way."],
+>>> ["Correct. Avoid reintroducing the attacker's foothold.", "That restores the web shell too.", "Other persistence from the same period may be missed.", "Quarantine contains it, but the backup is still compromised and would need cleaning anyway."],
+<<< ["Identity and core network services", "The company intranet news page", "Archived marketing material", "Developer test environments"]
+>>> ["Identity and core network services", "The customer-facing web storefront", "The finance team's file shares", "Executives' email and calendars"]
+<<< "Other systems depend on them."
+>>> "Other systems depend on them; storefronts, file shares and email all need identity and network services working first."
+<<< ["From before the attacker's earliest activity", "Always the most recent backup available", "The oldest backup the company still holds", "Whichever backup restores fastest"]
+>>> ["From before the attacker's earliest activity", "The most recent backup that passed AV scans", "From just before ransomware began encrypting", "The backup the business owner chooses"]
+<<< ["Patch, harden and install monitoring", "Restore its old hostname and IP", "Disable logging until it's stable", "Remove it from the asset inventory"]
+>>> ["Patch, harden and install monitoring", "Restore its users' files from backup", "Run a full antivirus scan of the data", "Get the business owner's sign-off"]
+<<< "Reconnecting unpatched systems invites reinfection."
+>>> "Reconnecting unpatched systems invites reinfection. Data restores, scans and sign-off matter too, but the system must be hardened and monitored before it's exposed."
+<<< ["Attackers often try to return", "Monitoring speeds up restoration", "Regulators require 24-hour shifts", "Backups need monitoring to work"]
+>>> ["Attackers often try to return", "It speeds up the restoration", "It replaces the vulnerability scan", "It confirms backups were clean"]
+<<< ["Action items with owners and due dates", "A list of staff who made mistakes", "A press release about the incident", "A new antivirus product purchase"], 0,
+>>> ["Action items with owners and dates", "A list of staff who made mistakes", "A detailed timeline of the attack", "Approval to buy a new EDR product"], 0,
+<<< ["Correct. Owned, dated actions produce improvement.", "Blame discourages honest reviews.", "PR is part of communication, not the review's output.", "A purchase may or may not address the actual gaps."],
+>>> ["Correct. Owned, dated actions produce improvement.", "Blame discourages honest reviews.", "The timeline is an input to the review, not its main output.", "A purchase may or may not address the actual gaps."],
+<<< ["People share honest details when not blamed", "Blame is legally prohibited in reviews", "Blameless reviews are always shorter", "It avoids the need for a written report"], 0,
+>>> ["People share honest details when not blamed", "It keeps HR out of the review process", "It shortens the review meeting itself", "It avoids the need for a written report"], 0,
+<<< ["Correct. Honesty reveals the real process and system gaps.", "It's a cultural practice, not a legal rule.", "Length isn't the point.", "A report is still needed."])])],
+>>> ["Correct. Honesty reveals the real process and system gaps.", "HR involvement isn't the reason; honest information is.", "Length isn't the point.", "A report is still needed."])])],
+<<< ["Time to detect and contain", "Number of SIEM rules in total", "The SOC's coffee budget", "The number of open tickets"]
+>>> ["Time to detect and contain", "Number of SIEM rules in use", "Total alerts in the quarter", "Number of analysts on shift"]
+<<< ["Legal, regulatory or insurance needs", "It speeds up the next incident", "It's required to run the SIEM", "Backups depend on it"]
+>>> ["Legal, regulatory or insurance needs", "To train new analysts on real cases", "To rebuild systems if recovery fails", "To share it with the threat intel feed"]
+<<< "Retention follows legal and policy requirements."
+>>> "Retention follows legal and policy requirements. Training and intel sharing may use sanitized material, and evidence isn't used to rebuild systems."

@@ -1,0 +1,17 @@
+=== lessons_m06.py
+<<< ["A known malware hash on a host", "An employee downloading far more data than usual", "A port scan from the internet", "An expired TLS certificate"]
+>>> ["A known malware hash appearing on a host", "An employee downloading far more than usual", "A port scan of the DMZ from the internet", "A phishing email with a known bad sender"]
+<<< "Behavioural deviation by a valid user is UEBA's strength."
+>>> "Behavioural deviation by a valid user is UEBA's strength. Known hashes, scans and known bad senders are caught well by signature and reputation rules."
+<<< ["The output chart type", "The time range", "The alert's severity", "The dashboard colours"]
+>>> ["The output fields", "The time range", "The alert severity", "The grouping field"]
+<<< ["Correlation with email, identity, cloud and network data", "A faster antivirus signature engine", "Automatic patching of all endpoints", "Encryption of endpoint disks"]
+>>> ["Correlation with email, identity and cloud data", "Deeper kernel telemetry on each endpoint", "Signature scanning of files on network shares", "Automated patch deployment to endpoints"]
+<<< ["Credential dumping", "A Windows Update repair", "Disk defragmentation", "Printer driver installation"]
+>>> ["Credential dumping", "Crash dump collection", "COM+ service repair", "Process hollowing"]
+<<< "This dumps lsass memory to extract credentials."
+>>> "This dumps lsass memory to extract credentials. Crash dumps are collected by WER, not by pointing comsvcs.dll at lsass; process hollowing replaces a process's code rather than dumping it."
+<<< ["It reduces what's saved, limiting size and data collected", "It decrypts TLS traffic automatically", "It speeds up Wireshark's display only", "It's required to open pcap files"]
+>>> ["It limits what's saved, reducing size and data collected", "It lets Wireshark decrypt TLS sessions in the capture", "It applies the same filter syntax as the display view", "It keeps packets the display filter would hide later"]
+<<< ["Inline in the traffic path", "On a SPAN port copy", "On the SIEM server", "On each endpoint's disk"]
+>>> ["Inline in the traffic path", "On a SPAN port copy", "Behind a network TAP", "Next to the SIEM collector"]

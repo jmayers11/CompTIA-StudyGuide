@@ -1,0 +1,37 @@
+=== lessons_m04.py
+<<< ["Kerberoasting", "MFA fatigue (push bombing)", "Pass-the-hash", "Golden ticket"]
+>>> ["Adversary-in-the-middle phishing", "MFA fatigue (push bombing)", "SIM swapping of the user's number", "Session cookie replay"]
+<<< ["Revoking active sessions and refresh tokens", "Disabling logging for the account", "Extending the token lifetime", "Removing the account from all groups permanently"]
+>>> ["Revoking active sessions and refresh tokens", "Forcing the user to re-enroll the same push app", "Blocking sign-ins from the attacker's single IP", "Lowering the account's password expiry to 30 days"]
+<<< ["Admins never need to authenticate", "Privileges exist only for limited, approved periods", "Passwords never need to change", "Logs are no longer required"]
+>>> ["Admins can skip MFA for urgent changes", "Privileges exist only for limited, approved periods", "Admin passwords no longer need rotation", "Fewer admin accounts need to be audited"]
+<<< ["In the application's source code", "In a secrets manager, fetched at runtime", "In a shared wiki page for admins", "In a container image layer"]
+>>> ["In an encrypted config file beside the app", "In a secrets manager, fetched at runtime", "In an environment variable set by the image", "In the source code, in a private repository"]
+<<< ["It slows the workstation down", "Their credentials can be harvested from memory there", "Workstations can't process admin logons", "It breaks Group Policy"]
+>>> ["It triggers Kerberos clock-skew errors on the PCs", "Their credentials can be left in memory and stolen", "It applies domain controller Group Policy to the PC", "It counts against the domain's admin logon limit"]
+<<< ["Accountability and later review of actions", "Faster logons for administrators", "Encryption of the vault database", "Fewer service accounts"]
+>>> ["Accountability and later review of actions", "Automatic rotation of the vaulted passwords", "Removal of standing admin group membership", "Stronger authentication for admin logons"]
+<<< ["Trust devices once they're on the internal network", "Evaluate every access request regardless of location", "Block all remote access permanently", "Rely only on perimeter firewalls"]
+>>> ["Trust devices once they've joined the internal network", "Evaluate every access request regardless of location", "Require a VPN connection before any app can be used", "Authenticate users strongly once at the start of the day"]
+<<< ["It removes the need for authentication", "Access is limited to specific applications", "It gives users full network access", "It only works on-premises"]
+>>> ["It encrypts traffic more strongly than IPsec", "Access is limited to specific applications", "It doesn't need an identity provider at all", "It hides the user's IP address from the app"]
+<<< ["Investigate why the agent stopped", "Add the device to an exception list", "Disable posture checks for that user", "Give the user VPN access instead"]
+>>> ["Investigate why the EDR agent stopped", "Reinstall the agent and let the user in", "Exempt the device until the next patch", "Grant temporary VPN access to payroll"]
+<<< ["Least privilege access", "Unlimited session lifetime", "Trusting internal IP ranges", "Shared admin accounts"]
+>>> ["Least privilege access", "Strong perimeter firewalls", "Single sign-on for all apps", "Encrypting all network traffic"]
+<<< ["The TLS client fingerprint (JA3 or JA4)", "The encrypted page content", "The user's typed password", "The server's private key"]
+>>> ["The TLS client fingerprint (JA3 or JA4)", "The negotiated TLS version alone", "The destination port number used", "The size of the HTTPS server's key"]
+<<< ["Ransomware already on the laptop", "The thief reading the data on the disk", "Phishing emails sent to the user", "Malware on the corporate network"]
+>>> ["Malware that runs once the user logs on", "The thief reading the data on the disk", "Interception of the laptop's Wi-Fi traffic", "Someone using the user's cached VPN session"]
+<<< ["Block all outbound email attachments", "Classify data and run rules in monitor mode", "Disable USB ports on every device", "Encrypt all company files"]
+>>> ["Block all attachments larger than 10 MB", "Classify data and run rules in monitor mode", "Turn on blocking rules for every channel", "Buy a separate DLP tool for each channel"]
+<<< ["Remote full wipe", "Work profile (containerization)", "Jailbreak detection", "App store blocking"]
+>>> ["Full-device encryption", "Work profile (containerization)", "Jailbreak and root detection", "Managed app store allow-listing"]
+<<< ["Mask the numbers on every database screen", "Tokenize the numbers and keep real values in a vault", "Hash the card numbers with MD5 before storing", "Compress the database containing the numbers"], 1,
+>>> ["Mask the numbers on every application screen", "Tokenize the numbers; keep real values in a vault", "Hash the card numbers with SHA-256 before storing", "Encrypt the database with one shared AES key"], 1,
+<<< ["Masking hides digits on screen but the full number is still stored.", "Correct. Tokens stand in for card numbers, and only the vault holds real values.", "MD5 is weak, and card numbers have so few possibilities they can be brute-forced.", "Compression isn't a protection."],
+>>> ["Masking hides digits on screen but the full number is still stored.", "Correct. Tokens stand in for card numbers, and only the vault holds real values.", "Card numbers have so few possibilities that unsalted hashes can be brute-forced, and refunds need the real value.", "Every system with the key still holds real card data, so the scope isn't reduced."],
+<<< ["Disable TLS 1.0 and 1.1 and allow only TLS 1.2 and 1.3", "Replace the certificate with a longer RSA key", "Add a second certificate from another CA", "Move the site to a non-standard port"], 0,
+>>> ["Disable TLS 1.0 and 1.1; allow only TLS 1.2 and 1.3", "Replace the certificate with a 4096-bit RSA key", "Prefer AES-256 cipher suites in the TLS 1.0 config", "Enable HSTS so browsers always use HTTPS"], 0,
+<<< ["Correct. TLS 1.0 and 1.1 are deprecated; the fix is to disable them.", "Key length doesn't fix a deprecated protocol version.", "More certificates don't change the protocols offered.", "Changing ports is obscurity, not remediation."])])],
+>>> ["Correct. TLS 1.0 and 1.1 are deprecated; the fix is to disable them.", "Key length doesn't fix a deprecated protocol version.", "Stronger ciphers don't fix weaknesses in the TLS 1.0 protocol itself.", "HSTS forces HTTPS but doesn't stop old TLS versions being negotiated."])])],

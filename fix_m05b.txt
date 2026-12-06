@@ -1,0 +1,17 @@
+=== lessons_m05.py
+<<< ["Encryption of the message body", "Alignment with the From domain and a policy for failures", "Attachment sandboxing", "Spam scoring for marketing mail"]
+>>> ["TLS encryption between the sending mail servers", "From-domain alignment plus a policy for failures", "A signature over the message headers and body", "A list of IPs allowed to send for the domain"]
+<<< "DMARC checks alignment and publishes a policy."
+>>> "DMARC checks that SPF or DKIM aligns with the visible From domain and publishes a policy. The signature is DKIM, the allowed-IP list is SPF, and server-to-server TLS is separate."
+<<< ["An urgent request to change a vendor's bank details", "A newsletter with an unsubscribe link", "A calendar invite from a colleague", "A password expiry notice from IT"]
+>>> ["An urgent request to change a vendor's bank details", "A password expiry notice linking to a login page", "An invoice PDF attached from a known supplier", "A shared-document alert from a cloud storage app"]
+<<< "Changing payment details under urgency is the core BEC pattern."
+>>> "Changing payment details under urgency is the core BEC pattern. The password notice and document alert are credential-phishing lures, and an invoice from a known supplier is normal unless its details change."
+<<< ["rclone", "gpupdate", "ipconfig", "chkdsk"]
+>>> ["rclone", "robocopy", "bitsadmin", "certutil"]
+<<< "rclone syncs to many cloud providers and is popular with ransomware groups."
+>>> "rclone syncs directly to many cloud storage providers and is popular with ransomware groups. robocopy copies between local and network paths; bitsadmin and certutil are mostly abused for downloading."
+<<< ["Legal and privacy", "Facilities management", "Marketing analytics", "Hardware procurement"]
+>>> ["Legal and privacy", "Public relations only", "The vendor of the DLP tool", "Internal audit, after recovery"]
+<<< "Data breaches may trigger notification obligations."
+>>> "Data breaches may trigger notification obligations with deadlines. PR follows legal guidance, and audit reviews come later."

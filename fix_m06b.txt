@@ -1,0 +1,25 @@
+=== lessons_m06.py
+<<< ["Its creation date", "The registrar's logo", "The domain's TLD length", "The number of letters in the name"]
+>>> ["Its creation date", "The registrant's name", "The registrar's country", "The expiry date's year"]
+<<< "Very recent registration is a strong indicator."
+>>> "Very recent registration is a strong indicator. Registrant names are usually privacy-redacted or fake, and registrar country or expiry year says little on its own."
+<<< ["IPs are often VPNs, proxies or cloud hosts", "GeoIP databases only cover Europe", "GeoIP returns street addresses", "Attackers can't use IPv4 addresses"]
+>>> ["IPs are often VPNs, proxies or cloud hosts", "GeoIP can't resolve IPv6 addresses at all", "GeoIP data is only updated once a decade", "Only ISPs can look up GeoIP information"]
+<<< ["It's shared with VirusTotal's community and subscribers", "It's deleted after scanning and never stored", "It's only visible to the uploader's organization", "It's sent to law enforcement automatically"]
+>>> ["It's shared with VirusTotal's community and subscribers", "It's deleted after scanning and never stored", "It's only visible to the uploader's organization", "Only its hash is kept; the content is discarded"]
+<<< ["It's not known-bad, but could still be new or targeted malware", "It's confirmed safe and can be allowed", "It must be a false positive alert", "It's encrypted and can't be scanned"]
+>>> ["It isn't known-bad, but may be new or targeted", "It's confirmed safe and can be allow-listed", "The original alert must be a false positive", "The file is packed, so engines can't scan it"]
+<<< ["Samples stay private to the organization", "It always runs malware faster", "It can't be evaded by malware", "It needs no maintenance"]
+>>> ["Samples stay private to the organization", "Malware can't detect a self-hosted VM", "It gives more engine detection results", "Results are shared with the ISAC quickly"]
+<<< "Self-hosted analysis avoids sharing sensitive files."
+>>> "Self-hosted analysis avoids sharing sensitive files. Malware can still detect self-hosted VMs, and multi-engine results or sharing come from other services."
+<<< ["Scans recursively and prints matching strings", "Deletes files that match the rules", "Compiles the rules into an EXE", "Uploads matches to VirusTotal"]
+>>> ["Scans recursively and prints matching strings", "Scans one folder level and prints the rule's meta", "Compiles the rules and saves them as a scan job", "Scans recursively and quarantines matching files"]
+<<< ["Downloads a script and runs it in memory", "Uploads a file to a web server", "Checks a URL's TLS certificate", "Saves a web page to disk"]
+>>> ["Downloads a script and runs it in memory", "Downloads a file and saves it to Temp", "Uploads PowerShell output to the URL", "Tests whether the URL is reachable"]
+<<< "It's a PowerShell download cradle."
+>>> "It's a PowerShell download cradle: DownloadString returns the script as text and IEX runs it, without writing a file (DownloadFile would save it)."
+<<< ["ConvertFrom-Json", "ConvertTo-Html", "Export-Clixml", "Get-Content -Raw only"]
+>>> ["ConvertFrom-Json", "ConvertTo-Json", "Import-Clixml", "Import-Csv"]
+<<< ["Downloads a script and runs it immediately", "Checks whether the server is online", "Saves the script for later review", "Encrypts the script before saving"]
+>>> ["Downloads a script and runs it immediately", "Downloads a script and saves it as i.sh", "Checks whether the script's URL is online", "Prints the script so the user can review it"]

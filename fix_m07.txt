@@ -1,0 +1,9 @@
+=== lessons_m07.py
+<<< ["Attackers route through infrastructure anywhere", "IP addresses are always encrypted", "Locations change every few seconds", "Only IPv6 addresses can be located"]
+>>> ["Attackers route through infrastructure anywhere", "GeoIP can only resolve addresses to a continent", "Attack traffic doesn't carry a source IP address", "Hosting providers refuse all GeoIP database lookups"]
+<<< ["To avoid blocking shared or legitimate services", "To make the feed load more quickly", "To convert them into STIX format", "To raise their confidence score"]
+>>> ["To avoid blocking shared or legitimate services", "To convert them into STIX before they're loaded", "To make sure they're labelled TLP:CLEAR first", "To check they're older than the feed's 90 days"]
+<<< ["Its own incident and alert data", "A generic global IP blocklist", "A vendor's marketing blog", "A public paste site"]
+>>> ["Its own incident and alert data", "A large global IP reputation feed", "A vendor's annual threat report", "A national CERT's weekly bulletin"]
+<<< ["An ISAC", "A CERT/CC vulnerability note", "A SOC tier", "A CVE numbering authority"]
+>>> ["An ISAC", "A CERT/CC note", "A TAXII server", "A CVE numbering authority"]

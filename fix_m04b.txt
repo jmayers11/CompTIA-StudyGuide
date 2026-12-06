@@ -1,0 +1,12 @@
+=== lessons_m04.py
+<<< ["Admins can skip MFA for urgent changes", "Privileges exist only for limited, approved periods", "Admin passwords no longer need rotation", "Fewer admin accounts need to be audited"]
+>>> ["Admins can skip MFA when making urgent changes", "Admin rights exist only for approved time windows", "Admin passwords no longer need to be rotated", "Fewer admin accounts need to be audited each year"]
+=== lessons_m03.py
+<<< ["Pin images by digest", "Use the 'latest' tag", "Pull images over HTTP", "Disable image scanning"]
+>>> ["Pin images by digest", "Pin a semantic version tag", "Scan images on each pull", "Use a private registry"]
+<<< "A digest identifies exact image content."
+>>> "A digest identifies exact image content. Version tags can still be moved to new content, and scanning or a private registry doesn't stop a tag being repointed."
+<<< ["Segment it and monitor its traffic", "Replace its firmware with a beta build", "Expose it through a VPN for vendor access", "Accept the risk without documentation"]
+>>> ["Segment it and monitor its traffic", "Install an EDR agent on the controller", "Run weekly active scans to track the flaw", "Give the vendor a VPN for direct support"]
+<<< "Segmentation and monitoring are the usual compensating controls."
+>>> "Segmentation and monitoring are the usual compensating controls. PLCs can't run EDR agents, active scans can disrupt them, and direct vendor VPNs add exposure."

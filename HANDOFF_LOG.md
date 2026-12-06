@@ -9,15 +9,18 @@ Useful commands:
 ---
 
 ## NEXT TASK (start here)
-**Phase 7 is mostly done** (see `ACADEMY_SELF_AUDIT.md`). Remaining items, in priority order:
+**Phases 1-7 are complete except for checks that need the owner's devices.** Remaining:
 
-1. **Older terminal labs (original 32 labs):** in 48 of 58 multiple-choice `ask` steps the correct option is the longest, and options display in stored order.
-   - Rewrite the options with balanced lengths and spread `answer.correct` across 0-3.
-   - Edit both `index.html` and the base `index_backup_2026-12-01_before-academy.html`.
-   - Then widen the lab gate in `tests/academy-phases-4-6.test.js` from `cysa-cc-` labs to all labs.
-2. **CLI exercise count:** labs hold 77 command steps against the spec's 100+. Add command steps to existing or new labs.
-3. **Real iPhone/iPad Safari test and true offline test:** these need the owner's devices; ask the owner.
-4. **Optional:** a second-pass factual audit of lesson content.
+1. **Real iPhone/iPad Safari test and installed-offline test:** ask the owner to try them. A checklist is in `ACADEMY_SELF_AUDIT.md`.
+2. **Optional:** a second-pass factual audit of the 110 lessons, module by module, against primary sources.
+3. **Any new content** must pass the gates in `tests/academy.test.js` and `tests/academy-phases-4-6.test.js`.
+
+## 2026-12-05 (session 12, Claude): lab quality and CLI target
+- **Rebalanced all 58 multiple-choice steps in the original 32 labs:** the correct option was the longest in 48/58 and options were never shuffled. Edited in both `index.html` and the build base.
+- **Widened the lab gate** in `tests/academy-phases-4-6.test.js` to all labs: longest 38%, worst ratio 1.20, positions 19/18/17/18.
+- **Added six CySA+ labs** (`cysa-cc-41` to `cysa-cc-46`, 3 Linux and 3 Windows, objectives 1.2, 1.3 and 3.3). This brings the labs to 46 and the command steps to 101, meeting the spec's 100+. All commands used are covered by `TERM_HELP`.
+- **Tests:** all 45 test files pass.
+- **Backups:** `index_backup_2026-12-05_1816_before-academy-build.html` and `..._1819_...`.
 
 ## 2026-12-02 (session 11, Claude): Phase 7 QA
 - **Verified Codex's Phases 4-6:** the rebuild matched the deployed file and all 44 test files passed.
@@ -237,3 +240,35 @@ Useful commands:
 - **Phase 5:** mastery engine with these states: Not started, Introduced, Learning, Practicing, Proficient, Mastered, Review required. Also four pathways (Classroom, Accelerated, Career, Exam cram) and a study planner.
 - **Phase 6:** JIRSN Cyber Defense Internship, 4-6 capstones, and portfolio exports labelled as simulated.
 - **Phase 7:** final QA and self-audit rubric.
+
+## Session 13 (2026-12-05, Claude)
+- Compared the bank with CompTIA's official CS0-004 (V4) sample questions. Gap found: few "which process/port/session doesn't fit" log items.
+- Added 15 original items (rev `2026-12-cs4p`) to `RAW_CYSA_BANK` in both `index.html` and the build base; `.qz-review-q` now uses `white-space:pre-line`. Rebuild reproduces the deployed file byte for byte.
+- Backup: `index_backup_2026-12-05_before-port-process-questions.html`. New test `tests/cysa-port-anomaly.test.js`; all 46 test files pass.
+
+## Session 14 (2026-12-05, Claude): UI round 4
+- Audited every tab at 390 px using a two-iframe harness (outputs/qa_make.py, not in the repo); no horizontal overflow found.
+- Fixes in the build base (CSS block "UI round 4" before </style>), `academy_src/engine.js` and `academy_src/academy.css`; rebuilt with `build.py --deploy`. Pre-change backup: `index_backup_2026-12-05_2011_before-academy-build.html`.
+- `tests/ux.test.js` now checks the new What's-new key `cybersec_whatsnew_2026_12_05`. All 46 test files pass.
+
+## Session 15 (2026-12-05, Claude): UI round 5
+- Phone bottom nav `#m-bottomnav` (HTML after `#m-topbar`), sub-nav chips `#m-subnav` (created in `#main-inner` by `mSubnavRender`), group mapping `mGroupOf` (uses NAV_LAYOUTS), scroll reset in `mobileShellAfterSwitch`. CSS blocks "UI round 5" before </style>; Academy controls offset in academy.css. All in the build base; rebuilt with --deploy. All 46 test files pass.
+
+## Session 16 (2026-12-05, Claude): UI round 6
+- `renderHome` builds the hero (`.hh-card`, `#hh-continue`); helpers `dailyGoalXp` and `homeContinueTarget` sit just above it. `awardXp` now records `xpState.xpDay`/`xpToday`. The old level row is kept but hidden (`.hh-legacy`).
+- Settings sheet: `openSettings`/`closeSettings`/`settingsSheetHtml`, inserted before the onboarding walkthrough block; buttons `#m-settings-btn` (top bar) and `#settings-open-btn` (sidebar). New key `cybersec_daily_goal_v1` is in BACKUP_KEYS.
+- All in the build base; rebuilt with --deploy. All 46 test files pass.
+
+## Session 17 (2026-12-05, Claude): UI round 7
+- `showQuizSummary` rebuilt (`.rs-*` classes; keeps `#quiz-retry-btn` and `#quiz-save-review-btn`; new `#quiz-practise-missed-btn` uses `startQuizWith`). `showQuizRunner` sets `quizState.t0`.
+- `trend30Html(ck)` (above `renderReadiness`) reads `evidenceLoad().ev` rows `[ts, src, cert, id, obj, credit, first, conf]` filtered by cert key.
+- `mGroupOf`/`mSubnavTabs` now skip 'academy'. All 46 test files pass.
+
+## Session 18 (2026-12-05, Claude): UI round 8
+- `rsHeader(title, right, total, extraChips)` (above `trend30Html`) replaces the plain "Quiz complete: x / n" headings in 9 drill result screens. Tests now match "Quiz complete ... x of n correct".
+- `reviewDueCount()` and `startReviewSession()` (next to `missedQueueDueItems`); used by the Quizzes quick start, the Home chip `#hh-due` and `homeContinueTarget`. All 46 test files pass.
+
+## Session 19 (2026-12-05, Claude): UI round 9
+- `renderExamResults` uses `.rs-card`, `#exam-practise-missed-btn`, `#exam-readiness-btn`, `.rs-details` and the Missed/All filter; `examState.t0` is set at exam start. Banner text kept for app-integration tests.
+- Light-theme contrast fixes in the "UI round 9" CSS block. All 46 test files pass.
+
