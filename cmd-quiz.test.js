@@ -110,7 +110,7 @@ try{
   next();
   for(let i = 1; i < Q.qs.length; i++){ Q.sel = Q.qs[i].answer; H.cmdQuizSubmit(); next(); }
   const res = document.getElementById('cmdq-area').innerHTML.replace(/<[^>]+>/g, ' ');
-  ok('results show 9 / 10 and list the missed question', /Quiz complete: 9 \/ 10/.test(res) && /Correct answer:/.test(res));
+  ok('results show 9 / 10 and list the missed question', /Quiz complete[\s\S]*9 of 10 correct/.test(res) && /Correct answer:/.test(res));
   ok('the missed command is added to flashcard review', H.cmdCards.status(q0.cardId) === 'review');
   ok('quiz history is saved', (H.cmdCards.pref('quizHistory') || []).slice(-1)[0].score === 9);
 }catch(err){ errors.push('drive: ' + err.message + ' ' + (err.stack || '').split('\n').slice(1, 3).join(' ')); }

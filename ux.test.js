@@ -74,7 +74,7 @@ try{
   H.switchTab('quizzes'); H.renderQuizQuickStart();
   ok('Quizzes show quick start buttons', /Question bank · 10/.test(document.getElementById('quiz-quick').innerHTML) && /Speed drill/.test(document.getElementById('quiz-quick').innerHTML));
   const wn = document.getElementById('test-whatsnew'); H.renderWhatsNew(wn);
-  ok('What\'s new card shows once for CySA+ and can be dismissed', /New in this update/.test(wn.innerHTML) && (document.getElementById('whatsnew-dismiss').click(), localStorage.getItem('cybersec_whatsnew_2026_11_27') === '1'));
+  ok('What\'s new card shows once for CySA+ and can be dismissed', /New in this update/.test(wn.innerHTML) && (document.getElementById('whatsnew-dismiss').click(), localStorage.getItem('cybersec_whatsnew_2026_12_05') === '1'));
 
   ok('Notes have an inline search that drives the main search', /id="note-search-inline"/.test(html) && /main\.value = inl\.value/.test(html));
   ok('Network+ seed-notes button hides on other tracks', /seed\.style\.display = \(!track \|\| track === 'network_plus'\) \? '' : 'none'/.test(html));

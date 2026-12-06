@@ -93,7 +93,7 @@ try{
   const next = () => { Q.idx++; Q.sel = null; Q.answered = false; H.renderSimQuizQ(); };
   next(); for(let i = 1; i < Q.qs.length; i++){ Q.sel = Q.qs[i].answer; H.simQuizSubmit(); next(); }
   const res = document.getElementById('simq-area').innerHTML.replace(/<[^>]+>/g, ' ');
-  ok('results list the missed step with the correct command', new RegExp('Quiz complete: ' + (Q.qs.length - 1) + ' / ' + Q.qs.length).test(res) && /Correct answer:/.test(res));
+  ok('results list the missed step with the correct command', new RegExp('Quiz complete[\\s\\S]*' + (Q.qs.length - 1) + ' of ' + Q.qs.length + ' correct').test(res) && /Correct answer:/.test(res));
   ok('quiz history is saved', H.getSimRec().hist.length === 1);
 }catch(err){ errors.push('drive: ' + err.message + ' ' + (err.stack || '').split('\n').slice(1, 3).join(' ')); }
 ok('no script errors', errors.length === 0);

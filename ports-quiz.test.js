@@ -102,7 +102,7 @@ try{
   const next = () => { Q.idx++; Q.sel = null; Q.answered = false; H.renderPortsQ(); };
   next(); for(let i = 1; i < Q.qs.length; i++){ Q.sel = Q.qs[i].answer; H.portsSubmit(); next(); }
   const res = document.getElementById('pq-area').innerHTML.replace(/<[^>]+>/g, ' ');
-  ok('results show 9 / 10 with the missed question', /Quiz complete: 9 \/ 10/.test(res) && /Correct answer:/.test(res));
+  ok('results show 9 / 10 with the missed question', /Quiz complete[\s\S]*9 of 10 correct/.test(res) && /Correct answer:/.test(res));
   ok('missed port gets higher priority and progress is saved', (H.getPortsData().miss[q0.id] || 0) > 0 && !!store['cybersec_ports_v1']);
 }catch(err){ errors.push('drive: ' + err.message + ' ' + (err.stack || '').split('\n').slice(1, 3).join(' ')); }
 ok('no script errors', errors.length === 0);

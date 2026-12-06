@@ -117,7 +117,7 @@ try{
   const t1 = D.qs[1]; H.helpDrillSubmit('echo nope'); H.helpDrillSubmit('echo again');
   ok('drill: wrong commands count as tries and offer Show me after two', D.cur.tries === 2 && /helpd-show/.test(document.getElementById('helpd-area').innerHTML));
   H.helpDrillFinishTask(false); H.finishHelpDrill();
-  ok('drill results and history saved; missed task available for Missed only', /Drill complete: 1 \/ 2 solved, 1 on the first try/.test(document.getElementById('helpd-area').innerHTML) && H.getHelpDrillData().hist.length === 1 && H.getHelpDrillData().items[t1.id].lastOk === false);
+  ok('drill results and history saved; missed task available for Missed only', /Drill complete[\s\S]*1 of 2 correct[\s\S]*1 first try/.test(document.getElementById('helpd-area').innerHTML) && H.getHelpDrillData().hist.length === 1 && H.getHelpDrillData().items[t1.id].lastOk === false);
   H.startHelpDrill(true);
   ok('Missed only runs just the missed task', H.getHelpDrill().qs.length === 1 && H.getHelpDrill().qs[0].id === t1.id);
   ok('Backup/Restore includes the drill progress', H.BACKUP_KEYS.includes('cybersec_helpdrill_v1'));

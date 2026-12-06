@@ -63,9 +63,9 @@ try{
   // ---- Command Center labs (Phase 4)
   ok('Command Center: at least 40 terminal labs with unique ids', H.CLI_LABS.length >= 40 && new Set(H.CLI_LABS.map(l => l.id)).size === H.CLI_LABS.length);
   ok('Command Center: every lab step has a prompt and at least one valid regex answer', H.CLI_LABS.every(l => l.steps.every(s => s.prompt && (s.kind !== 'cmd' || (Array.isArray(s.accept) && s.accept.length && s.accept.every(r => { try{ new RegExp(r); return true; }catch(e){ return false; } }))))));
-  const ccAsk = []; H.CLI_LABS.filter(l => /^cysa-cc-/.test(l.id)).forEach(l => l.steps.forEach(s => { if(s.kind === 'ask' && s.answer && s.answer.type === 'choice') ccAsk.push([s.answer.options, s.answer.correct]); }));
+  const ccAsk = []; H.CLI_LABS.forEach(l => l.steps.forEach(s => { if(s.kind === 'ask' && s.answer && s.answer.type === 'choice') ccAsk.push([s.answer.options, s.answer.correct]); }));
   const [ccLong, ccWorst] = lenGate(ccAsk); const ccPos = [0, 0, 0, 0]; ccAsk.forEach(([o, c]) => ccPos[c]++);
-  ok('Command Center: new CySA+ lab questions are not length or position giveaways (longest ' + Math.round(ccLong * 100) + '%, worst ' + ccWorst.toFixed(2) + ', positions ' + ccPos.join('/') + ')', ccAsk.length >= 10 && ccLong <= 0.5 && ccWorst <= 1.3 && ccPos.every(n => n > 0));
+  ok('Command Center: lab questions (all labs) are not length or position giveaways (longest ' + Math.round(ccLong * 100) + '%, worst ' + ccWorst.toFixed(2) + ', positions ' + ccPos.join('/') + ')', ccAsk.length >= 70 && ccLong <= 0.5 && ccWorst <= 1.3 && ccPos.every(n => n > 0));
   ['guided', 'practice', 'assessment'].forEach(m => { H.startLab(H.CLI_LABS[0].id, m); const r = H.getLabRun(); ok('Command Center: ' + m + ' mode starts a run in that mode', r && r.mode === m && r.idx === 0); });
   H.startLab(H.CLI_LABS[0].id, 'bogus'); ok('Command Center: unknown mode falls back to practice', H.getLabRun().mode === 'practice');
   // ---- SOC shift 7 (Phase 4)

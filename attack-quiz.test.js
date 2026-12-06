@@ -113,7 +113,7 @@ try{
   ok('per-question and per-attack accuracy saved under cybersec_attacks_v1', saved.items[q0.id].wrong === 1 && saved.items[q0.id].lastOk === false && saved.attacks[q0.attackId].wrong === 1);
   for(let i = 1; i < Q.qs.length; i++){ Q.idx = i; Q.sel = Q.qs[i].answer; Q.answered = false; H.attackSubmit(); }
   H.finishAttackQuiz();
-  ok('results show score and missed question with its hook', /Quiz complete: 9 \/ 10/.test(document.getElementById('atk-area').innerHTML) && /💡/.test(document.getElementById('atk-area').innerHTML));
+  ok('results show score and missed question with its hook', /Quiz complete[\s\S]*9 of 10 correct/.test(document.getElementById('atk-area').innerHTML) && /💡/.test(document.getElementById('atk-area').innerHTML));
   const w = H.attackWeights();
   const next = H.buildAttackQuiz(A, { count: 5, weights: w });
   ok('missed question comes first next time', next[0].id === q0.id);

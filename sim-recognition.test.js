@@ -141,7 +141,7 @@ try{
   for(let i = 1; i < Q.qs.length; i++){ Q.idx = i; Q.sel = Q.qs[i].answer; Q.answered = false; H.simQuizSubmit(); }
   H.finishSimQuiz();
   const res = document.getElementById('simq-area').innerHTML.replace(/<[^>]+>/g, ' ');
-  ok('results show the score and the missed question', /Quiz complete: 9 \/ 10/.test(res) && /Correct answer:/.test(res));
+  ok('results show the score and the missed question', /Quiz complete[\s\S]*9 of 10 correct/.test(res) && /Correct answer:/.test(res));
   ok('quiz history saved', H.getSimRec().hist.length === 1 && H.getSimRec().hist[0].score === 9);
   H.renderSimQuizSetup();
   ok('Missed only button shows the missed count', /Missed only \(1\)/.test(document.getElementById('simq-missed').textContent) && !document.getElementById('simq-missed').disabled);
