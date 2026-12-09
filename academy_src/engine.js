@@ -102,7 +102,7 @@
   function acCheckHtml(b, key){
     const v = acCheckVariant(b, key), st = ac.checkState[key];
     return `<div class="ac-check" data-key="${key}"><div class="ac-q">${escapeHtml(v.q)}</div>
-      <div class="ac-opts">${v.opts.map((o, i) => { let cls = ''; if(st){ if(i === v.ans) cls = ' fb-correct'; else if(i === st.pick) cls = ' fb-incorrect'; } return `<button type="button" class="exam-option-btn ac-opt${cls}" data-i="${i}" ${st ? 'disabled' : ''}><span class="opt-letter">${String.fromCharCode(65 + i)}.</span><span class="opt-text">${escapeHtml(o)}</span></button>`; }).join('')}</div>
+      <div class="ac-opts">${v.opts.map((o, i) => { let cls = ''; if(st){ if(i === v.ans) cls = ' fb-correct'; else if(i === st.pick) cls = ' fb-incorrect'; } return `<button type="button" class="exam-option-btn ac-opt${cls}" data-i="${i}" ${st ? 'disabled' : ''}><span class="opt-letter">${String.fromCharCode(65 + i)}</span><span class="opt-text">${escapeHtml(o)}</span></button>`; }).join('')}</div>
       ${st ? `<div class="answer-feedback ${st.pick === v.ans ? 'fb-correct' : 'fb-incorrect'}" style="display:block;"><strong>${st.pick === v.ans ? 'Correct.' : 'Not quite.'}</strong><ul>${v.opts.map((o, i) => `<li><strong>${String.fromCharCode(65 + i)}.</strong> ${escapeHtml(v.why[i])}</li>`).join('')}</ul></div>` : ''}
       <div class="ac-row">${!st && v.hint ? `<button type="button" class="btn ac-hint">💡 Hint</button>` : ''}${st && b.variants && b.variants.length ? `<button type="button" class="btn ac-variant">🔁 Try another scenario</button>` : ''}${st ? `<button type="button" class="btn ac-retry">Retry</button>` : ''}</div>
       <div class="ac-hint-box" style="display:none;">${escapeHtml(v.hint || '')}</div></div>`;
@@ -120,7 +120,7 @@
     const r = acRec(ac.lesson.id);
     const score = st.done ? b.items.filter((it, i) => st.picks[i] === it.ans).length : 0;
     return `<div class="ac-assess" data-key="${key}">${r.assess ? `<div class="qz-pool-info" style="margin-top:0;">Best score so far: ${Math.round(r.assess.best * 100)}% (${r.assess.tries} attempt${r.assess.tries === 1 ? '' : 's'}). ${Math.round(AC_PASS * 100)}% passes.</div>` : `<div class="qz-pool-info" style="margin-top:0;">${b.items.length} questions. ${Math.round(AC_PASS * 100)}% or higher passes the lesson.</div>`}
-      ${b.items.map((it, i) => `<div class="ac-aq"><div class="ac-q">${i + 1}. ${escapeHtml(it.q)}</div><div class="ac-opts">${it.opts.map((o, j) => { let cls = st.picks[i] === j ? ' selected' : ''; if(st.done){ if(j === it.ans) cls = ' fb-correct'; else if(st.picks[i] === j) cls = ' fb-incorrect'; } return `<button type="button" class="exam-option-btn ac-aopt${cls}" data-q="${i}" data-i="${j}" ${st.done ? 'disabled' : ''}><span class="opt-letter">${String.fromCharCode(65 + j)}.</span><span class="opt-text">${escapeHtml(o)}</span></button>`; }).join('')}</div>${st.done ? `<div class="pq-name">${st.picks[i] === it.ans ? '✓' : '✗'} ${escapeHtml(it.why)}</div>` : ''}</div>`).join('')}
+      ${b.items.map((it, i) => `<div class="ac-aq"><div class="ac-q">${i + 1}. ${escapeHtml(it.q)}</div><div class="ac-opts">${it.opts.map((o, j) => { let cls = st.picks[i] === j ? ' selected' : ''; if(st.done){ if(j === it.ans) cls = ' fb-correct'; else if(st.picks[i] === j) cls = ' fb-incorrect'; } return `<button type="button" class="exam-option-btn ac-aopt${cls}" data-q="${i}" data-i="${j}" ${st.done ? 'disabled' : ''}><span class="opt-letter">${String.fromCharCode(65 + j)}</span><span class="opt-text">${escapeHtml(o)}</span></button>`; }).join('')}</div>${st.done ? `<div class="pq-name">${st.picks[i] === it.ans ? '✓' : '✗'} ${escapeHtml(it.why)}</div>` : ''}</div>`).join('')}
       ${st.done ? `<div class="answer-feedback ${score / b.items.length >= AC_PASS ? 'fb-correct' : 'fb-incorrect'}" style="display:block;"><strong>${score} of ${b.items.length} (${Math.round(100 * score / b.items.length)}%).</strong> ${score / b.items.length >= AC_PASS ? 'Lesson passed.' : 'Review the slides for the questions you missed, then retake.'}</div><div class="ac-row"><button type="button" class="btn ac-aretry">Retake</button></div>` : `<div class="ac-row"><button type="button" class="btn primary ac-asubmit">Submit assessment</button></div>`}</div>`;
   }
   function acStopSpeech(){ try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){} }
@@ -211,11 +211,10 @@
       <div class="qz-pool-info">Course outline: ${ACADEMY_MODULES.length} modules and ${planned} planned lessons across the 4 CS0-004 domains. ${built >= planned ? 'All lessons are built.' : built + ' lesson' + (built === 1 ? ' is' : 's are') + ' built so far; the rest are being written in phases.'} Each module links to the practice that already exists for its objectives.</div>
       ${bm.length ? `<div class="qz-config-label">🔖 Bookmarks</div><div class="ac-row">${bm.map(b => `<button type="button" class="btn ac-open" data-id="${b.l}" data-s="${b.s}">${escapeHtml(acLessonById(b.l).slides[b.s].title)}</button>`).join('')}</div>` : ''}
       <div class="qz-config-label">Choose a learning pathway</div><div class="ac-row ac-pathways">${Object.keys(AC_PATHWAYS).map(k => `<button type="button" class="btn ac-pathway${pathKey === k ? ' primary' : ''}" data-path="${k}" aria-pressed="${pathKey === k}">${escapeHtml(AC_PATHWAYS[k].label)}</button>`).join('')}</div><div class="qz-pool-info" style="margin-top:0;">${escapeHtml(path.desc)} This changes module order only; your lesson progress stays in place.</div>
-      ${bm.length ? `<div class="qz-config-label">?? Bookmarks</div><div class="ac-row">${bm.map(b => `<button type="button" class="btn ac-open" data-id="${b.l}" data-s="${b.s}">${escapeHtml(acLessonById(b.l).slides[b.s].title)}</button>`).join('')}</div>` : ''}
       <div class="ac-modules">${modules.map(m => { const lessons = m.lessons.map((t, i) => ({ t, l: ACADEMY_LESSONS.find(x => x.module === m.id && x.n === i + 1) }));
-        return `<details class="ac-module"${lessons.some(x => x.l) ? ' open' : ''}><summary><span class="ac-mnum">${escapeHtml(m.id.toUpperCase())}</span> ${escapeHtml(m.title)} <span class="ac-mmeta">${m.objs.join(', ')} � ${lessons.filter(x => x.l).length}/${m.lessons.length} built</span></summary>
-          <ol class="ac-lessons">${lessons.map(x => x.l ? `<li><button type="button" class="ac-lesson-btn ac-open" data-id="${x.l.id}"><span>${escapeHtml(x.t)}</span><span class="ac-st ac-st-${acLessonStatus(x.l).k}">${escapeHtml(acLessonStatus(x.l).label)}</span></button></li>` : `<li class="ac-planned"><span>${escapeHtml(x.t)}</span> <span class="ac-st">Planned</span></li>`).join('')}</ol>
-          <div class="ac-row"><span class="pq-name">Practice ${m.objs.join(', ')} now:</span><button type="button" class="btn ac-go" data-tab="analyst">?? Analyst Training</button><button type="button" class="btn ac-go" data-tab="quizzes">?? Quizzes</button><button type="button" class="btn ac-go" data-tab="readiness">?? Readiness</button></div></details>`; }).join('')}`;
+        return `<details class="ac-module"${lessons.some(x => x.l) ? ' open' : ''}><summary><span class="ac-mnum">${escapeHtml(m.id.toUpperCase())}</span> ${escapeHtml(m.title)} <span class="ac-mmeta">${m.objs.join(', ')} · ${lessons.filter(x => x.l).length}/${m.lessons.length} built</span></summary>
+          <ol class="ac-lessons">${lessons.map((x, i) => x.l ? `<li><button type="button" class="ac-lesson-btn ac-open" data-id="${x.l.id}"><span>${i + 1}. ${escapeHtml(x.t)}</span><span class="ac-st ac-st-${acLessonStatus(x.l).k}">${escapeHtml(acLessonStatus(x.l).label)}</span></button></li>` : `<li class="ac-planned"><span>${i + 1}. ${escapeHtml(x.t)}</span> <span class="ac-st">Planned</span></li>`).join('')}</ol>
+          <div class="ac-row"><span class="pq-name">Practice ${m.objs.join(', ')} now:</span><button type="button" class="btn ac-go" data-tab="analyst">🧪 Analyst Training</button><button type="button" class="btn ac-go" data-tab="quizzes">❓ Quizzes</button><button type="button" class="btn ac-go" data-tab="readiness">🎯 Readiness</button></div></details>`; }).join('')}`;
   }
   function acCalloutsHtml(){
     const all = acAllCallouts(), f = ac.filter;
@@ -267,16 +266,17 @@
       </div>
       <div class="ac-tools">
         <button type="button" class="btn ac-t-thumbs" aria-pressed="${ac.showThumbs}">☰ Slides</button>
-        <button type="button" class="btn ac-t-notes" aria-pressed="${ac.showNotes}">🎓 Instructor notes</button>
+        <button type="button" class="btn ac-t-notes" aria-pressed="${ac.showNotes}">🎓 Notes</button>
         <button type="button" class="btn ac-t-mine" aria-pressed="${ac.showMine}">✏️ My notes</button>
         <button type="button" class="btn ac-t-bm" aria-pressed="${marked}">${marked ? '🔖 Bookmarked' : '🔖 Bookmark'}</button>
+        <details class="ac-more"><summary class="btn">⋯ More</summary><div class="ac-more-body">
         <button type="button" class="btn ac-t-say">🔊 Narrate</button>
         <label class="ac-rate">Speed <select id="ac-rate">${['0.75', '1', '1.25', '1.5'].map(v => `<option value="${v}"${v === rate ? ' selected' : ''}>${v}×</option>`).join('')}</select></label>
         <label class="ac-rate"><input type="checkbox" id="ac-auto" ${acData.prefs.autoNarrate ? 'checked' : ''}> Auto-narrate</label>
         <button type="button" class="btn ac-t-full">${ac.full ? '⤡ Exit full screen' : '⛶ Full screen'}</button>
         <button type="button" class="btn ac-t-dl">⬇ Summary</button>
         <button type="button" class="btn ac-t-print">🖨 Print</button>
-      </div>
+      </div></details></div>
       <div class="pq-name ac-keys">Keys: ← → to move, F full screen, N instructor notes, B bookmark. On a phone or iPad, swipe left or right on the slide.</div></div>`;
   }
   function renderAcademy(){

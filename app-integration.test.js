@@ -60,7 +60,7 @@ try{
       document.createElement = ce;
       const oh = made.filter(e => e.className && String(e.className).includes('exam-option-btn')).map(e => e.innerHTML + ' role=' + (e._role || '')).join(' ');
       globalThis.__ui = { title: document.getElementById('exam-topbar-title').textContent, timer: document.getElementById('exam-timer').textContent,
-        radio: /role="radio"/.test(oh) || /class="opt-letter">A\./.test(oh), letters: /opt-letter">A\./.test(oh) && /opt-letter">B\./.test(oh), flag: document.getElementById('exam-flag-btn').textContent,
+        radio: /role="radio"/.test(oh) || /class="opt-letter">A</.test(oh), letters: /opt-letter">A</.test(oh) && /opt-letter">B</.test(oh), flag: document.getElementById('exam-flag-btn').textContent,
         sum: document.getElementById('exam-qgrid-sum').textContent, active: true };
       es0.currentIndex = 0; globalThis.__hooks.renderExamQuestion();
     }

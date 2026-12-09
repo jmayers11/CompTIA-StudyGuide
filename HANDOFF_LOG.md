@@ -272,3 +272,22 @@ Useful commands:
 - `renderExamResults` uses `.rs-card`, `#exam-practise-missed-btn`, `#exam-readiness-btn`, `.rs-details` and the Missed/All filter; `examState.t0` is set at exam start. Banner text kept for app-integration tests.
 - Light-theme contrast fixes in the "UI round 9" CSS block. All 46 test files pass.
 
+## Session 20 (2026-12-09, Claude): UI round 10
+- Quiz options carry `data-opt` (raw option text); grading compares it with `q.answer`, adds `.correct`/`.incorrect`/`.dim` and clears `.selected`. CSS block "UI round 10".
+- `startQuizWith` now normalises `answer` arrays to a single string and drops multi-select items.
+- All 46 test files pass.
+
+## Session 21 (2026-12-09, Claude): UI round 11
+- `.opt-letter` markup is now `${String.fromCharCode(65 + i)}` (no dot) in 10 places in the base and 2 in engine.js; badge CSS in the "UI round 11" block.
+- `awardXp` records `xpState.goalDay` and celebrates once per day when `xpToday` first reaches `dailyGoalXp()`.
+- Phone `#main-inner h2` restyled. All 46 test files pass.
+
+## Session 22 (2026-12-09, Claude): UI round 12
+- `mNoteView(open)` (above `renderEditor`) toggles `body.m-note-open` on phones and adds `#m-note-back`; `mobileShellAfterSwitch` clears it so Notes always opens on the list. CSS hides list/toolbar or editor depending on the class.
+- Dashboard empty state keeps `#dash-empty-exam`/`#dash-empty-quiz` (ux test) and adds `#dash-empty-learn` on CySA+.
+- `.atc-card` restyled. All 46 test files pass.
+
+## Session 23 (2026-12-09, Claude): UI round 13
+- `mNotesFilters(on)` (next to `mLastTab`) moves `#notes-toolbar` under `#note-actions` on phones (restored with a comment marker) and adds `#m-notes-filter-btn`; `body.m-notes-filter` shows it.
+- `fcSyncFlipBtn()` relabels the flip button (class `fc-flipbtn-back`; note `.fc-flip-back` is the card's back face). All 46 test files pass.
+

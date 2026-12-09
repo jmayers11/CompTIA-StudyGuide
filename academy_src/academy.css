@@ -8,7 +8,7 @@
   .ac-module summary{ cursor:pointer; font-weight:600; line-height:1.4; }
   .ac-mnum{ display:inline-block; min-width:42px; color:var(--accent); font-family:monospace; }
   .ac-mmeta{ font-weight:400; font-size:12px; color:var(--muted); margin-left:6px; }
-  .ac-lessons{ margin:10px 0 4px; padding-left:22px; }
+  .ac-lessons{ margin:10px 0 4px; padding-left:0; list-style:none; }
   .ac-lessons li{ margin:6px 0; }
   .ac-lesson-btn{ width:100%; text-align:left; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; padding:10px 12px; border-radius:8px; border:1px solid var(--accent); background:rgba(var(--accent-rgb),0.08); color:var(--text); cursor:pointer; font-size:15px; min-height:44px; }
   .ac-planned{ color:var(--muted); }
@@ -64,9 +64,15 @@
   .ac-aq{ margin:12px 0; padding-bottom:8px; border-bottom:1px solid var(--border); }
   .ac-notes{ margin-top:10px; padding:10px 12px; border-radius:8px; border:1px solid var(--border); background:rgba(var(--accent-rgb),0.05); font-size:14px; }
   .ac-mine{ width:100%; margin-top:6px; font-size:16px; box-sizing:border-box; }
-  .ac-controls{ display:flex; justify-content:space-between; gap:10px; margin:12px 0 6px; }
+  .ac-controls{ display:flex; justify-content:space-between; gap:10px; margin:12px 0 6px; position:sticky; bottom:calc(8px + env(safe-area-inset-bottom)); z-index:5; padding:6px; border-radius:12px; background:var(--panel); box-shadow:0 -4px 14px rgba(0,0,0,0.35); }
+  .ac-full .ac-controls{ max-width:1100px; margin-left:auto; margin-right:auto; }
   .ac-controls .btn{ flex:1; min-height:48px; font-size:16px; }
-  .ac-tools{ display:flex; flex-wrap:wrap; gap:6px; }
+  .ac-tools{ display:flex; flex-wrap:wrap; gap:6px; align-items:flex-start; }
+  .ac-more{ flex:1 1 100%; }
+  .ac-more > summary{ list-style:none; display:inline-flex; cursor:pointer; }
+  .ac-more > summary::-webkit-details-marker{ display:none; }
+  .ac-more-body{ display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; align-items:center; }
+  .ac-viewtabs .ac-rate{ margin-left:auto; }
   .ac-tools .btn{ font-size:13px; }
   .ac-keys{ margin-top:8px; }
   .ac-search{ width:100%; font-size:16px; padding:10px; box-sizing:border-box; border-radius:8px; }
@@ -74,5 +80,6 @@
   .ac-cl-item{ margin:10px 0; }
   #ac-print{ display:none; }
   @media print{ body.ac-printing > *:not(#ac-print){ display:none !important; } body.ac-printing #ac-print{ display:block !important; color:#000; background:#fff; font-size:12pt; } body.ac-printing #ac-print section{ break-inside:avoid; margin-bottom:14pt; } body.ac-printing .ac-callout{ border:1px solid #888; background:#fff; } body.ac-printing .ac-log{ background:#fff; color:#000; } }
-  @media (max-width:600px){ .ac-slide{ padding:12px; font-size:15px; } .ac-stitle{ font-size:19px; } .ac-tools .btn{ flex:1 1 45%; } }
+  @media (max-width:600px){ .ac-slide{ padding:12px; font-size:15px; } .ac-stitle{ font-size:19px; } .ac-tools > .btn{ flex:1 1 45%; } .ac-controls{ margin-right:52px; } .ac-full .ac-controls{ margin-right:52px; } .ac-controls .btn{ white-space:nowrap; font-size:15px; padding:8px 6px; } .ac-pathways{ display:grid; grid-template-columns:1fr 1fr; } .ac-pathways .btn{ width:100%; } .ac-viewtabs{ flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; padding-bottom:2px; } .ac-viewtabs::-webkit-scrollbar{ display:none; } .ac-viewtabs > *{ flex:0 0 auto; white-space:nowrap; } .ac-viewtabs .ac-rate{ margin-left:0; } .ac-keys{ display:none; } }
+  body.m-shell .ac-player:not(.ac-full) .ac-controls{ bottom:calc(66px + env(safe-area-inset-bottom)); }
   /* ACADEMY_CSS_END */

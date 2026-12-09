@@ -1,5 +1,27 @@
 # Changelog
 
+## 2026-12-09: UI round 13 (Notes filters, flashcard rating, Violet check)
+- Notes on phones: the module and tag filters, which sat below the whole note list, now live under the note buttons behind a "▾ Filter by module or tag" toggle. Desktop is unchanged.
+- Flashcards: after you flip a card, the Flip button turns into a quieter "↺ Show front" button so the Again/Hard/Good/Easy ratings stand out. The rating buttons are taller with rounder corners.
+- Checked Home, Notes, Flashcards and Readiness in the Violet theme; no contrast problems found.
+
+## 2026-12-09: UI round 12 (Notes on phones, Dashboard, cards)
+- Fix: on phones, tapping a note opened its editor far below the whole note list (about 16,000 px down), so it looked like nothing happened. The list and the open note are now separate screens: tapping a note opens it at the top with a "← All notes" button, and going back returns to that note in the list. Desktop is unchanged.
+- Dashboard empty state: a clearer "Your dashboard starts here" screen with three first steps (Learn, Practise, Test yourself).
+- Practice cards (Analyst Training, Recognition, Investigations, SOC Simulator and others) share rounder corners, a subtle top tint, larger titles and full-width buttons on phones.
+
+## 2026-12-09: UI round 11 (badges, headings, goal celebration)
+- Every exam-style option (Exam Mode, Academy checkpoints and assessments, Analyst Training, Recognition and the other drills) now shows its letter in a round badge that fills with the accent colour when picked, turns green with the right answer and red on a wrong pick. Option text stays readable instead of turning green or red.
+- On phones, section headings are now a large sentence-case title (for example "Investigations (CySA+)") instead of a small all-caps line repeating the top bar. Desktop keeps the HUD style.
+- Reaching your daily goal shows a one-time "Daily goal reached" message with confetti (skipped with reduced motion) and a Study-Bot line.
+- The option letter no longer carries a trailing full stop; `tests/app-integration.test.js` updated to match.
+
+## 2026-12-09: UI round 10 (quiz screen polish and two answer-checking fixes)
+- Quiz answers now look like the exam screen: larger rounded options with a lettered badge, a filled badge for your pick, a green ✓ on the correct answer, a red ✗ on a wrong pick, and the other options dimmed after you submit.
+- Fix: after a wrong answer, the correct option is highlighted again. It used to be missed whenever abbreviation meanings were added to the option text.
+- Fix: "Practise the N missed" on exam results (added in round 9) passed exam questions whose answer is stored as a list, so right answers could be marked wrong. Quizzes started this way now convert those answers first and skip multi-select items.
+- Flashcards: full-width Flip button on phones.
+
 ## 2026-12-05: UI round 9 (exam results, light theme)
 - Exam results now open with a summary card: the unofficial estimate ring, a pass-line verdict, chips for right, missed, time used (and the time limit on timed exams), average time per question and PBQ points.
 - New buttons: "Practise the N missed" (multiple-choice misses as a quiz), "New exam" and "See readiness". The long scoring explanation moved into "How this score is calculated". The review list opens on Missed, with an All filter.
