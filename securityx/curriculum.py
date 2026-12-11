@@ -1,0 +1,46 @@
+# SecurityX CAS-005 Academy outline. Lesson ids must start with META["prefix"].
+META = {
+  "title": "SecurityX CAS-005",
+  "brand": "Academy · SecurityX CAS-005",
+  "prefix": "sx-",
+  "intro": "A self-paced, expert-level course built on the official CAS-005 objectives. Each lesson is a slide presentation with a worked enterprise example, checkpoints and an assessment. Defender-focused, original study material; not affiliated with CompTIA.",
+  "objs": {
+    "1.1": "Given a set of organizational security requirements, implement the appropriate governance components",
+    "1.2": "Given a set of organizational security requirements, perform risk management activities",
+    "1.3": "Explain how compliance affects information security strategies",
+    "1.4": "Given a scenario, perform threat-modeling activities",
+    "1.5": "Summarize the information security challenges associated with artificial intelligence (AI) adoption",
+    "2.1": "Given a scenario, analyze requirements to design resilient systems",
+    "2.2": "Given a scenario, implement security in the early stages of the systems life cycle and throughout subsequent stages",
+    "2.3": "Given a scenario, integrate appropriate controls in the design of a secure architecture",
+    "2.4": "Given a scenario, apply security concepts to the design of access, authentication, and authorization systems",
+    "2.5": "Given a scenario, securely implement cloud capabilities in an enterprise environment",
+    "2.6": "Given a scenario, integrate Zero Trust concepts into system architecture design",
+    "3.1": "Given a scenario, troubleshoot common issues with identity and access management (IAM) components in an enterprise environment",
+    "3.2": "Given a scenario, analyze requirements to enhance the security of endpoints and servers",
+    "3.3": "Given a scenario, troubleshoot complex network infrastructure security issues",
+    "3.4": "Given a scenario, implement hardware security technologies and techniques",
+    "3.5": "Given a set of requirements, secure specialized and legacy systems against threats",
+    "3.6": "Given a scenario, use automation to secure the enterprise",
+    "3.7": "Explain the importance of advanced cryptographic concepts",
+    "3.8": "Given a scenario, apply the appropriate cryptographic use case and/or technique",
+    "4.1": "Given a scenario, analyze data to enable monitoring and response activities",
+    "4.2": "Given a scenario, analyze vulnerabilities and attacks, and recommend solutions to reduce the attack surface",
+    "4.3": "Given a scenario, apply threat-hunting and threat intelligence concepts",
+    "4.4": "Given a scenario, analyze data and artifacts in support of incident response activities"
+  }
+}
+MODULES = [
+ ("m01", "grc", ["1.1"], "Security governance", ["Governance frameworks and documents", "Roles, committees and reporting"]),
+ ("m02", "grc", ["1.2"], "Risk management", ["Risk assessment and analysis", "Risk treatment and third-party risk"]),
+ ("m03", "grc", ["1.3", "1.4", "1.5"], "Compliance, threat modeling and AI", ["Compliance and regulation", "Threat modeling", "Security challenges of AI adoption"]),
+ ("m04", "architecture", ["2.1", "2.2"], "Resilience and the secure life cycle", ["Designing resilient systems", "Security across the system life cycle"]),
+ ("m05", "architecture", ["2.3", "2.4"], "Architecture controls and access design", ["Integrating architecture controls", "Designing access, authentication and authorization"]),
+ ("m06", "architecture", ["2.5", "2.6"], "Enterprise cloud and Zero Trust", ["Securing enterprise cloud", "Zero Trust architecture"]),
+ ("m07", "engineering", ["3.1", "3.2"], "IAM troubleshooting and endpoint security", ["Troubleshooting IAM", "Hardening endpoints and servers"]),
+ ("m08", "engineering", ["3.3", "3.4"], "Network and hardware security", ["Troubleshooting network infrastructure security", "Hardware security technologies"]),
+ ("m09", "engineering", ["3.5", "3.6"], "Specialized systems and automation", ["Specialized and legacy systems", "Automating enterprise security"]),
+ ("m10", "engineering", ["3.7", "3.8"], "Advanced cryptography", ["Advanced cryptographic concepts", "Applying cryptography"]),
+ ("m11", "operations", ["4.1", "4.2"], "Monitoring and attack surface reduction", ["Monitoring and response data", "Reducing the attack surface"]),
+ ("m12", "operations", ["4.3", "4.4"], "Threat hunting and incident analysis", ["Threat hunting and intelligence", "Incident response analysis"]),
+]
