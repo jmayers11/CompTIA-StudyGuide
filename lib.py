@@ -4,7 +4,9 @@ def P(x): return {"t": "p", "x": x}
 def UL(*x): return {"t": "ul", "x": list(x)}
 def C(k, x, why): return {"t": "callout", "k": k, "x": x, "why": why}
 def T(head, *rows): return {"t": "table", "head": head, "rows": [list(r) for r in rows]}
-def LOG(*lines): return {"t": "log", "lines": list(lines)}
+def LOG(*lines):
+    if len(lines) == 1 and isinstance(lines[0], (list, tuple)): lines = tuple(lines[0])   # accept LOG([..]) too
+    return {"t": "log", "lines": list(lines)}
 def DEMO(*steps): return {"t": "demo", "steps": [{"title": a, "x": b} for a, b in steps]}
 def CHK(id, q, opts, ans, why, hint, variants=()):
     return {"t": "check", "id": id, "q": q, "opts": opts, "ans": ans, "why": why, "hint": hint,
