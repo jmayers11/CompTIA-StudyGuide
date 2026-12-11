@@ -1,0 +1,43 @@
+# Network+ N10-009 Academy outline. Lesson ids must start with META['prefix'] (unique across courses).
+META = {
+  "title": "Network+ N10-009",
+  "brand": "Academy · Network+ N10-009",
+  "prefix": "n10-",
+  "intro": "A self-paced course built on the official N10-009 objectives. Each lesson is a slide presentation with diagrams, a worked example, checkpoints and an assessment. Original study material; not affiliated with CompTIA.",
+  "objs": {
+    "1.1": "Explain concepts related to the OSI reference model", "1.2": "Compare and contrast networking appliances, applications, and functions",
+    "1.3": "Summarize cloud concepts and connectivity options", "1.4": "Explain common networking ports, protocols, services, and traffic types",
+    "1.5": "Compare and contrast transmission media and transceivers", "1.6": "Compare and contrast network topologies, architectures, and types",
+    "1.7": "Given a scenario, use appropriate IPv4 network addressing", "1.8": "Summarize evolving use cases for modern network environments",
+    "2.1": "Explain characteristics of routing technologies", "2.2": "Given a scenario, configure switching technologies and features",
+    "2.3": "Given a scenario, select and configure wireless devices and technologies", "2.4": "Explain important factors of physical installations",
+    "3.1": "Explain the purpose of organizational processes and procedures", "3.2": "Given a scenario, use network monitoring technologies",
+    "3.3": "Explain disaster recovery (DR) concepts", "3.4": "Given a scenario, implement IPv4 and IPv6 network services",
+    "3.5": "Compare and contrast network access and management methods", "4.1": "Explain the importance of basic network security concepts",
+    "4.2": "Summarize various types of attacks and their impact to the network", "4.3": "Given a scenario, apply network security features, defense techniques, and solutions",
+    "5.1": "Explain the troubleshooting methodology", "5.2": "Given a scenario, troubleshoot common cabling and physical interface issues",
+    "5.3": "Given a scenario, troubleshoot common issues with network services", "5.4": "Given a scenario, troubleshoot common performance issues",
+    "5.5": "Given a scenario, use the appropriate tool or protocol to solve networking issues"}
+}
+MODULES = [
+ ("m01", "fundamentals", ["1.1"], "The OSI model as a troubleshooting map", ["Why layered models matter", "Layers 1 to 3: physical, data link, network", "Layers 4 to 7: transport up to application", "Encapsulation and walking the stack"]),
+ ("m02", "fundamentals", ["1.2"], "Network appliances and functions", ["Routers, switches and firewalls", "IDS, IPS, proxies and load balancers", "Storage and wireless appliances", "CDN, VPN, QoS and TTL"]),
+ ("m03", "fundamentals", ["1.4"], "Ports, protocols and traffic types", ["TCP, UDP and ICMP", "File, remote access and mail protocols", "Infrastructure protocols: DNS, DHCP, NTP, SNMP, syslog", "Directory, database, voice and web ports", "GRE, IPSec and traffic types"]),
+ ("m04", "fundamentals", ["1.5"], "Media, cabling and transceivers", ["Copper cabling and categories", "Fiber: single-mode and multimode", "Transceivers and connectors", "Wireless, cellular and satellite links"]),
+ ("m05", "fundamentals", ["1.6"], "Topologies and architectures", ["Classic topologies", "Three-tier, collapsed core and spine-and-leaf", "Traffic flows: north-south and east-west"]),
+ ("m06", "fundamentals", ["1.7"], "IPv4 addressing and subnetting", ["Binary, octets and masks", "Public, private, APIPA and loopback", "Address classes and CIDR", "Subnetting step by step", "VLSM design", "Subnetting under exam pressure"]),
+ ("m07", "fundamentals", ["1.3", "1.8"], "Cloud and modern networks", ["Cloud service and deployment models", "VPCs, security groups and cloud gateways", "SDN and SD-WAN", "VXLAN, zero trust and SASE", "Infrastructure as code and source control", "IPv6 and transition methods"]),
+ ("m08", "implementations", ["2.1"], "Routing", ["Static routes and the routing table", "Dynamic routing: OSPF, EIGRP and BGP", "Route selection: prefix, AD and metric", "NAT and PAT", "FHRP, virtual IPs and subinterfaces"]),
+ ("m09", "implementations", ["2.2"], "Switching and VLANs", ["How a switch learns and forwards", "VLANs, trunks and 802.1Q", "Native and voice VLANs, SVIs", "Spanning tree", "Link aggregation, speed, duplex and MTU"]),
+ ("m10", "implementations", ["2.3"], "Wireless networking", ["802.11 standards and frequency bands", "Channels, width and interference", "SSIDs, network types and antennas", "WPA2, WPA3, PSK and Enterprise", "Guest networks and AP types"]),
+ ("m11", "implementations", ["2.4"], "Physical installations", ["MDF, IDF, racks and cabling", "Power: UPS, PDU and load", "Environmental controls"]),
+ ("m12", "operations", ["3.1"], "Documentation and change", ["Diagrams and documentation", "Asset inventory, IPAM and SLAs", "Life-cycle management", "Change and configuration management"]),
+ ("m13", "operations", ["3.2"], "Network monitoring", ["SNMP: MIBs, traps and versions", "Flow data, packet capture and port mirroring", "Baselines, logs and SIEM", "Monitoring solutions and discovery"]),
+ ("m14", "operations", ["3.4"], "Network services: DHCP, DNS and time", ["DHCP scopes, leases and options", "DHCP relay and SLAAC", "DNS records and zones", "DNS resolution, security and DoH/DoT", "NTP, PTP and NTS"]),
+ ("m15", "operations", ["3.5", "3.3"], "Remote access, management and recovery", ["Site-to-site and client VPNs", "Management access: SSH, console, API and jump hosts", "In-band vs. out-of-band management", "DR metrics and sites", "High availability and DR testing"]),
+ ("m16", "security", ["4.1"], "Network security concepts", ["CIA, risk and security terms", "Encryption and certificates", "Authentication and authorization services", "Segmentation and compliance", "Physical security and deception"]),
+ ("m17", "security", ["4.2", "4.3"], "Attacks and defenses", ["Layer 2 attacks: MAC flooding, ARP and VLAN hopping", "DNS attacks, rogue devices and evil twins", "DoS, on-path, social engineering and malware", "Device hardening and NAC", "ACLs, filtering and zones"]),
+ ("m18", "troubleshooting", ["5.1", "5.2"], "Troubleshooting method and physical issues", ["The troubleshooting methodology", "Cable problems and signal loss", "Interface counters and port status", "PoE and transceiver issues"]),
+ ("m19", "troubleshooting", ["5.3", "5.4"], "Troubleshooting services and performance", ["Switching and VLAN problems", "Addressing and routing problems", "Congestion, latency, loss and jitter", "Wireless performance problems"]),
+ ("m20", "troubleshooting", ["5.5"], "Tools and commands", ["ping, traceroute and the path", "ipconfig, ip, arp and netstat", "nslookup, dig and name resolution", "Protocol analyzers, tcpdump and Nmap", "Hardware tools and device show commands"]),
+]
