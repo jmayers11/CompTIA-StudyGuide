@@ -1,5 +1,277 @@
 # Changelog
 
+## 2026-12-10: SecurityX (CAS-005) track complete
+- Academy: 12 modules and 25 expert-level lessons across all 23 objectives (governance, risk, compliance, threat modeling, AI risk; resilience, secure SDLC, architecture controls, access design, enterprise cloud, Zero Trust; IAM troubleshooting, endpoint, network and hardware security, OT/legacy, automation, advanced and applied cryptography; monitoring, attack surface reduction, threat hunting and incident analysis). Defender-side throughout.
+- Question bank: 266 original scenario questions (batches 2-3 added 197), at least 3 per objective; the correct option is the longest in about 9% of questions.
+- 18 performance-based questions: document types, risk treatment, ALE calculation, STRIDE, recovery design, secure SDLC order, access capabilities, key management models, Zero Trust components, an SSO outage, network fixes, hardware security, OT controls, crypto use cases, an account-compromise timeline, vulnerability fixes, intel classification and cloud evidence handling.
+- Three fixed practice exams (86 multiple-choice + 4 PBQs, 165 minutes), weighted 17/23/27/19 by domain, frozen in banks/securityx_forms.json. Results show a practice percentage against a 75% practice target; SecurityX is pass/fail with no published score.
+- SecurityX acronym study list (139 entries; 48 new, 91 existing) as the default list on the track.
+- Lesson explanations re-checked after distractor rewrites so each wrong option's reason matches it.
+
+## 2026-12-10: SecurityX (CAS-005) track
+- New SecurityX track (🏛️) in the cert picker: Cold Run and custom exams (up to 90 questions, 165 minutes), quizzes, notes, flashcards, dashboard, planner and objective readiness for all 23 CAS-005 objectives (weights 20/27/31/22).
+- SecurityX is pass/fail with no published score, so the app never shows a 100-900 figure for it. Exam results, the blueprint line, readiness and activity log show a practice percentage against a 75% practice target, labelled as a study signal.
+- 69 original expert-level scenario questions, 3 per objective, written from the defender's side (attack topics at recognise-and-mitigate level only).
+- Source: banks/securityx_bank.py, tools/inject_securityx.py, tools/wire_securityx.py. New test: tests/securityx-bank.test.js (17 checks).
+
+## 2026-12-10: Cloud+ acronym list
+- New "Cloud+ CV0-004" list in the Acronym Trainer (119 entries): 46 new cloud terms (FaaS, DBaaS, CaaS, DaaS, CDN, AZ, OIDC, OAuth, ABAC, KMS, CMK, CSPM, CWPP, REST, vCPU, IOPS, iSCSI, VXLAN, TTL, ACID, NoSQL, ETL, HIPAA, FedRAMP, SOC 2, CMDB, CAB, CLI, WORM, JIT, SSRF, QoS, SR-IOV, ELK, P2V, V2V, TCO, OpEx, CapEx, HCI, RUM, IPsec, MACsec, FinOps, SRE, ENI) plus 73 existing acronyms the objectives use.
+- Default list on the Cloud+ track; Acronyms added to the Cloud+ menu; the daily plan suggests Cloud+ cards when due. Labelled as a study list built from the objectives, not an official CompTIA list.
+- Source: tools/add_cloud_acronyms.py (re-runnable).
+
+## 2026-12-10: Cloud+ batch 3 and Practice Exams 1-3
+- 64 more original Cloud+ questions (banks/cloudplus_bank_b3.py), weighted toward deployment, operations, security and troubleshooting. Bank: 264 questions.
+- Three fixed Cloud+ practice exams, each 86 multiple-choice + 4 PBQs (90 questions, 90 minutes), weighted 20/16/15/16/9/10 by domain, with no shared questions or PBQs. They appear as "Practice Exam 1-3" in Cloud+ Exam Mode. Published exams are frozen in banks/cloudplus_forms.json.
+- The Cloud+ test adds five practice-exam checks and now requires 260+ questions.
+
+## 2026-12-10: Cloud+ PBQs
+- 18 original Cloud+ performance-based questions across all six domains: service model, pricing, deployment, migration, scaling, DR and control-selection tables; VPC route tables; storage and DevOps tool matching; IaC change, CI/CD and leaked-key response ordering; trace, identity review and connectivity evidence (select the lines); deployment-error and security-symptom diagnosis.
+- They appear in Cloud+ Cold Runs and custom exams. Source: banks/cloudplus_pbqs.py, injected by tools/inject_cloudplus.py between CLOUDPLUS_PBQ markers. The Cloud+ test adds six PBQ checks.
+
+## 2026-12-10: Cloud+ question bank batch 2
+- 101 more original Cloud+ scenario questions (banks/cloudplus_bank_b2.py), weighted by exam domain (24/19/17/19/10/12). Cloud+ bank: 200 questions.
+- Covers SLA maths, NAT single points of failure, transit gateways, private endpoints, object lock, circuit breakers, OOMKilled pods, oversubscription ratios, IaC state locking and destroy plans, quota planning, dynamic baselines, flapping, immutable backups, dangling DNS, scanner false positives, conditional access, CSPM/CASB, defender-side incident first steps, CI/CD gates, idempotency keys and common deployment, network and security faults.
+- The Cloud+ bank test now requires at least 200 questions.
+
+## 2026-12-10: Cloud+ Academy, Modules 13-16 (course complete)
+- Module 13 (4.4, 4.5): hardened images, encryption at rest and in transit, segmentation with security-group references, private endpoints, zero trust and separate accounts; WAF, DDoS protection, CSPM, CWPP, CASB and DLP, and preventive, detective and corrective controls.
+- Module 14 (4.6, defender side): recognising credential compromise, cryptojacking, DDoS, exfiltration, injection and supply-chain issues from logs and billing; investigating with audit and flow logs, quarantine security groups, evidence snapshots and protected central logging.
+- Module 15 (5.1-5.4): Git branching, protection, revert and secrets in history; CI, continuous delivery and deployment, quality gates, build-once-promote and signed artifacts; REST, webhooks, queues, 401/403/429, backoff and idempotency; DevOps tool categories.
+- Module 16 (6.1-6.3): the troubleshooting method; quota, permission, image and capacity errors; timeouts vs. refused, DNS, NAT routes, overlap, MTU, NACL return traffic and peering; explicit deny, KMS keys, certificates, clock skew and public-bucket response.
+- All 41 Cloud+ lessons built across the six exam domains.
+
+## 2026-12-10: Cloud+ Academy, Modules 10-12
+- Module 10 (3.3, 3.4): full, incremental, differential and snapshot backups, 3-2-1, immutable separate-account backups, application-consistent backups and restore tests; RPO/RTO and backup-and-restore, pilot light, warm standby and active-active DR; patching, change management, end-of-life planning, immutable infrastructure, decommissioning, dangling DNS and crypto-shredding.
+- Module 11 (4.1, 4.2): the vulnerability management cycle, credentialed and agent-based scanning, image and posture scanning, risk-based prioritisation and compensating controls; GDPR, PCI DSS, HIPAA, SOC 2, ISO 27001 and FedRAMP, data sovereignty and residency, classification, legal hold and continuous compliance.
+- Module 12 (4.3): users, groups, roles and workload identities, SSO and federation (SAML/OIDC), MFA, conditional access, RBAC/ABAC; secrets managers, KMS and customer-managed keys, root and break-glass accounts, just-in-time access, separation of duties and leaked-key response.
+- 30 of 41 Cloud+ lessons built.
+
+## 2026-12-10: Cloud+ Academy, Modules 7-9
+- Module 7 (2.2, 2.3): in-place, rolling, blue-green and canary deployments, feature flags and backward-compatible schema changes; migration strategies (rehost, replatform, refactor, repurchase, retain, retire), discovery, dependency mapping, offline transfer and cutover.
+- Module 8 (2.4, 2.5): declarative vs. imperative IaC, idempotency, state files, drift, provisioning vs. configuration management, secrets in code; mapping requirements to resources, golden images, quotas and least-privilege pipeline roles.
+- Module 9 (3.1, 3.2): metrics, logs and traces, baselines, alert fatigue, synthetic monitoring and retention; vertical vs. horizontal, scheduled, dynamic and predictive scaling, cooldowns, flapping and queue-based scaling.
+- 23 of 41 Cloud+ lessons built.
+
+## 2026-12-10: Cloud+ Academy, Modules 4-6
+- Module 4 (1.4): block, file and object storage, protocols (iSCSI, NFS, SMB, HTTPS), ephemeral vs. persistent storage and versioning; hot, cool and archive tiers, IOPS vs. throughput, lifecycle rules, thin provisioning, and why replication isn't a backup.
+- Module 5 (1.5-1.7): microservices, queues, pub/sub, API gateways, serverless and statelessness; containers vs. VMs, images, registries, persistent volumes and Kubernetes basics; type 1/2 hypervisors, instance families, burstable credits, oversubscription and affinity rules.
+- Module 6 (1.8-1.11): on-demand, committed, spot and dedicated pricing, tagging, budgets, showback/chargeback; relational and NoSQL databases, read replicas, consistency and sharding; rightsizing, caching and placement; AI services, edge computing, IoT and digital twins.
+- 17 of 41 Cloud+ lessons built.
+
+## 2026-12-10: Cloud+ Academy, outline and Modules 1-3
+- New Cloud+ CV0-004 Academy (Learn menu on the Cloud+ track): 16 modules and 41 planned lessons across the six exam domains, vendor-neutral.
+- Module 1 (1.1, 2.1): IaaS/PaaS/SaaS and FaaS/DBaaS; the shared responsibility model; public, private, community, hybrid and multicloud, multitenancy and noisy neighbours.
+- Module 2 (1.2): regions, availability zones, edge locations and data residency; high availability, fault domains, active-active vs. active-passive and the "nines".
+- Module 3 (1.3): VPCs, subnets, route tables, internet and NAT gateways and address planning; site-to-site VPN, dedicated links, peering and transit gateways; layer 4 vs. layer 7 load balancing, DNS TTL and routing policies, security groups vs. network ACLs.
+- 8 of 41 lessons built.
+
+## 2026-12-10: Cloud+ (CV0-004) track
+- New Cloud+ track (☁️) in the cert picker: Cold Run and custom exams (90 questions, 90 minutes, practice pass mark 750 on the 100-900 scale), quizzes, notes, flashcards, dashboard and planner.
+- 99 original scenario questions, 3 for each of the 33 CV0-004 objectives, weighted by domain 23/19/17/19/10/12.
+- Objective readiness view for Cloud+ (same rules as Network+, SecAI+ and Linux+: practice estimate only, at least 8 answers before a rating).
+- Source: banks/cloudplus_bank.py, injected by tools/inject_cloudplus.py. New test: tests/cloudplus-bank.test.js.
+
+## 2026-12-10: Linux+ acronym list
+- New "Linux+ XK0-006" list in the Acronym Trainer (75 entries): 32 new Linux terms (FHS, LVM, PV, VG, LV, GPT, UUID, GRUB, PXE, KVM, QEMU, NFS, CIFS, NAS, SSSD, SELinux, LUKS, SUID, SGID, PID, PPID, OOM, TTY, AIDE, SNAT, SLI, NIC, CPU, RAM, UFW, POSIX, PEP) plus 43 existing acronyms the objectives use. New topic "Linux systems & storage".
+- Default list on the Linux+ track; Acronyms added to the Linux+ menu; the daily plan suggests Linux+ cards when due. Labelled as a study list built from the objectives.
+- Very short terms (PV, VG, LV, PEP, TTY) are excluded from automatic expansion in question text to avoid false matches.
+
+## 2026-12-10: Linux+ batch 3 and Practice Exams 1-3
+- 75 more original Linux+ questions (banks/linuxplus_bank_b3.py), weighted toward troubleshooting and automation. Bank: 274 questions.
+- Three fixed Linux+ practice exams, each 86 multiple-choice + 4 PBQs (90 questions, 90 minutes), weighted 20/17/15/15/19 by domain, with no shared questions. They appear as "Practice Exam 1-3" in Linux+ Exam Mode. Published exams are frozen in banks/linuxplus_forms.json; more will be added as the bank grows.
+- Fix in tools/inject_secai.py: rebuilding SecAI+ exams now replaces only the SecAI+ entry in PRACTICE_FORMS, so tracks added after it (Linux+) are kept.
+
+## 2026-12-10: Linux+ PBQs
+- 17 original Linux+ performance-based questions across all five domains: boot and LVM ordering; network file/tool and backup tool tables; /etc/passwd and audit-log evidence (select the lines); process signals, systemd commands, firewalld steps and permission requirements; crypto tool matching; ordering a Bash script; Git and automation tools; inode exhaustion evidence, network symptom-to-cause and performance bottleneck tables.
+- They appear in Linux+ Cold Runs and custom exams (up to 4 per exam) and in PBQ practice.
+- Source: banks/linuxplus_pbqs.py, injected by tools/inject_linuxplus.py between LINUXPLUS_PBQ markers.
+
+## 2026-12-10: Linux+ Academy, Modules 13-14 (course complete)
+- Module 13 (automation, scripting and version control, 4.1-4.5): Ansible, Puppet and OpenTofu; Kickstart, cloud-init, CI/CD, GitOps, shift-left and DevSecOps; Bash variables, tests, loops, functions, exit codes and set -euo pipefail; Python data types, venvs, built-in modules and PEP 8; Git workflows; responsible AI use.
+- Module 14 (monitoring and troubleshooting, 5.1-5.5): SLI/SLO/SLA and alerting; full disks, inodes, read-only and unmountable filesystems, kernel panics; bottom-up network troubleshooting (DHCP, DNS, MTU, conflicts, bonding, dual stack); SELinux, permission, SSH, certificate and repository issues; CPU, memory (OOM, swapping) and disk I/O performance.
+- All 51 Linux+ lessons built across the five exam domains. The course test now also rejects bare "Not this." explanations.
+
+## 2026-12-10: Linux+ Academy, Modules 10-12
+- Module 10 (authentication, logging, account hardening, 3.1/3.4): PAM module types, SSSD/realm, Winbind, LDAP, Kerberos and Polkit; journalctl, rsyslog, logrotate, auditd rules and ausearch; pwquality, pwhistory, pam_faillock, MFA, nologin/rbash and avoiding root.
+- Module 11 (firewalls and OS hardening, 3.2/3.3): firewalld zones/services/rich rules and ufw; nftables, stateful rules, NAT and IP forwarding; sudoers least privilege, NOEXEC, sudoedit, su - vs. sudo -i; permissions, special bits, umask, ACLs, chattr and SELinux modes, contexts and Booleans.
+- Module 12 (cryptography and compliance, 3.5/3.6): LUKS2/Argon2, GPG, TLS, SSH and WireGuard; SHA-256, HMAC, certificates and trust stores, removing weak algorithms; CVE/CVSS and backports, OpenSCAP/CIS, AIDE, rkhunter and rpm -V.
+- 40 of 51 Linux+ lessons built.
+
+## 2026-12-10: Linux+ Academy, Modules 7-9
+- Module 7 (files and accounts, 2.1/2.2): file utilities, hard vs. symbolic links; find, locate, lsof and device types; useradd/usermod -aG/groupmod/userdel and the account files; locking, expiry (chage), and who/w/last/lastlog, with an offboarding example.
+- Module 8 (processes and software, 2.3/2.4): process states, ps/top/pstree, /proc and strace; signals, jobs, nice/renice and limits; dnf/apt, repositories, GPG keys and holds; pip/npm/cargo isolation, alternatives and sandboxed apps.
+- Module 9 (systemd and containers, 2.5/2.6): unit types and states, drop-ins and daemon-reload; hostnamectl, timedatectl, resolvectl, sysctl, systemd-analyze and timers; runtimes, Dockerfile instructions, image layers and tags; running containers with ports, volumes, env vars, networks, logs, exec and inspect.
+- 30 of 51 Linux+ lessons built.
+
+## 2026-12-10: Linux+ Academy, Modules 4-6
+- Module 4 (network configuration, 1.4): /etc/hosts, resolv.conf, nsswitch.conf and systemd-resolved; NetworkManager (nmcli) and Netplan (try/apply/status) vs. runtime ip changes; ip, ss, curl, dig, ethtool, ip neigh and tracepath.
+- Module 5 (shell and backups, 1.5/1.6): environment variables, paths and login vs. interactive startup files; redirection, pipes, tee, here-docs and here-strings; tar flags and gzip/bzip2/xz/zip/cpio, zgrep; rsync (-a, --delete, dry runs, trailing slashes), dd and ddrescue.
+- Module 6 (virtualization, 1.7): KVM, QEMU, libvirt and VirtIO; bare metal vs. VMs; snapshots, clones, templates, migration, qemu-img and bridged/NAT/host-only networking.
+- 18 of 51 Linux+ lessons built.
+
+## 2026-12-10: Linux+ Academy, Modules 2-3
+- Module 2 (devices and the kernel, 1.2): kernel modules (lsmod, modinfo, modprobe, blacklists, modprobe.d); hardware inventory (lspci -k, lsusb, lscpu, lsmem, lshw, dmidecode, dmesg, sensors, ipmitool); rebuilding the initramfs, GPU and embedded use cases.
+- Module 3 (storage, 1.3): GPT vs. MBR, ext4/XFS/Btrfs, mkfs and growing filesystems; LVM PVs, VGs and LVs (vgextend, lvextend -r, pvmove, vgexport/vgimport); fstab with UUIDs, mount -a testing, mount options, mdadm RAID and multipath.
+- 9 of 51 Linux+ lessons built.
+
+## 2026-12-10: Linux+ Academy outline and Module 1; log-block fix
+- New Linux+ XK0-006 course in the Academy (Learn → Academy on the Linux+ track): 14 modules, 51 planned lessons covering all 28 objectives.
+- Module 1 (Linux foundations, 1.1): the boot chain from firmware to systemd (GRUB, kernel parameters, initramfs, PXE, targets); the Filesystem Hierarchy Standard; architectures (x86_64, AArch64, RISC-V) and distribution families.
+- Fix: terminal/log example blocks written as a list were shown on one line joined by commas in 14 Network+, SecAI+ and Linux+ slides. They now show one line per row. A test now checks every log block.
+
+## 2026-12-10: Linux+ question bank, batch 2
+- 112 more original Linux+ questions (banks/linuxplus_bank_b2.py). The bank now holds 199 questions, at least 6 per objective, so a full 90-question Cold Run is now possible.
+- Same gates as the other tracks: explanations for every item, balanced option lengths and positions, plausible distractors.
+
+## 2026-12-10: Linux+ (XK0-006) track, first question set
+- New 🐧 Linux+ track (separate from the HTB Linux Fundamentals track): track card, exam/notes certification lists, menu (Notes, Flashcards, CLI Mastery, Quizzes, Exam Mode, Readiness, Dashboard, Planner).
+- Exam format from the official objectives: 90 questions, 90 minutes, passing 720; domain weights 23/20/18/17/22%.
+- 87 original scenario questions, at least 3 for each of the 28 objectives: boot and FHS, kernel modules, LVM and filesystems, NetworkManager/Netplan, shell redirection, backups, KVM, files and links, accounts, processes, packages, systemd, containers, logging and SSSD, firewalld, sudo and permissions, PAM, LUKS/GPG, OpenSCAP/AIDE, Ansible/cloud-init/OpenTofu, Bash, Python, Git, responsible AI, monitoring, and troubleshooting of storage, network, SELinux and performance.
+- Readiness by objective works for Linux+ (shared code). Until the bank reaches 90, a Cold Run uses every available question.
+- Source: banks/linuxplus_bank.py; tools/inject_linuxplus.py. New test: tests/linuxplus-bank.test.js.
+
+## 2026-12-10: SecAI+ batch 4, 5 more PBQs, practice exams 4-5
+- 64 more original SecAI+ questions (banks/secai_bank_b4.py), focused on AI concepts and AI-assisted security. Bank: 289 questions.
+- 5 more PBQs (training-approach table, gateway-log evidence, monitoring/audit table, SOC automation levels, responsible AI principles). Total: 20.
+- Practice Exams 4 and 5 added (56 MC + 4 PBQs each). Exams 1-3 are unchanged: published exams are now frozen in banks/secai_forms.json, and new exams use only questions and PBQs no earlier exam uses. All 5 exams share no questions.
+
+## 2026-12-10: SecAI+ fixed practice exams 1-3
+- Three fixed SecAI+ practice exams, each 56 multiple-choice + 4 PBQs (60 questions, 60 minutes, like the real exam), weighted 10/22/13/11 by domain (17/40/24/19%). No question appears in more than one exam, and each spreads across all objectives in its domains.
+- They appear as "Practice Exam 1-3" in SecAI+ Exam Mode with first and best scores tracked, like the other tracks.
+- Exams 4-5 will be added once the bank grows (domain 1 currently has enough unique questions for three exams).
+- Built by tools/inject_secai.py (deterministic).
+
+## 2026-12-10: SecAI+ question bank, batch 3
+- 84 more original SecAI+ scenario questions (banks/secai_bank_b3.py). The bank now holds 225 questions; domain 2 (Securing AI Systems, 40% of the exam) has the most.
+- Same gates as before: explanations for every question, balanced option lengths and positions, plausible wrong answers.
+
+## 2026-12-10: SecAI+ PBQs
+- 15 original SecAI+ performance-based questions across all four domains: technique matching, life-cycle and release ordering, RAG retrieval-log and usage-log analysis (select the evidence lines), gateway, agent-permission and data-security configuration tables, attack-evidence matching and compensating controls, AI tool placement, AI-enabled threat defences, AI roles, and compliance instruments.
+- They appear in SecAI+ Cold Runs and custom exams (up to 4 per exam) and in PBQ practice. Attack PBQs are recognise-and-respond only.
+- Source: banks/secai_pbqs.py, injected by tools/inject_secai.py between SECAI_PBQ markers in PBQ_BANK.
+
+## 2026-12-10: SecAI+ acronym list
+- New "SecAI+ CY0-001" list in the Acronym Trainer (46 entries): 22 new AI terms (LLM, SLM, NLP, GAN, RAG, MCP, ATLAS, AI RMF, TEE, CI/CD, MLOps, CoE, OECD, HITL, XAI, RLHF, CNN, RNN, AIBOM, PET, ISO/IEC 42001, TPU) plus 24 existing security acronyms the objectives use. Each has a meaning, what it does and a short scenario; new topic "AI & machine learning".
+- It's the default list on the SecAI+ track and Acronyms is now in the SecAI+ menu. Labelled as a study list built from the objectives, not an official CompTIA list. Today's plan suggests SecAI+ acronym cards when due.
+
+## 2026-12-10: SecAI+ objective readiness
+- Progress → Readiness on the SecAI+ track now shows all 15 CY0-001 objectives with status, accuracy, exam questions seen and quiz answers, plus three suggested next steps linking to the matching SecAI+ Academy lessons and a practice quiz.
+- Same rules as Network+: practice exams 70%, quizzes 30%, 8 answers before a rating, labelled as study signals rather than CompTIA scores.
+- The Network+ and SecAI+ views now share one implementation (OBJ_READINESS_CFG), so later tracks (Linux+, Cloud+, SecurityX) only need a config entry.
+- SecAI+ quiz answers are logged under their objective.
+- New test: tests/secai-readiness.test.js.
+
+## 2026-12-10: SecAI+ question bank, batch 2
+- 81 new original SecAI+ scenario questions (banks/secai_bank_b2.py), weighted toward the heaviest domain (Securing AI Systems, 40%). The bank now holds 141 questions across all 15 objectives.
+- Every question passes the no-giveaway gates (correct answer never stands out by length or position) and has a full explanation; weak "throwaway" distractors were replaced with plausible ones.
+
+## 2026-12-10: SecAI+ Academy, Modules 8-10 (course complete)
+- Module 8 (AI-assisted security operations, 3.1/3.3): AI tool placements (IDE, browser, CLI, chatbots, MCP servers); anomaly and pattern detection with precision/recall; SOC agents and MCP with least privilege; AI for tickets, reports, change management and low-code flows; AI in CI/CD (SAST, SCA, regression and model tests, canary and rollback).
+- Module 9 (how AI changes attacks, 3.2), awareness and defence only: deepfakes and AI-written phishing vs. out-of-band verification; AI-assisted recon and obfuscation vs. exposure reduction and behaviour detection; mapping AI-enabled threats to fundamentals.
+- Module 10 (governance, risk and compliance, 4.1-4.3): CoE, policies and AI roles; responsible AI principles; organisational AI risks and over-reliance; EU AI Act, NIST AI RMF, OECD principles, ISO/IEC 42001/23894 and vendor evaluations; sanctioned tools, public vs. private models and data sovereignty.
+- All 41 SecAI+ lessons built across the four exam domains.
+
+## 2026-12-10: SecAI+ Academy, Modules 6-7
+- Module 6 (monitoring and auditing, 2.5): prompt, response and tool-call monitoring with protected logs; rate and cost monitoring per client (leaked keys, agent loops); audits for hallucination, accuracy, bias/fairness and access, with response confidence.
+- Module 7 (recognising attacks on AI systems, 2.6), recognise-and-mitigate only: prompt injection and jailbreaking; poisoning, backdoors and the AI supply chain; model theft, inversion and membership inference; manipulated integrations, model skewing and output integrity; matching evidence to compensating controls and the IR steps.
+- 28 of 41 SecAI+ lessons built.
+
+## 2026-12-10: SecAI+ Academy, Modules 4-5
+- Module 4 (security controls for AI, 2.2): model evaluation and input/output guardrails; gateway controls (prompt firewalls, rate, token, input-quota and modality limits, endpoint access control); prompt templates and safe output handling; testing guardrails (false positives/negatives, bypass rate, regression tests).
+- Module 5 (access and data security, 2.3/2.4): least privilege for weights, data and vector stores; agent identities, scoped tools, confirmation for high-impact actions and API access; encryption in transit, at rest and in use; classification, redaction, masking, anonymization and minimization.
+- 20 of 41 SecAI+ lessons built.
+
+## 2026-12-10: SecAI+ Academy, Modules 2-3
+- Module 2 (data and the AI life cycle, 1.2/1.3): cleansing, lineage and provenance; data types, balancing, augmentation and watermarking; RAG, embeddings and vector store security; security at each life-cycle stage and human-in-the-loop oversight.
+- Module 3 (AI threat modeling, 2.1): OWASP Top 10 for LLM Applications and ML Security Top 10 (summarised in our own words); MITRE ATLAS, the MIT AI Risk Repository and the CVE AI Working Group; STRIDE threat modeling of an AI agent.
+- 12 of 41 SecAI+ lessons built.
+
+## 2026-12-10: SecAI+ Academy, outline and Module 1
+- New SecAI+ CY0-001 course in the Academy (Learn → Academy on the SecAI+ track): 10 modules, 41 planned lessons covering all 15 objectives.
+- Module 1 (AI types and techniques, 1.1) is written: AI vs. ML vs. deep learning; generative AI, transformers, LLMs vs. SLMs and GANs; supervised, unsupervised, reinforcement and federated training; fine-tuning, pruning and quantization; prompt engineering for security work.
+- Files: academy_src/courses/secai/ (curriculum.py, sailib.py, lessons_m01.py); patch.py adds Academy to the SecAI+ menu.
+
+## 2026-12-10: Network+ evasion questions rewritten from the defender's side
+- 34 older Network+ questions that taught scan evasion, stealth or attacker enumeration (decoy scans, source-port tricks, stealth timing, NSE vuln/dos use, enumeration methodology) are now detection, hardening and authorised-scanning questions: spotting SYN/ACK/decoy scans in logs, anti-spoofing filters, stateful rules, banner hardening, scheduled authorised scans.
+- Each keeps its original question ID, so exam history, exposure tracking and practice forms carry over. Objective tags were updated where the topic moved (for example to 4.2 or 4.3).
+- Neutral admin Nmap facts (port states, output formats, syntax) were kept.
+- Source: banks/netplus_defender_rewrites.py. The Network+ bank now passes oid through to the app.
+
+## 2026-12-10: SecAI+ (CY0-001) track, first question set
+- New 🤖 SecAI+ track: track picker card, exam/notes certification lists, navigation (Notes, Flashcards, Quizzes, Exam Mode, Readiness, Dashboard, Planner).
+- Exam format from the official objectives: 60 questions, 60 minutes, scored 100-900, passing 600; domain weights 17/40/24/19%.
+- 60 original scenario questions, 4 per objective across all 15 objectives. Attack topics (2.6, 3.2) are framed as recognise-and-mitigate.
+- Questions live in banks/secai_bank.py; tools/inject_secai.py writes them into the build base (deterministic option shuffle).
+- New test: tests/secai-bank.test.js.
+
+## 2026-12-10: Network+ objective readiness
+- Progress → Readiness on the Network+ track now shows all 25 N10-009 objectives with a status (Not enough data / Needs work / Developing / Strong), accuracy, exam questions seen and quiz answers, plus the three suggested next steps.
+- Accuracy blends practice-exam answers (70%) and quiz answers (30%); 8 answers are needed before a rating. Labelled as study signals, not CompTIA scores or pass predictions.
+- Each suggestion links straight to the matching Network+ Academy lessons and a practice quiz.
+- Network+ quiz answers are now logged under their objective (previously under the domain), so the 30-day trend and the planner's "weakest area" use objectives too. Older entries keep their domain label.
+- Objectives you are scoring poorly on now rank above ones you haven't practised yet (Network+ only).
+- New test: tests/netplus-readiness.test.js.
+
+## 2026-12-10: Network+ question bank tagged by objective
+- 578 previously untagged Network+ questions now carry an N10-009 objective (1.1-5.5); 1,223 of 1,227 are tagged, all 25 objectives covered. The 4 left untagged ask about the exam itself (length, time, scoring, PBQ strategy).
+- Tags were suggested by keyword scoring and then reviewed by hand; about 300 suggestions were corrected. Tags follow content, so some questions filed under one domain carry another domain's objective (e.g. a VPN question in "fundamentals" is tagged 3.5).
+- The Network+ bank now passes the obj field through to the app, ready for objective readiness.
+- New test: tests/netplus-objectives.test.js.
+
+## 2026-12-10: Network+ Academy answer explanations
+- 348 wrong-answer explanations that said only "No." or "Unrelated." now explain why the option is wrong (new file academy_src/courses/network_plus/reasons.py, applied at build time; unused entries fail the build).
+- New test gate: non-CySA+ courses may not use bare "No." / "Unrelated." reasons.
+
+## 2026-12-10: Network+ Academy, Modules 18-20 (course complete)
+- Module 18 (5.1/5.2): the seven-step troubleshooting method; cable faults and signal loss; interface counters and port states; PoE budgets and transceiver mismatches.
+- Module 19 (5.3/5.4): VLAN, trunk and loop problems; addressing and routing faults; bandwidth, latency, loss and jitter; wireless signal, interference and roaming.
+- Module 20 (5.5): ping and traceroute; ipconfig/ip, arp and netstat/ss; nslookup and dig; protocol analyzers, tcpdump and Nmap (authorised use only); hardware tools and show commands.
+- All 91 Network+ lessons built across all five exam domains.
+
+## 2026-12-10: Network+ Academy, Modules 16-17 (domain 4 complete)
+- Module 16 (security concepts, 4.1): CIA triad and risk terms; encryption in transit and at rest, PKI and self-signed certificates; MFA, SSO, RADIUS vs. TACACS+, LDAP, SAML, least privilege, RBAC and geofencing; segmentation of IoT/OT/guest/BYOD with PCI DSS, GDPR and data locality; physical security, honeypots and honeynets.
+- Module 17 (attacks and defenses, 4.2/4.3), recognise-and-mitigate level only: MAC flooding, ARP spoofing and VLAN hopping vs. port security, DHCP snooping and DAI; DNS poisoning, rogue DHCP, rogue APs and evil twins; DoS/DDoS, on-path, social engineering and malware; device hardening and NAC; ACL order, URL/content filtering and zones.
+- 78 of 91 Network+ lessons built; domains 1-4 covered.
+
+## 2026-12-09: Network+ Academy, Modules 14-15 (domain 3 complete)
+- Module 14 (network services, 3.4): DHCP DORA, scopes, exclusions, reservations, leases and options; DHCP relay and SLAAC/DHCPv6; DNS records and zones; resolution, hosts file, DNSSEC and DoH/DoT; NTP, PTP and NTS.
+- Module 15 (access and recovery, 3.5/3.3): site-to-site, client and clientless VPNs with split vs. full tunnel; SSH, GUI, API, console and jump hosts; in-band vs. out-of-band management; RPO, RTO, MTTR, MTBF and cold/warm/hot sites; active-active vs. active-passive and DR testing.
+- 68 of 91 Network+ lessons built; domains 1-3 fully covered.
+
+## 2026-12-09: Network+ Academy, Modules 11-13
+- Module 11 (physical installations, 2.4): MDF/IDF, racks, airflow and panels; UPS, PDU and power load; temperature, humidity and fire suppression.
+- Module 12 (processes, 3.1): diagrams and documentation; asset inventory, IPAM and SLAs; life-cycle management (EOL vs. EOS, decommissioning); change and configuration management.
+- Module 13 (monitoring, 3.2): SNMP (MIBs, OIDs, traps, v2c vs. v3); flow data, packet capture, SPAN and taps; baselines, syslog and SIEM; discovery and monitoring solutions.
+- 58 of 91 Network+ lessons built.
+
+## 2026-12-09: Network+ Academy, Modules 9-10
+- Module 9 (switching, 2.2): MAC learning and flooding; VLANs, trunks and 802.1Q; native and voice VLANs and SVIs; spanning tree (root election, port states, RSTP, PortFast, BPDU guard); link aggregation, speed, duplex and MTU.
+- Module 10 (wireless, 2.3): bands and band steering; channel width, interference and 802.11h DFS/TPC; SSID/BSSID/ESSID, network types and antennas; WPA2, WPA3, PSK and Enterprise; guest networks and AP types.
+- 47 of 91 Network+ lessons built. Module 9-10 option reasons are full sentences for the main checkpoints.
+
+## 2026-12-09: Network+ Academy, Modules 7-8
+- Module 7 (cloud and modern networks, 1.3/1.8): service and deployment models; VPCs, security groups and cloud gateways; SDN and SD-WAN; VXLAN, zero trust and SASE/SSE; infrastructure as code and source control; IPv6 and transition methods.
+- Module 8 (routing, 2.1): static routes and the routing table; OSPF, EIGRP and BGP; route selection by prefix, administrative distance and metric; NAT and PAT; FHRP, virtual IPs and subinterfaces.
+- 37 of 91 Network+ lessons built.
+
+## 2026-12-09: Network+ Academy, Modules 4-6
+- Module 4 (media and transceivers, 1.5): copper categories, plenum and shielding; single-mode vs. multimode fiber and connectors; SFP/QSFP transceivers and copper connectors; Wi-Fi generations, cellular and satellite.
+- Module 5 (topologies, 1.6): classic topologies and mesh link counts; three-tier, collapsed core and spine-and-leaf; north-south vs. east-west traffic.
+- Module 6 (IPv4 addressing, 1.7): binary and masks; private, APIPA and loopback ranges; classes and CIDR summarisation; block-size subnetting; VLSM design; fast subnetting for exam questions.
+- 26 of 91 Network+ lessons built. The course test now also checks lesson length values.
+
+## 2026-12-09: Network+ Academy, Modules 1-3
+- Module 1 finished (OSI layers 1-3, layers 4-7, encapsulation and troubleshooting direction).
+- Module 2 (appliances and functions): routers, switches and firewalls; IDS, IPS, proxies and load balancers; NAS, SAN and wireless appliances; CDN, VPN, QoS and TTL.
+- Module 3 (ports, protocols and traffic types): TCP/UDP/ICMP; file, remote access and mail ports; DNS, DHCP, NTP, SNMP and syslog; directory, database, voice and web ports; GRE, IPSec and traffic types.
+- 13 of 91 Network+ lessons built. All pass the course test's gates.
+
+## 2026-12-09: Multi-course Academy and the Network+ course
+- The Academy can now hold a course per track. It follows the active track: CySA+ keeps its course, pathways, internship and objective registry unchanged; other tracks get their own course with a Classroom pathway. Tracks without a course show a short "no course yet" screen. Progress for all courses stays in the same saved data (lesson ids are unique), so nothing was migrated.
+- The menu item is now "🎓 Academy".
+- New Network+ N10-009 course outline: 20 modules and 91 planned lessons built from the official objectives (saved in NETPLUS_OBJECTIVES.json). First lesson built: "Why layered models matter" (objective 1.1). The Academy appears in the Network+ menu.
+- New test `tests/academy-courses.test.js` checks every non-CySA+ course: id prefixes, objectives, required slide kinds, a reason for every option, and the answer-length and position gates.
+
 ## 2026-12-09: UI round 13 (Notes filters, flashcard rating, Violet check)
 - Notes on phones: the module and tag filters, which sat below the whole note list, now live under the note buttons behind a "▾ Filter by module or tag" toggle. Desktop is unchanged.
 - Flashcards: after you flip a card, the Flip button turns into a quieter "↺ Show front" button so the Again/Hard/Good/Easy ratings stand out. The rating buttons are taller with rounder corners.

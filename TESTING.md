@@ -1,11 +1,19 @@
 # Testing
 
-46 Node test files, all passing against the 2026-12-05 build (46 terminal labs, 101 command steps; the lab quality gate in `academy-phases-4-6.test.js` covers every lab). Real iPhone/iPad and installed-offline checks remain outstanding. There are no dependencies: every test reads the real `index.html`, and most run the actual application script against a small mock DOM and a fake `localStorage`.
+54 Node test files, all passing against the 2026-12-10 build (46 terminal labs, 101 command steps; the lab quality gate in `academy-phases-4-6.test.js` covers every lab). Real iPhone/iPad and installed-offline checks remain outstanding. There are no dependencies: every test reads the real `index.html`, and most run the actual application script against a small mock DOM and a fake `localStorage`.
 
 Run one file with `node tests/<name>.test.js [path/to/index.html]`. Run them all with `for f in tests/*.test.js; do node "$f" || echo "FAIL $f"; done`.
 
 | Test file | Checks | Covers |
 |---|---|---|
+| `academy-courses.test.js` | 17+ | non-CySA+ Academy courses: structure, objectives, giveaway gates |
+| `netplus-objectives.test.js` | 5 | every Network+ bank question carries a valid N10-009 objective tag |
+| `netplus-readiness.test.js` | 11 | Network+ objective readiness: ratings, recommendations, quiz evidence by objective, panel |
+| `secai-bank.test.js` | 16 | SecAI+ track wiring and question bank: objectives, domains, no-giveaway option gates |
+| `secai-readiness.test.js` | 12 | SecAI+ objective readiness through the shared per-cert code; Network+ still works |
+| `linuxplus-bank.test.js` | 15 | Linux+ track wiring, question bank gates and readiness config |
+| `securityx-bank.test.js` | 29 | SecurityX track wiring, question bank gates (260+ questions, 3+ per objective), PBQs, practice exams, acronyms, pass/fail display (no 100-900 figure) and readiness config |
+| `cloudplus-bank.test.js` | 28 | Cloud+ track wiring, question bank gates (260+ questions, 3+ per objective), PBQs, practice exams, acronyms and readiness config |
 | `accessibility.test.js` | 28 | contrast, labels, focus, motion, landmarks, 320px fixes |
 | `acronym-expand.test.js` | 16 | abbreviation meanings in questions (display only, no answer giveaways) |
 | `acronyms.test.js` | 25 | acronym trainer |

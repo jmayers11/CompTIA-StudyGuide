@@ -291,3 +291,232 @@ Useful commands:
 - `mNotesFilters(on)` (next to `mLastTab`) moves `#notes-toolbar` under `#note-actions` on phones (restored with a comment marker) and adds `#m-notes-filter-btn`; `body.m-notes-filter` shows it.
 - `fcSyncFlipBtn()` relabels the flip button (class `fc-flipbtn-back`; note `.fc-flip-back` is the card's back face). All 46 test files pass.
 
+## Session 24 (2026-12-09, Claude): multi-exam expansion, Phase 0
+- PenTest+ dropped by the owner. New scope: expand Network+; add SecAI+, Linux+, Cloud+, SecurityX.
+- Saved official objectives: SECAI_OBJECTIVES.json, LINUXPLUS_OBJECTIVES.json, CLOUDPLUS_OBJECTIVES.json, SECURITYX_OBJECTIVES.json (and PENTEST_OBJECTIVES.json, unused).
+- EXPANSION_PLAN.md has the order and phases. NEXT TASK: platform work (multi-course Academy engine, generic objective readiness, track registration helper), then Network+ expansion.
+- No app code changed this session.
+
+## Session 25 (2026-12-09, Claude): multi-course Academy + Network+ course start
+- `patch.py` now emits `ACADEMY_COURSES` (cysa plus every folder in `academy_src/courses/<track key>/`) and `let ACADEMY_MODULES/ACADEMY_LESSONS` (default cysa). Each course folder has `curriculum.py` (META: title, brand, prefix, intro, objs; MODULES like the CySA+ format) and `lessons_*.py` (same `lib.py` builders; lesson ids must start with META['prefix']).
+- `engine.js`: `acUseCourse(key)` swaps modules, lessons, pathways (non-CySA+ get one Classroom pathway), capstones (CySA+ only) and the objective list; `renderAcademy` picks the course from `activeTrack`. Registry and Internship tabs are CySA+-only. Home Continue and the planner call `acUseCourse('cysa')` first.
+- Network+: `NETPLUS_OBJECTIVES.json` (official N10-009 v6.0), `academy_src/courses/network_plus/curriculum.py` (20 modules, 91 lessons), `lessons_m01.py` with n10-m01-l1.
+- NEXT TASK: write Network+ lessons module by module (n10-m01-l2 onward), then objective-tag the 582 untagged Network+ questions and add generic objective readiness. 47 test files pass.
+
+## Session 26 (2026-12-09, Claude): Network+ lessons
+- Built n10-m01-l2..l4 (lessons_m01b.py), n10-m02-l1..l4 (lessons_m02.py), n10-m03-l1..l5 (lessons_m03.py). 13/91 lessons. Run `node tests/academy-courses.test.js academy_build.html` after each module.
+- NEXT TASK: Module 4 (media, cabling and transceivers, 1.5) onward. Then tag the 582 untagged Network+ questions and add generic objective readiness.
+
+## Session 27 (2026-12-09, Claude): Network+ Modules 4-6
+- New shared helper `academy_src/courses/network_plus/n10lib.py` (mk/head/tail). Careful: `tail(misc, mistake, summary, qs, note)` takes the note as its 5th argument; passing it to `mk` instead sets `minutes` to a string (the test now catches this).
+- Built lessons_m04.py (4), lessons_m05.py (3), lessons_m06.py (6). 26/91 lessons.
+- NEXT TASK: Module 7 (cloud and modern networks, 1.3/1.8) onward.
+
+## Session 28 (2026-12-09, Claude): Network+ Modules 7-8
+- Built lessons_m07.py (6) and lessons_m08.py (5). 37/91 lessons.
+- QA note for later: the quick-assessment reasons in Modules 3-8 are often very short ("No."). A polish pass should expand them into one-line explanations.
+- NEXT TASK: Module 9 (switching and VLANs, 2.2) onward.
+
+## Session 29 (2026-12-09, Claude): Network+ Modules 9-10
+- Built lessons_m09.py (5) and lessons_m10.py (5). 47/91 lessons (Modules 1-10 done; domain 1 and objectives 2.1-2.3 covered).
+- NEXT TASK: Module 11 (physical installations, 2.4), then domain 3 (Modules 12-15).
+
+## Session 30 (2026-12-09, Claude): Network+ Modules 11-13
+- Built lessons_m11.py (3), lessons_m12.py (4), lessons_m13.py (4). 58/91 lessons.
+- NEXT TASK: Module 14 (DHCP, DNS and time, 3.4), Module 15 (remote access and DR, 3.5/3.3), then domain 4 (Modules 16-17) and domain 5 (18-20).
+
+## Session 31 (2026-12-09, Claude): Network+ Modules 14-15
+- Built lessons_m14.py (5) and lessons_m15.py (5). 68/91 lessons; domains 1-3 done.
+- NEXT TASK: Module 16 (security concepts, 4.1), Module 17 (attacks and defenses, 4.2/4.3, recognise-and-mitigate level only), then Modules 18-20 (troubleshooting).
+
+
+## Session 32 (2026-12-10, Claude): Network+ Modules 16-17
+- Built lessons_m16.py (5) and lessons_m17.py (5). 78/91 lessons; domains 1-4 done. Module 17 stays at recognise-and-mitigate level (no attack how-to).
+- NEXT TASK: Modules 18-20 (troubleshooting 5.1-5.5), then the reason-polish pass for Modules 3-8.
+
+## Session 33 (2026-12-10, Claude): Network+ Modules 18-20, course complete
+- Built lessons_m18.py (4), lessons_m19.py (4), lessons_m20.py (5). 91/91 Network+ lessons.
+- NEXT TASK: polish terse assessment reasons in Network+ Modules 3-8; tag the 582 untagged Network+ bank questions with objectives; then start SecAI+ per EXPANSION_PLAN.md.
+
+## Session 34 (2026-12-10, Claude): Network+ reason polish
+- Added academy_src/courses/network_plus/reasons.py (REASONS keyed "question||option"); patch.py applies it per course before the option shuffle and asserts every key is used. If a question or option text is edited, update its key too.
+- academy-courses test now rejects bare "No."/"Unrelated." reasons outside CySA+.
+- NEXT TASK: tag the 582 untagged Network+ bank questions with N10-009 objectives; then generic objective readiness; then SecAI+.
+
+## Session 35 (2026-12-10, Claude): Network+ objective tags
+- Tagged 578 Network+ RAW_QUESTION_BANK entries in the build base (obj:"x.y" inserted at the start of each entry); STATIC_QUESTION_BANK now keeps obj. Pre-change copy: index_backup_2026-12-01_before-academy.pre-nettags_2026-12-10.html.
+- Review flag for John: bank items about Nmap evasion/stealth and pentest enumeration (about 50 questions: decoy scans, source-port tricks, NSE vuln/dos categories, timing to avoid detection) sit outside the recognise-and-mitigate scope agreed for attack topics. They were tagged (4.3/5.5) but not changed; ask before rewriting or retiring them.
+- NEXT TASK: generic objective readiness for Network+ (reuse the CySA+ readiness view with N10-009 objectives), then SecAI+.
+
+## Session 36 (2026-12-10, Claude): Network+ objective readiness
+- Build base: NETPLUS_OBJS, NETPLUS_DOMAIN_W, netObjectiveReadinessData(), renderNetObjectiveReadiness() between NETPLUS_OBJ_READINESS_START/END; readiness view renders #obj-readiness for network_plus; evidenceMeta files network_plus quiz evidence under q.obj. Pre-change copy: index_backup_2026-12-01_before-academy.pre-netreadiness_2026-12-10.html.
+- Still waiting on John: whether to rewrite the ~50 Nmap evasion/pentest-enumeration Network+ questions as defender-side questions.
+- NEXT TASK: SecAI+ (CY0-001) track per EXPANSION_PLAN.md: track wiring, curriculum outline, first lessons and questions.
+
+## Session 37 (2026-12-10, Claude): SecAI+ track and first 60 questions
+- Build base wiring: TRACKS.secai, SECAI_DOMAINS, CERTIFICATIONS.secai (60 q / 60 min / 600), QUESTION_BANKS.secai, NAV_LAYOUTS.secai, <option value="secai"> in the exam and note cert selects. Pre-change copy: index_backup_2026-12-01_before-academy.pre-secai_2026-12-10.html.
+- Question source: banks/secai_bank.py -> python3 tools/inject_secai.py (rewrites between SECAI_BANK_START/END) -> python3 academy_src/build.py --deploy.
+- Checked at phone width: SecAI+ Exam Mode starts a 60-question exam. Note: the Custom exam timer field keeps its 90-minute default for every cert (Cold Run sets 60 correctly); pre-existing behaviour.
+- NEXT TASK: SecAI+ Academy outline (academy_src/courses/secai/) and Module 1 lessons; grow the bank toward ~350 questions; SecAI+ objective readiness (reuse the Network+ pattern); acronyms; PBQs.
+
+## Session 38 (2026-12-10, Claude): Network+ defender-side rewrites
+- John approved rewriting the evasion/enumeration items. 34 RAW_QUESTION_BANK entries replaced in the build base (src:"defender-rewrite-2026-12-10", oid = the old question's ID). Source: banks/netplus_defender_rewrites.py; applied with a one-off script by element index (pre-change copy: index_backup_2026-12-01_before-academy.pre-defender_2026-12-10.html).
+- STATIC_QUESTION_BANK now maps oid. netplus-objectives.test.js checks the rewrites, their IDs, option-length balance, and that no evasion how-to text remains.
+
+## Session 39 (2026-12-10, Claude): SecAI+ Academy outline and Module 1
+- academy_src/courses/secai/: META prefix "sai-", 10 modules / 41 lessons; sailib.py mirrors n10lib.py (mk/head/tail). lessons_m01.py (5 lessons) built; academy-courses test gates pass for both extra courses.
+- Checked at phone width: Academy · SecAI+ CY0-001 home and a lesson slide render.
+- NEXT TASK: SecAI+ Module 2 (data and the AI life cycle, 1.2/1.3) onward; grow the SecAI+ bank; SecAI+ objective readiness.
+
+## Session 40 (2026-12-10, Claude): SecAI+ Modules 2-3
+- Built lessons_m02.py (4) and lessons_m03.py (3). 12/41 SecAI+ lessons.
+- NEXT TASK: Module 4 (security controls for AI, 2.2) onward; grow the SecAI+ bank; SecAI+ objective readiness.
+
+## Session 41 (2026-12-10, Claude): SecAI+ Modules 4-5
+- Built lessons_m04.py (4) and lessons_m05.py (4). 20/41 SecAI+ lessons. Watch the course-wide gate "correct option longest in at most 50%": write distractors at similar or longer length from the start.
+- NEXT TASK: Module 6 (monitoring and auditing, 2.5), Module 7 (recognising attacks, 2.6, recognise-and-mitigate only), then Modules 8-10.
+
+## Session 42 (2026-12-10, Claude): SecAI+ Modules 6-7
+- Built lessons_m06.py (3) and lessons_m07.py (5). 28/41 SecAI+ lessons. Helper: outputs/chk.py <module> lists questions where the correct option is longest and bare reasons (run from academy_src).
+- NEXT TASK: Module 8 (AI-assisted security operations, 3.1/3.3), Module 9 (how AI changes attacks, 3.2, awareness and defence only), Module 10 (GRC, 4.1-4.3).
+
+## Session 43 (2026-12-10, Claude): SecAI+ Modules 8-10, course complete
+- Built lessons_m08.py (5), lessons_m09.py (3), lessons_m10.py (5). 41/41 SecAI+ lessons.
+- NEXT TASK: grow the SecAI+ question bank (60 -> ~350) with banks/secai_bank.py + tools/inject_secai.py; SecAI+ objective readiness (reuse the Network+ pattern); SecAI+ acronyms and PBQs; then Linux+ per EXPANSION_PLAN.md.
+
+## Session 44 (2026-12-10, Claude): SecAI+ bank batch 2
+- banks/secai_bank_b2.py (81 questions); tools/inject_secai.py now reads secai_bank.Q + secai_bank_b2.Q. Bank: 141.
+- NEXT TASK: SecAI+ objective readiness (generalise netObjectiveReadinessData), more SecAI+ questions toward ~350, acronyms, PBQs, practice exam forms.
+
+## Session 45 (2026-12-10, Claude): SecAI+ objective readiness
+- Build base: OBJ_READINESS_CFG {network_plus, secai}; certObjectiveReadinessData(ck) and renderCertObjectiveReadiness(ck) (netObjectiveReadinessData/renderNetObjectiveReadiness kept as wrappers); SECAI_OBJS; QUESTION_BANKS.secai keeps obj; evidenceMeta files secai quiz evidence by objective. Pre-change copy: index_backup_2026-12-01_before-academy.pre-secaireadiness_2026-12-10.html.
+- NEXT TASK: SecAI+ acronyms list, SecAI+ PBQs, more questions toward ~350, fixed SecAI+ practice exams (60 q).
+
+## Session 46 (2026-12-10, Claude): SecAI+ acronyms
+- ACRONYMS gains set "ai" (exp.ai) and category "ai"; ACR_SETS.ai; acr-set option; acrDefaultSet for secai; acrExp/acrExpandBuild fall back to exp.ai; planner acronym item for secai; NAV_LAYOUTS.secai includes acronyms. acronyms.test.js accepts exp.ai. Pre-change copy: index_backup_2026-12-01_before-academy.pre-secaiacr_2026-12-10.html.
+- NEXT TASK: SecAI+ PBQs, more questions toward ~350, fixed 60-question SecAI+ practice exams.
+
+## Session 47 (2026-12-10, Claude): SecAI+ PBQs
+- banks/secai_pbqs.py (15 PBQs: match, order, evidence, config). tools/inject_secai.py now also writes them into PBQ_BANK between /* SECAI_PBQ_START/END */. secai-bank.test.js checks structure.
+- NEXT TASK: more SecAI+ questions toward ~350 (batch 3), then 5 fixed 60-question SecAI+ practice exams (PRACTICE_FORMS), then Linux+.
+
+## Session 48 (2026-12-10, Claude): SecAI+ bank batch 3
+- banks/secai_bank_b3.py (84). inject_secai.py reads Q + b2 + b3. Bank: 225 questions, 15 PBQs.
+- NEXT TASK: 5 fixed 60-question SecAI+ practice exams (PRACTICE_FORMS, weighted 17/40/24/19), then batch 4 toward ~350, then Linux+.
+
+## Session 49 (2026-12-10, Claude): SecAI+ practice exams
+- inject_secai.py now writes PRACTICE_FORMS.secai: up to 5 disjoint forms of 56 MC (10/22/13/11 by domain, round-robin across objectives) + 4 PBQs. Currently 3 (domain 1 has 33 questions; each form needs 10). Python qid() mirrors exposure.qid (UTF-16 djb2).
+- NEXT TASK: SecAI+ batch 4 (+ at least 17 domain-1, +14 domain-3 questions, more domain 2/4) and 5+ more PBQs, which unlocks practice exams 4-5 automatically; then Linux+.
+
+## Session 50 (2026-12-10, Claude): SecAI+ batch 4, PBQs, exams 4-5
+- banks/secai_bank_b4.py (64); secai_pbqs.py +5 (20). Bank 289 (53/112/67/57 by domain).
+- inject_secai.py: practice exams are frozen in banks/secai_forms.json (exams 1-3 restored from the deployed build so their questions didn't change); new exams are filled only from unused questions/PBQs, up to 5. The injector fails if a frozen exam references a removed question. Don't edit secai_forms.json by hand.
+- NEXT TASK: Linux+ (XK0-006) track per EXPANSION_PLAN.md: wiring, first questions, Academy outline; reuse OBJ_READINESS_CFG for readiness.
+
+## Session 51 (2026-12-10, Claude): Linux+ track
+- Build base: TRACKS.linux_plus, LINUXPLUS_DOMAINS, CERTIFICATIONS.linux_plus (90/90/720), QUESTION_BANKS.linux_plus (keeps obj), NAV_LAYOUTS.linux_plus, cert <option>s, OBJ_READINESS_CFG.linux_plus + LINUXPLUS_OBJS. Readiness rendering now keys off OBJ_READINESS_CFG. Pre-change copy: index_backup_2026-12-01_before-academy.pre-linuxplus_2026-12-10.html.
+- Questions: banks/linuxplus_bank*.py (any file matching is loaded) -> tools/inject_linuxplus.py.
+- NEXT TASK: Linux+ bank batch 2 (toward ~500), Linux+ Academy outline (academy_src/courses/linux_plus) and lessons, PBQs/terminal labs reusing the CLI lab engine, practice exams.
+
+## Session 52 (2026-12-10, Claude): Linux+ batch 2
+- banks/linuxplus_bank_b2.py (112). Bank 199.
+- NEXT TASK: Linux+ Academy outline (academy_src/courses/linux_plus, prefix "lx-") and Module 1; Linux+ PBQs and terminal labs; more questions; practice exams (frozen-forms pattern from SecAI+).
+
+## Session 53 (2026-12-10, Claude): Linux+ Academy start; LOG fix
+- academy_src/courses/linux_plus/: curriculum.py (prefix "lx-", 14 modules / 51 lessons), lxlib.py, lessons_m01.py (3). patch.py adds Academy to the Linux+ menu.
+- lib.LOG now accepts LOG("a", "b") or LOG(["a", "b"]); academy-courses test checks log lines are strings.
+- NEXT TASK: Linux+ Modules 2-3 onward; Linux+ PBQs/terminal labs; more questions; practice exams.
+
+## Session 54 (2026-12-10, Claude): Linux+ Modules 2-3
+- Built lessons_m02.py (3) and lessons_m03.py (3). 9/51 Linux+ lessons. outputs/chk.py now takes C=<course dir> (e.g. C=linux_plus python3 chk.py lessons_m02 from academy_src).
+- NEXT TASK: Linux+ Modules 4-6 (network config, shell and backups, virtualization).
+
+## Session 55 (2026-12-10, Claude): Linux+ Modules 4-6
+- Built lessons_m04.py (3), lessons_m05.py (4), lessons_m06.py (2). 18/51 Linux+ lessons.
+- NEXT TASK: Linux+ Modules 7-9 (files and accounts, processes and software, systemd and containers).
+
+## Session 56 (2026-12-10, Claude): Linux+ Modules 7-9
+- Built lessons_m07.py, lessons_m08.py, lessons_m09.py (4 each). 30/51 Linux+ lessons.
+- Note: chain deploys on a passing academy-courses run (grep -q " 0 failed"), not just on build success.
+- NEXT TASK: Linux+ Modules 10-12 (AAA/logging/account hardening, firewalls and hardening, crypto and compliance).
+
+## Session 57 (2026-12-10, Claude): Linux+ Modules 10-12
+- Built lessons_m10.py (3), lessons_m11.py (4), lessons_m12.py (3). 40/51 Linux+ lessons.
+- NEXT TASK: Linux+ Modules 13 (automation, 6 lessons) and 14 (troubleshooting, 5 lessons) to finish the course.
+
+## Session 58 (2026-12-10, Claude): Linux+ Modules 13-14, course complete
+- Built lessons_m13.py (6) and lessons_m14.py (5). 51/51 Linux+ lessons.
+- NEXT TASK: Linux+ PBQs (config tables, log evidence, ordering) and terminal labs, more questions (~300+), 5 fixed Linux+ practice exams (frozen-forms pattern), Linux+ acronyms; then Cloud+.
+
+## Session 59 (2026-12-10, Claude): Linux+ PBQs
+- banks/linuxplus_pbqs.py (17). inject_linuxplus.py writes them between /* LINUXPLUS_PBQ_START/END */ (placed before the SecAI+ block). linuxplus-bank.test.js checks structure.
+- NEXT TASK: Linux+ question batch 3 (toward ~300+ so 5 disjoint exams of 86 MC + 4 PBQs fit; needs ~430 MC, so start with 3 exams), practice exams (frozen forms), Linux+ acronyms; then Cloud+.
+
+## Session 60 (2026-12-10, Claude): Linux+ batch 3 and practice exams
+- banks/linuxplus_bank_b3.py (75); bank 274. inject_linuxplus.py builds PRACTICE_FORMS.linux_plus (frozen in banks/linuxplus_forms.json; 86 MC + 4 PBQs; up to 5 as questions allow). Run inject_secai.py before inject_linuxplus.py or either order; both now replace only their own array.
+- NEXT TASK: Linux+ acronyms; more Linux+ questions/PBQs for exams 4-5 (needs about +86 per exam spread by domain and +8 PBQs); then Cloud+ (CV0-004).
+
+## Session 61 (2026-12-10, Claude): Linux+ acronyms
+- ACRONYMS set "lx" (exp.lx, category lx), ACR_SETS.lx, option, default, planner and menu. Pre-change copy: index_backup_2026-12-01_before-academy.pre-lxacr_2026-12-10.html.
+- NEXT TASK: Cloud+ (CV0-004): track wiring, first question set, Academy outline (follow the Linux+ pattern: banks/cloudplus_bank*.py + tools/inject_cloudplus.py, OBJ_READINESS_CFG entry).
+
+## Session 62 (2026-12-10, Claude): Cloud+ track
+- Wiring: cert options, TRACKS, NAV_LAYOUTS, CLOUDPLUS_DOMAINS, CERTIFICATIONS (90/90/750), QUESTION_BANKS (keeps obj), OBJ_READINESS_CFG, CLOUDPLUS_OBJS, evidenceMeta. Pre-change copy: index_backup_2026-12-01_before-academy.pre-cloudplus_2026-12-10.html.
+- banks/cloudplus_bank.py (99 Qs, 3 per objective) + tools/inject_cloudplus.py (bank only; PBQs and forms still to add). tests/cloudplus-bank.test.js (15 checks). Full suite 53/53 on deployed index.html; readiness and Cold Run checked at phone width.
+- (done in Session 63)
+
+## Session 63 (2026-12-10, Claude): Cloud+ Academy outline + Modules 1-3
+- academy_src/courses/cloud_plus/: curriculum.py (prefix "cl-", 16 modules / 41 lessons), cllib.py, lessons_m01-m03 (8 lessons). patch.py adds 'academy' to the cloud_plus menu; academy-courses.test.js checks it.
+- Correct option longest in 18 of 56 Cloud+ assessment items; no 1.3x failures. Full suite 53/53 on the deployed index.html (run in two halves; a single run can exceed the 2-minute shell limit, which interrupted one deploy copy. index.html was re-copied from academy_build.html and verified with cmp).
+- (done in Session 64)
+
+## Session 64 (2026-12-10, Claude): Cloud+ Academy Modules 4-6
+- lessons_m04-m06 (9 lessons; 17 of 41 built). Correct option longest in 41 of 119 Cloud+ items. Full suite 53/53 (run in two halves); index.html verified identical to the tested build.
+- Note: build.py --deploy moves academy_build.html into place, so compare against a copy taken before deploying.
+- (done in Session 65)
+
+## Session 65 (2026-12-10, Claude): Cloud+ Academy Modules 7-9
+- lessons_m07-m09 (6 lessons; 23 of 41 built). Full suite 53/53; deployed index.html identical to the tested build.
+- (done in Session 66)
+
+## Session 66 (2026-12-10, Claude): Cloud+ Academy Modules 10-12
+- lessons_m10-m12 (7 lessons; 30 of 41 built). Length gates rebalanced (correct option longest in 6 of 49 items in these modules). Full suite 53/53; deployed index.html identical to the tested build.
+- (done in Session 67)
+
+## Session 67 (2026-12-10, Claude): Cloud+ Academy Modules 13-16 (course complete)
+- lessons_m13-m16 (11 lessons). Cloud+ Academy complete: 16 modules, 41 lessons. Full suite 53/53; deployed index.html identical to the tested build.
+- (batch 2 done in Session 68)
+
+## Session 68 (2026-12-10, Claude): Cloud+ bank batch 2
+- banks/cloudplus_bank_b2.py (101 Qs; correct longest in 29). Bank total 200. Pre-change copy: index_backup_2026-12-01_before-academy.pre-cloudb2_2026-12-10.html. cloudplus-bank test minimum raised to 200. Full suite 53/53; deployed index.html identical to the tested build.
+- (PBQs done in Session 69)
+
+## Session 69 (2026-12-10, Claude): Cloud+ PBQs
+- banks/cloudplus_pbqs.py (18 PBQs: 10 config, 3 evidence, 3 order, 2 match), injector section in tools/inject_cloudplus.py (CLOUDPLUS_PBQ markers placed before LINUXPLUS_PBQ). Pre-change copy: index_backup_2026-12-01_before-academy.pre-cloudpbq_2026-12-10.html. cloudplus-bank test now 21 checks. Full suite 53/53; Cold Run evidence and order PBQs checked at phone width.
+- (done in Session 70)
+
+## Session 70 (2026-12-10, Claude): Cloud+ batch 3 + Practice Exams 1-3
+- banks/cloudplus_bank_b3.py (64 Qs). First draft had the correct option longest in 52 of 63 with several throwaway distractors; all 52 rewritten with plausible same-length distractors (now 20 of 64). Bank total 264.
+- Forms section added to tools/inject_cloudplus.py (frozen banks/cloudplus_forms.json; PBQ domain order rotates per exam). 3 exams of 86 MC + 4 PBQ. Pre-change copy: index_backup_2026-12-01_before-academy.pre-cloudb3_2026-12-10.html. cloudplus-bank test 26 checks. Full suite 53/53; Practice Exam 1 checked at phone width.
+- (acronyms done in Session 71)
+
+## Session 71 (2026-12-10, Claude): Cloud+ acronyms
+- tools/add_cloud_acronyms.py: ACRONYMS set "cl" (exp.cl), ACR_SETS.cl, option with count, intro text, default, planner, menu, exp fallbacks, ACR_EXPAND_SKIP (AZ, JIT, CAB, RUM). Idempotent. Pre-change copy: index_backup_2026-12-01_before-academy.pre-clacr_2026-12-10.html.
+- acronyms.test.js accepts exp.cl; cloudplus-bank test 28 checks. Full suite 53/53; Acronym Trainer checked at phone width (Cloud+ list default, 119 cards).
+- Cloud+ track status: Academy 41 lessons, 264 questions, 18 PBQs, 3 practice exams, readiness, acronyms. Practice exams 4-5 need ~172 more questions and 2 more PBQs.
+- (done in Session 72)
+
+## Session 72 (2026-12-10, Claude): SecurityX track
+- tools/wire_securityx.py (idempotent): cert options, TRACKS, NAV_LAYOUTS, SECURITYX_DOMAINS, CERTIFICATIONS.securityx (passingScore 700 = internal 75% line, passFail: true, practiceTarget: 75, 90 q / 165 min), QUESTION_BANKS, SECURITYX_OBJS, OBJ_READINESS_CFG, evidenceMeta/titleOf.
+- Pass/fail display: certIsPassFail()/scaledToPct() helpers; blueprint line, results banner/gauge/verdict/toasts/bot, activity log, readiness stats and disclaimer, readiness advice ("practice target" instead of "estimated passing line").
+- banks/securityx_bank.py (69 Qs). First draft had the correct option longest in 48 of 69 with weak distractors; rewritten (now 7 of 69). Pre-change copy: index_backup_2026-12-01_before-academy.pre-securityx_2026-12-10.html.
+- tests/securityx-bank.test.js (17 checks, stricter: correct longest in at most a third). Full suite 54/54; exam results and readiness checked at phone width.
+- (done in Session 73)
+
+## Session 73 (2026-12-10, Claude): SecurityX completed
+- Academy: academy_src/courses/securityx (curriculum.py prefix "sx-", sxlib.py, lessons_m01-m12; 25 lessons). patch.py nav rep + academy-courses menu check.
+- Banks: securityx_bank_b2.py (91, domains 1-2) and _b3.py (106, domains 3-4); total 266. PBQs: banks/securityx_pbqs.py (18). Forms: banks/securityx_forms.json (3). tools/inject_securityx.py now handles bank, PBQs (SECURITYX_PBQ markers before CLOUDPLUS_PBQ) and forms.
+- Acronyms: tools/add_securityx_acronyms.py (set "sx", 139). acronyms.test.js accepts exp.sx.
+- Quality: first drafts again made the correct option longest far too often; all rewritten. Authoring helpers saved in tools/authoring/: chk.py (length check), fixopts.py / fixwhy.py (lesson options and per-option reasons), fixbank.py (bank tuples), rp.py (exact replacements). After distractor rewrites in lessons, per-option reasons were re-checked with a dump and fixed where they no longer matched.
+- Tests: securityx-bank.test.js 29 checks. Full suite 54/54; Practice Exam 1 (90 q, 165 min timer), a PBQ, the Academy and readiness checked at phone width. Pre-change copy: index_backup_2026-12-01_before-academy.pre-sxb23_2026-12-10.html.
+- Expansion plan status: Network+ expanded; SecAI+, Linux+, Cloud+ and SecurityX tracks all have Academy, bank, PBQs, practice exams, readiness and acronyms. Optional later work: more practice exams per track (needs ~86 new MC + 4 PBQs each).
