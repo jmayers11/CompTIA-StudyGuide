@@ -1,0 +1,257 @@
+"""SecurityX (CAS-005) question bank, batch 1: original, expert-level scenario items, defender-side.
+Each entry: (objective, question, correct, [3 distractors], why). Correct answer first; tools/inject_securityx.py shuffles."""
+
+Q = [
+# ---- 1.1 governance components ----
+("1.1", "A global firm has a security policy, but business units interpret it differently and controls vary widely. Which governance component would MOST directly fix the inconsistency?",
+ "Mandatory standards with measurable rules", ["A revised policy with more detailed wording", "Optional guidelines tailored to each unit", "Annual attestation by each unit's leader"],
+ "Policies state intent; standards make specific, mandatory requirements (for example minimum key lengths) that can be measured. Guidelines are optional and won't remove variation."),
+("1.1", "A new CISO finds no one is accountable for deciding who may access the customer database. Which role should be assigned FIRST?",
+ "A data owner for the customer data", ["A data custodian on the DBA team", "A data processor at the cloud vendor", "A privacy officer for the region"],
+ "The data owner is accountable for classification and access decisions. Custodians implement controls; processors act on the controller's behalf."),
+("1.1", "The board asks how the security programme will be measured against business goals each quarter. What should the CISO provide?",
+ "KPIs and KRIs tied to business goals", ["Control coverage per framework section", "Mean time to patch for critical CVEs", "Number of incidents closed per quarter"],
+ "Board reporting needs indicators tied to business outcomes and risk appetite, not operational detail."),
+
+# ---- 1.2 risk management ----
+("1.2", "A legacy app can't be patched for six months. The business accepts the risk. What must happen for the acceptance to be valid?",
+ "Owner sign-off with an expiry and review date", ["A risk register entry by the security team", "A compensating control approved by IT ops", "Written vendor confirmation of a patch date"],
+ "Acceptance must be made by an accountable owner within risk appetite and reviewed on a schedule; a ticket alone isn't a decision."),
+("1.2", "A server worth $200,000 has a 25% exposure factor for ransomware, expected twice in three years. What is the ALE?",
+ "About $33,300", ["$50,000", "$100,000", "About $16,700"],
+ "SLE = 200,000 x 0.25 = 50,000. ARO = 2/3. ALE = 50,000 x 0.667 = about 33,300."),
+("1.2", "A vendor supplying a critical payroll SaaS fails its latest SOC 2 Type II with exceptions in access control. What is the BEST next step?",
+ "Assess the exceptions; require remediation", ["Terminate the contract and migrate now", "Request a bridge letter for the gap period", "Add the vendor to the annual review only"],
+ "Third-party risk management evaluates the impact of exceptions, requires remediation and may add compensating controls before deciding to exit."),
+
+# ---- 1.3 compliance ----
+("1.3", "A US hospital wants to send patient data to an analytics vendor. What must be in place before sharing?",
+ "A business associate agreement", ["A non-disclosure agreement only", "A service level agreement", "A memorandum of understanding"],
+ "HIPAA requires a business associate agreement defining how the vendor safeguards protected health information."),
+("1.3", "A European subsidiary's customer data is requested by a US parent for marketing analysis. Which concern comes FIRST under GDPR?",
+ "A lawful basis and a valid transfer mechanism", ["Pseudonymising the data before export", "A data processing agreement with the parent", "Encrypting the dataset in transit and at rest"],
+ "Processing must have a lawful basis, and cross-border transfers need a mechanism such as standard contractual clauses."),
+("1.3", "A company must show auditors that a control operated effectively for twelve months, not just that it exists. Which report type fits?",
+ "SOC 2 Type II", ["SOC 2 Type I", "SOC 3", "A penetration test letter"],
+ "Type II tests operating effectiveness over a period; Type I covers design at a point in time; SOC 3 is a general-use summary."),
+
+# ---- 1.4 threat modeling ----
+("1.4", "Architects model a new payment API by walking data flows and asking how each element could be spoofed, tampered with or used to elevate privilege. Which methodology is this?",
+ "STRIDE", ["DREAD", "PASTA", "Attack trees"],
+ "STRIDE categorises threats (Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege) per element."),
+("1.4", "A threat model must start from business objectives and attacker motivation and go through seven stages to risk analysis. Which method fits?",
+ "PASTA", ["STRIDE", "Attack trees only", "OCTAVE Allegro"],
+ "PASTA (Process for Attack Simulation and Threat Analysis) is a seven-stage, risk-centric method aligned to business impact."),
+("1.4", "When should threat modeling for a new system ideally happen?",
+ "At design, and again on major changes", ["After the first penetration test results", "During user acceptance testing", "Once a year as part of the audit cycle"],
+ "Threat modeling is cheapest and most useful in design and must be updated as architecture changes."),
+
+# ---- 1.5 AI adoption ----
+("1.5", "Staff paste source code into a public AI chatbot to get help. What is the PRIMARY risk?",
+ "Sensitive data leaving the organisation", ["Licence violations from AI-written code", "Hallucinated code entering production", "Prompt injection against the developer"],
+ "Prompts may be stored or used by the provider; the main risk is data leakage of intellectual property and secrets."),
+("1.5", "An internal AI assistant can call tools that send email. A document it summarises contains hidden instructions to email a file externally. Which control MOST reduces this risk?",
+ "Human approval for externally visible actions", ["A system prompt telling it to ignore instructions", "Filtering the model's output for profanity", "Rate-limiting how many emails it can send per day"],
+ "Indirect prompt injection can steer tool use; limiting autonomous high-impact actions and requiring approval contains it."),
+("1.5", "Legal asks who is accountable when an AI model makes a biased hiring recommendation. Which governance element addresses this?",
+ "An AI policy naming accountable model owners", ["A model card describing training data", "Bias testing before each model release", "An acceptable use policy for employees"],
+ "AI governance assigns accountability, defines acceptable use and requires bias testing and human oversight."),
+
+# ---- 2.1 resilient systems ----
+("2.1", "An order system must survive a full regional outage with an RPO of seconds and an RTO under 5 minutes. Which design fits BEST?",
+ "Active-active regions with continuous replication", ["Warm standby in a second region with hourly copies", "Pilot light in a second region started on failure", "Three zones in one region with synchronous replicas"],
+ "Seconds of RPO and minutes of RTO across regions require both regions live with continuous replication."),
+("2.1", "Two data centres share one upstream ISP and one DNS provider. What resilience gap remains?",
+ "Shared upstream dependencies can fail both", ["Synchronous replication adds too much latency", "Active-passive wastes the standby capacity", "Split-brain risk between the two data centres"],
+ "Redundant sites still fail together if they depend on the same provider; diversify dependencies."),
+("2.1", "A design uses autoscaling, but every instance pulls its configuration from one central server at boot. What is the risk?",
+ "Scale-out fails if the config server is down", ["Configuration drift between old and new instances", "Instances boot with stale secrets from the cache", "Load balancer health checks start too early"],
+ "A shared boot-time dependency becomes a single point of failure exactly when capacity is needed."),
+
+# ---- 2.2 secure SDLC ----
+("2.2", "A team wants to find vulnerable open-source components and their licences in every build. Which tool fits?",
+ "Software composition analysis (SCA)", ["Dynamic application testing (DAST)", "Runtime application self-protection", "A web application firewall"],
+ "SCA inventories third-party components, flags known CVEs and checks licences, often producing an SBOM."),
+("2.2", "Security requirements are discovered late, causing costly redesigns. What change helps MOST?",
+ "Abuse cases and security requirements at design", ["More penetration testing before each release", "SAST and DAST gates in the build pipeline", "A bug bounty programme after launch"],
+ "Shifting left with security requirements and abuse cases prevents design flaws instead of finding them late."),
+("2.2", "A customer asks for a machine-readable list of every component in a product. What should the vendor provide?",
+ "An SBOM", ["A SOC 2 report", "A penetration test summary", "A privacy notice"],
+ "A software bill of materials lists components and versions so customers can track vulnerabilities."),
+
+# ---- 2.3 secure architecture controls ----
+("2.3", "Sensitive research data must not leave the network by email, USB or web upload. Which control set fits BEST?",
+ "DLP on endpoint, email and web gateway", ["A CASB on sanctioned SaaS applications", "Full disk encryption with USB port blocking", "Information rights management on all files"],
+ "Only DLP inspects content leaving through multiple channels and can block it."),
+("2.3", "A flat network lets any workstation reach database servers. Which design change BEST limits lateral movement?",
+ "Microsegmentation, default-deny between tiers", ["Host-based firewalls set to alert-only mode", "A NAC check of each workstation's posture", "Separate VLANs with routing open between them"],
+ "Segmentation with explicit allow rules restricts which systems can talk, containing compromise."),
+("2.3", "An organisation needs to inspect encrypted outbound traffic for threats without breaking banking and health sites. What should it implement?",
+ "TLS inspection with category bypass", ["Full TLS inspection of all destinations", "SNI-based filtering without decryption", "Certificate pinning on managed browsers"],
+ "Selective decryption with bypass for privacy-sensitive categories balances visibility and legal or privacy concerns."),
+
+# ---- 2.4 access, authentication, authorization ----
+("2.4", "A company wants phishing-resistant MFA for administrators. Which method fits BEST?",
+ "FIDO2 hardware security keys", ["SMS one-time codes", "Email verification links", "Push approvals without number matching"],
+ "FIDO2/WebAuthn binds authentication to the origin, so phishing sites can't capture and replay it."),
+("2.4", "Access should depend on user role, device health, location and time of day. Which model fits?",
+ "Attribute-based access control", ["Discretionary access control", "Mandatory access control", "Simple role-based access control"],
+ "ABAC evaluates many attributes in policy; RBAC alone uses role membership only."),
+("2.4", "Admins keep standing domain admin rights they rarely use. What is the BEST improvement?",
+ "Just-in-time elevation through PAM", ["Separate admin accounts with MFA", "Quarterly access recertification", "Weekly rotation of admin passwords"],
+ "JIT access removes standing privilege; PAM adds approval, session recording and credential vaulting."),
+
+# ---- 2.5 cloud capabilities ----
+("2.5", "An enterprise wants visibility and policy control over employees' use of many SaaS apps. Which capability fits?",
+ "CASB", ["CSPM", "CWPP", "SOAR"],
+ "A cloud access security broker discovers and controls SaaS use, applying DLP and access policies."),
+("2.5", "Encryption keys for cloud data must stay under the company's exclusive control, outside the provider. Which approach fits?",
+ "Hold your own key (external KMS)", ["Provider-managed default encryption", "Customer-managed keys in provider KMS", "Bring your own key imported to KMS"],
+ "HYOK keeps keys in a customer-controlled system the provider can't access; customer-managed KMS keys still live in the provider's service."),
+("2.5", "Misconfigurations keep appearing across 200 cloud accounts. What is the MOST scalable control?",
+ "Organisation-wide policy-as-code guardrails", ["CSPM alerts sent to each account owner", "A landing-zone template for new accounts", "Quarterly configuration reviews per account"],
+ "Preventive guardrails stop non-compliant resources from being created everywhere at once."),
+
+# ---- 2.6 zero trust ----
+("2.6", "In a Zero Trust architecture, which component makes the allow or deny decision for each access request?",
+ "The policy decision point", ["The policy enforcement point", "The network firewall", "The VPN concentrator"],
+ "The PDP (policy engine and administrator) decides; the PEP enforces the decision in the data path."),
+("2.6", "Remote users connect through a VPN that gives full network access once connected. What Zero Trust change helps MOST?",
+ "Per-app access with continuous checks", ["Always-on VPN with device certificates", "VPN with MFA at every connection", "Split tunnelling with DNS filtering"],
+ "ZTNA grants access to specific applications after verifying identity and device, instead of broad network access."),
+("2.6", "Which statement BEST reflects a core Zero Trust principle?",
+ "No trust from location; verify each request", ["Trust internal users after strong MFA at login", "Encrypt all traffic that leaves the network", "Segment the network into secure perimeter zones"],
+ "Zero Trust removes implicit trust from network location and continuously verifies identity, device and context."),
+
+# ---- 3.1 IAM troubleshooting ----
+("3.1", "SAML SSO fails for all users after the IdP's signing certificate was renewed. What is the MOST likely fix?",
+ "Update the new IdP cert at the SP", ["Regenerate the SP's signing certificate", "Re-sync user attributes to the IdP", "Extend the SAML assertion lifetime"],
+ "The SP still trusts the old signing certificate; uploading the new metadata or certificate restores validation."),
+("3.1", "Kerberos authentication fails intermittently, and logs show 'clock skew too great'. What should be checked?",
+ "Time sync between clients and DCs", ["Service principal name registration", "DNS SRV records for the domain", "Kerberos ticket lifetime policy"],
+ "Kerberos tolerates only small time differences (commonly 5 minutes); time sync fixes it."),
+("3.1", "An OAuth client receives 'invalid_scope' when requesting data. What is the MOST likely cause?",
+ "Requested scope not allowed for that client", ["The access token has already expired", "The redirect URI isn't registered", "The client secret was rotated"],
+ "The authorization server rejects scopes not registered or consented for that client."),
+
+# ---- 3.2 endpoints and servers ----
+("3.2", "Servers must run only approved software, blocking unknown executables even if they're not malware. Which control fits?",
+ "Application allow-listing", ["Signature-based antivirus", "Host-based IDS in alert mode", "A stronger password policy"],
+ "Allow-listing permits only approved binaries; antivirus blocks known bad, not unknown."),
+("3.2", "A team needs to detect and respond to suspicious process chains on 5,000 endpoints. Which capability fits BEST?",
+ "EDR with central telemetry", ["Next-gen antivirus on endpoints", "Host IPS with signature rules", "File integrity monitoring only"],
+ "EDR records process, file and network behaviour and supports investigation and containment."),
+("3.2", "Attackers often abuse built-in admin tools such as PowerShell. Which control reduces this without removing the tools?",
+ "Constrained language mode with logging", ["Execution policy set to AllSigned only", "Blocking powershell.exe by file name", "Removing local admin from all users"],
+ "Restricting language features and logging script blocks limits and reveals abuse while keeping admin capability."),
+
+# ---- 3.3 network infrastructure ----
+("3.3", "After enabling DNSSEC, some internal clients get SERVFAIL for an external domain. What is the MOST likely cause?",
+ "DNSSEC validation failing for that zone", ["The resolver's cache poisoned by the zone", "The zone's TTL too short for validation", "The resolver lacking IPv6 connectivity"],
+ "Validating resolvers return SERVFAIL when signatures or DS records don't validate."),
+("3.3", "A new 802.1X rollout blocks printers that can't run a supplicant. What is the BEST approach?",
+ "MAB with profiling into a printer VLAN", ["Open ports for printers in the same VLAN", "802.1X with a shared printer certificate", "Port security limiting one MAC per port"],
+ "MAB with device profiling admits non-supplicant devices to a limited segment while keeping 802.1X elsewhere."),
+("3.3", "IPsec tunnels between sites go up and down every hour. Logs show phase 2 rekey mismatches. What should be checked?",
+ "Phase 2 lifetimes and PFS groups", ["Phase 1 pre-shared keys on both ends", "NAT traversal on the outer gateway", "Dead peer detection timers"],
+ "Mismatched IPsec SA lifetimes or perfect forward secrecy groups cause rekey failures."),
+
+# ---- 3.4 hardware security ----
+("3.4", "A laptop must prove at boot that its firmware and bootloader haven't been tampered with before releasing disk keys. Which technology fits?",
+ "TPM with measured boot", ["A BIOS administrator password", "A host-based firewall", "Self-encrypting drive alone"],
+ "The TPM records boot measurements and seals keys so they are released only if measurements match."),
+("3.4", "A bank needs tamper-resistant hardware to generate and store root CA keys. What should be used?",
+ "A hardware security module", ["A software key vault on a VM", "An encrypted USB drive", "A TPM in a workstation"],
+ "HSMs are certified, tamper-resistant devices for high-value key generation and storage."),
+("3.4", "Which control prevents unsigned bootloaders from running on servers?",
+ "UEFI Secure Boot", ["Disk encryption", "A host firewall", "Antivirus scanning"],
+ "Secure Boot verifies signatures of boot components against trusted keys before running them."),
+
+# ---- 3.5 specialized and legacy systems ----
+("3.5", "A plant's controllers run an unsupported OS that can't be patched or replaced for two years. What is the BEST protection?",
+ "Isolate them and allow only required protocols", ["Install the latest desktop antivirus", "Connect them directly to the internet for updates", "Run weekly active vulnerability scans"],
+ "Network isolation with strict allow lists is the main compensating control for unpatchable OT systems; active scans can disrupt them."),
+("3.5", "Security wants to monitor an OT network without risking disruption to fragile controllers. Which approach fits?",
+ "Passive monitoring from a SPAN or tap", ["Credentialed scans in maintenance windows", "Lightweight agents on the HMI stations", "Active discovery limited to slow scan rates"],
+ "Passive monitoring observes traffic without sending packets that could crash sensitive devices."),
+("3.5", "A medical device vendor won't allow any software changes to an imaging system. How should the hospital reduce risk?",
+ "Segment and monitor it to compensate", ["Apply OS patches in a maintenance window", "Install EDR in detection-only mode", "Accept the risk with no other changes"],
+ "When changes void certification, network controls and monitoring compensate."),
+
+# ---- 3.6 automation ----
+("3.6", "Analysts spend hours enriching phishing alerts by hand. Which capability helps MOST?",
+ "SOAR playbooks for enrichment", ["More correlation rules in the SIEM", "A threat intel feed for the email gateway", "An extra analyst on each shift"],
+ "Security orchestration automates repetitive enrichment and response steps consistently."),
+("3.6", "An automated playbook disables any account with an impossible-travel alert. A VPN change causes hundreds of false positives. What should be done?",
+ "Human approval for high-impact actions", ["Exclude VPN addresses from the alert", "Lower the playbook's run frequency", "Send alerts to analysts only, no action"],
+ "High-impact automated actions need guardrails such as thresholds and human approval to avoid self-inflicted outages."),
+("3.6", "Infrastructure is built with code, but secrets keep appearing in repositories. Which automated control helps MOST?",
+ "Pre-commit and pipeline secret scanning", ["Quarterly manual reviews of repositories", "Encrypting the repositories at rest", "Restricting repository access to admins"],
+ "Automated scanning blocks secrets before they're committed or merged."),
+
+# ---- 3.7 advanced cryptography concepts ----
+("3.7", "Data must stay confidential for 20 years, and leadership worries about future quantum computers. What should the roadmap include?",
+ "Crypto agility and post-quantum algorithms", ["Moving from RSA-2048 to RSA-4096 everywhere", "Using AES-128 instead of AES-256 for speed", "Elliptic curve keys for all new certificates"],
+ "Long-lived secrets face harvest-now, decrypt-later risk; plan migration to standardised post-quantum algorithms and design for crypto agility."),
+("3.7", "A cloud analytics service must compute on encrypted data without decrypting it. Which technique fits?",
+ "Homomorphic encryption", ["Format-preserving encryption", "Tokenisation with a vault", "Secure enclave processing"],
+ "Homomorphic encryption allows certain computations on ciphertext; results decrypt to the correct answer."),
+("3.7", "Why does perfect forward secrecy matter for TLS?",
+ "A stolen server key can't decrypt old sessions", ["Clients can verify the server's identity", "Sessions resume faster after a reconnect", "Certificates no longer need revocation checks"],
+ "Ephemeral key exchange gives each session unique keys, so long-term key compromise doesn't expose recorded traffic."),
+
+# ---- 3.8 cryptographic use cases ----
+("3.8", "Developers need to prove a software update came from the company and wasn't altered. What should they use?",
+ "Code signing with a protected private key", ["A SHA-256 hash published on the download page", "Encrypting the installer with a shared key", "TLS on the download site with HSTS enabled"],
+ "A signature verifies origin and integrity; a hash on the same site can be replaced by an attacker."),
+("3.8", "Card numbers must be removed from most systems while a vault can still map back for refunds. Which technique fits?",
+ "Tokenisation", ["Hashing", "Masking on screen only", "Compression"],
+ "Tokenisation replaces data with tokens and keeps the mapping in a secure vault."),
+("3.8", "A mobile app must refuse connections if a network attacker presents a valid-looking but different certificate. Which technique helps?",
+ "Certificate pinning", ["OCSP stapling", "Wildcard certificates", "Longer certificate validity"],
+ "Pinning trusts only specific keys or certificates, defeating interception with other trusted certificates."),
+
+# ---- 4.1 monitoring and response ----
+("4.1", "A SIEM generates thousands of low-value alerts and analysts miss real incidents. What is the BEST first step?",
+ "Tune rules with baselines and context", ["Add more log sources to the SIEM", "Raise all alerts to high severity", "Suppress all medium-severity alerts"],
+ "Tuning with baselines, asset context and correlation reduces noise so real incidents stand out."),
+("4.1", "Logs from cloud, endpoint and identity systems use different timestamp formats and time zones. What must happen before correlation?",
+ "Normalise and sync timestamps", ["Increase SIEM retention to a year", "Index every field in each source", "Forward logs over an encrypted channel"],
+ "Correlation depends on consistent time and fields across sources."),
+("4.1", "Which detection approach finds previously unseen malicious behaviour such as a user suddenly downloading 50 GB?",
+ "Behavioural analytics on a baseline", ["Signature matching on network traffic", "Threat intel matching of IP addresses", "Hash reputation lookups on endpoints"],
+ "UEBA compares activity to normal patterns and can flag new, unknown behaviour."),
+
+# ---- 4.2 vulnerabilities and attacks (defender view) ----
+("4.2", "A web app reflects user input into pages without encoding, and a scan flags it. What is the BEST fix?",
+ "Context-aware output encoding and CSP", ["Input length limits on every form field", "A WAF rule blocking angle brackets", "HTTPS everywhere with HSTS enabled"],
+ "Output encoding prevents script injection; a content security policy adds defence in depth."),
+("4.2", "An app fetches URLs supplied by users and could reach the cloud metadata service. Which mitigation fits BEST?",
+ "Allow-list targets; require metadata tokens", ["Validate that the URL uses HTTPS only", "Block the metadata IP on the host firewall only", "Increase logging of all outbound requests"],
+ "Restricting outbound destinations and hardening metadata access mitigates SSRF credential theft."),
+("4.2", "A deserialisation flaw lets attackers run code through crafted objects. What is the BEST long-term fix?",
+ "Don't deserialise untrusted data", ["Block the known exploit payload in a WAF", "Run the service as a low-privilege user", "Patch the library when a CVE is issued"],
+ "Insecure deserialisation is fixed by not trusting serialized input, using safe data formats and integrity checks."),
+
+# ---- 4.3 threat hunting and intel ----
+("4.3", "A threat report describes an actor's techniques mapped to MITRE ATT&CK. How should the hunt team use it?",
+ "Hunt for those techniques by hypothesis", ["Load the report's IPs and hashes into blocks", "Wait for the SIEM to alert on those actors", "Patch the CVEs named in the report first"],
+ "Hypothesis-driven hunting uses TTPs, which change less often than indicators like IPs."),
+("4.3", "Which indicator type is hardest for an attacker to change and most valuable to detect?",
+ "Tactics, techniques and procedures", ["Host artefacts such as registry keys", "Domain names and URLs they use", "File hashes of the attacker's tools"],
+ "In the pyramid of pain, TTPs are at the top; hashes and IPs are trivial to change."),
+("4.3", "Intel shared with partners must not be redistributed outside their organisations. Which TLP label fits?",
+ "TLP:AMBER", ["TLP:CLEAR", "TLP:GREEN", "TLP:RED"],
+ "AMBER limits sharing to the recipient organisation and its clients on a need-to-know basis; RED is restricted to named recipients only."),
+
+# ---- 4.4 incident response analysis ----
+("4.4", "Investigators need memory evidence from a running server suspected of fileless malware. What should be collected FIRST?",
+ "A memory image before shutdown", ["A full disk image after power-off", "The server's DNS cache only", "Last month's backups"],
+ "Volatile memory is lost at shutdown; collect it first following order of volatility."),
+("4.4", "A suspicious binary must be analysed safely to see what it does when run. Which approach fits?",
+ "Dynamic analysis in an isolated sandbox", ["Static analysis with strings and a disassembler", "Submitting the hash to a reputation service", "Running it on a test VM joined to the domain"],
+ "A sandbox observes behaviour without risking real systems."),
+("4.4", "During an incident, evidence must be admissible later. What must be maintained?",
+ "Chain of custody with hashes", ["A list of affected users only", "A copy on a personal USB drive", "Screenshots without timestamps"],
+ "Documented custody and hash verification show evidence wasn't altered."),
+]
