@@ -1,6 +1,6 @@
 # Testing
 
-55 Node test files, all passing against the 2026-12-10 build (46 terminal labs, 101 command steps; the lab quality gate in `academy-phases-4-6.test.js` covers every lab). Real iPhone/iPad and installed-offline checks remain outstanding. There are no dependencies: every test reads the real `index.html`, and most run the actual application script against a small mock DOM and a fake `localStorage`.
+59 Node test files, all passing against the 2026-12-12 build (46 terminal labs, 101 command steps; the lab quality gate in `academy-phases-4-6.test.js` covers every lab). Real iPhone/iPad and installed-offline checks remain outstanding. There are no dependencies: every test reads the real `index.html`, and most run the actual application script against a small mock DOM and a fake `localStorage`.
 
 Run one file with `node tests/<name>.test.js [path/to/index.html]`. Run them all with `for f in tests/*.test.js; do node "$f" || echo "FAIL $f"; done`.
 
@@ -12,6 +12,7 @@ Run one file with `node tests/<name>.test.js [path/to/index.html]`. Run them all
 | `secai-bank.test.js` | 16 | SecAI+ track wiring and question bank: objectives, domains, no-giveaway option gates |
 | `secai-readiness.test.js` | 12 | SecAI+ objective readiness through the shared per-cert code; Network+ still works |
 | `linuxplus-bank.test.js` | 15 | Linux+ track wiring, question bank gates and readiness config |
+| `cysa-exhibits.test.js` | 11 | CySA+ exams 1-20: 24+ exhibit questions each, IDs unchanged, answer keys valid, 6-option Select TWO items, monospace exhibit rendering |
 | `cysa-toolkit.test.js` | 27 | CySA+ Tool Lab exams 21-22: structure, quotas, freshness, answer-key balance, console PBQs and the console query engine |
 | `form-overlap.test.js` | 3 | No near-duplicate questions across practice exams for Cloud+, Linux+ and SecurityX |
 | `securityx-bank.test.js` | 29 | SecurityX track wiring, question bank gates (260+ questions, 3+ per objective), PBQs, practice exams, acronyms, pass/fail display (no 100-900 figure) and readiness config |
@@ -62,3 +63,7 @@ Run one file with `node tests/<name>.test.js [path/to/index.html]`. Run them all
 - **Visual layout.** The mock DOM has no layout engine. Screen-size overflow was checked in a real browser at 320-1024 px (see ACCESSIBILITY.md), but only on the published copy plus the CSS fixes.
 - **Content correctness.** Answer keys are validated structurally, and a sample was reviewed by hand (ACCURACY_AUDIT.md, VALIDATION_EXAMS.md). That review isn't independent.
 - **Real devices.** iOS Safari storage limits and touch behaviour have only been covered by earlier manual phone checks, not by automated tests.
+
+## QA audit tests (2026-12-12)
+- `qa-randomization.test.js`: Fisher-Yates uniformity (10,000 runs, n=2..6), config-dropdown and evidence-item position uniformity over 10,000 instantiations, "always pick the first option" vs chance, grading by value/identity, partial credit, placeholder never scores, save/resume keeps order and grading, natural orders kept, master bank unchanged, quiz shuffling.
+- `qa-option-fixes.test.js`: every option fix keeps its key index, option count and ID; each of the 22 CySA+ practice exams stays within the length-cue limits. These are statistical checks and do not establish technical correctness.
