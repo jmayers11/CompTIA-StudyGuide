@@ -41,7 +41,7 @@ const windowObj = new Proxy({ localStorage, document, addEventListener(){}, remo
 
 
 const BASE = code;
-const hooked = BASE.replace(/\}\)\(\);\s*$/, '  ;globalThis.__hooks = { shuffle, instantiatePBQ, gradeExamQuestion, isQuestionAnswered, PBQ_BANK, examSaveReplacer, examSaveReviver, qaDisplayOrder, qaIsNaturalOrder, pbqShuffleConfigRows, QUESTION_BANKS, startQuizWith, getQuiz: () => quizState };\n})();');
+const hooked = BASE.replace(/\}\)\(\);\s*$/, '  ;globalThis.__hooks = { shuffle, instantiatePBQ, gradeExamQuestion, isQuestionAnswered, PBQ_BANK, examSaveReplacer, examSaveReviver, qaDisplayOrder, qaIsNaturalOrder, qaNaturalOrder, pbqShuffleConfigRows, QUESTION_BANKS, startQuizWith, getQuiz: () => quizState };\n})();');
 globalThis.pdfjsLib = anything(); globalThis.JSZip = anything(); globalThis.sessionStorage = localStorage; globalThis.getComputedStyle = () => anything(); globalThis.HTMLElement = function(){}; globalThis.Element = function(){};
 class Ev { constructor(t){ this.type = t; } }
 const errors = [];
@@ -73,7 +73,7 @@ try{
   const cfg = H.PBQ_BANK.filter(p => p.type === 'config');
   let cellsAll = 0, natural = 0;
   cfg.forEach(p => p.rows.forEach(r => r.cells.forEach(c => { if(c.opts){ cellsAll++; if(H.qaIsNaturalOrder(c.opts)) natural++; } })));
-  ok(`config dropdowns found: ${cellsAll}, natural-order (kept as authored): ${natural}`, cellsAll > 500 && natural < cellsAll * 0.25);
+  ok(`config dropdowns found: ${cellsAll}, natural-order (shown sorted): ${natural}`, cellsAll > 500 && natural < cellsAll * 0.25);
   const byN = {}; const firstCredit = { got: 0, exp: 0 };
   for(let t = 0; t < N; t++){
     const def = cfg[t % cfg.length], q = H.instantiatePBQ(def);
@@ -113,7 +113,19 @@ try{
     const q2 = H.instantiatePBQ(def); let differs = false; for(let t = 0; t < 30 && !differs; t++){ if(JSON.stringify(H.instantiatePBQ(def).rows) !== JSON.stringify(q.rows)) differs = true; }
     ok('a new attempt can get a new order', differs); }
   // 6) natural orders are preserved
-  ok('natural-order detection keeps numeric, duration and priority scales', ['1 - Fix now|2 - This week|3 - Normal SLA|4 - Exception', '15 minutes|24 hours|Never', '1|6|11|36|149', 'Low|Medium|High|Critical'].every(s => H.qaIsNaturalOrder(s.split('|'))) && !H.qaIsNaturalOrder(['Policy', 'Standard', 'Procedure', 'Guideline']));
+  ok('natural-order detection recognises numeric, time, duration and priority scales', ['1 - Fix now|2 - This week|3 - Normal SLA|4 - Exception', '15 minutes|24 hours|Never', '1|6|11|36|149', 'Low|Medium|High|Critical'].every(s => H.qaIsNaturalOrder(s.split('|'))) && !H.qaIsNaturalOrder(['Policy', 'Standard', 'Procedure', 'Guideline']));
+  ok('scales are shown sorted, not in authored order (times, numbers, severity words)',
+    JSON.stringify(H.qaNaturalOrder(['13:03:41', '12:53:41', '12:58:41', '13:08:41'])) === JSON.stringify(['12:53:41', '12:58:41', '13:03:41', '13:08:41'])
+    && JSON.stringify(H.qaNaturalOrder(['High', 'Low', 'Critical', 'Medium'])) === JSON.stringify(['Low', 'Medium', 'High', 'Critical'])
+    && JSON.stringify(H.qaNaturalOrder(['Never', '24 hours', '15 minutes'])) === JSON.stringify(['15 minutes', '24 hours', 'Never']));
+  { let same = 0, tot = 0, sorted = 0; cfg.forEach(def => { const a = H.instantiatePBQ(def), b = H.instantiatePBQ(def);
+      def.rows.forEach((r, ri) => r.cells.forEach((c, ci) => { if(!c.opts || !H.qaIsNaturalOrder(c.opts)) return; tot++;
+        const x = a.rows[ri].cells[ci].opts, y = b.rows[ri].cells[ci].opts; if(x.join() === y.join()) same++;
+        if(x.join() === H.qaNaturalOrder(c.opts).join()) sorted++; })); });
+    ok(`every scale dropdown (${tot}) is shown in its sorted natural order on every attempt`, tot > 0 && same === tot && sorted === tot);
+    let f = 0, l = 0, e = 0; cfg.forEach(def => def.rows.forEach(r => r.cells.forEach(c => { if(!c.opts || !H.qaIsNaturalOrder(c.opts)) return;
+      const o = H.qaNaturalOrder(c.opts), ans = Array.isArray(c.ans) ? c.ans : [c.ans]; if(ans.includes(o[0])) f++; if(ans.includes(o[o.length - 1])) l++; e += ans.length / o.length; })));
+    ok(`sorted scales don't favour the ends: key first ${f}, key last ${l}, chance ${e.toFixed(1)} each`, f <= e * 1.6 + 3 && l <= e * 1.6 + 3); }
   // 7) master bank never mutated
   for(let t = 0; t < 500; t++) H.instantiatePBQ(H.PBQ_BANK[t % H.PBQ_BANK.length]);
   ok('PBQ master bank unchanged after thousands of instantiations', JSON.stringify(H.PBQ_BANK) === snapshot);

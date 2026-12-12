@@ -559,4 +559,4 @@ Useful commands:
 - Editing workflow: --dump (flagged items for one exam), --ranks (key length-rank histogram; aim for an even spread, not "never longest"), qa_fix_review.js (catches a moved key; it caught one in batch 1). Lesson: driving "longest" to ~0 creates a reverse cue; exam 14 first went to 9% longest / 37% shortest-strategy and was rebalanced.
 - Remaining work is listed in QA_AUDIT_CHECKLIST.md (other certs' banks, next: A+ Core 2, Linux Fundamentals, A+ Core 1, Network+).
 - Full suite 59/59; deployed 15:08.
-
+- Follow-up (same session): fix files may now carry 'why' (explanation override). qa_audit modes: --exam none (items in no practice exam), --keys includes q and why. Natural-order handling changed to qaNaturalOrder (sorted display); qaIsNaturalOrder now means "is a scale". Batches b13-b16 added (299 CySA+ fixes). Deployed 16:59, 59/59.

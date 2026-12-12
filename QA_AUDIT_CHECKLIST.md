@@ -68,7 +68,7 @@ Status key: Done / Next / Queued. Figures are uniquely-longest key rate (chars),
 | #21 (toolkit) | 41.9% | 24.3% | b06 |
 | #22 (toolkit) | 46.7% | 22.7% | b04 |
 
-CySA+ items outside the practice exams (quiz-only/supplemental): whole bank 37.0% -> 30.8%; not yet reviewed item by item. Queued after the other certs.
+CySA+ items outside the practice exams: 108 items edited (b13-b15); key-longest rate 40.7% -> 31.2%; whole CySA+ bank 37.0% -> 27.1%. Remaining longest keys are small margins, mirror pairs or formal names (left as is). Second review of all exam rewrites done (b01-b12 corrections, b16 qualifier fix). Limits tightened in tests/qa-option-fixes.
 
 ### Other certs (whole bank)
 

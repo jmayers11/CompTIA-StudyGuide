@@ -33,7 +33,8 @@ finally:
 
 if '--deploy' in sys.argv:
     stamp = datetime.datetime.now().strftime('%Y-%m-%d_%H%M')
-    bak = os.path.join(APP, f'index_backup_{stamp}_before-academy-build.html')
+    os.makedirs(os.path.join(APP, 'backups', 'deploys'), exist_ok=True)
+    bak = os.path.join(APP, 'backups', 'deploys', f'index_backup_{stamp}_before-academy-build.html')
     shutil.copyfile(os.path.join(APP, 'index.html'), bak)
     shutil.copyfile(OUT, os.path.join(APP, 'index.html'))
     os.remove(OUT)

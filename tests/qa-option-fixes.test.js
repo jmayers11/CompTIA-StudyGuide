@@ -30,11 +30,25 @@ const out = path.join(os.tmpdir(), 'qaof_audit.json'); execFileSync('node', [too
 const R = JSON.parse(fs.readFileSync(out, 'utf8'));
 const ex = Object.entries(R.exams).filter(([k]) => k.startsWith('cysa #'));
 ok('22 CySA+ practice exams measured', ex.length === 22);
-const hi = ex.filter(([, e]) => e.uniquely_longest > 0.33).map(([k]) => k);
-ok('every CySA+ practice exam: key is uniquely longest in at most 33% of items' + (hi.length ? ' (over: ' + hi.join(', ') + ')' : ''), !hi.length);
-const lo = ex.filter(([, e]) => e.strategies.shortest_chars.acc > 0.36).map(([k]) => k);
-ok('every CySA+ practice exam: shortest-answer strategy at most 36%' + (lo.length ? ' (over: ' + lo.join(', ') + ')' : ''), !lo.length);
-const lg = ex.filter(([, e]) => e.strategies.longest_chars.acc > 0.38).map(([k]) => k);
-ok('every CySA+ practice exam: longest-answer strategy at most 38%' + (lg.length ? ' (over: ' + lg.join(', ') + ')' : ''), !lg.length);
+// Limits (tightened 2026-12-12 after the CySA+ remediation). Chance is about 24%. One exam has ~80 items (standard
+// error ~4.8 points), the 22 exams pooled have ~1,780 (standard error ~1 point), so the pooled limits are the strict ones.
+const STRATS = ['longest_chars', 'shortest_chars', 'most_words', 'most_technical', 'most_qualifiers', 'most_actions', 'stem_echo'];
+const over = (lim, f) => ex.filter(([, e]) => f(e) > lim).map(([k]) => k);
+let o = over(0.31, e => e.uniquely_longest);
+ok('every CySA+ exam: key is uniquely longest in at most 31% of items' + (o.length ? ' (over: ' + o.join(', ') + ')' : ''), !o.length);
+o = over(0.34, e => e.strategies.longest_chars.acc);
+ok('every CySA+ exam: "pick the longest" scores at most 34%' + (o.length ? ' (over: ' + o.join(', ') + ')' : ''), !o.length);
+o = over(0.35, e => e.strategies.shortest_chars.acc);
+ok('every CySA+ exam: "pick the shortest" scores at most 35% (no reverse cue)' + (o.length ? ' (over: ' + o.join(', ') + ')' : ''), !o.length);
+o = []; ex.forEach(([k, e]) => STRATS.forEach(st => { if(e.strategies[st].acc > e.baseline + 0.13) o.push(k + ' ' + st); }));
+ok('every CySA+ exam: no surface strategy beats chance by more than 13 points' + (o.length ? ' (over: ' + o.join(', ') + ')' : ''), !o.length);
+const N = ex.reduce((t, [, e]) => t + e.n, 0), pooled = f => ex.reduce((t, [, e]) => t + f(e) * e.n, 0) / N;
+const base = pooled(e => e.baseline);
+STRATS.forEach(st => { const v = pooled(e => e.strategies[st].acc);
+  ok(`22 exams pooled (n=${N}): "${st}" ${(100 * v).toFixed(1)}% is within 5 points of chance ${(100 * base).toFixed(1)}%`, v <= base + 0.05); });
+const C = R.certs.cysa;
+ok(`whole CySA+ bank (n=${C.n}): key uniquely longest ${(100 * C.uniquely_longest).toFixed(1)}% <= 30%`, C.uniquely_longest <= 0.30);
+ok(`whole CySA+ bank: "pick the longest" ${(100 * C.strategies.longest_chars.acc).toFixed(1)}% <= 33%`, C.strategies.longest_chars.acc <= 0.33);
+ok(`whole CySA+ bank: "pick the shortest" ${(100 * C.strategies.shortest_chars.acc).toFixed(1)}% <= 30%`, C.strategies.shortest_chars.acc <= 0.30);
 let failed = 0; checks.forEach(([n, c]) => { console.log((c ? '  ok   ' : '  FAIL ') + n); if(!c) failed++; });
 console.log(`qa-option-fixes: ${checks.length - failed} passed, ${failed} failed`); process.exit(failed ? 1 : 0);

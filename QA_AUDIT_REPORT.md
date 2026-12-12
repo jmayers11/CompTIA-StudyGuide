@@ -134,6 +134,26 @@ These are all listed in `QA_AUDIT_CHECKLIST.md`.
 - Near-duplicate questions, and leakage of PBQ answer pools between questions.
 - The absolute-word, stem-echo and qualifier flags outside the CySA+ exams.
 
+## Part 2 (2026-12-12, later): CySA+ follow-up
+
+| Item | Result |
+|---|---|
+| Second review of the 188 rewrites (stem, options, key and explanation read together) | 3 distractors replaced as too defensible (#1swmmc947, #128nrhq5d, #65pfom3a); 10 explanations updated where they still described replaced options. No key errors found. |
+| Live PBQ check on the published site, phone width (375 px), CySA+ all-PBQ practice run | 9 dropdown PBQs found. Order was identical after Back navigation and after page refresh + resume (9/9). A chosen answer survived refresh; untouched dropdowns stayed on the placeholder. 3 fresh attempts reshuffled 7 of 9 PBQs every time; the 2-option one matched by chance once. |
+| Defect found live | The timestamp PBQ never reshuffled and showed times out of order: anything starting with a digit was treated as a scale and kept in authored order. Fixed: scales (times, numbers, durations, severity words) are now always shown **sorted**, so the order is natural and independent of the key. Key at first/last position of a sorted scale: 26/27 vs 30 expected by chance (115 dropdowns). |
+| CySA+ items outside the 22 exams | 108 more items edited (batches b13-b15, 299 CySA+ fixes in total). While fact-checking, two keys were corrected for accuracy (#1mfi8tj1k: Server 2003 added forest trusts, not forests; #14ud5v727: AD FS first shipped in Server 2003 R2) and one ambiguous distractor removed (#1medi133g: CISA's Conti advisory also lists the SMBv1 flaws). |
+| Tightened limits (tests/qa-option-fixes, 22 checks) | Per exam: key uniquely longest <= 31%, "longest" <= 34%, "shortest" <= 35%, no surface strategy more than 13 points above chance. 22 exams pooled (n = 1,782, about 1 point standard error): every strategy within 5 points of chance. Whole CySA+ bank: uniquely longest <= 30%, "longest" <= 33%, "shortest" <= 30%. The new per-exam check caught a qualifier cue in exam 15, fixed in batch b16. |
+
+| CySA+ metric | Start of audit | Now | Chance |
+|---|---|---|---|
+| Whole bank, key uniquely longest | 37.0% | 27.1% | ~24% |
+| Whole bank, "pick the longest" | 39.8% | 30.4% (CI 28.8-32.1) | 24.3% |
+| Whole bank, "pick the most qualified" | 38.9% | 31.0% | 24.3% |
+| 22 exams pooled, "pick the longest" / "most qualified" / "most technical" | 37.5% / n.a. / n.a. | 28.0% / 28.8% / 28.0% | 24.2% |
+| Items outside the exams, key longest (rank histogram) | 40.7% | 31.2% | ~25% |
+
+Still open for CySA+: the remaining "longest" keys outside the exams are mostly 1-3 character margins, mirror-image option pairs or formal names where the key is naturally longer; they are tracked in the checklist rather than edited for the sake of the number. Other certs are unchanged and queued.
+
 ## 8. Files changed
 
 **Core files**
@@ -148,7 +168,7 @@ These are all listed in `QA_AUDIT_CHECKLIST.md`.
 
 | Location | Files |
 |---|---|
-| Fix data | `banks/qa_fixes/cysa_b01.py` … `cysa_b12.py` |
+| Fix data | `banks/qa_fixes/cysa_b01.py` … `cysa_b16.py` |
 | Tools | `tools/apply_qa_randomization.py`, `tools/inject_qa_fixes.py`, `tools/qa_audit.js`, `tools/qa_fix_review.js` |
 | Tests | `tests/qa-randomization.test.js`, `tests/qa-option-fixes.test.js` |
 | Audit data | `qa/` (baseline and after) |

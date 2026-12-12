@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-12 (later): CySA+ QA follow-up
+- Second review of the 188 exam rewrites: 3 too-defensible distractors replaced, 10 explanations updated to match the current options.
+- Live check on the published site at phone width: PBQ order holds through Back, refresh and resume; answers persist; new attempts reshuffle. Found and fixed: scale-type dropdowns (times, numbers, severities) kept their authored order; they are now always shown sorted.
+- 108 more CySA+ items outside the practice exams edited (299 in total); two keys corrected for accuracy (Server 2003 forest trusts; AD FS in Server 2003 R2) and one ambiguous distractor replaced (Conti CVEs).
+- Tighter statistical limits in tests/qa-option-fixes (22 checks), including pooled limits; qa-randomization now 29 checks.
+
 ## 2026-12-12: Psychometric QA audit, part 1 (answer order and CySA+ length cues)
 - PBQ dropdowns (config PBQs, 585 dropdowns) are now shuffled per attempt. The correct answer used to be listed first 39% of the time (chance 25%). Shared answer pools keep one order per PBQ, numeric/duration/severity scales keep their natural order, grading is by value, and the order is saved with the attempt so back/forward, refresh and resume show the same order. A new attempt gets a new order. The placeholder now reads "Select an answer…" and never counts as an answer.
 - Evidence PBQs in "pick the items" mode (18 PBQs) now shuffle their items; the first item used to be correct every time. Grading follows the items, not their positions.
