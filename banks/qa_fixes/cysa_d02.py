@@ -260,8 +260,8 @@ F = {
   'why': "Coverage jumped from 80% to 98% and almost all the new criticals are pre-existing issues on newly scanned hosts. The rise reflects visibility, not new risk or worse remediation. 'Risk rose 30%' misreads the raw count. Nothing in the data shows remediation slowed, and the new criticals are pre-existing issues, not newly disclosed ones."},
  '#13dzwga3e': {'o': [
   'The median time as well as the mean time',
-  'The improvement compared with last quarter',
   'How the metric is calculated and what is excluded',
+  'The improvement compared with last quarter',
   'The SLA target that the metric is measured against'],
   'why': "Leaving out 64 long-open findings makes 12 days look better than reality, so readers must be told how the metric is calculated and what was excluded. A median, a trend or an SLA target all add useful context, but none of them reveals that exceptions are excluded."},
  '#lvz1y23e': {'o': [

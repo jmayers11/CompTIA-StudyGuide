@@ -567,3 +567,10 @@ Useful commands:
 - Workflow per exam: dump with stem/exhibit/options/key/why (see qa_audit --keys), contextual review, write dNN, then qa_fix_review + --ranks + qa_audit strategies.
 - Checklist: DISTRACTOR_REVIEW_CHECKLIST.md. Report: DISTRACTOR_REVIEW_REPORT.md. Next: exams 1-13, 21-22, then the bank. Watch exam 20 shortest-answer rate (34.0%, limit 35%).
 
+
+## Session 80 (2026-12-12, Claude): CySA+ distractor review, exams 1-13 and 21-22
+- Batches cysa_d08..d21 (one per exam) plus cysa_d22 (length rebalance for exams 12 and 20). 373 items revised, 0 key moves. Exam 22 reviewed, unchanged.
+- Workflow per batch: inject, build, qa-option-fixes (key-text guard), qa_fix_review, then a per-exam uniquely-longest check (/tmp/longk.py logic: count items where the key is uniquely longest; keep it at or below 25 of 81).
+- Deployed 18:38. Report: DISTRACTOR_REVIEW_REPORT.md part 2. Checklist updated.
+- Follow-up: tests/evidence.test.js 'user notes are shown and escaped' failed once inside the full run and passed alone; looks order or random dependent.
+- Deferred by user: the CySA+ bank outside the exams.

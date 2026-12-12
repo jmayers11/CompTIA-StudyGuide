@@ -25,6 +25,17 @@ for(const [cert, fx] of Object.entries(FX)){
   ok(`${cert}: question count and IDs unchanged`, Object.keys(before).length === Object.keys(after).length && Object.keys(before).every(k => k in after));
 }
 ok('fixes present (' + total + ')', total > 0);
+// Key-text guard: after a rewrite, the option at the key index must still be the closest match to the original key,
+// so a key can't silently swap places with a distractor. Deliberate key rewordings are listed with their reason.
+const REWORDED = { '#1mfi8tj1k': 'key corrected for accuracy (Server 2003 added forest trusts)' };
+{ const W = s => new Set(String(s).toLowerCase().match(/[a-z0-9]+/g)?.filter(w => w.length > 2) || []);
+  const sim = (a, b) => { const A = W(a), B = W(b); let i = 0; A.forEach(w => { if(B.has(w)) i++; }); return i / Math.max(1, new Set([...A, ...B]).size); };
+  const swapped = [];
+  for(const cert of Object.keys(FX)){ const before = keys(cert, '--nofix'), after = keys(cert);
+    for(const id of Object.keys(FX[cert])){ const a = before[id], b = after[id]; if(!a || !b || REWORDED[id] || (b.kf && b.kf.length > 20)) continue;
+      b.c.forEach(ci => { const old = a.o[ci]; const s0 = sim(old, b.o[ci]); const best = b.o.reduce((m, o, j) => sim(old, o) > sim(old, b.o[m]) ? j : m, ci);
+        if(best !== ci && s0 < 0.5) swapped.push(id); }); } }
+  ok('no key swapped with a distractor in any rewrite' + (swapped.length ? ' (check: ' + swapped.join(', ') + ')' : ''), !swapped.length); }
 // exam-level guard for the remediated CySA+ practice exams
 const out = path.join(os.tmpdir(), 'qaof_audit.json'); execFileSync('node', [tool, file, '--json', out]);
 const R = JSON.parse(fs.readFileSync(out, 'utf8'));

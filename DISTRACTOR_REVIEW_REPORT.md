@@ -123,3 +123,96 @@ These statistical checks show the absence of surface cues. They don't establish 
 - CySA+ standard exams 1–13 and toolkit exams 21–22.
 - The CySA+ bank outside the exams (about 1,100 items).
 - Exam 20's "shortest" tilt.
+
+---
+
+# Distractor review: report, part 2 (2026-12-12, exams 1–13 and 21–22)
+
+Scope, as you asked: the practice exams only. The bank outside the exams is deferred.
+
+## 1. Reviewed and revised, per exam
+
+Every multiple-choice item was read together with its stem, exhibit, options, key and explanation. "Revised" means the options and explanation were rewritten; wrong options became specific, plausible mistakes, and every explanation now covers each option.
+
+| Exam | Format | Items read | Revised | Batch file |
+|---|---|---|---|---|
+| 1 | standard | 81 | 39 | cysa_d08 |
+| 2 | standard | 81 | 30 | cysa_d09 |
+| 3 | standard | 81 | 37 | cysa_d10 |
+| 4 | standard | 81 | 34 | cysa_d11 |
+| 5 | standard | 81 | 27 | cysa_d12 |
+| 6 | standard | 81 | 37 | cysa_d13 |
+| 7 | standard | 81 | 36 (+1 earlier item superseded) | cysa_d14 |
+| 8 | standard | 81 | 31 | cysa_d15 |
+| 9 | standard | 81 | 25 | cysa_d16 |
+| 10 | standard | 81 | 25 | cysa_d17 |
+| 11 | standard | 81 | 13 | cysa_d18 |
+| 12 | standard | 81 | 21 | cysa_d19, cysa_d22 |
+| 13 | standard | 81 | 12 | cysa_d20 |
+| 21 | toolkit | 81 | 6 | cysa_d21 |
+| 22 | toolkit | 81 | 0 (already sound) | none |
+| **Total** | | **1,215** | **373** | |
+
+Distractor texts replaced in exams 5–13 and 21–22: 592, measured against the version deployed at 18:04. Exams 1–4 went into that 18:04 deploy, so they aren't separately counted here. Later exams needed less work because they were written more recently, with exhibits and realistic options.
+
+Seven exam 20 items (cysa_d22) had distractors shortened to remove the shortest-answer tilt noted in part 1; that's a wording-length change only.
+
+## 2. Patterns removed (invented examples, not exam content)
+
+- **Joke options.** For example: "Print the logs and compare them by hand", "a sign asking attackers to stop", "convert the logs into a slideshow". These became real analyst mistakes, such as forwarding alerts to a shared mailbox, copying logs to a USB drive, or relying on an AV scan.
+- **Wrong-domain options** that nobody would pick, such as "DHCP relay agent" for a SaaS control problem. These were replaced with near neighbours: a secure web gateway, endpoint DLP, NAC with posture checks.
+- **Overreactions as the only alternative**, such as "disconnect every server". These were replaced with tempting partial steps: isolating only the known hosts, a password reset alone, or blocking a single IP.
+- **Look-alike tool or metric choices** were added where they test real confusion. Examples: Get-WinEvent piped to Where-Object versus -FilterHashtable, NetFlow versus a full packet capture of TLS, $SI versus $FN timestamps, SRI versus a CSP allow list.
+
+## 3. Ambiguities resolved
+
+- The Telnet item: one distractor ("no key-based authentication") was technically true, so it was replaced.
+- The sinkhole item now separates finding infected hosts from identifying the malware family.
+- The OAuth consent item: blocking an IP at your own firewall is now clearly wrong, because the API calls go to the cloud provider.
+- The fileless-server item: "keep powered on" is now justified by evidence in RAM, not by availability.
+- The tokenization and DLP items: options that overlapped the key, such as a canary file versus a honeytoken, were avoided or reworded.
+
+## 4. Answer-key corrections
+
+None. Keys moved 0 times in d08–d22, enforced by `qa_fix_review` (problems: 0) and the key-text guard. One correct answer was reworded without changing its meaning ("Discovery activity after initial access").
+
+## 5. Exhibit fixes
+
+No exhibit changes were needed in these exams. The automated "exhibit may be decorative" lead went from 54 to 52 across the 15 exams. The remaining flags were reviewed: the exhibits there carry the deciding fact, such as a missing change ticket, a source port or a timestamp.
+
+## 6. Guessing strategies, 15 exams pooled (n = 1,215, chance 24.6%)
+
+"Before" is the version deployed at 18:04. Exams 1–4 were already revised in that version, so the improvement shown here is understated.
+
+| Strategy | Before | After |
+|---|---|---|
+| Pick the longest | 26.6% | 26.5% |
+| Pick the shortest | 25.1% | 23.3% |
+| Most technical | 27.0% | 25.3% |
+| Most qualifiers | 27.2% | 27.1% |
+| Most actions | 23.9% | 23.4% |
+| Stem echo | 25.3% | 24.3% |
+
+Per-exam watch items fixed during the pass:
+
+- Exam 9's longest-answer rate went from 33% to 24% after 8 distractors were lengthened.
+- Exam 6's longest-answer rate went from 33.7% to 28.2%.
+- Exam 12's shortest-answer rate went from 34.7% to 23.6%.
+- Exam 20's shortest-answer rate went from 34.0% to 21.6%.
+
+All 22 exams are within every per-exam limit.
+
+The automated screen, which only produces leads, went from 179 flagged items to 169 and from 112 throwaway-keyword hits to 100. The remaining hits were reviewed in context and kept on purpose: they are realistic wrong moves, such as "block it and close the ticket" or "wait until the change window". These statistics show no surface cue beats chance by much. They don't prove that items are correct or that they match the real exam's difficulty.
+
+## 7. Tests run
+
+- `qa-option-fixes`: 23/23 after every batch. `qa_fix_review`: problems 0 after every batch.
+- Full suite: half 1 passed (0 failures).
+- Half 2 failed once in `evidence.test.js` ("user notes are shown and escaped"). That test passed 23/23 when re-run on its own, and half 2 then passed (0 failures).
+- Deployed at 18:34, and again at 18:38 after one more distractor fix.
+- The intermittent `evidence.test.js` check isn't related to question content. It's logged as follow-up work.
+
+## 8. Remaining
+
+- The bank outside the practice exams (about 1,100 items) is deferred at your request.
+- Investigate the intermittent `evidence.test.js` notebook check.

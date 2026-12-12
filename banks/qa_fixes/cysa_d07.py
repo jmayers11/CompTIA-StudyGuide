@@ -17,7 +17,7 @@ F = {
   'Token leakage; mask the Authorization header in the API logs',
   'Privilege escalation; remove the role claim from issued tokens',
   "Forged tokens; reject 'none' and pin the algorithm",
-  'Replay; add a refresh token and shorten the expiry time'],
+  'Replay; shorten the token expiry'],
   'why': "An unsigned token (alg: none) was accepted and granted admin, so anyone can mint tokens with any claims. Reject 'none' and accept only the expected signing algorithm, with signatures verified. Masking logs addresses leakage, not forgery. Removing the role claim still leaves unsigned tokens accepted for any user ID. Shorter expiry and refresh tokens limit replay, but forged tokens can simply be minted fresh."},
  '#1wmipgj2a': {'trap': 'GGG-', 'o': [
   'Review only the technical timeline and skip the action items',
@@ -47,12 +47,12 @@ F = {
   "It wasn't specific, owned, dated or verified",
   "It focused on patching instead of the VPN's lack of MFA",
   'It was too ambitious to complete in one quarter',
-  'The review happened too soon after the incident'],
+  'The review came too soon'],
   'why': "'Improve patching', with no owner, date or verification, couldn't be tracked to completion, and the same unpatched VPN caused the second incident. MFA would add defense in depth, but both root causes are recorded as unpatched VPN, so the patching action was the right target and simply wasn't done. Nothing shows the scope was too large. Reviews are meant to happen soon after incidents."},
  '#dpdhkg4b': {'trap': 'x-Ex', 'o': [
   'Remove reimaging from the playbook and clean hosts in place',
   'Capture memory and a triage package before reimaging',
   'Reimage hosts faster so attackers cannot move laterally',
-  'Reimage hosts only after the incident is formally closed'],
+  'Reimage only after closure'],
   'why': "Reimaging was right for recovery, but it destroyed the evidence needed to scope the attacker's other access, which cost 9 days. Capture memory and a triage package first, then reimage. Cleaning in place leaves possibly hidden persistence. Faster reimaging destroys evidence sooner. Waiting until the incident closes leaves infected hosts in service."},
 }
