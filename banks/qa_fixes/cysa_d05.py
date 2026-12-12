@@ -1,0 +1,121 @@
+# Distractor review d05 - CySA+ practice exam 18 (validation). Keys unchanged; #vzj0xx2g stem gains the fact that
+# scale-in protection is on (otherwise protecting the instance from termination competes as a first step).
+F = {
+ '#yhmr9p3y': {'o': [
+  'Network access control (NAC) checks at connection time',
+  'Zero Trust network access (ZTNA)',
+  'Micro-segmentation of the data center network',
+  'A next-generation VPN with MFA at sign-in'],
+  'why': "Checking identity, device health and context on every request to each application, instead of putting the user on the network, is ZTNA. NAC checks a device once, when it joins the network, and then allows network-level access. Micro-segmentation limits server-to-server traffic inside the data center; it doesn't broker user access to applications. A VPN with MFA verifies the user at sign-in and then gives network access, which is the model being replaced."},
+ '#8bbgih3z': {'o': [
+  'Restrict the role to read access on the one bucket it needs',
+  'Move the function to a private subnet but leave the role unchanged',
+  'Add a permissions boundary that denies only s3:DeleteBucket',
+  "Rotate the role's credentials daily and keep the permissions"],
+  'why': "The function needs read access to one bucket but holds s3:* on every resource. Scoping the policy to s3:GetObject on price-feed applies least privilege. A private subnet limits network paths, not what the role can do if the function is abused. Denying only DeleteBucket still leaves full read and write to all buckets. Function roles already use short-lived credentials, and rotating them doesn't reduce the permissions."},
+ '#1l3kz9w2q': {'o': [
+  'A traversal attempt the server blocked',
+  'A successful directory traversal',
+  'Local file inclusion executing /etc/passwd as code',
+  'A cross-site scripting attempt'],
+  'why': "The request climbs out of the download folder with ../ sequences, and the server answered 200 with 1,904 bytes, the size of a small passwd file. The attempt worked. A blocked attempt would return 400, 403 or 404. File inclusion would make the application execute or interpret a file, while this download endpoint just returned its contents. There's no script payload, so it isn't XSS."},
+ '#ufz9vd40': {'o': [
+  'A Group Policy rollout creating a managed local admin account',
+  'A software deployment tool creating a service account',
+  'Windows creating a default support account after an update',
+  'Scripted persistence across many hosts'],
+  'why': "The same new local account was created and added to Administrators on 30 hosts within two minutes, over WinRM from one machine, by an admin account. That's scripted persistence. Group Policy applies during policy refresh, not as WinRM sessions from one source. Deployment tools create service accounts through their own agents, not interactive WinRM by a user's admin account. Windows updates don't create local administrator accounts."},
+ '#1jqai0635': {'o': [
+  'A backup server pulling data from client shares',
+  'Group Policy refresh contacting the domain controllers',
+  'An application retrying logons with an expired password',
+  'Scanning or worm-like lateral movement'],
+  'why': "SYNs to 600 different internal hosts on 445/tcp in five minutes, with only 41 completing, is the pattern of scanning or SMB worm propagation. A backup server would contact a known set of hosts on a schedule, and nothing shows 10.3.7.55 is one. Group Policy refresh contacts a few domain controllers, not 600 workstations. An application retrying logons hits one service repeatedly, not hundreds of hosts."},
+ '#1rhgo5u4b': {'o': [
+  'Disable the service account at once and stop the application immediately',
+  'Treat it as exfiltration and notify customers now',
+  "Tune the anomaly rule's threshold for svc_crm_app",
+  'Check whether a batch job explains it; if not, investigate the account'],
+  'why': "The account read 95 times its usual rows at night. That could be a legitimate one-off job, such as a full resync, or misuse. Check for a scheduled or ad hoc job first, and investigate the account if nothing explains it. Disabling the account and stopping the app breaks a production service before anyone knows whether this is legitimate. Notifying customers before establishing that data left is premature. Raising the threshold dismisses the anomaly unexamined."},
+ '#15wjm535': {'o': [
+  'MXToolbox',
+  'Wireshark',
+  'WHOIS',
+  'A header analyzer on one received message'],
+  'why': "MXToolbox queries a domain's SPF, DKIM and DMARC records and checks their syntax, which confirms whether they're published and valid. Wireshark captures traffic and doesn't look up or validate records. WHOIS shows registration details, not DNS TXT records. A header analyzer shows the authentication results for one message, not whether the domain's records are correctly published."},
+ '#dh7q352v': {'o': [
+  'FTK Imager',
+  'Autopsy',
+  'Volatility',
+  'Sysinternals Process Explorer'],
+  'why': "Volatility analyses memory images: process lists, injected code (malfind), hidden processes and network connections. FTK Imager can acquire memory, but doesn't analyse it. Autopsy is a disk forensics platform. Process Explorer inspects a live system, not a saved image."},
+ '#1giuoxw2j': {'o': [
+  'Whether the file holds confidential data a public upload would expose',
+  "Whether the sandbox supports the file's type and size",
+  'Whether the sandbox report can be exported to the SIEM',
+  'Whether the file is signed by a trusted publisher'],
+  'why': "Public sandboxes can share uploads with other users and with the attacker, who may be watching for their file. So first make sure the file doesn't contain company data. Searching for the hash before uploading is a good way to avoid uploading at all. File type support and SIEM export are practical details for later. A valid signature doesn't make the file safe to share publicly, and signed malware exists."},
+ '#1v77xg33t': {'o': [
+  'A detection rule',
+  'An indicator of compromise',
+  'A threat intelligence requirement',
+  'A hunting hypothesis'],
+  'why': "'If attackers are doing X, we should see Y' is a testable hunting hypothesis that names the evidence to look for. A detection rule is the logic that alerts automatically once a pattern is known. An IoC is a specific artifact, such as a hash or address. An intelligence requirement is a question leadership needs answered, not a prediction to test in data."},
+ '#5q0o9z37': {'o': [
+  "Consolidating both tools' alerts into one email inbox",
+  'A documented copy-and-paste procedure for analysts',
+  'Integrating the tools through their APIs',
+  'Exporting indicators to a shared spreadsheet daily'],
+  'why': "API integration moves indicators between the tools automatically, removing the manual work and its errors. An email inbox, a written copy procedure or a daily spreadsheet all keep a person moving the data, just in a different way."},
+ '#uoh6n72k': {'o': [
+  'Confirm the finding appears in two consecutive scans',
+  "Check the asset's CVSS environmental score",
+  'Check the installed version or configuration on the host',
+  'Look for a vendor advisory that matches the exact version',
+  "Ask the system owner whether they believe it's real"],
+  'why': "Validation means confirming the host's real state (installed version or configuration) and matching it to the vendor advisory for that exact version. A false positive repeats in every scan, so two scans prove nothing. The environmental score affects priority, not whether the finding is real. The owner's opinion isn't evidence."},
+ '#1i4ich23e': {'o': [
+  "Mark the finding fixed based on the admin's change ticket",
+  'Rescan or verify the patch level to confirm remediation',
+  'Close it now and let the next scheduled scan reopen it if needed',
+  'Add the finding to the exception list as a false positive'],
+  'why': "The scan predates the patch, so neither source proves the current state. Rescanning or checking the patch level confirms it. A change ticket records intent, not results. Closing first and relying on a later scan risks a false closure in between. It wasn't a false positive: it was accurate when scanned."},
+ '#mbcbea3r': {'o': [
+  'Rate limiting on the affected endpoint',
+  'Increasing the application\'s logging detail',
+  'A host antivirus scan of the web server',
+  'A web application firewall rule'],
+  'why': "A WAF rule can block the known exploit pattern before it reaches the app, a compensating control until the code is fixed. Rate limiting slows repeated attempts, but a single request can still succeed. More logging records the attacks rather than stopping them. Host antivirus doesn't inspect or block web requests."},
+ '#vzj0xx2g': {'q': "A cloud alert reads:\nInstance: i-07ab (web tier)   Status: suspected compromise\nAutoscaling: scale-in protection already enabled for this instance\nWhich TWO actions preserve evidence on this VM? (Select TWO.)",
+  'o': [
+  "Capture the VM's memory if the platform supports it",
+  'Restart the VM to clear any malicious processes',
+  'Take a disk snapshot',
+  'Change its security group to block outbound traffic',
+  "Run the provider's malware scan inside the VM"],
+  'why': "The instance is protected from scale-in, so preserve its state: capture memory if the platform allows, and snapshot the disk. Restarting destroys memory evidence. Changing the security group is valid containment, but doesn't preserve evidence, which is what's asked. Running a scan inside the VM changes files and timestamps on the system being preserved."},
+ '#1onm2t42l': {'o': [
+  'To prove the image matches the original source disk',
+  'To detect malware hidden inside the image',
+  'To prove the evidence wasn\'t altered',
+  'To find duplicate files within the image'],
+  'why': "Matching hashes at 09:10 and 17:45 show the image was unchanged during analysis, which supports integrity and admissibility. Proving the image matches the source disk needs the source's hash, taken at acquisition. A whole-image hash says nothing about malware. Duplicate files are found by hashing individual files, not the image."},
+ '#p0y4qz3l': {'o': [
+  'A tabletop exercise',
+  'A full-scale simulation using live production systems',
+  'A red team engagement against the company',
+  'A review of the plan by an outside consultant'],
+  'why': "A tabletop walks key staff through a scenario to find gaps in roles and procedures, at low cost and with no risk to production. A full-scale simulation and a red team engagement test more realistically, but cost far more and are better after the plan has been tabletopped. A consultant's review checks the document, but doesn't involve the staff who'll carry it out."},
+ '#1e3paov1j': {'o': [
+  'Unclear system ownership',
+  'Vendor testing requirements',
+  'Legacy systems with no available patches',
+  'Limited maintenance windows'],
+  'why': "61% of delays are 'waiting for maintenance window', the dominant inhibitor in the data. Ownership (12%) and vendor testing (18%) are real but smaller causes. Legacy systems without patches don't appear in the logged reasons at all."},
+ '#46b75a23': {'o': [
+  'Single-quarter snapshots are enough if they are accurate',
+  'Every metric the SOC tracks should be included',
+  'Trends are more useful than single numbers',
+  "Counts of alerts show the SOC's effectiveness"],
+  'why': "Trends show whether risk and performance are improving, which is what leaders decide on. A single quarter, however accurate, shows no direction. Including every metric buries the few that matter. Alert counts measure activity, not effectiveness."},
+}

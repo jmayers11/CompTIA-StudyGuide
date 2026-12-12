@@ -142,7 +142,7 @@ const EX = lit('CYSA_EXHIBITS') || {};
 if(banks.cysa) banks.cysa.forEach(q => { const id = q.oid || qid(q.question), x = EX[id]; if(!x) return; q.oid = id; q.question = x.q; if(x.o){ q.options = x.o.slice(); q.correct = x.c.slice(); } });
 // apply the QA option fixes exactly as the app does at load time
 const QF = args.includes('--nofix') ? {} : (lit('QA_OPTION_FIXES') || {});
-for(const [cert, fx] of Object.entries(QF)) (banks[cert] || []).forEach(q => { const id = q.oid || qid(q.question), x = fx[id]; if(!x) return; q.oid = id; q.options = x.o.slice(); if(x.c) q.correct = x.c.slice(); if(x.why){ q.why = x.why; if(q.explanation) q.explanation = x.why; } q.qaFixed = 1; });
+for(const [cert, fx] of Object.entries(QF)) (banks[cert] || []).forEach(q => { const id = q.oid || qid(q.question), x = fx[id]; if(!x) return; q.oid = id; if(x.q) q.question = x.q; q.options = x.o.slice(); if(x.c) q.correct = x.c.slice(); if(x.why){ q.why = x.why; if(q.explanation) q.explanation = x.why; } if(x.trap) q.trap = x.trap; q.qaFixed = 1; q.qaSeries = x.s; q.keyfix = x.keyfix || ''; });
 const idOf = q => q.oid || qid(q.question);
 const PF = lit('PRACTICE_FORMS') || {};
 const PBQ = lit('PBQ_BANK') || [];
@@ -172,7 +172,7 @@ if(opt('--dump')){
   console.log(out.join('\n')); console.error(n + ' items'); process.exit(0);
 }
 
-if(opt('--keys')){ const cert = opt('--keys'), out = {}; banks[cert].forEach(q => { if(q.correct) out[idOf(q)] = { o: q.options, c: q.correct, fixed: !!q.qaFixed, q: q.question, why: q.why || q.explanation || '' }; });
+if(opt('--keys')){ const cert = opt('--keys'), out = {}; banks[cert].forEach(q => { if(q.correct) out[idOf(q)] = { o: q.options, c: q.correct, fixed: !!q.qaFixed, q: q.question, why: q.why || q.explanation || '', kf: q.keyfix || '', series: q.qaSeries || '', trap: q.trap || '' }; });
   fs.writeFileSync(args[args.indexOf('--keys') + 2], JSON.stringify(out)); process.exit(0); }
 if(opt('--ranks')){ // editor aid: key length rank (1 = shortest) for every QA-fixed single-answer item of a cert
   const cert = opt('--ranks'); const hist = {}, histAll = {}; const ex = opt('--exam');
@@ -184,6 +184,37 @@ if(opt('--ranks')){ // editor aid: key length rank (1 = shortest) for every QA-f
     const r = 1 + L.filter((l, i) => i !== c && l < L[c]).length; const tie = L.filter((l, i) => i !== c && l === L[c]).length;
     hist[r] = (hist[r] || 0) + 1; console.log(idOf(q), 'rank', r + (tie ? '=' : '') + '/' + L.length, L.join(',')); });
   console.error(JSON.stringify(hist)); process.exit(0);
+}
+
+// ---------- distractor screen (automated leads only; every flagged item still needs contextual review) ----------
+// THROW: options a candidate can dismiss without subject knowledge. CAUTION: the "professional, careful" register.
+const THROW = /\b(ignore|do nothing|take no action|no action|close (it|the (alert|ticket|case|finding))|wait (for|until)|disable (all |the )?(logging|auditing|log|edr|antivirus|mfa|firewall)|turn off (logging|auditing|the (edr|firewall|mfa))|delete (the |all )?(logs?|evidence|alerts?|findings?)|clear (the )?(event )?logs?|skip|without (any )?(approval|authori[sz]ation|telling|testing|checking|review|reading)|no (longer )?(false positives|risk)|eliminat\w* (all|every)|guarantee|completely (safe|secure|protect)|100%|(shut ?down|disconnect|wipe|reimage|rebuild|block|disable|reset) (every|all|the entire|everything)|company-wide|whole (network|company|domain)|permanently|forever|indefinitely|pay the ransom|press release|public(ly)? post|post .* (public|website)|email every|share .* publicly|personal account|any public|anyone|let any|fire|discipline|hire more|buy a new|printing|print (out|each)|run it in production|production host)\b/i;
+const CAUTION = /\b(verify|validat\w*|confirm\w*|coordinat\w*|correlat\w*|review\w*|approv\w*|document\w*|preserv\w*|scope|investigat\w*|evidence|baseline|test(ed|ing)?|risk-based|owner|legal|exception|compensating|prioriti[sz]\w*)\b/i;
+function screenItem(q){
+  const c = q.correct, wrong = q.options.map((o, i) => [o, i]).filter(([, i]) => !c.includes(i));
+  const tw = wrong.filter(([o]) => THROW.test(o)).map(([, i]) => i);
+  const kc = c.every(i => CAUTION.test(q.options[i])), wc = wrong.filter(([o]) => CAUTION.test(o)).length;
+  const exhibit = String(q.question).split('\n').length >= 3;
+  const flags = [];
+  if(tw.length) flags.push('throwaway:' + tw.length);
+  if(kc && wc === 0) flags.push('only-cautious-key');
+  if(exhibit && (tw.length >= 2 || (kc && wc === 0))) flags.push('exhibit-maybe-decorative');
+  return { flags, tw };
+}
+if(opt('--screen')){
+  const cert = opt('--screen'), exs = (opt('--exams') || '').split(',').filter(Boolean), out = { exams: {}, items: {} };
+  const byId = {}; banks[cert].forEach(q => { byId[idOf(q)] = q; });
+  (PF[cert] || []).filter(f => !exs.length || exs.includes(String(f.n))).forEach(f => {
+    const ids = Object.values(f.mc).flat(); const st = { n: 0, items_flagged: 0, throwaway_options: 0, only_cautious_key: 0, exhibit_decorative: 0, exhibits: 0 };
+    ids.forEach(id => { const q = byId[id]; if(!q || !q.correct) return; st.n++; const r = screenItem(q);
+      if(String(q.question).split('\n').length >= 3) st.exhibits++;
+      if(r.flags.length){ st.items_flagged++; out.items[id] = { exam: f.n, flags: r.flags }; }
+      st.throwaway_options += r.tw.length; if(r.flags.includes('only-cautious-key')) st.only_cautious_key++; if(r.flags.includes('exhibit-maybe-decorative')) st.exhibit_decorative++; });
+    out.exams[f.n] = st; });
+  if(opt('--out')) fs.writeFileSync(opt('--out'), JSON.stringify(out, null, 1));
+  console.log('exam  items flagged throwaway-opts cautious-key decorative-exhibit exhibits');
+  Object.entries(out.exams).forEach(([n, s]) => console.log(String(n).padEnd(5), String(s.n).padEnd(5), String(s.items_flagged).padEnd(7), String(s.throwaway_options).padEnd(14), String(s.only_cautious_key).padEnd(12), String(s.exhibit_decorative).padEnd(18), s.exhibits));
+  process.exit(0);
 }
 
 // ---------- PBQ answer pools ----------

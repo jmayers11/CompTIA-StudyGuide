@@ -560,3 +560,10 @@ Useful commands:
 - Remaining work is listed in QA_AUDIT_CHECKLIST.md (other certs' banks, next: A+ Core 2, Linux Fundamentals, A+ Core 1, Network+).
 - Full suite 59/59; deployed 15:08.
 - Follow-up (same session): fix files may now carry 'why' (explanation override). qa_audit modes: --exam none (items in no practice exam), --keys includes q and why. Natural-order handling changed to qaNaturalOrder (sorted display); qaIsNaturalOrder now means "is a scale". Batches b13-b16 added (299 CySA+ fixes). Deployed 16:59, 59/59.
+- Housekeeping (2026-12-12): old index backups deleted at the user's request; backups/ keeps the 3 newest deploy backups (backups/deploys, written there by build.py --deploy), the 2 newest build-base backups and the engine backup. Build base stays at the top level. tools/make_upload.py <label> collects files changed since the last upload into _github_upload/<stamp>_<label>/ for one drag-and-drop GitHub upload.
+
+## Session 79 (2026-12-12, Claude): CySA+ distractor review, exams 14-20
+- Series "d" fix files (banks/qa_fixes/cysa_dNN.py) may supersede a "b" entry once; fields o, why (required, >=150 chars), q, trap, c + keyfix (reason required). Injector enforces this; qa-option-fixes allows moved keys only with keyfix.
+- Workflow per exam: dump with stem/exhibit/options/key/why (see qa_audit --keys), contextual review, write dNN, then qa_fix_review + --ranks + qa_audit strategies.
+- Checklist: DISTRACTOR_REVIEW_CHECKLIST.md. Report: DISTRACTOR_REVIEW_REPORT.md. Next: exams 1-13, 21-22, then the bank. Watch exam 20 shortest-answer rate (34.0%, limit 35%).
+

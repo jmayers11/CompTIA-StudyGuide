@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-12 (evening): CySA+ distractor review, exams 14-20
+- All 567 multiple-choice items in the Advanced, Validation and Gauntlet exams read in context; 165 revised (banks/qa_fixes/cysa_d01..d07.py) so every wrong option is a specific, plausible mistake, with explanations covering each option.
+- 7 stems or exhibits gained the fact needed for one defensible answer (two cloud-VM evidence questions, Prowler priority, a hunt data-source list, a timeline-source list, an exposed-key exhibit, a sandbox-upload option set). No answer keys changed in these exams.
+- Gauntlet trap tags kept accurate (replacements use the same trap type).
+- Fix layer extended: distractor-review entries may also carry a stem, explanation and trap tags; key changes require a written reason (keyfix), enforced by tests. New audit mode: --screen.
+
 ## 2026-12-12 (later): CySA+ QA follow-up
 - Second review of the 188 exam rewrites: 3 too-defensible distractors replaced, 10 explanations updated to match the current options.
 - Live check on the published site at phone width: PBQ order holds through Back, refresh and resume; answers persist; new attempts reshuffle. Found and fixed: scale-type dropdowns (times, numbers, severities) kept their authored order; they are now always shown sorted.

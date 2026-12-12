@@ -1,0 +1,2042 @@
+{
+ "exams": {
+  "1": {
+   "n": 81,
+   "items_flagged": 17,
+   "throwaway_options": 14,
+   "only_cautious_key": 8,
+   "exhibit_decorative": 6,
+   "exhibits": 53
+  },
+  "2": {
+   "n": 81,
+   "items_flagged": 18,
+   "throwaway_options": 8,
+   "only_cautious_key": 13,
+   "exhibit_decorative": 8,
+   "exhibits": 51
+  },
+  "3": {
+   "n": 81,
+   "items_flagged": 13,
+   "throwaway_options": 7,
+   "only_cautious_key": 8,
+   "exhibit_decorative": 6,
+   "exhibits": 51
+  },
+  "4": {
+   "n": 81,
+   "items_flagged": 16,
+   "throwaway_options": 10,
+   "only_cautious_key": 10,
+   "exhibit_decorative": 9,
+   "exhibits": 51
+  },
+  "5": {
+   "n": 81,
+   "items_flagged": 7,
+   "throwaway_options": 4,
+   "only_cautious_key": 7,
+   "exhibit_decorative": 4,
+   "exhibits": 51
+  },
+  "6": {
+   "n": 81,
+   "items_flagged": 12,
+   "throwaway_options": 9,
+   "only_cautious_key": 5,
+   "exhibit_decorative": 3,
+   "exhibits": 53
+  },
+  "7": {
+   "n": 81,
+   "items_flagged": 18,
+   "throwaway_options": 15,
+   "only_cautious_key": 9,
+   "exhibit_decorative": 5,
+   "exhibits": 51
+  },
+  "8": {
+   "n": 81,
+   "items_flagged": 8,
+   "throwaway_options": 5,
+   "only_cautious_key": 4,
+   "exhibit_decorative": 2,
+   "exhibits": 51
+  },
+  "9": {
+   "n": 81,
+   "items_flagged": 8,
+   "throwaway_options": 6,
+   "only_cautious_key": 6,
+   "exhibit_decorative": 2,
+   "exhibits": 52
+  },
+  "10": {
+   "n": 81,
+   "items_flagged": 13,
+   "throwaway_options": 5,
+   "only_cautious_key": 8,
+   "exhibit_decorative": 3,
+   "exhibits": 51
+  },
+  "11": {
+   "n": 81,
+   "items_flagged": 9,
+   "throwaway_options": 7,
+   "only_cautious_key": 4,
+   "exhibit_decorative": 5,
+   "exhibits": 52
+  },
+  "12": {
+   "n": 81,
+   "items_flagged": 9,
+   "throwaway_options": 4,
+   "only_cautious_key": 6,
+   "exhibit_decorative": 1,
+   "exhibits": 52
+  },
+  "13": {
+   "n": 81,
+   "items_flagged": 6,
+   "throwaway_options": 1,
+   "only_cautious_key": 5,
+   "exhibit_decorative": 2,
+   "exhibits": 52
+  },
+  "14": {
+   "n": 81,
+   "items_flagged": 22,
+   "throwaway_options": 14,
+   "only_cautious_key": 13,
+   "exhibit_decorative": 10,
+   "exhibits": 51
+  },
+  "15": {
+   "n": 81,
+   "items_flagged": 18,
+   "throwaway_options": 11,
+   "only_cautious_key": 11,
+   "exhibit_decorative": 6,
+   "exhibits": 55
+  },
+  "16": {
+   "n": 81,
+   "items_flagged": 8,
+   "throwaway_options": 3,
+   "only_cautious_key": 5,
+   "exhibit_decorative": 1,
+   "exhibits": 37
+  },
+  "17": {
+   "n": 81,
+   "items_flagged": 8,
+   "throwaway_options": 2,
+   "only_cautious_key": 7,
+   "exhibit_decorative": 2,
+   "exhibits": 38
+  },
+  "18": {
+   "n": 81,
+   "items_flagged": 12,
+   "throwaway_options": 6,
+   "only_cautious_key": 7,
+   "exhibit_decorative": 2,
+   "exhibits": 37
+  },
+  "19": {
+   "n": 81,
+   "items_flagged": 19,
+   "throwaway_options": 10,
+   "only_cautious_key": 11,
+   "exhibit_decorative": 8,
+   "exhibits": 51
+  },
+  "20": {
+   "n": 81,
+   "items_flagged": 13,
+   "throwaway_options": 6,
+   "only_cautious_key": 9,
+   "exhibit_decorative": 4,
+   "exhibits": 51
+  },
+  "21": {
+   "n": 81,
+   "items_flagged": 15,
+   "throwaway_options": 15,
+   "only_cautious_key": 6,
+   "exhibit_decorative": 1,
+   "exhibits": 28
+  },
+  "22": {
+   "n": 81,
+   "items_flagged": 20,
+   "throwaway_options": 13,
+   "only_cautious_key": 10,
+   "exhibit_decorative": 4,
+   "exhibits": 38
+  }
+ },
+ "items": {
+  "#1j7gjxs32": {
+   "exam": 1,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#djrc1u2x": {
+   "exam": 1,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#1or097v40": {
+   "exam": 1,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#16zliep2o": {
+   "exam": 1,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#14vchrp3d": {
+   "exam": 1,
+   "flags": [
+    "throwaway:2",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#13qfcgr31": {
+   "exam": 1,
+   "flags": [
+    "throwaway:2",
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1o1t8mf27": {
+   "exam": 1,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#b8xmue38": {
+   "exam": 1,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#8m0ler3a": {
+   "exam": 1,
+   "flags": [
+    "throwaway:2",
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#ja11q3p": {
+   "exam": 1,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#1pu97zt2c": {
+   "exam": 1,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#17dwwtt22": {
+   "exam": 1,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#17ft4ic52": {
+   "exam": 1,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1ima4n03e": {
+   "exam": 1,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#g1rluj31": {
+   "exam": 1,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#1sst8z32p": {
+   "exam": 1,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#rcv6gh35": {
+   "exam": 1,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#1a9ksvc42": {
+   "exam": 2,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#m598j03l": {
+   "exam": 2,
+   "flags": [
+    "throwaway:1",
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1mat12f4w": {
+   "exam": 2,
+   "flags": [
+    "throwaway:1",
+    "only-cautious-key"
+   ]
+  },
+  "#1lkgpx4p": {
+   "exam": 2,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#2c74bh2n": {
+   "exam": 2,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#ctlp9h4g": {
+   "exam": 2,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#g0bpp430": {
+   "exam": 2,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#igvpui34": {
+   "exam": 2,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#1qx25yd2y": {
+   "exam": 2,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#hlj29231": {
+   "exam": 2,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1lb8ahk3s": {
+   "exam": 2,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#rafnhp2l": {
+   "exam": 2,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#1hm9vdz42": {
+   "exam": 2,
+   "flags": [
+    "throwaway:1",
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#tswneu3j": {
+   "exam": 2,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#1t97va62q": {
+   "exam": 2,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#4g8t353u": {
+   "exam": 2,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#12l70tr34": {
+   "exam": 2,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#1g8pi1h39": {
+   "exam": 2,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#jamuic56": {
+   "exam": 3,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#1td8itw1z": {
+   "exam": 3,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#has4uy2k": {
+   "exam": 3,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1i719w93a": {
+   "exam": 3,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1p6blpy3u": {
+   "exam": 3,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1luej6234": {
+   "exam": 3,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#1ncpmqz3y": {
+   "exam": 3,
+   "flags": [
+    "throwaway:3",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1bygu213y": {
+   "exam": 3,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#1kjwknw2s": {
+   "exam": 3,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#2ps37c3n": {
+   "exam": 3,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#zlv6e832": {
+   "exam": 3,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#mx4cs64d": {
+   "exam": 3,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#f9aw5z2t": {
+   "exam": 3,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#b7lxj26": {
+   "exam": 4,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#157pnfj25": {
+   "exam": 4,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1aic5pd3o": {
+   "exam": 4,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1ssjik33u": {
+   "exam": 4,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1j1b1up1d": {
+   "exam": 4,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#19dg1v61u": {
+   "exam": 4,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1rfnr8z3d": {
+   "exam": 4,
+   "flags": [
+    "throwaway:1",
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#c5l9im3j": {
+   "exam": 4,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#10oc6nb2p": {
+   "exam": 4,
+   "flags": [
+    "throwaway:2",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1dyrxdq31": {
+   "exam": 4,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#6021ck2w": {
+   "exam": 4,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#ucylma2p": {
+   "exam": 4,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#4ulrbg3f": {
+   "exam": 4,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#1t3c4383i": {
+   "exam": 4,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#176ht803l": {
+   "exam": 4,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#zridbn4b": {
+   "exam": 4,
+   "flags": [
+    "throwaway:3",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#z3w9t02l": {
+   "exam": 5,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#15geaqs4a": {
+   "exam": 5,
+   "flags": [
+    "throwaway:2",
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1lg3i5s3z": {
+   "exam": 5,
+   "flags": [
+    "throwaway:1",
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#ibsy1e3e": {
+   "exam": 5,
+   "flags": [
+    "throwaway:1",
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#29i0zv2v": {
+   "exam": 5,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#1tgdbhq4n": {
+   "exam": 5,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#sgg4622n": {
+   "exam": 5,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#1owzhp026": {
+   "exam": 6,
+   "flags": [
+    "throwaway:2",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#162jfj343": {
+   "exam": 6,
+   "flags": [
+    "throwaway:1",
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1isxyp728": {
+   "exam": 6,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#e4cpto2x": {
+   "exam": 6,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#163z3bb3z": {
+   "exam": 6,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#19nmvcg3b": {
+   "exam": 6,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#1eazk6r4d": {
+   "exam": 6,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#82h7ou4u": {
+   "exam": 6,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1a5h1xk3e": {
+   "exam": 6,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#1i8qoi63r": {
+   "exam": 6,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#9ejsd937": {
+   "exam": 6,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#1nmvqmo35": {
+   "exam": 6,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#6o0xrb27": {
+   "exam": 7,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#dmsj4w36": {
+   "exam": 7,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#1g51h5b2m": {
+   "exam": 7,
+   "flags": [
+    "throwaway:2",
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#n23g5i1z": {
+   "exam": 7,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#17ndteq4i": {
+   "exam": 7,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#1nxfmkb24": {
+   "exam": 7,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#17merfn2u": {
+   "exam": 7,
+   "flags": [
+    "throwaway:1",
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#edhrdh2z": {
+   "exam": 7,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#etssu62p": {
+   "exam": 7,
+   "flags": [
+    "throwaway:1",
+    "only-cautious-key"
+   ]
+  },
+  "#pwvc3b43": {
+   "exam": 7,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#8544il27": {
+   "exam": 7,
+   "flags": [
+    "throwaway:2"
+   ]
+  },
+  "#ckw7o841": {
+   "exam": 7,
+   "flags": [
+    "throwaway:2",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1qt702r1v": {
+   "exam": 7,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#n7gi9p4i": {
+   "exam": 7,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#lcn0j040": {
+   "exam": 7,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#txiegj34": {
+   "exam": 7,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#1fgrlnh2j": {
+   "exam": 7,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#18g0cvx3b": {
+   "exam": 7,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#1o40qdp33": {
+   "exam": 8,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1788phs3e": {
+   "exam": 8,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#g0t1qy2c": {
+   "exam": 8,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#i1h0qh34": {
+   "exam": 8,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#1o9t0r93j": {
+   "exam": 8,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#cc5lq83w": {
+   "exam": 8,
+   "flags": [
+    "throwaway:1",
+    "only-cautious-key"
+   ]
+  },
+  "#136mb5w3y": {
+   "exam": 8,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1it5kqb4f": {
+   "exam": 8,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#k7pnve25": {
+   "exam": 9,
+   "flags": [
+    "throwaway:2",
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1lseflr3b": {
+   "exam": 9,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#tm9u6v2a": {
+   "exam": 9,
+   "flags": [
+    "throwaway:1",
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1sctluj1c": {
+   "exam": 9,
+   "flags": [
+    "throwaway:1",
+    "only-cautious-key"
+   ]
+  },
+  "#1bu1igq27": {
+   "exam": 9,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#1c5t3l94a": {
+   "exam": 9,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#af2o783j": {
+   "exam": 9,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#1rzorcr2e": {
+   "exam": 9,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#1l8xkxi31": {
+   "exam": 10,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#v3no1u52": {
+   "exam": 10,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#rsmvvw3t": {
+   "exam": 10,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1eoo6c52p": {
+   "exam": 10,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#686q4f3e": {
+   "exam": 10,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1ivy34s2i": {
+   "exam": 10,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#69f7d636": {
+   "exam": 10,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#gwushn32": {
+   "exam": 10,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#d0wtzc2o": {
+   "exam": 10,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#zp68ft4n": {
+   "exam": 10,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#86s5q23g": {
+   "exam": 10,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#1pz2wdk46": {
+   "exam": 10,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#1wpd7db28": {
+   "exam": 10,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#1myzwec37": {
+   "exam": 11,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#xqne182a": {
+   "exam": 11,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#116pp4t2c": {
+   "exam": 11,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#1u7tnif2d": {
+   "exam": 11,
+   "flags": [
+    "throwaway:2",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1io65oc1w": {
+   "exam": 11,
+   "flags": [
+    "throwaway:2",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#puwj832o": {
+   "exam": 11,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#jmz78y2u": {
+   "exam": 11,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#7mp1wr1m": {
+   "exam": 11,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#6jxokq1i": {
+   "exam": 11,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#13o3lk531": {
+   "exam": 12,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#14zy3sh24": {
+   "exam": 12,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#14m015z2s": {
+   "exam": 12,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#1ckom943g": {
+   "exam": 12,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#fm4j1926": {
+   "exam": 12,
+   "flags": [
+    "throwaway:1",
+    "only-cautious-key"
+   ]
+  },
+  "#27t7wq2c": {
+   "exam": 12,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1enc6ht2t": {
+   "exam": 12,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#wdo6y327": {
+   "exam": 12,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#6zd3bw1x": {
+   "exam": 12,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#spdrde35": {
+   "exam": 13,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1oofrqk1o": {
+   "exam": 13,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#1bcp6et2x": {
+   "exam": 13,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#1iqawcl2d": {
+   "exam": 13,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#v1o0wf2i": {
+   "exam": 13,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#ndol0929": {
+   "exam": 13,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#16d3q7b5g": {
+   "exam": 14,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#7k1q4m4p": {
+   "exam": 14,
+   "flags": [
+    "throwaway:2",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1w9v28h52": {
+   "exam": 14,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#3ou1fg3w": {
+   "exam": 14,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#i870im4g": {
+   "exam": 14,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#1io3r8r4c": {
+   "exam": 14,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#7lvwva2s": {
+   "exam": 14,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#9mu7dk3q": {
+   "exam": 14,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1uf6dup4m": {
+   "exam": 14,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1cgtwke3m": {
+   "exam": 14,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#818gsi35": {
+   "exam": 14,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#djm7uw2i": {
+   "exam": 14,
+   "flags": [
+    "throwaway:2",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#xqplb436": {
+   "exam": 14,
+   "flags": [
+    "throwaway:1",
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1swmmc947": {
+   "exam": 14,
+   "flags": [
+    "throwaway:1",
+    "only-cautious-key"
+   ]
+  },
+  "#p7dzks2b": {
+   "exam": 14,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#a5cysm2l": {
+   "exam": 14,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#eapuqw3n": {
+   "exam": 14,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#1jiuxh636": {
+   "exam": 14,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#1gdk66r4c": {
+   "exam": 14,
+   "flags": [
+    "throwaway:2"
+   ]
+  },
+  "#d7upd736": {
+   "exam": 14,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#1b3bzds44": {
+   "exam": 14,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#1t5uyj32i": {
+   "exam": 14,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#169z6f14z": {
+   "exam": 15,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1iv6z4p5e": {
+   "exam": 15,
+   "flags": [
+    "throwaway:1",
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1no7je84r": {
+   "exam": 15,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#14og7bb4q": {
+   "exam": 15,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#iqw67u3e": {
+   "exam": 15,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#1ylytpd42": {
+   "exam": 15,
+   "flags": [
+    "throwaway:1",
+    "only-cautious-key"
+   ]
+  },
+  "#1vhyve03d": {
+   "exam": 15,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#1kjfayd47": {
+   "exam": 15,
+   "flags": [
+    "throwaway:1",
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#4l5ixw4n": {
+   "exam": 15,
+   "flags": [
+    "throwaway:1",
+    "only-cautious-key"
+   ]
+  },
+  "#7h019m3d": {
+   "exam": 15,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#6p5j7h2f": {
+   "exam": 15,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#1dp22943t": {
+   "exam": 15,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#dccs3o3n": {
+   "exam": 15,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#5k7vx13k": {
+   "exam": 15,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#bgwzg240": {
+   "exam": 15,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1tk4aiu2v": {
+   "exam": 15,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1leqevl2i": {
+   "exam": 15,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#aqexcm25": {
+   "exam": 15,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#1esiat33i": {
+   "exam": 16,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#3dkcy03v": {
+   "exam": 16,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#15uraph4f": {
+   "exam": 16,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#zkjevu3v": {
+   "exam": 16,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#ooddsm3j": {
+   "exam": 16,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#lsi5aw1j": {
+   "exam": 16,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#1qaptss21": {
+   "exam": 16,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#rjtev824": {
+   "exam": 16,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#njxmfl1q": {
+   "exam": 17,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#d5eks122": {
+   "exam": 17,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#5habiw23": {
+   "exam": 17,
+   "flags": [
+    "throwaway:1",
+    "only-cautious-key"
+   ]
+  },
+  "#n8j4j62l": {
+   "exam": 17,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#hugu121x": {
+   "exam": 17,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#pkszb22l": {
+   "exam": 17,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#14h434q3f": {
+   "exam": 17,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#u8vl9s2e": {
+   "exam": 17,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1rhgo5u4b": {
+   "exam": 18,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#ztfc1j2f": {
+   "exam": 18,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#1m8v3rw2s": {
+   "exam": 18,
+   "flags": [
+    "throwaway:1",
+    "only-cautious-key"
+   ]
+  },
+  "#191jww035": {
+   "exam": 18,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#1i4ich23e": {
+   "exam": 18,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#1oa8cxk2q": {
+   "exam": 18,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#1onm2t42l": {
+   "exam": 18,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1ca2bqb2w": {
+   "exam": 18,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#1rfsmqn2f": {
+   "exam": 18,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#111cwdm31": {
+   "exam": 18,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#1m05br72b": {
+   "exam": 18,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#14zswyk1v": {
+   "exam": 18,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#2uw4nb8e": {
+   "exam": 19,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1cv8c5c55": {
+   "exam": 19,
+   "flags": [
+    "throwaway:2",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#282ert4p": {
+   "exam": 19,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#x5ad0955": {
+   "exam": 19,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#l14nrr6j": {
+   "exam": 19,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#19pn23z6e": {
+   "exam": 19,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#1bctce74p": {
+   "exam": 19,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#1tpwf263l": {
+   "exam": 19,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#naeaa43x": {
+   "exam": 19,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#538xey51": {
+   "exam": 19,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#1d0o9pi3b": {
+   "exam": 19,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#1qfsufl3p": {
+   "exam": 19,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#1kd6sz82p": {
+   "exam": 19,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#euf1ig41": {
+   "exam": 19,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#1h5mv154r": {
+   "exam": 19,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#4ls7xl37": {
+   "exam": 19,
+   "flags": [
+    "throwaway:1",
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1kyczex30": {
+   "exam": 19,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#h2g5qk3a": {
+   "exam": 19,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#1l94qj529": {
+   "exam": 19,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#15ivzuq4w": {
+   "exam": 20,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#ueeoa64q": {
+   "exam": 20,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#105dfw76x": {
+   "exam": 20,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#l2u1c45l": {
+   "exam": 20,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#usb0jh3w": {
+   "exam": 20,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#1lazxrn32": {
+   "exam": 20,
+   "flags": [
+    "throwaway:2"
+   ]
+  },
+  "#vroe5n4d": {
+   "exam": 20,
+   "flags": [
+    "throwaway:1",
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1yfbpc13b": {
+   "exam": 20,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#zukfk94l": {
+   "exam": 20,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#papow93o": {
+   "exam": 20,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#1wmipgj2a": {
+   "exam": 20,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#1pxvthq31": {
+   "exam": 20,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#10p410r23": {
+   "exam": 20,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1pfq1is8c": {
+   "exam": 21,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1sm6vkx3a": {
+   "exam": 21,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#1q1w2fp3d": {
+   "exam": 21,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#88uwv33s": {
+   "exam": 21,
+   "flags": [
+    "throwaway:1",
+    "only-cautious-key"
+   ]
+  },
+  "#1ggk0sq5k": {
+   "exam": 21,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#1y8a0wi3t": {
+   "exam": 21,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#1udq2e3b": {
+   "exam": 21,
+   "flags": [
+    "throwaway:1",
+    "only-cautious-key"
+   ]
+  },
+  "#f7c4c53r": {
+   "exam": 21,
+   "flags": [
+    "throwaway:2"
+   ]
+  },
+  "#1a2ip582p": {
+   "exam": 21,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#23hwyu37": {
+   "exam": 21,
+   "flags": [
+    "throwaway:1",
+    "only-cautious-key"
+   ]
+  },
+  "#1gggdpv2y": {
+   "exam": 21,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#1yj061i4d": {
+   "exam": 21,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#1ibj4a528": {
+   "exam": 21,
+   "flags": [
+    "throwaway:2"
+   ]
+  },
+  "#1xgw0gw3y": {
+   "exam": 21,
+   "flags": [
+    "throwaway:2"
+   ]
+  },
+  "#14gxif81s": {
+   "exam": 21,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#6zv6lx73": {
+   "exam": 22,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#11yp9th6b": {
+   "exam": 22,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#a706nj5s": {
+   "exam": 22,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#mq8jni4p": {
+   "exam": 22,
+   "flags": [
+    "throwaway:2"
+   ]
+  },
+  "#jqsxvu3n": {
+   "exam": 22,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#ryu8732w": {
+   "exam": 22,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#ebgrrx5a": {
+   "exam": 22,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1olx5qp6a": {
+   "exam": 22,
+   "flags": [
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#1mq4ch37e": {
+   "exam": 22,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#eawpil71": {
+   "exam": 22,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#124fjdv4e": {
+   "exam": 22,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#1rur72i36": {
+   "exam": 22,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#h99xnl50": {
+   "exam": 22,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#111rrjz5l": {
+   "exam": 22,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#jodyfg3u": {
+   "exam": 22,
+   "flags": [
+    "throwaway:2",
+    "only-cautious-key",
+    "exhibit-maybe-decorative"
+   ]
+  },
+  "#x5810e24": {
+   "exam": 22,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#1ohkkky30": {
+   "exam": 22,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#x2w5xq24": {
+   "exam": 22,
+   "flags": [
+    "throwaway:1"
+   ]
+  },
+  "#ihnr8y3o": {
+   "exam": 22,
+   "flags": [
+    "only-cautious-key"
+   ]
+  },
+  "#drr6nd4n": {
+   "exam": 22,
+   "flags": [
+    "only-cautious-key"
+   ]
+  }
+ }
+}
