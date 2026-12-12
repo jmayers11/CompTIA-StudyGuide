@@ -11,7 +11,7 @@ const a = h.indexOf('const RAW_SECURITYX_BANK = '), b = h.indexOf('/* SECURITYX_
 check('bank present between markers', a > 0 && b > a);
 const bank = JSON.parse(h.slice(h.indexOf('[', a), h.lastIndexOf('];', b) + 1));
 const DOM = { '1': 'grc', '2': 'architecture', '3': 'engineering', '4': 'operations' };
-check('at least 260 questions (batches 1-3)', bank.length >= 260, String(bank.length));
+check('at least 430 questions (batches 1-5)', bank.length >= 430, String(bank.length));
 check('every question has a valid CAS-005 objective', bank.every(q => valid.has(q.obj)));
 check('domain matches the objective number', bank.every(q => DOM[q.obj[0]] === q.domain));
 check('all 23 objectives covered by 3+ questions', valid.size === 23 && [...valid].every(o => bank.filter(q => q.obj === o).length >= 3));
@@ -43,7 +43,7 @@ const ALLF = eval('(' + h.slice(pf0 + 23, pf1) + ')'), FORMS = ALLF.securityx ||
 const qidT = t => { let x = 5381; for(let k = 0; k < t.length; k++) x = ((x << 5) + x + t.charCodeAt(k)) >>> 0; return '#' + x.toString(36) + t.length.toString(36); };
 const bankIds = new Set(bank.map(q => qidT(q.question))), pbqIds = new Set(PBQ.map(p => qidT(p.prompt)));
 const allMc = FORMS.flatMap(f => Object.values(f.mc).flat());
-check('at least 3 SecurityX practice exams of 86 MC + 4 PBQs', FORMS.length >= 3 && FORMS.every(f => Object.values(f.mc).flat().length === 86 && f.pbq.length === 4));
+check('5 SecurityX practice exams of 86 MC + 4 PBQs', FORMS.length >= 5 && FORMS.every(f => Object.values(f.mc).flat().length === 86 && f.pbq.length === 4));
 check('practice exams follow the domain weights (17/23/27/19)', FORMS.every(f => f.mc.grc.length === 17 && f.mc.architecture.length === 23 && f.mc.engineering.length === 27 && f.mc.operations.length === 19));
 check('practice exams share no questions or PBQs', new Set(allMc).size === allMc.length && new Set(FORMS.flatMap(f => f.pbq)).size === FORMS.length * 4);
 check('every practice exam item exists in the bank', allMc.every(id => bankIds.has(id)) && FORMS.every(f => f.pbq.every(id => pbqIds.has(id))));

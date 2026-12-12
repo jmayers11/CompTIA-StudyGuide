@@ -40,7 +40,7 @@ const ALLF = eval('(' + h.slice(pf0 + 23, pf1) + ')'), FORMS = ALLF.linux_plus |
 const qidT = t => { let x = 5381; for(let k = 0; k < t.length; k++) x = ((x << 5) + x + t.charCodeAt(k)) >>> 0; return '#' + x.toString(36) + t.length.toString(36); };
 const bankIds = new Set(bank.map(q => qidT(q.question))), pbqIds = new Set(PBQ.map(p => qidT(p.prompt)));
 const allMc = FORMS.flatMap(f => Object.values(f.mc).flat());
-check('at least 3 Linux+ practice exams of 86 MC + 4 PBQs', FORMS.length >= 3 && FORMS.every(f => Object.values(f.mc).flat().length === 86 && f.pbq.length === 4));
+check('5 Linux+ practice exams of 86 MC + 4 PBQs', FORMS.length >= 5 && FORMS.every(f => Object.values(f.mc).flat().length === 86 && f.pbq.length === 4));
 check('practice exams follow the domain weights (20/17/15/15/19)', FORMS.every(f => f.mc.sysmgmt.length === 20 && f.mc.services.length === 17 && f.mc.security.length === 15 && f.mc.automation.length === 15 && f.mc.troubleshooting.length === 19));
 check('practice exams share no questions', new Set(allMc).size === allMc.length);
 check('every practice exam item exists in the bank', allMc.every(id => bankIds.has(id)) && FORMS.every(f => f.pbq.every(id => pbqIds.has(id))));

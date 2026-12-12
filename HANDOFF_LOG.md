@@ -520,3 +520,20 @@ Useful commands:
 - Quality: first drafts again made the correct option longest far too often; all rewritten. Authoring helpers saved in tools/authoring/: chk.py (length check), fixopts.py / fixwhy.py (lesson options and per-option reasons), fixbank.py (bank tuples), rp.py (exact replacements). After distractor rewrites in lessons, per-option reasons were re-checked with a dump and fixed where they no longer matched.
 - Tests: securityx-bank.test.js 29 checks. Full suite 54/54; Practice Exam 1 (90 q, 165 min timer), a PBQ, the Academy and readiness checked at phone width. Pre-change copy: index_backup_2026-12-01_before-academy.pre-sxb23_2026-12-10.html.
 - Expansion plan status: Network+ expanded; SecAI+, Linux+, Cloud+ and SecurityX tracks all have Academy, bank, PBQs, practice exams, readiness and acronyms. Optional later work: more practice exams per track (needs ~86 new MC + 4 PBQs each).
+
+## Session 74 (2026-12-11, Claude): practice exams 4-5 for Linux+, Cloud+, SecurityX
+- Banks: linuxplus_bank_b4/b5, cloudplus_bank_b4/b5, securityx_bank_b4/b5; PBQs appended to each *_pbqs.py. Forms 4-5 frozen in banks/*_forms.json (forms 1-3 unchanged).
+- Injector fix in inject_linuxplus/cloudplus/securityx: PBQ picker tops up from any domain (form 5 had only 2 PBQs before the fix; regenerated before release).
+- Near-duplicate check: /tmp-style word-overlap (Jaccard on words >3 letters of question + correct answer). Cloud+ 77 and Linux+ 11 re-asked items replaced; SecurityX rewritten from unused subtopics. tests/form-overlap.test.js (threshold 0.6 between different exams) guards this for cloud_plus, linux_plus, securityx.
+- Lesson learned: when writing new batches, check against earlier batches' questions first; my drafts tend to recycle topics and make the correct option the longest.
+- Pre-change copies: index_backup_2026-12-01_before-academy.pre-lxforms45 / pre-clforms45 / pre-sxforms45_2026-12-11.html. Full suite 55/55.
+- NEXT (optional): SecAI+ forms 6+, or more exams for any track; each needs ~86 new MC + 4 PBQs and an overlap check.
+
+## Session 75 (2026-12-11, Claude): CySA+ Tool Lab exams 21-22
+- Engine: tools/add_pbq_console.py puts the console JS (between PBQ_CONSOLE_START/END) and CSS into the build base. A config PBQ with a `console` object {kind: siem|pcap|scan|edr, title, fields, rows, help, examples} renders a query console above its table. pbqConsoleRun(con, query) is pure and unit-tested. Fix: a query starting with "|" means no filter.
+- Content: banks/cysa_toolkit_pbqs.py (8 console PBQs; data generated with fixed seeds, answers asserted from the data, dropdown options shuffled per row) and banks/cysa_toolkit_bank_a/b/c.py (162 MC; a list for `correct` marks Select TWO).
+- tools/inject_cysa_toolkit.py: MC goes inside RAW_CYSA_BANK between CYSA_TOOLKIT markers (rev 2026-12-cs4t, src toolkit-2026-12-11, oid=qid). PBQs go into PBQ_BANK before SECURITYX_PBQ_START. Forms 21-22 (reserved, format 'toolkit') are frozen in banks/cysa_toolkit_forms.json. It also adds the practiceFormTag label and the exam-note line (tkLine). Idempotent.
+- Example queries in each console must not reveal answers (e.g. avoid `flags=SYN | count by src` on the scan PBQ); the test checks that every example returns rows.
+- Visual QA at phone width was not captured this session (the preview panel was closed); outputs/qa4_tk2.html renders two console PBQs for a later check.
+- Pre-change copy: index_backup_2026-12-01_before-academy.pre-cysatoolkit_2026-12-11.html. Full suite 56/56.
+

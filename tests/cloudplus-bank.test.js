@@ -11,7 +11,7 @@ const a = h.indexOf('const RAW_CLOUDPLUS_BANK = '), b = h.indexOf('/* CLOUDPLUS_
 check('bank present between markers', a > 0 && b > a);
 const bank = JSON.parse(h.slice(h.indexOf('[', a), h.lastIndexOf('];', b) + 1));
 const DOM = { '1': 'architecture', '2': 'deployment', '3': 'operations', '4': 'security', '5': 'devops', '6': 'troubleshooting' };
-check('at least 260 questions (batches 1-3)', bank.length >= 260, String(bank.length));
+check('at least 440 questions (batches 1-5)', bank.length >= 440, String(bank.length));
 check('every question has a valid CV0-004 objective', bank.every(q => valid.has(q.obj)));
 check('domain matches the objective number', bank.every(q => DOM[q.obj[0]] === q.domain));
 check('all 33 objectives covered by 3+ questions', [...valid].every(o => bank.filter(q => q.obj === o).length >= 3));
@@ -42,7 +42,7 @@ const ALLF = eval('(' + h.slice(pf0 + 23, pf1) + ')'), FORMS = ALLF.cloud_plus |
 const qidT = t => { let x = 5381; for(let k = 0; k < t.length; k++) x = ((x << 5) + x + t.charCodeAt(k)) >>> 0; return '#' + x.toString(36) + t.length.toString(36); };
 const bankIds = new Set(bank.map(q => qidT(q.question))), pbqIds = new Set(PBQ.map(p => qidT(p.prompt)));
 const allMc = FORMS.flatMap(f => Object.values(f.mc).flat());
-check('at least 3 Cloud+ practice exams of 86 MC + 4 PBQs', FORMS.length >= 3 && FORMS.every(f => Object.values(f.mc).flat().length === 86 && f.pbq.length === 4));
+check('5 Cloud+ practice exams of 86 MC + 4 PBQs', FORMS.length >= 5 && FORMS.every(f => Object.values(f.mc).flat().length === 86 && f.pbq.length === 4));
 check('practice exams follow the domain weights (20/16/15/16/9/10)', FORMS.every(f => f.mc.architecture.length === 20 && f.mc.deployment.length === 16 && f.mc.operations.length === 15 && f.mc.security.length === 16 && f.mc.devops.length === 9 && f.mc.troubleshooting.length === 10));
 check('practice exams share no questions or PBQs', new Set(allMc).size === allMc.length && new Set(FORMS.flatMap(f => f.pbq)).size === FORMS.length * 4);
 check('every practice exam item exists in the bank', allMc.every(id => bankIds.has(id)) && FORMS.every(f => f.pbq.every(id => pbqIds.has(id))));

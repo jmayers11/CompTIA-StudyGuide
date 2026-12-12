@@ -1,6 +1,6 @@
 # Testing
 
-54 Node test files, all passing against the 2026-12-10 build (46 terminal labs, 101 command steps; the lab quality gate in `academy-phases-4-6.test.js` covers every lab). Real iPhone/iPad and installed-offline checks remain outstanding. There are no dependencies: every test reads the real `index.html`, and most run the actual application script against a small mock DOM and a fake `localStorage`.
+55 Node test files, all passing against the 2026-12-10 build (46 terminal labs, 101 command steps; the lab quality gate in `academy-phases-4-6.test.js` covers every lab). Real iPhone/iPad and installed-offline checks remain outstanding. There are no dependencies: every test reads the real `index.html`, and most run the actual application script against a small mock DOM and a fake `localStorage`.
 
 Run one file with `node tests/<name>.test.js [path/to/index.html]`. Run them all with `for f in tests/*.test.js; do node "$f" || echo "FAIL $f"; done`.
 
@@ -12,6 +12,8 @@ Run one file with `node tests/<name>.test.js [path/to/index.html]`. Run them all
 | `secai-bank.test.js` | 16 | SecAI+ track wiring and question bank: objectives, domains, no-giveaway option gates |
 | `secai-readiness.test.js` | 12 | SecAI+ objective readiness through the shared per-cert code; Network+ still works |
 | `linuxplus-bank.test.js` | 15 | Linux+ track wiring, question bank gates and readiness config |
+| `cysa-toolkit.test.js` | 27 | CySA+ Tool Lab exams 21-22: structure, quotas, freshness, answer-key balance, console PBQs and the console query engine |
+| `form-overlap.test.js` | 3 | No near-duplicate questions across practice exams for Cloud+, Linux+ and SecurityX |
 | `securityx-bank.test.js` | 29 | SecurityX track wiring, question bank gates (260+ questions, 3+ per objective), PBQs, practice exams, acronyms, pass/fail display (no 100-900 figure) and readiness config |
 | `cloudplus-bank.test.js` | 28 | Cloud+ track wiring, question bank gates (260+ questions, 3+ per objective), PBQs, practice exams, acronyms and readiness config |
 | `accessibility.test.js` | 28 | contrast, labels, focus, motion, landmarks, 320px fixes |

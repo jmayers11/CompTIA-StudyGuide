@@ -13,7 +13,7 @@ const checks = []; const ok = (n, c) => checks.push([n, !!c]);
 const bank = lit('RAW_CYSA_BANK'), pbqs = lit('PBQ_BANK').filter(p => p.cert === 'cysa'), PF = lit('PRACTICE_FORMS');
 const byId = {}; bank.forEach(q => { byId[q.oid || qid(q.question)] = q; });
 const pById = {}; pbqs.forEach(p => { pById[qid(p.prompt)] = p; });
-const V = PF.cysa.filter(f => f.n >= 19);
+const V = PF.cysa.filter(f => f.n >= 19 && f.n <= 20);
 ok('two Gauntlet exams numbered 19-20', V.length === 2 && V.map(f => f.n).join() === '19,20');
 ok('all reserved until taken, labelled gauntlet', V.every(f => f.reserved && f.format === 'gauntlet'));
 ok('81 MC per exam with the 28/21/19/13 domain split', V.every(f => f.mc.secops.length === 28 && f.mc.vulnmgmt.length === 21 && f.mc.ir_mgmt.length === 19 && f.mc.reporting.length === 13));

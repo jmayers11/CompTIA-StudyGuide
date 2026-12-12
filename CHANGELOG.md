@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-11: CySA+ Tool Lab (Practice Exams 21-22)
+- Two new reserved CySA+ practice exams labelled "Tool Lab". Each has 81 brand-new multiple-choice questions (28/21/19/13 by domain, per-objective quotas like the Gauntlet exams) and 4 console PBQs. Nothing is shared with exams 1-20, and the items stay out of other study modes until each exam is taken. Tool Lab exams count toward readiness.
+- New PBQ console: a SIEM search, packet list (Wireshark-style), EDR process-event or scan-report console sits above the answer table. You type filters (`result=failure`, `bytes>1000`, `host=WS-1*`, `dport!=443`, `info~TXT`, OR groups) and pipe commands (`count by f`, `sort -f`, `head N`, `table a,b`, `dedup f`) to dig out the answers. A "? help" panel lists the fields and syntax, and example buttons run sample queries. Grading is the usual config-table partial credit.
+- 8 console PBQs: password spray vs brute force, HTTPS beaconing in proxy logs, an Office macro to PowerShell process chain, a SYN scan with cleartext FTP credentials, DNS tunnelling plus HTTP exfiltration, scan-report triage (KEV, exposure, false positives, compensating controls), root cause in an application-tier scan, and a cloud audit-trail timeline. The datasets are generated, and every answer is computed from the data and asserted.
+- 162 new questions written around tool output: logs, scanner lines, packet rows, query results and timelines. They were checked against all 2,723 existing CySA+ questions, and 9 that re-asked older ones were rewritten. The correct option is the longest in about 8% of items.
+- New test: tests/cysa-toolkit.test.js. practice-forms, gauntlet-exams, cysa-depth and cysa-new-exams tests were updated for 22 exams.
+
+## 2026-12-11: Practice Exams 4-5 for Linux+, Cloud+ and SecurityX
+- Each of the three tracks now has 5 fixed practice exams (86 multiple-choice + 4 PBQs each, weighted by exam domain, no shared items). SecAI+ already had 5.
+- New original questions: Linux+ 166 (bank 440), Cloud+ 177 (bank 441), SecurityX 172 (bank 438). New PBQs: Linux+ 4, Cloud+ 3, SecurityX 3 (21 each).
+- SecurityX batches 4-5 are written from CAS-005 subtopics not used before (for example CAPEC, e-discovery, export controls, vTPM, shimming, SCAP components, Sigma/YARA/RITA, code stylometry, JTAG).
+- Quality fix before release: a similarity check found that some new Cloud+ (77) and Linux+ (11) questions re-asked earlier ones in different words. They were replaced with new topics, and exams 4-5 were rebuilt. New test tests/form-overlap.test.js fails if two practice exams contain near-duplicate questions.
+- Fix: the practice-exam builders now top up PBQs from any domain when one domain runs out, so every exam gets 4 PBQs.
+
 ## 2026-12-10: SecurityX (CAS-005) track complete
 - Academy: 12 modules and 25 expert-level lessons across all 23 objectives (governance, risk, compliance, threat modeling, AI risk; resilience, secure SDLC, architecture controls, access design, enterprise cloud, Zero Trust; IAM troubleshooting, endpoint, network and hardware security, OT/legacy, automation, advanced and applied cryptography; monitoring, attack surface reduction, threat hunting and incident analysis). Defender-side throughout.
 - Question bank: 266 original scenario questions (batches 2-3 added 197), at least 3 per objective; the correct option is the longest in about 9% of questions.

@@ -217,3 +217,41 @@ p.update({"columns": ["Item", "Classification"], "rows": [
     row("Share only with the named people in the meeting", "TLP:RED", TI)],
   "explanation": "Intel levels match audiences from executives to tools; TLP labels control redistribution."})
 P.append(p)
+
+# ---- added for practice exams 4-5 ----
+# 1.3 config: privacy and cross-jurisdiction requirements
+PR = ["GDPR", "CCPA/CPRA", "LGPD", "COPPA", "Export controls", "Legal hold"]
+p = base("config", "1.3", "Choose the requirement that applies MOST directly to each situation.")
+p.update({"columns": ["Situation", "Requirement"], "rows": [
+    row("Processing personal data of people in Germany", "GDPR", PR),
+    row("California consumers ask what personal data is sold", "CCPA/CPRA", PR),
+    row("A Brazilian subsidiary stores customer records", "LGPD", PR),
+    row("A US learning app collects data from 10-year-olds", "COPPA", PR),
+    row("Shipping strong encryption software to a restricted country", "Export controls", PR),
+    row("Records relevant to a lawsuit must not be deleted", "Legal hold", PR)],
+  "explanation": "Privacy laws are tied to where data subjects live; export controls cover technology transfer; legal holds suspend deletion for litigation."})
+P.append(p)
+
+# 3.6 match: SCAP components
+p = base("match", "3.6", "Match each SCAP component to its role.", sim=False)
+p.update({"pairs": [
+    {"left": "Checklist and benchmark format (e.g. CIS settings)", "right": "XCCDF"},
+    {"left": "Language for testing a system's state", "right": "OVAL"},
+    {"left": "Standard names for platforms and products", "right": "CPE"},
+    {"left": "Identifiers for publicly known vulnerabilities", "right": "CVE"},
+    {"left": "Severity scoring for vulnerabilities", "right": "CVSS"}],
+  "explanation": "SCAP combines these standards so scanners can check configuration and vulnerability status consistently."})
+P.append(p)
+
+# 4.4 evidence: phishing email headers
+p = base("evidence", "4.4", "A finance user received a payment-change email that appears to come from a supplier. Select the THREE header lines that show it was spoofed.")
+p.update({"mode": "lines", "exhibit": {"title": "Message headers (excerpt)", "lines": [
+    "From: \"Accounts\" <billing@supplier.example>",
+    "Reply-To: billing@supp1ier-payments.example",
+    "Received: from mail.supplier.example (203.0.113.10) by mx.corp.example",
+    "Authentication-Results: spf=fail (198.51.100.40 not permitted) smtp.mailfrom=supplier.example",
+    "Authentication-Results: dmarc=fail (p=reject) header.from=supplier.example",
+    "Subject: Updated bank details for invoice 4471"]},
+  "correct": [1, 3, 4],
+  "explanation": "The Reply-To uses a look-alike domain, SPF fails for the sending IP and DMARC fails. The From display, a plausible Received line and the subject alone don't prove spoofing."})
+P.append(p)

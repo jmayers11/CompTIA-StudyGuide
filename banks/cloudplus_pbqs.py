@@ -207,3 +207,41 @@ p.update({"columns": ["Symptom", "Cause"], "rows": [
     row("Access logs show anonymous downloads of customer files", "Bucket policy allows public read", SI)],
   "explanation": "Deny beats allow; expiry causes sudden warnings; disabled keys block decryption; skewed clocks break SAML; public policies allow anonymous reads."})
 P.append(p)
+
+# ---- added for practice exams 4-5 ----
+# 3.1 config: observability signal
+OB = ["Distributed trace", "Metrics with a baseline alert", "Centralised logs", "Synthetic monitoring", "Real user monitoring"]
+p = base("config", "3.1", "Choose the observability approach that answers each question MOST directly.")
+p.update({"columns": ["Question", "Approach"], "rows": [
+    row("Which of eight microservices makes checkout slow?", "Distributed trace", OB),
+    row("Is API latency unusual for this time of day?", "Metrics with a baseline alert", OB),
+    row("What error did a since-terminated instance write at 03:12?", "Centralised logs", OB),
+    row("Does the login flow work from three continents every five minutes?", "Synthetic monitoring", OB),
+    row("How fast do pages load for real users in one country?", "Real user monitoring", OB)],
+  "explanation": "Traces follow requests, baselined metrics show anomalies, central logs outlive instances, synthetic checks test flows on schedule and RUM measures real users."})
+P.append(p)
+
+# 5.2 config: pipeline controls
+PC = ["SAST in the build stage", "Dependency (SCA) scan gate", "Secrets manager at run time", "Signed artifact verified at deploy", "Manual approval before production"]
+p = base("config", "5.2", "Choose the pipeline control that addresses each requirement.")
+p.update({"columns": ["Requirement", "Control"], "rows": [
+    row("Find injection flaws in source code before it runs", "SAST in the build stage", PC),
+    row("Stop builds that include a library with a critical CVE", "Dependency (SCA) scan gate", PC),
+    row("Keep database passwords out of pipeline YAML", "Secrets manager at run time", PC),
+    row("Prove production runs the exact image the pipeline built", "Signed artifact verified at deploy", PC),
+    row("Continuous delivery with a human decision for production", "Manual approval before production", PC)],
+  "explanation": "Each pipeline control targets a different risk: code flaws, vulnerable dependencies, secret exposure, artifact integrity and release approval."})
+P.append(p)
+
+# 4.6 evidence: cloud audit log
+p = base("evidence", "4.6", "Review the audit log for user ci-bot. Select the THREE entries that indicate compromise.")
+p.update({"mode": "lines", "exhibit": {"title": "Cloud audit log (UTC)", "lines": [
+    "01:58 ci-bot PutObject artifacts/build-512.zip from 10.20.1.15 (CI runner)",
+    "03:02 ci-bot CreateAccessKey for ci-bot from 198.51.100.77",
+    "03:05 ci-bot RunInstances x30 gpu.xlarge region=ap-south (unused region)",
+    "03:07 ci-bot StopLogging trail=org-trail",
+    "09:00 ci-bot PutObject artifacts/build-513.zip from 10.20.1.15 (CI runner)",
+    "09:01 ci-bot GetObject config/app.yaml from 10.20.1.15"]},
+  "correct": [1, 2, 3],
+  "explanation": "A new key from an unknown external IP, GPU launches in an unused region and an attempt to stop logging point to stolen credentials. The runner's normal artifact activity is expected."})
+P.append(p)

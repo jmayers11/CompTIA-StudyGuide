@@ -202,3 +202,49 @@ p.update({"columns": ["Metric", "Bottleneck"], "rows": [
     row("ps: many processes in state D on an NFS mount", "Process blocked on I/O", R)],
   "explanation": "Utilisation and await = disk; OOM = memory; all cores busy = CPU; D state = blocked I/O."})
 P.append(p)
+
+# ---- added for practice exams 4-5 ----
+# 5.4 config: security troubleshooting
+ST = ["restorecon -Rv", "setsebool -P", "faillock --reset", "chmod 600 ~/.ssh/authorized_keys", "Fix the system clock (chronyc)", "semanage port -a"]
+p = base("config", "5.4", "Choose the fix for each security-related failure on a RHEL-family server with SELinux enforcing.")
+p.update({"columns": ["Symptom", "Fix"], "rows": [
+    row("Web files copied from a home directory return 403; ls -Z shows user_home_t", "restorecon -Rv", ST),
+    row("httpd can't connect to a remote database only when SELinux is enforcing", "setsebool -P", ST),
+    row("A user is locked out after five failed logins", "faillock --reset", ST),
+    row("SSH key login fails; log says bad modes for authorized_keys", "chmod 600 ~/.ssh/authorized_keys", ST),
+    row("All TLS connections fail with 'certificate not yet valid'", "Fix the system clock (chronyc)", ST),
+    row("A service must listen on TCP 8088 but SELinux denies the bind", "semanage port -a", ST)],
+  "explanation": "Fix the specific cause (context, Boolean, lockout, permissions, time, port label) instead of disabling SELinux."})
+P.append(p)
+
+# 2.5 order: create a timer-driven job
+p = base("order", "2.5", "Put the steps to run /usr/local/bin/report.sh every night at 02:00 with systemd in order.")
+p.update({"steps": ["Create report.service with ExecStart=/usr/local/bin/report.sh", "Create report.timer with OnCalendar=*-*-* 02:00:00",
+                    "Run systemctl daemon-reload", "Run systemctl enable --now report.timer", "Confirm with systemctl list-timers"],
+  "explanation": "A service defines the work, a timer schedules it; reload systemd, enable the timer and verify."})
+P.append(p)
+
+# 4.2 evidence: script bug
+p = base("evidence", "4.2", "A backup script deletes the wrong directory when BACKUP_DIR is unset. Select the TWO lines that cause or allow the problem.")
+p.update({"mode": "lines", "exhibit": {"title": "backup.sh", "lines": [
+    "#!/bin/bash",
+    "# BACKUP_DIR should come from the environment",
+    "rm -rf $BACKUP_DIR/*",
+    "tar -czf /tmp/etc.tgz /etc",
+    "cp /tmp/etc.tgz \"$BACKUP_DIR/\"",
+    "echo done"]},
+  "correct": [0, 2],
+  "explanation": "Without 'set -u' (or a check), an unset variable expands to nothing, so 'rm -rf /*' runs. Add set -euo pipefail and quote/validate the variable."})
+P.append(p)
+
+# 3.2 config: firewall tasks
+FW = ["firewall-cmd --add-service=https --permanent", "firewall-cmd --reload", "firewall-cmd --zone=internal --add-source=10.0.0.0/8 --permanent", "nft list ruleset", "ufw allow from 10.0.0.0/8 to any port 22"]
+p = base("config", "3.2", "Choose the command for each firewall task.")
+p.update({"columns": ["Task", "Command"], "rows": [
+    row("Permanently allow HTTPS in the default firewalld zone", "firewall-cmd --add-service=https --permanent", FW),
+    row("Apply saved firewalld changes to the running firewall", "firewall-cmd --reload", FW),
+    row("Treat all traffic from 10.0.0.0/8 using the internal zone", "firewall-cmd --zone=internal --add-source=10.0.0.0/8 --permanent", FW),
+    row("Show every active nftables table, chain and rule", "nft list ruleset", FW),
+    row("On an Ubuntu host with ufw, allow SSH only from 10.0.0.0/8", "ufw allow from 10.0.0.0/8 to any port 22", FW)],
+  "explanation": "firewalld changes need --permanent and --reload; sources map to zones; nft shows the underlying ruleset; ufw is used on Ubuntu."})
+P.append(p)
