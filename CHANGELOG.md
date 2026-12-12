@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-12: Psychometric QA audit, part 1 (answer order and CySA+ length cues)
+- PBQ dropdowns (config PBQs, 585 dropdowns) are now shuffled per attempt. The correct answer used to be listed first 39% of the time (chance 25%). Shared answer pools keep one order per PBQ, numeric/duration/severity scales keep their natural order, grading is by value, and the order is saved with the attempt so back/forward, refresh and resume show the same order. A new attempt gets a new order. The placeholder now reads "Select an answer…" and never counts as an answer.
+- Evidence PBQs in "pick the items" mode (18 PBQs) now shuffle their items; the first item used to be correct every time. Grading follows the items, not their positions.
+- Answer order is now shuffled in the places that still showed authored order: quiz entry points (copies are shuffled; the bank is never changed), missed-question review (replaced a biased sort with Fisher-Yates), daily challenge (stable for the day), Academy checks and assessments, terminal-lab and terminal-PBQ choice steps, recon interpretation and job-simulator decisions (the last two had the correct answer first 100% and 96% of the time).
+- CySA+ length cues: 188 questions in the 22 practice exams had their answer options edited (banks/qa_fixes/cysa_b01..b12.py) so the correct answer no longer tends to be the longest one. Exam rates of "correct answer is uniquely longest" went from 19-51% to 17-30%; the pooled "always pick the longest" strategy fell from 37.5% to 28.0% (chance about 24%), without creating a "pick the shortest" cue (24.3%). Stems, keys, IDs, exam membership and trap tags are unchanged; weak distractors were replaced with plausible ones.
+- New tools: tools/qa_audit.js (metrics, strategy simulations, editor dump/rank modes), tools/inject_qa_fixes.py, tools/qa_fix_review.js. New tests: qa-randomization (26 checks, 10,000-run simulations) and qa-option-fixes (11 checks). QA_AUDIT_CHECKLIST.md tracks the remaining banks.
+
 ## 2026-12-11 (later): CySA+ exams now ~60% evidence-based
 - Exams 1-15 and 19-20: 51-55 of 81 questions (63-65%) now show their evidence as an exhibit, weighted by domain (Security Operations ~70%, Vulnerability Management ~60%, Incident Response ~70%, Reporting ~35%).
 - Validation exams 16-18 stay near the real exam's ratio (37-38 of 81, ~46%), so they still work as a realistic readiness check.

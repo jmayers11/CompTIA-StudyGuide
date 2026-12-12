@@ -52,16 +52,16 @@ try{
   ok('distribution 12 SIEM / 12 vuln / 10 IR / 8 network / 8 intel-hunting / 6 reporting / 4 forensics', by.siem === 12 && by.vuln === 12 && by.ir === 10 && by.net === 8 && by.hunt === 8 && by.rep === 6 && by.for === 4);
   ok('all tagged cysa with a CS0-004 objective and an explanation', V.every(p => p.cert === 'cysa' && /^[1-4]\.[1-6]$/.test(p.obj) && p.explanation && p.explanation.length > 30));
   { const others = new Set(H.PBQ_BANK.filter(p => p.rev !== '2026-11-cs4v2').map(p => H.exposure.qid(p.prompt))); ok('new prompts are unique and don\'t collide with existing PBQs', new Set(V.map(p => H.exposure.qid(p.prompt))).size === 60 && V.every(p => !others.has(H.exposure.qid(p.prompt)))); }
-  const G = (def, sel) => H.gradeExamQuestion(H.instantiatePBQ(def), sel);
-  const full = p => {
+  const G = (q, sel) => H.gradeExamQuestion(q, sel);  // q is the per-attempt instance (options may be shuffled)
+  const full = (p, q) => {
     if(p.type === 'match') return p.pairs.map(x => x.right);
     if(p.type === 'order') return p.steps.slice();
-    if(p.type === 'evidence') return p.correct.slice();
+    if(p.type === 'evidence') return p.mode === 'items' ? p.correct.map(c => q.items.indexOf(p.items[c])) : p.correct.slice();
     if(p.type === 'zones') return p.items.map(i => i.ans);
     if(p.type === 'config'){ const o = {}; p.rows.forEach((r, ri) => r.cells.forEach((c, k) => { if(c.opts) o[ri + ':' + k] = c.ans; })); return o; }
   };
-  const partial = p => {
-    const f = full(p);
+  const partial = (p, q) => {
+    const f = full(p, q);
     if(p.type === 'match') return f.map((r, i) => i === 0 ? null : r);
     if(p.type === 'order'){ const s = f.slice(); [s[0], s[1]] = [s[1], s[0]]; return s; }
     if(p.type === 'evidence') return f.slice(0, f.length - 1);
@@ -69,8 +69,8 @@ try{
     if(p.type === 'config'){ const s = Object.assign({}, f), k = Object.keys(s)[0], [r, c] = k.split(':').map(Number); s[k] = p.rows[r].cells[c].opts.find(x => x !== s[k]); return s; }
   };
   let fullBad = [], partBad = [];
-  V.forEach(p => { const g = G(p, full(p)); if(!(g.credit === 1 && g.isCorrect)) fullBad.push(p.prompt.slice(0, 50));
-    const gp = G(p, partial(p)); if(!(gp.credit > 0 && gp.credit < 1 && !gp.isCorrect)) partBad.push(p.type + ': ' + p.prompt.slice(0, 50) + ' ' + gp.credit); });
+  V.forEach(p => { const q = H.instantiatePBQ(p); const g = G(q, full(p, q)); if(!(g.credit === 1 && g.isCorrect)) fullBad.push(p.prompt.slice(0, 50));
+    const gp = G(q, partial(p, q)); if(!(gp.credit > 0 && gp.credit < 1 && !gp.isCorrect)) partBad.push(p.type + ': ' + p.prompt.slice(0, 50) + ' ' + gp.credit); });
   ok('every new PBQ grades a full answer as fully correct', fullBad.length === 0); if(fullBad.length) console.log(fullBad);
   ok('every new PBQ gives partial credit for a partly right answer', partBad.length === 0); if(partBad.length) console.log(partBad);
   const evs = V.filter(p => p.type === 'evidence');

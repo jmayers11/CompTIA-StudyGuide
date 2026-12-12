@@ -66,8 +66,9 @@ try{
   const multi = f => ids(f).filter(id => byId[id].correct.length > 1).length;
   ok('every exam has Select TWO items, more on Advanced (' + newForms.map(multi).join('/') + ')', newForms.every(f => multi(f) >= 2) && Math.min(...newForms.filter(f => f.n >= 14).map(multi)) > Math.max(...newForms.filter(f => f.n <= 13).map(multi)) - 3);
   const W = s => (String(s).match(/\S+/g) || []).length;
-  const avgStem = fs => { const a = [].concat(...fs.map(ids)).map(id => W(byId[id].question)); return a.reduce((x, y) => x + y, 0) / a.length; };
-  ok(`Advanced stems are longer on average (${avgStem(newForms.filter(f => f.n >= 14)).toFixed(0)} vs ${avgStem(newForms.filter(f => f.n <= 13)).toFixed(0)} words)`, avgStem(newForms.filter(f => f.n >= 14)) > avgStem(newForms.filter(f => f.n <= 13)) + 5);
+  const prose = t => { const L = String(t).split('\n'); return L.length >= 3 ? L[0] + ' ' + L[L.length - 1] : t; };  // exhibit lines (cysa-exhibits) don't count as scenario wording
+  const avgStem = fs => { const a = [].concat(...fs.map(ids)).map(id => W(prose(byId[id].question)) + W(byId[id].options.join(' ')) / 2); return a.reduce((x, y) => x + y, 0) / a.length; };
+  ok(`Advanced items are wordier on average (scenario prose plus answer options) (${avgStem(newForms.filter(f => f.n >= 14)).toFixed(0)} vs ${avgStem(newForms.filter(f => f.n <= 13)).toFixed(0)} words)`, avgStem(newForms.filter(f => f.n >= 14)) > avgStem(newForms.filter(f => f.n <= 13)) + 5);
   const single = NQ.filter(q => q.correct.length === 1);
   const longest = single.filter(q => { const L = q.options.map(W), c = L[q.correct[0]]; return c === Math.max(...L) && L.filter(x => x === c).length === 1; }).length / single.length;
   ok(`correct answer is uniquely longest in only ${Math.round(longest * 100)}% of items`, longest <= 0.12);

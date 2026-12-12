@@ -88,7 +88,7 @@ try{
   ok('topics include firewall config, segmentation, log analysis, attack identification, access control, incident response, certificates, control selection and command output', ['firewall', 'segment', 'log', 'attack', 'access', 'ransomware', 'certificate', 'control', 'output'].every(w => topics.includes(w)));
   let gOk = 0, bad = [];
   P.forEach(def => { const q = H.instantiatePBQ(def); let right, wrong;
-    if(def.type === 'evidence'){ right = def.correct.slice(); wrong = def.correct.slice(0, -1); }
+    if(def.type === 'evidence'){ right = def.correct.map(c => def.mode === 'items' ? q.items.indexOf(def.items[c]) : c); wrong = right.slice(0, -1); }  // by item identity (items are shuffled per attempt)
     else if(def.type === 'config'){ right = {}; def.rows.forEach((row, r) => row.cells.forEach((cell, c) => { if(cell.opts) right[r + ':' + c] = cell.ans; })); wrong = Object.assign({}, right); const k = Object.keys(wrong)[0]; wrong[k] = def.rows[+k.split(':')[0]].cells[+k.split(':')[1]].opts.find(o => o !== right[k]); }
     else if(def.type === 'zones'){ right = def.items.map(i => i.ans); wrong = right.slice(); wrong[0] = def.zones.find(z => z !== right[0]); }
     else if(def.type === 'order'){ right = def.steps.slice(); wrong = right.slice(); [wrong[0], wrong[1]] = [wrong[1], wrong[0]]; }

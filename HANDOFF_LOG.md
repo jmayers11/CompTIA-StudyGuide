@@ -551,3 +551,12 @@ Useful commands:
 - outputs/ft.sh now refuses to deploy if half 1 failed (half 2 previously ignored it; one deploy at 20:18 went out with that test failing and was fixed and redeployed at 20:21).
 - Full suite 57/57.
 
+## Session 78 (2026-12-12, Claude): Psychometric QA audit, part 1
+- Baseline: qa/baseline_index_2026-12-12.html + qa/baseline.{json,md} + qa/baseline_flags.json (tools/qa_audit.js). After: qa/after.*.
+- Randomization patch: tools/apply_qa_randomization.py (idempotent) patches the build base and academy_src/engine.js. Helpers between /* QA_RANDOMIZE_START */ and /* QA_RANDOMIZE_END */: qaHash, qaRng, qaShuffleWith, qaDisplayOrder(key, n, seed), qaIsNaturalOrder, pbqShuffleConfigRows. data-i always carries the authored index, so grading is untouched.
+- Three tests changed to grade evidence items by identity (app-integration, cysa-pbq-v2, standard-practice-exams).
+- Option fixes: banks/qa_fixes/<cert>_bNN.py -> tools/inject_qa_fixes.py writes QA_OPTION_FIXES blocks A (before STATIC_QUESTION_BANK) and B (before QUESTION_BANKS). Options only, ID pinned as oid, applied only when the option count matches.
+- Editing workflow: --dump (flagged items for one exam), --ranks (key length-rank histogram; aim for an even spread, not "never longest"), qa_fix_review.js (catches a moved key; it caught one in batch 1). Lesson: driving "longest" to ~0 creates a reverse cue; exam 14 first went to 9% longest / 37% shortest-strategy and was rebalanced.
+- Remaining work is listed in QA_AUDIT_CHECKLIST.md (other certs' banks, next: A+ Core 2, Linux Fundamentals, A+ Core 1, Network+).
+- Full suite 59/59; deployed 15:08.
+

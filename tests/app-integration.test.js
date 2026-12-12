@@ -122,7 +122,7 @@ try{
   newTypes.forEach(def => {
     const q = H.instantiatePBQ(def);
     let right, wrong;
-    if(def.type === 'evidence'){ right = def.correct.slice().reverse(); wrong = def.correct.slice(0, -1); }
+    if(def.type === 'evidence'){ const key = def.correct.map(c => def.mode === 'items' ? q.items.indexOf(def.items[c]) : c); right = key.slice().reverse(); wrong = key.slice(0, -1); }  // answers by item identity: item-mode PBQs are shuffled per attempt
     else if(def.type === 'config'){ right = {}; def.rows.forEach((row, r) => row.cells.forEach((cell, c) => { if(cell.opts) right[r + ':' + c] = Array.isArray(cell.ans) ? cell.ans[0] : cell.ans; })); wrong = Object.assign({}, right); const k = Object.keys(wrong)[0]; const cell = def.rows[+k.split(':')[0]].cells[+k.split(':')[1]]; wrong[k] = cell.opts.find(o => o !== right[k]); }
     else { right = def.items.map(i => i.ans); wrong = right.slice(); wrong[0] = def.zones.find(z => z !== right[0]); }
     const g1 = H.gradeExamQuestion(q, right), g2 = H.gradeExamQuestion(q, wrong), g3 = H.gradeExamQuestion(q, null);
