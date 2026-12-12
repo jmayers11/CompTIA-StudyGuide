@@ -82,6 +82,8 @@ while len(forms) < 5:
     for d in ORDER[k % 4:] + ORDER[:k % 4]:
         c = [p for p in freep if p['obj'][0] == d and p not in picks]
         if c and len(picks) < 4: picks.append(c[0])
+    for c in freep:  # top up from any domain if some domains have run out
+        if len(picks) < 4 and c not in picks: picks.append(c)
     mc = {d: [qid(it['question']) for it in free[d][:PER[d]]] for d in PER}
     f = {'n': len(forms) + 1, 'mc': mc, 'pbq': [qid(p['prompt']) for p in picks]}
     forms.append(f); used_q |= {x for d in mc for x in mc[d]}; used_p |= set(f['pbq'])
