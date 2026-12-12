@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-11 (later): CySA+ exams now ~60% evidence-based
+- Exams 1-15 and 19-20: 51-55 of 81 questions (63-65%) now show their evidence as an exhibit, weighted by domain (Security Operations ~70%, Vulnerability Management ~60%, Incident Response ~70%, Reporting ~35%).
+- Validation exams 16-18 stay near the real exam's ratio (37-38 of 81, ~46%), so they still work as a realistic readiness check.
+- 991 questions rewritten in total (banks/cysa_exhibits_e*.py, including the round-2 *_e??b.py files). IDs, exam membership and progress are unchanged.
+- Answer-key read-through of all 1,620 questions in exams 1-20: no further wrong keys found beyond the three fixed earlier. Throwaway options were replaced on two items (#17dwwtt22, #bez7ia2e; the latter is now a 6-option Select TWO).
+- Test changes: cysa-exhibits checks the new ratios. cysa-new-exams now compares Advanced and Standard wordiness on the scenario wording plus options rather than raw stem length, because exhibits now appear in both profiles.
+
+## 2026-12-11: CySA+ exams 1-20 now show their evidence (CompTIA sample style)
+- Compared against CompTIA's 10 official CS0-004 sample questions: about 40-50% of those put a log, table or list in front of you, while exams 1-20 did so in 1-8% of questions. 481 questions across exams 1-20 (24-25 per exam, 30%) were rewritten so the evidence appears as an exhibit, such as SIEM events, Sysmon/EDR records, Nmap/Nessus/Nikto output, packet lines, headers, CVSS vectors, risk worksheets, metrics tables and timelines. The exam screen shows exhibits in a monospace box that scrolls sideways on phones.
+- 14 questions became 6-option "Select TWO" items, like CompTIA's own sample.
+- Question IDs, exam membership and progress are unchanged. Rewrites live in banks/cysa_exhibits_e01-e20.py and are applied at load time, keyed by the original ID. Gauntlet trap tags are kept because those options didn't change.
+- Three wrong answer keys found during the rewrite were fixed: a "share of harmless alerts" question now has false-positive rate as its answer; an "unclear server ownership" inhibitor is now organizational governance; and "continuous discovery of forgotten internet-facing servers" is now attack surface management.
+- New test: tests/cysa-exhibits.test.js.
+
 ## 2026-12-11: CySA+ Tool Lab (Practice Exams 21-22)
 - Two new reserved CySA+ practice exams labelled "Tool Lab". Each has 81 brand-new multiple-choice questions (28/21/19/13 by domain, per-objective quotas like the Gauntlet exams) and 4 console PBQs. Nothing is shared with exams 1-20, and the items stay out of other study modes until each exam is taken. Tool Lab exams count toward readiness.
 - New PBQ console: a SIEM search, packet list (Wireshark-style), EDR process-event or scan-report console sits above the answer table. You type filters (`result=failure`, `bytes>1000`, `host=WS-1*`, `dport!=443`, `info~TXT`, OR groups) and pipe commands (`count by f`, `sort -f`, `head N`, `table a,b`, `dedup f`) to dig out the answers. A "? help" panel lists the fields and syntax, and example buttons run sample queries. Grading is the usual config-table partial credit.

@@ -66,8 +66,9 @@ try{
   const multi = f => ids(f).filter(id => byId[id].correct.length > 1).length;
   ok('every exam has Select TWO items, more on Advanced (' + newForms.map(multi).join('/') + ')', newForms.every(f => multi(f) >= 2) && Math.min(...newForms.filter(f => f.n >= 14).map(multi)) > Math.max(...newForms.filter(f => f.n <= 13).map(multi)) - 3);
   const W = s => (String(s).match(/\S+/g) || []).length;
-  const avgStem = fs => { const a = [].concat(...fs.map(ids)).map(id => W(byId[id].question)); return a.reduce((x, y) => x + y, 0) / a.length; };
-  ok(`Advanced stems are longer on average (${avgStem(newForms.filter(f => f.n >= 14)).toFixed(0)} vs ${avgStem(newForms.filter(f => f.n <= 13)).toFixed(0)} words)`, avgStem(newForms.filter(f => f.n >= 14)) > avgStem(newForms.filter(f => f.n <= 13)) + 5);
+  const prose = t => { const L = String(t).split('\n'); return L.length >= 3 ? L[0] + ' ' + L[L.length - 1] : t; };  // exhibit lines (cysa-exhibits) don't count as scenario wording
+  const avgStem = fs => { const a = [].concat(...fs.map(ids)).map(id => W(prose(byId[id].question)) + W(byId[id].options.join(' ')) / 2); return a.reduce((x, y) => x + y, 0) / a.length; };
+  ok(`Advanced items are wordier on average (scenario prose plus answer options) (${avgStem(newForms.filter(f => f.n >= 14)).toFixed(0)} vs ${avgStem(newForms.filter(f => f.n <= 13)).toFixed(0)} words)`, avgStem(newForms.filter(f => f.n >= 14)) > avgStem(newForms.filter(f => f.n <= 13)) + 5);
   const single = NQ.filter(q => q.correct.length === 1);
   const longest = single.filter(q => { const L = q.options.map(W), c = L[q.correct[0]]; return c === Math.max(...L) && L.filter(x => x === c).length === 1; }).length / single.length;
   ok(`correct answer is uniquely longest in only ${Math.round(longest * 100)}% of items`, longest <= 0.12);
@@ -79,7 +80,7 @@ try{
   const ex = H.buildPracticeFormExam('cysa', 14);
   ok('Practice Exam 14 builds with all 81 questions and 4 PBQs, nothing replaced', ex && ex.mc.length === 81 && ex.pbq.length === 4 && ex.replaced === 0);
   const R = H.reservedPracticeIds('cysa');
-  ok('before any new exam is taken, all 810 questions and 40 PBQs (exams 11-20) are held back', R.q.size === 810 && R.p.size === 40);
+  ok('before any new exam is taken, all 972 questions and 48 PBQs (exams 11-22) are held back', R.q.size === 972 && R.p.size === 48);
   const poolIds = new Set(); Object.keys(NEED).forEach(k => H.getCombinedDomainPool('cysa', k, 'bank').forEach(q => poolIds.add(q.id)));
   ok('Fresh exams and quizzes never draw held-back questions', newIds.every(id => !poolIds.has(id)) && poolIds.size > 700);
   const picked = H.selectPBQs(400, 'cysa').map(q => q._pbqId);
@@ -88,7 +89,7 @@ try{
   ok('daily challenge skips held-back questions', dp.every(q => !R.q.has(q.oid || H.exposure.qid(q.question))));
   H.getProgress().examAttempts = (H.getProgress().examAttempts || []).concat([{ ts: Date.now(), cert: 'cysa', form: 15, correctCount: 60, total: 85 }]);
   const R2 = H.reservedPracticeIds('cysa'), f15 = newForms.find(f => f.n === 15);
-  ok('after Practice Exam 15 is taken, only its items are released', R2.q.size === 729 && ids(f15).every(id => !R2.q.has(id)) && R2.p.size === 36);
+  ok('after Practice Exam 15 is taken, only its items are released', R2.q.size === 891 && ids(f15).every(id => !R2.q.has(id)) && R2.p.size === 44);
   document.getElementById('exam-cert-select').value = 'cysa';
   H.renderPracticeFormPicker();
   const opts = document.getElementById('exam-coldrun-form').innerHTML;

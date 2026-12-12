@@ -537,3 +537,17 @@ Useful commands:
 - Visual QA at phone width was not captured this session (the preview panel was closed); outputs/qa4_tk2.html renders two console PBQs for a later check.
 - Pre-change copy: index_backup_2026-12-01_before-academy.pre-cysatoolkit_2026-12-11.html. Full suite 56/56.
 
+## Session 76 (2026-12-11, Claude): CySA+ exhibit rewrites, exams 1-20
+- Benchmark: CompTIA's public CS0-004 practice questions page (10 items). Measured gap: exhibits in 1-8% of exams 1-20 questions against ~45% officially; no 6-option items.
+- banks/cysa_exhibits_eNN.py: X = {id: dict(q=...)}. Add o/c/why only when the answer set changes; then any trap tag is dropped. tools/inject_cysa_exhibits.py writes CYSA_EXHIBITS after RAW_CYSA_BANK's closing ']' and applies it in an IIFE (pins oid = original id, sets q.exhibit = 1). It also adds examQTextSet() (first line prose, middle lines in a .q-exhibit monospace box, last line the question) and its CSS. Static tests that read RAW_CYSA_BANK still see the original text; the runtime sees the rewrites.
+- Rule for rewrites: keep the original options and answer valid, put the evidence in the exhibit, and end with the question line.
+- Answer keys fixed: #1x9aex21m, #1qvruzb2i, #qhgeq23w. Other wrong keys may still exist in the Standard exams 11-13; an item-by-item answer audit of those exams is a sensible next step.
+- Pre-change copy: index_backup_2026-12-01_before-academy.pre-cysaexhibits_2026-12-11.html. Full suite 57/57. Phone-width visual check not captured (preview panel closed).
+
+## Session 77 (2026-12-11, Claude): CySA+ exhibit share raised to ~60%
+- Targets per exam (81 MC): secops 20/28, vulnmgmt 13/21, ir 13/19, reporting 5/13; Validation 16-18: 13/10/9/5. Helper used: a node script that lists each exam's non-exhibit items by domain with the remaining need (reproduce via the cysa-exhibits test output).
+- Round-2 files: banks/cysa_exhibits_e01b.py ... e20b.py. Same format; the injector globs cysa_exhibits_e*.py.
+- cysa-new-exams 'Advanced longer' check now measures prose (first and last line) plus half of the option words; exhibits made raw stem length meaningless for that comparison.
+- outputs/ft.sh now refuses to deploy if half 1 failed (half 2 previously ignored it; one deploy at 20:18 went out with that test failing and was fixed and redeployed at 20:21).
+- Full suite 57/57.
+
