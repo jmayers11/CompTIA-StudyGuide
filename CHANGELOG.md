@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-12 (late): Quick Recall flashcard deck
+- New Flashcards source, "⚡ Quick Recall": 128 original one-line cards, mostly Security+ carry-over facts CySA+ still asks (control types, policies vs standards, risk responses, laws and notice deadlines, federation, cloud models, email authentication, frameworks, Windows Event IDs and logon types, ports, Nmap flags, SCAP/CVSS/EPSS, sanitization, order of volatility) plus CySA+ tool details (secpol.msc, services.msc, resmon, PRTG, Recon-ng, Fagan and over-the-shoulder reviews).
+- Cards are tagged by CySA+ domain, use the existing spaced-repetition ratings and appear in "Due for Review". No new storage key. Source buttons now wrap two per row on phones.
+- Deck source: banks/recall_cards.py, applied by tools/inject_recall_cards.py (edits the build base). New test: tests/recall-cards.test.js (13 checks).
+
 ## 2026-12-12 (night): CySA+ distractor review, exams 1-13 and 21-22
 - All 1,215 items in the standard and toolkit practice exams read in context; 373 revised (banks/qa_fixes/cysa_d08..d22.py): joke or wrong-domain options replaced with plausible analyst mistakes, explanations cover every option. Exam 22 needed no changes.
 - No answer keys changed. Per-exam length cues rebalanced (exams 6, 9, 12, 20); every exam is now within all per-exam strategy limits.

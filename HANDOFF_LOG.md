@@ -574,3 +574,8 @@ Useful commands:
 - Deployed 18:38. Report: DISTRACTOR_REVIEW_REPORT.md part 2. Checklist updated.
 - Follow-up: tests/evidence.test.js 'user notes are shown and escaped' failed once inside the full run and passed alone; looks order or random dependent.
 - Deferred by user: the CySA+ bank outside the exams.
+
+## Session 81 (2026-12-12, Claude): Quick Recall flashcard deck
+- Owner compared the app's CySA+ exams with the Chapple/Seidl CySA+ Study Guide (CS0-004): no topic gaps; owner keeps the current exam style. Asked for quick-review flashcards for recall items (mostly Security+ carry-over).
+- Added banks/recall_cards.py (128 original cards) + tools/inject_recall_cards.py (idempotent; edits the BASE file between RECALL_CARDS markers and wires the 'recall' flashcard source, due-review and domain filter). Re-run it, then build, after editing cards. Editing a card's text resets its schedule (key is front::back).
+- tests/recall-cards.test.js added (13 checks). Full suite passed; deployed 20:17. Base backup in backups/.
