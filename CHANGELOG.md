@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-14 (evening, 3): Home shortcut tiles removed
+- The eight shortcut tiles at the bottom of Home (Notes, Flashcards, Quizzes, Exam Mode, Recon Ops, Dashboard, Readiness, Cram Sheet) are hidden because the sidebar already links to every section; they also overflowed the right column on wide screens. The element stays in the page (hidden) so nothing else breaks.
+
 ## 2026-12-14 (evening, 2): wide Home on desktop
 - On screens 1200 px and wider, Home uses the same wide workspace as the operations pages (up to 1360 px): a shorter hero, the four training tiles in one row, and two columns below (mission, what's new, daily challenge and weekly recap on the left; exam countdown, knowledge briefing, status board and activity log on the right). Phones and narrow windows keep the single-column order. Source: tools/nav2/home_wide.py (inject_nav2.py section 13) and nav2.css.
 

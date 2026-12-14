@@ -434,6 +434,7 @@
   @media (max-width:860px){ #talon-panel{ right:12px; left:12px; width:auto; bottom:calc(130px + env(safe-area-inset-bottom)); max-height:calc(100vh - 200px); } }
   @media (prefers-reduced-motion: reduce){ #talon-panel.open{ animation:none; } }
   /* ---- Home: wide desktop layout ---- */
+  #home-card-grid[hidden]{ display:none !important; }
   .home-col-main, .home-col-side{ display:contents; }
   .home-cols{ display:flex; flex-direction:column; }
   #home-countdown{ order:1; } #home-recommend{ order:2; } #home-saved-exam{ order:3; } #home-daily-challenge{ order:4; } #home-weekly-recap{ order:5; }

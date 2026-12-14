@@ -30,3 +30,6 @@ NEW = '''      <div class="home-cols">
 if 'class="home-cols"' not in h:
     assert h.count(OLD) == 1, 'home block'
     h = h.replace(OLD, NEW)
+# The old shortcut tiles at the bottom of Home duplicate the sidebar, so they stay hidden.
+# (The element is kept because renderHome() still writes into it.)
+h = h.replace('          <div id="home-card-grid"></div>\n', '          <div id="home-card-grid" hidden aria-hidden="true"></div>\n')
