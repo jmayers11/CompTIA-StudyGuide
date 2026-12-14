@@ -1,0 +1,4 @@
+id,time_utc,source,synthetic_event
+E07,08:31,edr,host=FIN-07 parent=browser child=script_host verdict=suspicious
+E08,08:33,edr,host=FIN-07 outbound=203.0.113.77 verdict=unusual
+E09,08:34,edr,host=FIN-08 process=approved_updater verdict=allow

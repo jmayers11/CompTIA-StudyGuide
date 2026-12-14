@@ -129,6 +129,7 @@
   }
   function nav2Sync(tab){
     try{ const tp = document.getElementById('talon-panel'); if(tp && tp.classList.contains('open')) setTimeout(talonRender, 0); }catch(e){}
+    try{ if(tab === 'soc' && typeof cmpData === 'function' && cmpData().ui.view === 'campaigns') setTimeout(cmpRender, 0); }catch(e){}
     document.querySelectorAll('#tab-bar .tab-btn').forEach(b => { if(b.getAttribute('data-tab') === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     const a = document.querySelector('#tab-bar .tab-btn[data-tab="' + tab + '"]');
     const list = a && a.closest ? a.closest('.nav2-list') : null;

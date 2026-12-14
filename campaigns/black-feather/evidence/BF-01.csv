@@ -1,0 +1,4 @@
+id,time_utc,source,synthetic_event
+E01,08:12,mail,sender=invoice@billing-rivershore.example reply_to=payments@vendor-check.example attachment=invoice.html
+E02,08:15,user report,employee=finance-07 opened_attachment=yes entered_credentials=unknown
+E03,08:17,mail,sender=approved-vendor.example authentication=pass attachment=invoice.pdf

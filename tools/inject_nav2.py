@@ -158,7 +158,7 @@ once("            awardXp(wasCorrect ? 10 : 3);\n            if(typeof logActivi
      "            progOnce('jd:' + sId + ':' + pId, wasCorrect ? 10 : 0);\n            if(typeof logActivity === 'function') logActivity(`⏱ JOB SIM", "progOnce('jd:' + sId + ':' + pId, wasCorrect ? 10 : 0);\n            if")
 once("if(cb.checked && typeof awardXp === 'function') awardXp(5);", "if(cb.checked && typeof progOnce === 'function') progOnce('cp:' + id, 5);", "progOnce('cp:' + id, 5)")
 # badges: mastery badges added, earned badges kept
-once("check: () => levelFromXp(xpState.xp) >= 5 }\n  ];", "check: () => levelFromXp(xpState.xp) >= 5 }\n  ].concat(progBadgeDefs());", "].concat(progBadgeDefs());")
+once("check: () => levelFromXp(xpState.xp) >= 5 }\n  ];", "check: () => levelFromXp(xpState.xp) >= 5 }\n  ].concat(progBadgeDefs());", "].concat(progBadgeDefs()")
 once("    const unlockedNow = BADGE_DEFS.filter(b => b.check()).map(b => b.title);\n    const newOnes = unlockedNow.filter(t => !seen.includes(t));\n    if(newOnes.length > 0){\n      lsSet(BADGE_SEEN_KEY, JSON.stringify(unlockedNow));",
      "    if(!Array.isArray(seen)) seen = [];\n    const unlockedNow = BADGE_DEFS.filter(b => { try{ return b.check(); }catch(e){ return false; } }).map(b => b.title);\n    const newOnes = unlockedNow.filter(t => !seen.includes(t));\n    if(newOnes.length > 0){\n      lsSet(BADGE_SEEN_KEY, JSON.stringify(Array.from(new Set(seen.concat(unlockedNow)))));",
      "JSON.stringify(Array.from(new Set(seen.concat(unlockedNow))))")
@@ -178,7 +178,7 @@ once("  function buildTodayPlan(){\n    const items = [], ck = (activeTrack && T
 once("    return items.slice(0, 4);", "    return ext.pre.concat(items.slice(0, 1), ext.post, items.slice(1)).slice(0, 4);", "return ext.pre.concat(")
 once("<h3>📋 Today's plan</h3>", "<h3>Today's mission</h3>", "<h3>Today's mission</h3>")
 # XP ledger is backed up and covered by storage repair
-once("'cybersec_bg_v1', EXAM_DATE_KEY,", "'cybersec_bg_v1', 'cybersec_xpl_v1', EXAM_DATE_KEY,", "'cybersec_xpl_v1', EXAM_DATE_KEY,")
+once("'cybersec_bg_v1', EXAM_DATE_KEY,", "'cybersec_bg_v1', 'cybersec_xpl_v1', EXAM_DATE_KEY,", "'cybersec_bg_v1', 'cybersec_xpl_v1'")
 once("    const OBJ = ['cybersec_nav_v1',", "    const OBJ = ['cybersec_nav_v1', 'cybersec_xpl_v1',", "OBJ = ['cybersec_nav_v1', 'cybersec_xpl_v1',")
 # onboarding: footer no longer carries the settings shortcuts (they live in the System section)
 h = h.replace("desc: 'Your level, analyst rank and XP toward the next level. Settings and Data Management are one click away here too.' }",
@@ -280,6 +280,19 @@ once("  /* ---------- Second character: Sgt. Byte (Exam Mode only) ---------- */
 # PBQ count: CompTIA publishes no fixed number, so code comments should not state one either
 once("     The real N10-009 exam mixes in 3-5 performance-based items alongside\n     multiple choice",
      "     Real CompTIA exams mix a varying number of performance-based items (CompTIA publishes no fixed\n     count) in with multiple choice", "CompTIA publishes no fixed\n     count")
+
+
+# ---------- 11) Security Operations Campaigns (tools/campaigns/, data from tools/make_campaigns.py) ----------
+CSRC = os.path.join(APP, 'tools', 'campaigns')
+block('  /* CAMPAIGNS_CSS_START', '/* CAMPAIGNS_CSS_END */', open(os.path.join(CSRC, 'campaigns.css'), encoding='utf-8').read(), '</style>')
+block('  /* CAMPAIGNS_JS_START', '/* CAMPAIGNS_JS_END */', '  /* CAMPAIGNS_JS_START */\n' + open(os.path.join(CSRC, 'campaign_data.js'), encoding='utf-8').read() + open(os.path.join(CSRC, 'campaigns.js'), encoding='utf-8').read() + '  /* CAMPAIGNS_JS_END */\n', '  /* ---------- Boot sequence ---------- */\n')
+once('      <div id="soc-area" style="margin-top:14px;"></div>',
+     '      <div class="cmp-switch" role="tablist" aria-label="SOC Operations mode"><button type="button" role="tab" data-v="shifts" aria-selected="true">SOC shifts</button><button type="button" role="tab" data-v="campaigns" aria-selected="false">Security Operations Campaigns</button></div>\n'
+     '      <div id="campaign-area" hidden></div>\n      <div id="soc-area" style="margin-top:14px;"></div>', 'id="campaign-area"')
+h = h.replace("try{ botAvatarInit(); }catch(e){} })();", "try{ botAvatarInit(); }catch(e){} try{ cmpInit(); }catch(e){} })();")
+if 'campaignBadgeDefs());' not in h: h = h.replace("].concat(progBadgeDefs());", "].concat(progBadgeDefs(), campaignBadgeDefs());")
+once("'cybersec_bg_v1', 'cybersec_xpl_v1', EXAM_DATE_KEY,", "'cybersec_bg_v1', 'cybersec_xpl_v1', 'cybersec_campaigns_v1', EXAM_DATE_KEY,", "'cybersec_campaigns_v1', EXAM_DATE_KEY,")
+once("    const OBJ = ['cybersec_nav_v1', 'cybersec_xpl_v1',", "    const OBJ = ['cybersec_nav_v1', 'cybersec_xpl_v1', 'cybersec_campaigns_v1',", "'cybersec_xpl_v1', 'cybersec_campaigns_v1',")
 
 open(BASE, 'w', encoding='utf-8', newline='\n').write(h)
 print('nav2 applied to base:', 'id="nav2-shell"' in h, '| js', 'NAV2_END' in h, '| css', 'NAV2_CSS_END' in h)

@@ -4753,6 +4753,127 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
   @media (max-width:860px){ #talon-panel{ right:12px; left:12px; width:auto; bottom:calc(130px + env(safe-area-inset-bottom)); max-height:calc(100vh - 200px); } }
   @media (prefers-reduced-motion: reduce){ #talon-panel.open{ animation:none; } }
   /* NAV2_CSS_END */
+  /* CAMPAIGNS_CSS_START: Security Operations Campaigns */
+  .cmp-switch{ display:inline-flex; gap:4px; padding:4px; margin:12px 0 4px; border:1px solid var(--border); border-radius:var(--r-lg); background:var(--panel); }
+  .cmp-switch button{ font:inherit; font-size:var(--fs-base); font-weight:700; padding:8px 14px; min-height:36px; border-radius:var(--r-md); border:none; background:transparent; color:var(--muted); cursor:pointer; }
+  .cmp-switch button.on{ background:rgba(var(--accent-rgb),0.16); color:var(--text); box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb),0.45); }
+  .cmp-switch button:focus-visible{ outline:none; box-shadow:var(--focus-ring); }
+  #campaign-area{ margin-top:12px; }
+  #campaign-area[hidden], #soc-area[hidden]{ display:none !important; }
+  .cmp-back{ margin-bottom:12px; }
+  .cmp-eyebrow{ font-size:11px; font-weight:800; letter-spacing:0.16em; text-transform:uppercase; color:#ef5a5f; }
+  .cmp-title{ font-size:clamp(26px, 4vw, 40px); font-weight:900; line-height:1.05; margin:4px 0 6px; color:#f1f5f9; text-transform:uppercase; letter-spacing:0.01em; }
+  .cmp-title.sm{ font-size:clamp(20px, 3vw, 28px); text-transform:none; }
+  .cmp-sub{ color:#cbd5e1; font-size:var(--fs-base); }
+  .cmp-hero{ border-radius:var(--r-xl); overflow:hidden; border:1px solid var(--border); background:var(--panel); box-shadow:var(--elev-1); }
+  .cmp-hero-img{ display:block; width:100%; max-height:380px; object-fit:cover; object-position:center 30%; background:#0b0d12; }
+  .cmp-hero-txt{ padding:14px 18px 16px; border-top:1px solid var(--border); }
+  .cmp-hero .cmp-title{ font-size:clamp(20px, 2.6vw, 26px); color:var(--text); }
+  .cmp-hero .cmp-sub{ color:var(--muted); }
+  .cmp-cta{ margin-top:14px; }
+  .cmp-cta .nav2-ic{ width:16px; height:16px; }
+  .cmp-stats{ display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:10px; margin:14px 0 6px; }
+  .cmp-stats > div{ border:1px solid var(--border); border-radius:var(--r-lg); background:var(--panel); padding:10px 12px; display:flex; flex-direction:column; }
+  .cmp-stats b{ font-size:20px; font-weight:800; }
+  .cmp-stats span{ font-size:12px; color:var(--muted); }
+  .cmp-note, .cmp-muted{ font-size:12px; color:var(--muted); }
+  .cmp-note{ margin:4px 0 14px; }
+  .cmp-grid{ display:grid; grid-template-columns:minmax(0, 1.15fr) minmax(0, 1fr); gap:14px; align-items:start; }
+  .cmp-side{ display:flex; flex-direction:column; gap:14px; }
+  .cmp-card{ border:1px solid var(--border); border-radius:var(--r-lg); background:var(--panel); padding:14px 16px; margin-bottom:14px; box-shadow:var(--elev-1); }
+  .cmp-side .cmp-card{ margin-bottom:0; }
+  .cmp-card h4{ display:flex; align-items:center; gap:8px; margin:0 0 10px; font-size:13px; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:var(--text); }
+  .cmp-card h4 .nav2-ic{ width:16px; height:16px; color:var(--accent); }
+  .cmp-card p{ margin:0; line-height:1.55; font-size:var(--fs-base); }
+  .cmp-card > summary{ font-weight:700; cursor:pointer; }
+  .cmp-map{ list-style:none; margin:0 0 8px; padding:0; display:flex; flex-direction:column; gap:8px; position:relative; }
+  .cmp-node{ display:flex; align-items:center; gap:10px; width:100%; text-align:left; padding:6px; border:1px solid var(--border); border-radius:var(--r-md); background:rgba(255,255,255,0.02); color:var(--text); font:inherit; cursor:pointer; }
+  .cmp-node:hover:not([disabled]){ border-color:rgba(var(--accent-rgb),0.5); }
+  .cmp-node:focus-visible{ outline:none; box-shadow:var(--focus-ring); }
+  .cmp-node[disabled]{ cursor:not-allowed; opacity:0.55; }
+  .cmp-node.cur{ border-color:#ef5a5f; background:linear-gradient(90deg, rgba(239,90,95,0.16), rgba(239,90,95,0.02)); }
+  .cmp-node-ic{ width:30px; height:30px; flex:0 0 auto; border-radius:50%; display:grid; place-items:center; border:1px solid var(--border); color:var(--muted); }
+  .cmp-node.done .cmp-node-ic{ color:#22c55e; border-color:rgba(34,197,94,0.6); }
+  .cmp-node.cur .cmp-node-ic{ color:#fff; background:#ef4444; border-color:#ef4444; }
+  .cmp-node-ic .nav2-ic{ width:16px; height:16px; }
+  .cmp-node-img{ width:84px; height:48px; flex:0 0 auto; border-radius:6px; background:#111 center/cover no-repeat; border:1px solid var(--border); }
+  .cmp-node-txt{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; }
+  .cmp-node-txt b{ font-size:14px; }
+  .cmp-node-txt span{ font-size:12px; color:var(--muted); }
+  .cmp-node-tag{ font-size:12px; font-weight:800; color:#ef5a5f; border:1px solid rgba(239,90,95,0.5); border-radius:6px; padding:2px 6px; }
+  .cmp-facts, .cmp-checks{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px; font-size:var(--fs-base); }
+  .cmp-facts b{ display:inline-block; min-width:84px; color:var(--muted); font-weight:700; }
+  .cmp-checks li{ display:flex; gap:8px; align-items:flex-start; }
+  .cmp-checks .nav2-ic{ width:16px; height:16px; color:#ef5a5f; flex:0 0 auto; margin-top:2px; }
+  .cmp-list{ display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:12px; }
+  .cmp-list-card{ display:flex; flex-direction:column; padding:0; overflow:hidden; text-align:left; border:1px solid var(--border); border-radius:var(--r-lg); background:var(--panel); color:var(--text); font:inherit; cursor:pointer; }
+  .cmp-list-img{ display:block; aspect-ratio:16 / 7; background:#111 center/cover no-repeat; }
+  .cmp-list-txt{ display:flex; flex-direction:column; gap:2px; padding:10px 14px 12px; font-size:13px; color:var(--muted); }
+  .cmp-list-txt b{ color:var(--text); font-size:16px; }
+  .cmp-mhead{ position:relative; border-radius:var(--r-xl); overflow:hidden; border:1px solid var(--border); background:#0b0d12 center/cover no-repeat; margin-bottom:14px; }
+  .cmp-mhead::before{ content:''; position:absolute; inset:0; background:linear-gradient(90deg, rgba(8,8,10,0.94), rgba(8,8,10,0.7) 60%, rgba(8,8,10,0.35)); }
+  .cmp-mhead-txt{ position:relative; padding:18px 20px; max-width:720px; }
+  .cmp-mhead-txt p{ color:#d6dbe3; margin:6px 0 0; line-height:1.55; }
+  .cmp-evtable td{ vertical-align:top; white-space:normal !important; }
+  .cmp-evt{ display:flex; flex-wrap:wrap; gap:4px; }
+  .cmp-kv{ display:inline-flex; gap:4px; align-items:baseline; font-family:var(--mono); font-size:12px; padding:2px 6px; border-radius:5px; background:rgba(255,255,255,0.05); border:1px solid var(--border); }
+  .cmp-kv b{ color:var(--muted); font-weight:600; }
+  .cmp-pick{ display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-weight:700; }
+  .cmp-pick input{ width:18px; height:18px; accent-color:#ef4444; }
+  .cmp-case table{ margin-top:10px; }
+  .cmp-prior{ margin-top:10px; padding:10px 12px; border-left:3px solid #ef5a5f; background:rgba(255,255,255,0.03); border-radius:0 8px 8px 0; }
+  .cmp-prior p{ white-space:pre-wrap; font-size:13px; color:var(--muted); }
+  .cmp-q{ border:1px solid var(--border); border-radius:var(--r-md); padding:12px; margin:0 0 10px; }
+  .cmp-q legend{ font-weight:700; font-size:15px; padding:0 4px; }
+  .cmp-qn{ display:block; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:#ef5a5f; }
+  .cmp-pts{ font-size:12px; color:var(--muted); font-weight:600; }
+  .cmp-opt{ display:flex; align-items:flex-start; gap:10px; padding:10px 12px; margin-top:6px; border:1px solid var(--border); border-radius:var(--r-md); cursor:pointer; background:rgba(255,255,255,0.02); }
+  .cmp-opt:has(input:checked){ border-color:#ef5a5f; background:rgba(239,90,95,0.10); }
+  .cmp-opt input{ margin-top:3px; width:18px; height:18px; accent-color:#ef4444; flex:0 0 auto; }
+  .cmp-talon{ display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:6px; }
+  .cmp-talon .nav2-ic{ width:16px; height:16px; }
+  .cmp-hint{ margin-top:10px; padding:10px 12px; border:1px solid rgba(239,90,95,0.45); border-radius:var(--r-md); background:rgba(239,90,95,0.08); font-size:14px; }
+  .cmp-submit{ display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:12px; }
+  .cmp-result{ border-radius:var(--r-lg); padding:14px 16px; margin-bottom:14px; border:1px solid var(--border); background:var(--panel); }
+  .cmp-result.ok{ border-color:rgba(34,197,94,0.6); }
+  .cmp-result.no{ border-color:rgba(245,158,11,0.6); }
+  .cmp-res-head{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; margin-bottom:8px; }
+  .cmp-res-head b{ font-size:18px; }
+  .cmp-res-head span{ color:var(--muted); font-size:13px; }
+  .cmp-fb{ display:flex; gap:10px; padding:8px 0; border-top:1px solid var(--border); font-size:14px; line-height:1.5; }
+  .cmp-fb > .nav2-ic{ width:18px; height:18px; flex:0 0 auto; margin-top:2px; }
+  .cmp-fb.ok > .nav2-ic{ color:#22c55e; }
+  .cmp-fb.no > .nav2-ic{ color:#f59e0b; }
+  .cmp-why{ color:var(--muted); }
+  .cmp-res-actions{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .cmp-ta{ width:100%; box-sizing:border-box; padding:10px 12px; border-radius:var(--r-md); border:1px solid var(--border); background:var(--panel2); color:var(--text); font:inherit; font-size:14px; line-height:1.5; resize:vertical; margin-top:8px; }
+  .cmp-two{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0; }
+  .cmp-two label{ display:flex; flex-direction:column; gap:4px; font-size:12px; color:var(--muted); font-weight:700; }
+  .cmp-two input{ padding:8px 10px; border-radius:var(--r-md); border:1px solid var(--border); background:var(--panel2); color:var(--text); font:inherit; font-size:14px; }
+  .cmp-helpers{ display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 4px; }
+  .cmp-helpers .nav2-ic{ width:16px; height:16px; }
+  .cmp-rsec{ display:block; margin-top:12px; }
+  .cmp-rsec > span{ font-weight:800; font-size:14px; }
+  .cmp-crit{ display:flex; justify-content:space-between; align-items:center; gap:12px; padding:8px 0; border-top:1px solid var(--border); }
+  .cmp-crit div{ display:flex; flex-direction:column; font-size:14px; }
+  .cmp-crit span{ font-size:12px; color:var(--muted); }
+  .cmp-crit select{ min-height:36px; border-radius:var(--r-md); border:1px solid var(--border); background:var(--panel2); color:var(--text); padding:4px 8px; font:inherit; }
+  .cmp-rev{ margin-top:10px; font-weight:600; }
+  #cmp-total{ font-size:20px; }
+  #cmp-print{ display:none; }
+  @media print{
+    body.cmp-printing > *:not(#cmp-print){ display:none !important; }
+    body.cmp-printing #cmp-print{ display:block !important; color:#000; background:#fff; font:12pt/1.45 Georgia, serif; padding:0; }
+    body.cmp-printing #cmp-print h1{ font-size:18pt; } body.cmp-printing #cmp-print h2{ font-size:13pt; margin-top:14pt; }
+  }
+  @media (max-width:860px){
+    .cmp-grid{ grid-template-columns:1fr; }
+    .cmp-node-img{ width:64px; height:38px; }
+    .cmp-two{ grid-template-columns:1fr; }
+    .cmp-switch{ display:flex; width:100%; box-sizing:border-box; } .cmp-switch button{ flex:1 1 0; }
+  }
+  body.theme-light .cmp-mhead .cmp-title{ color:#fff; }
+  /* CAMPAIGNS_CSS_END */
   /* ACADEMY_CSS_START */
   .ac-row{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:10px 0; }
   .ac-rate{ font-size:13px; color:var(--muted); display:inline-flex; align-items:center; gap:6px; }
@@ -5618,6 +5739,8 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
     <div id="soc-panel" style="display:none;">
       <h2><span class="ui-ic" data-ic="monitor" aria-hidden="true"></span>SOC Simulation Center (CySA+)</h2>
       <div class="qz-pool-info panel-intro" style="margin-top:0;">Work a shift. As Tier 1, open each alert, pick the telemetry line that matters, choose a disposition and priority, and write a ticket note. Then, as Tier 2, decide the next step for each incident you escalated. The shift report scores triage, escalations and missed incidents. All hosts, users and logs are synthetic. Scored separately from exams, and not an official CompTIA measure.</div>
+      <div class="cmp-switch" role="tablist" aria-label="SOC Operations mode"><button type="button" role="tab" data-v="shifts" aria-selected="true">SOC shifts</button><button type="button" role="tab" data-v="campaigns" aria-selected="false">Security Operations Campaigns</button></div>
+      <div id="campaign-area" hidden></div>
       <div id="soc-area" style="margin-top:14px;"></div>
     </div>
 
@@ -55843,7 +55966,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
     { icon:'🔥', title:'3-Day Streak', desc:'Study 3 days in a row.', check: () => xpState.longestStreak >= 3 },
     { icon:'🔥🔥', title:'7-Day Streak', desc:'Study 7 days in a row.', check: () => xpState.longestStreak >= 7 },
     { icon:'🏆', title:'Level 5', desc:'Reach Level 5 overall.', check: () => levelFromXp(xpState.xp) >= 5 }
-  ].concat(progBadgeDefs());
+  ].concat(progBadgeDefs(), campaignBadgeDefs());
 
   const BADGE_SEEN_KEY = 'cybersec_badges_seen_v1';
   function checkForNewBadges(){
@@ -56708,6 +56831,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
   }
   function nav2Sync(tab){
     try{ const tp = document.getElementById('talon-panel'); if(tp && tp.classList.contains('open')) setTimeout(talonRender, 0); }catch(e){}
+    try{ if(tab === 'soc' && typeof cmpData === 'function' && cmpData().ui.view === 'campaigns') setTimeout(cmpRender, 0); }catch(e){}
     document.querySelectorAll('#tab-bar .tab-btn').forEach(b => { if(b.getAttribute('data-tab') === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     const a = document.querySelector('#tab-bar .tab-btn[data-tab="' + tab + '"]');
     const list = a && a.closest ? a.closest('.nav2-list') : null;
@@ -57019,6 +57143,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
       'rotate-ccw': '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
       'trending-up': '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
       'clock': '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+      'lock': '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
       'shield-check': '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>'
     });
     if(!P[name]){ try{ return navIcon(name); }catch(e){ return ''; } }
@@ -57209,6 +57334,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
   }
   function talonActions(){
     const out = [], seen = new Set(), add = (ico, label, go) => { if(seen.has(label)) return; seen.add(label); out.push({ ico, label, go }); };
+    try{ if(typeof campaignTalonActions === 'function') campaignTalonActions().forEach(a => add(a.ico, a.label, a.go)); }catch(e){}
     try{ const c = homeContinueTarget(); add('play', 'Continue training: ' + c.cta, c.go); }catch(e){}
     try{ buildTodayPlan().slice(0, 2).forEach(p => add('target', p.title, p.go)); }catch(e){}
     add('gauge', 'Analyze my exam readiness', () => switchTab('readiness'));
@@ -57271,8 +57397,346 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
   /* PROG_END */
   /* SECBAN_START: generated by tools/inject_nav2.py from images/sections/ */
   function secBannerList(){ return [{"key": "academy", "title": "Cyber Academy", "sub": "Knowledge and learning", "panels": ["academy-panel"], "tile": true}, {"key": "soc", "title": "SOC Simulation Center", "sub": "Operational training", "panels": ["soc-panel"], "tile": true}, {"key": "invest", "title": "Investigations", "sub": "Evidence and threat analysis", "panels": ["invest-panel"], "tile": true}, {"key": "command", "title": "Command Center", "sub": "Technical proficiency", "panels": ["climastery-panel", "cmdquery-panel"], "tile": true}, {"key": "exam", "title": "Certification Center", "sub": "Exams and assessments", "panels": ["exam-panel"], "tile": true}, {"key": "career", "title": "Career Center", "sub": "Professional development", "panels": ["careerprep-panel"], "tile": true}, {"key": "ops", "title": "Operations", "sub": "Apply your skills in hands-on simulations", "panels": ["soc-panel", "invest-panel", "analyst-panel", "climastery-panel", "cmdquery-panel", "recognition-panel", "reconops-panel", "jobsim-panel", "attacks-panel"], "tile": true}]; }
-  (function(){ try{ secBannerInit(); }catch(e){} try{ uiIconizeStart(); }catch(e){} try{ botAvatarInit(); }catch(e){} })();
+  (function(){ try{ secBannerInit(); }catch(e){} try{ uiIconizeStart(); }catch(e){} try{ botAvatarInit(); }catch(e){} try{ cmpInit(); }catch(e){} })();
   /* SECBAN_END */
+  /* CAMPAIGNS_JS_START */
+  /* CAMPAIGN_DATA: generated by tools/make_campaigns.py from campaigns/<id>/. Fictional, synthetic training content. */
+  function campaignRegistry(){ return campaignRegistry.R || (campaignRegistry.R = [{"id": "black-feather", "title": "Operation Black Feather", "organization": "Rivershore Technologies (fictional)", "banner": "images/campaigns/black-feather/banner.webp", "progression": {"missionXP": 500, "completionBonus": 500, "reportBonus": 500, "maxXP": 5000, "awardOnce": true, "badge": "Black Feather Defender", "title": "Campaign Response Analyst", "passingScore": 70}, "subtitle": "A multi-mission SOC investigation", "difficultyRange": "Progressive (Foundation to Capstone)", "storyline": "Rivershore Technologies, a growing fictional technology company, begins to see a series of security incidents that look unrelated. What starts as a routine phishing alert grows into a coordinated intrusion that resembles a fictional threat cluster known as Black Feather. Work the case from the first report to the executive briefing.", "focus": ["Detection", "Analysis", "Investigation", "Response", "Reporting"], "objectives": ["Analyze and correlate security logs", "Identify and investigate attack indicators", "Use threat intelligence carefully when weighing attribution", "Assess the impact and scope of a compromise", "Recommend containment and recovery steps", "Document findings in a professional report"], "reportCriteria": [["timeline", "Accurate timeline", "Events in order with UTC times and evidence IDs."], ["citations", "Evidence citations", "Each claim points to evidence IDs."], ["scope", "Scope and impact with uncertainty", "Affected assets and accounts, what is known and what is not."], ["containment", "Justified containment and recovery", "Actions taken or recommended, with reasons and validation gates."], ["recs", "Actionable recommendations with owners", "Each recommendation has an owner and a deadline."]], "reportTemplate": "# Operation Black Feather — simulated incident report\nAnalyst: ___ | Date: ___\n## Executive summary\n## Timeline (UTC, evidence IDs)\n## Affected assets and accounts\n## Observed impact and unknowns\n## Attribution hypothesis and confidence\n## Containment and recovery status\n## Recommendations (action, owner, deadline)\n## Evidence register and limitations\n## Lessons learned\nSimulated training only — not employment experience.\n", "missions": [{"id": "BF-01", "title": "The Bait", "sub": "Phishing alert and initial analysis", "difficulty": "Foundation", "art": "images/campaigns/black-feather/soc.webp", "brief": "A finance employee reports an unexpected invoice. Determine whether the message warrants escalation.", "prerequisite": null, "evidence": [{"id": "E01", "time": "08:12", "source": "mail", "event": "sender=invoice@billing-rivershore.example reply_to=payments@vendor-check.example attachment=invoice.html"}, {"id": "E02", "time": "08:15", "source": "user report", "event": "employee=finance-07 opened_attachment=yes entered_credentials=unknown"}, {"id": "E03", "time": "08:17", "source": "mail", "event": "sender=approved-vendor.example authentication=pass attachment=invoice.pdf"}], "questions": [{"id": "BF-01-Q1", "prompt": "Which evidence most warrants escalation?", "options": [{"id": "o0", "text": "E01 and E02 together"}, {"id": "o1", "text": "E03 alone"}, {"id": "o2", "text": "The invoice subject alone"}], "correctOptionId": "o0", "feedback": "The mismatched reply address and reported interaction justify investigation.", "points": 50}, {"id": "BF-01-Q2", "prompt": "What should happen next?", "options": [{"id": "o0", "text": "Delete all finance mail"}, {"id": "o1", "text": "Preserve message and headers; escalate and scope recipients"}, {"id": "o2", "text": "Close because no malware is confirmed"}], "correctOptionId": "o1", "feedback": "Preservation and scoping support investigation.", "points": 50}], "requiredEvidence": ["E01", "E02"], "passScore": 70, "xp": 500, "deliverable": "Record a finding, cite evidence IDs, state confidence and recommend next action.", "talonHint": "Compare timestamps, entities and source reliability. Separate observations from conclusions."}, {"id": "BF-02", "title": "Unusual Access", "sub": "Suspicious authentication activity", "difficulty": "Foundation", "art": "images/campaigns/black-feather/soc.webp", "brief": "The identity team reports suspicious activity for the same employee.", "prerequisite": "BF-01", "evidence": [{"id": "E04", "time": "08:24", "source": "identity", "event": "user=finance-07 source=192.0.2.44 result=denied mfa=denied"}, {"id": "E05", "time": "08:26", "source": "identity", "event": "user=finance-07 source=192.0.2.44 result=success mfa=approved device=unknown"}, {"id": "E06", "time": "08:28", "source": "identity", "event": "user=finance-08 source=198.51.100.12 result=success device=managed"}], "questions": [{"id": "BF-02-Q1", "prompt": "Which event is most concerning?", "options": [{"id": "o0", "text": "E06 managed login"}, {"id": "o1", "text": "E05 following E04"}, {"id": "o2", "text": "E04 proves compromise alone"}], "correctOptionId": "o1", "feedback": "The successful unknown-device session following a denial merits urgent review.", "points": 50}, {"id": "BF-02-Q2", "prompt": "What is the best response?", "options": [{"id": "o0", "text": "Revoke suspicious sessions and coordinate credential reset"}, {"id": "o1", "text": "Disable every employee account"}, {"id": "o2", "text": "Ignore successful MFA"}], "correctOptionId": "o0", "feedback": "Targeted identity containment limits impact.", "points": 50}], "requiredEvidence": ["E04", "E05"], "passScore": 70, "xp": 500, "deliverable": "Record a finding, cite evidence IDs, state confidence and recommend next action.", "talonHint": "Compare timestamps, entities and source reliability. Separate observations from conclusions."}, {"id": "BF-03", "title": "Compromised Endpoint", "sub": "Investigate and confirm compromise", "difficulty": "Intermediate", "art": "images/campaigns/black-feather/infrastructure.webp", "brief": "Endpoint telemetry links the finance workstation to unusual activity.", "prerequisite": "BF-02", "evidence": [{"id": "E07", "time": "08:31", "source": "edr", "event": "host=FIN-07 parent=browser child=script_host verdict=suspicious"}, {"id": "E08", "time": "08:33", "source": "edr", "event": "host=FIN-07 outbound=203.0.113.77 verdict=unusual"}, {"id": "E09", "time": "08:34", "source": "edr", "event": "host=FIN-08 process=approved_updater verdict=allow"}], "questions": [{"id": "BF-03-Q1", "prompt": "What is the strongest correlation?", "options": [{"id": "o0", "text": "E09 alone"}, {"id": "o1", "text": "E07 and E08 on FIN-07"}, {"id": "o2", "text": "All browser activity is malicious"}], "correctOptionId": "o1", "feedback": "Process and network evidence on the same host strengthen the finding.", "points": 50}, {"id": "BF-03-Q2", "prompt": "Choose the containment recommendation.", "options": [{"id": "o0", "text": "Reimage before preserving evidence"}, {"id": "o1", "text": "Ignore until a signature appears"}, {"id": "o2", "text": "Isolate FIN-07 through approved EDR and preserve evidence"}], "correctOptionId": "o2", "feedback": "Isolation and preservation balance response and investigation.", "points": 50}], "requiredEvidence": ["E07", "E08"], "passScore": 70, "xp": 500, "deliverable": "Record a finding, cite evidence IDs, state confidence and recommend next action.", "talonHint": "Compare timestamps, entities and source reliability. Separate observations from conclusions."}, {"id": "BF-04", "title": "Moving Laterally", "sub": "Identify internal spread", "difficulty": "Intermediate", "art": "images/campaigns/black-feather/infrastructure.webp", "brief": "Internal authentication alerts suggest the incident extends beyond one endpoint.", "prerequisite": "BF-03", "evidence": [{"id": "E10", "time": "08:40", "source": "auth", "event": "source=FIN-07 destination=FILE-02 account=finance-07 result=success"}, {"id": "E11", "time": "08:42", "source": "file audit", "event": "host=FILE-02 account=finance-07 access=restricted_project result=denied"}, {"id": "E12", "time": "08:43", "source": "change record", "event": "host=FILE-03 account=backup-svc approved=yes"}], "questions": [{"id": "BF-04-Q1", "prompt": "Which additional asset requires scoping?", "options": [{"id": "o0", "text": "FILE-02"}, {"id": "o1", "text": "FILE-03 solely because backup ran"}, {"id": "o2", "text": "Every server is confirmed compromised"}], "correctOptionId": "o0", "feedback": "FILE-02 has correlated access and a denied restricted request.", "points": 50}, {"id": "BF-04-Q2", "prompt": "How should FILE-02 be classified?", "options": [{"id": "o0", "text": "Confirmed data theft"}, {"id": "o1", "text": "Potentially affected; investigate further"}, {"id": "o2", "text": "Definitely clean"}], "correctOptionId": "o1", "feedback": "Access is established, but compromise and theft are not.", "points": 50}], "requiredEvidence": ["E10", "E11"], "passScore": 70, "xp": 500, "deliverable": "Record a finding, cite evidence IDs, state confidence and recommend next action.", "talonHint": "Compare timestamps, entities and source reliability. Separate observations from conclusions."}, {"id": "BF-05", "title": "The Bigger Picture", "sub": "Correlate data and weigh attribution", "difficulty": "Advanced", "art": "images/campaigns/black-feather/intelligence.webp", "brief": "A threat intelligence bulletin resembles the observed activity. Assess the confidence of attribution.", "prerequisite": "BF-04", "evidence": [{"id": "E13", "time": "09:00", "source": "intel", "event": "indicator=203.0.113.77 confidence=medium cluster=Black Feather fictional"}, {"id": "E14", "time": "09:05", "source": "intel", "event": "indicator=vendor-check.example confidence=low shared_hosting=yes"}, {"id": "E15", "time": "09:10", "source": "analyst note", "event": "identity_endpoint_network_correlation=strong actor_identity=unknown"}], "questions": [{"id": "BF-05-Q1", "prompt": "What attribution is justified?", "options": [{"id": "o0", "text": "Named actor confirmed"}, {"id": "o1", "text": "No incident occurred"}, {"id": "o2", "text": "Activity resembles fictional Black Feather cluster; attribution uncertain"}], "correctOptionId": "o2", "feedback": "Indicator overlap supports a hypothesis, not definitive attribution.", "points": 50}, {"id": "BF-05-Q2", "prompt": "Which evidence is strongest for incident scope?", "options": [{"id": "o0", "text": "Correlated internal telemetry"}, {"id": "o1", "text": "Low-confidence shared hosting alone"}, {"id": "o2", "text": "The campaign name"}], "correctOptionId": "o0", "feedback": "Internal evidence directly supports observed activity.", "points": 50}], "requiredEvidence": ["E13", "E14"], "passScore": 70, "xp": 500, "deliverable": "Record a finding, cite evidence IDs, state confidence and recommend next action.", "talonHint": "Compare timestamps, entities and source reliability. Separate observations from conclusions."}, {"id": "BF-06", "title": "Data at Risk", "sub": "Assess potential data exfiltration", "difficulty": "Advanced", "art": "images/campaigns/black-feather/infrastructure.webp", "brief": "Network monitoring identifies an unusual outbound transfer. Determine what can be established.", "prerequisite": "BF-05", "evidence": [{"id": "E16", "time": "09:15", "source": "proxy", "event": "host=FIN-07 destination=203.0.113.77 bytes_out=84000000 action=allowed"}, {"id": "E17", "time": "09:16", "source": "dlp", "event": "host=FIN-07 classification=unknown inspection=unavailable"}, {"id": "E18", "time": "09:17", "source": "backup", "event": "host=BACKUP-01 bytes_out=90000000 destination=approved_service"}], "questions": [{"id": "BF-06-Q1", "prompt": "What can you conclude?", "options": [{"id": "o0", "text": "Sensitive data theft confirmed"}, {"id": "o1", "text": "Suspicious transfer observed; content and sensitivity unknown"}, {"id": "o2", "text": "All large transfers are malicious"}], "correctOptionId": "o1", "feedback": "Transfer volume does not establish content or sensitivity.", "points": 50}, {"id": "BF-06-Q2", "prompt": "What should be preserved?", "options": [{"id": "o0", "text": "Only a screenshot"}, {"id": "o1", "text": "Nothing until legal responds"}, {"id": "o2", "text": "Proxy, endpoint and DLP records with timestamps and provenance"}], "correctOptionId": "o2", "feedback": "Multiple sources support impact assessment and evidence integrity.", "points": 50}], "requiredEvidence": ["E16", "E17"], "passScore": 70, "xp": 500, "deliverable": "Record a finding, cite evidence IDs, state confidence and recommend next action.", "talonHint": "Compare timestamps, entities and source reliability. Separate observations from conclusions."}, {"id": "BF-07", "title": "Contain and Recover", "sub": "Plan response and restoration", "difficulty": "Advanced", "art": "images/campaigns/black-feather/soc.webp", "brief": "The incident commander requests a coordinated recovery plan.", "prerequisite": "BF-06", "evidence": [{"id": "E19", "time": "09:30", "source": "response", "event": "FIN-07 isolation=confirmed sessions_revoked=yes"}, {"id": "E20", "time": "09:35", "source": "response", "event": "FILE-02 review=pending owner=storage-team"}, {"id": "E21", "time": "10:00", "source": "recovery", "event": "clean_image=available validation=pending"}], "questions": [{"id": "BF-07-Q1", "prompt": "What is the safest recovery gate?", "options": [{"id": "o0", "text": "Validate clean state, review scope and obtain approval before reconnecting"}, {"id": "o1", "text": "Reconnect immediately because isolation succeeded"}, {"id": "o2", "text": "Erase all logs"}], "correctOptionId": "o0", "feedback": "Recovery requires validation and authorized release.", "points": 50}, {"id": "BF-07-Q2", "prompt": "What remains open?", "options": [{"id": "o0", "text": "Nothing"}, {"id": "o1", "text": "FILE-02 scope and recovery validation"}, {"id": "o2", "text": "Only the campaign badge"}], "correctOptionId": "o1", "feedback": "Both items remain pending in the evidence.", "points": 50}], "requiredEvidence": ["E19", "E20"], "passScore": 70, "xp": 500, "deliverable": "Record a finding, cite evidence IDs, state confidence and recommend next action.", "talonHint": "Compare timestamps, entities and source reliability. Separate observations from conclusions."}, {"id": "BF-08", "title": "Final Briefing", "sub": "Present findings and recommendations", "difficulty": "Capstone", "art": "images/campaigns/black-feather/briefing.webp", "brief": "Present an executive briefing that separates observed facts, hypotheses and unresolved risks.", "prerequisite": "BF-07", "evidence": [{"id": "E22", "time": "10:15", "source": "case status", "event": "identity=affected endpoint=affected file_server=under_review data_content=unknown"}, {"id": "E23", "time": "10:20", "source": "case status", "event": "containment=partial recovery=not_validated attribution=unconfirmed"}, {"id": "E24", "time": "10:25", "source": "management", "event": "request=impact_summary next_actions owners confidence"}], "questions": [{"id": "BF-08-Q1", "prompt": "Which summary is accurate?", "options": [{"id": "o0", "text": "All systems restored and actor confirmed"}, {"id": "o1", "text": "No incident because attribution is unknown"}, {"id": "o2", "text": "Identity and endpoint affected; scope, data impact and recovery remain open"}], "correctOptionId": "o2", "feedback": "This reflects the evidence without overstating conclusions.", "points": 50}, {"id": "BF-08-Q2", "prompt": "Which recommendation is appropriate?", "options": [{"id": "o0", "text": "Close immediately"}, {"id": "o1", "text": "Assign owners and deadlines for scope, impact and recovery validation"}, {"id": "o2", "text": "Publish unverified attribution"}], "correctOptionId": "o1", "feedback": "Explicit ownership and follow-up support accountable response.", "points": 50}], "requiredEvidence": ["E22", "E23"], "passScore": 70, "xp": 500, "deliverable": "Record a finding, cite evidence IDs, state confidence and recommend next action.", "talonHint": "Compare timestamps, entities and source reliability. Separate observations from conclusions."}]}]); }
+  /* CAMPAIGNS_START: Security Operations Campaigns (inside SOC Operations). A campaign is a chain of missions
+     defined in campaignRegistry() (built by tools/make_campaigns.py). Each mission has synthetic evidence,
+     scored analyst decisions, required key evidence and a written finding. Evidence you mark and your notes
+     carry forward into later missions and into the final report. Campaign results are stored in
+     cybersec_campaigns_v1 and never feed exam readiness or the evidence log. XP is paid once per mission,
+     once for finishing the campaign and once for a self-reviewed passing report, through progOnce.
+     The page works offline, so answer keys are in the page source; they are only shown after you submit. */
+
+  /* ---------- storage ---------- */
+  function cmpData(){
+    if(cmpData.d) return cmpData.d;
+    let d = null; try{ d = JSON.parse(localStorage.getItem('cybersec_campaigns_v1') || 'null'); }catch(e){ d = null; }
+    if(!d || typeof d !== 'object' || Array.isArray(d)) d = {};
+    if(!d.c || typeof d.c !== 'object') d.c = {};
+    if(!d.ui || typeof d.ui !== 'object') d.ui = {};
+    d.v = 1;
+    return (cmpData.d = d);
+  }
+  function cmpSave(){ try{ lsSet('cybersec_campaigns_v1', JSON.stringify(cmpData())); }catch(e){} }
+  function cmpState(cid){
+    const d = cmpData(), s = d.c[cid] || (d.c[cid] = {});
+    if(!s.missions || typeof s.missions !== 'object') s.missions = {};
+    if(!s.notes || typeof s.notes !== 'object') s.notes = {};
+    if(typeof s.notebook !== 'string') s.notebook = '';
+    if(!s.report || typeof s.report !== 'object') s.report = { fields: {}, self: {}, reviewed: false };
+    if(!s.report.fields || typeof s.report.fields !== 'object') s.report.fields = {};
+    if(!s.report.self || typeof s.report.self !== 'object') s.report.self = {};
+    return s;
+  }
+  function cmpMState(cid, mid){
+    const s = cmpState(cid), m = s.missions[mid] || (s.missions[mid] = {});
+    if(!Array.isArray(m.attempts)) m.attempts = [];
+    if(!m.draft || typeof m.draft !== 'object') m.draft = {};
+    if(!m.draft.ans || typeof m.draft.ans !== 'object') m.draft.ans = {};
+    if(!Array.isArray(m.draft.ev)) m.draft.ev = [];
+    return m;
+  }
+  function cmpGet(cid){ return campaignRegistry().find(c => c.id === cid) || null; }
+  function cmpMission(c, mid){ return c ? c.missions.find(m => m.id === mid) || null : null; }
+
+  /* ---------- progression rules ---------- */
+  function cmpPassed(cid, mid){ const m = (cmpState(cid).missions || {})[mid]; return !!(m && m.passed); }
+  function cmpUnlocked(c, m){ return !m.prerequisite || cmpPassed(c.id, m.prerequisite); }
+  function cmpAllPassed(c){ return c.missions.every(m => cmpPassed(c.id, m.id)); }
+  function cmpNext(c){ return c.missions.find(m => cmpUnlocked(c, m) && !cmpPassed(c.id, m.id)) || null; }
+  /* Grade an attempt: points for correct decisions, plus the required evidence must be among those marked. */
+  function cmpGrade(m, ans, ev){
+    let score = 0; const per = m.questions.map(q => { const ok = ans[q.id] === q.correctOptionId; if(ok) score += q.points; return { id: q.id, ok, picked: ans[q.id] || null }; });
+    const sel = new Set(ev || []), missing = m.requiredEvidence.filter(e => !sel.has(e));
+    return { score, per, missing, evOk: !missing.length, passed: score >= m.passScore && !missing.length };
+  }
+  function cmpXpKey(cid, part){ return 'cmp:' + cid + ':' + part; }
+  function cmpXpEarned(c){
+    let once = {}; try{ once = progLoad().once || {}; }catch(e){}
+    const pr = c.progression || {};
+    let xp = 0; c.missions.forEach(m => { if(once[cmpXpKey(c.id, m.id)]) xp += m.xp; });
+    if(once[cmpXpKey(c.id, 'all')]) xp += pr.completionBonus || 0;
+    if(once[cmpXpKey(c.id, 'report')]) xp += pr.reportBonus || 0;
+    return xp;
+  }
+  function cmpMaxXp(c){ const pr = c.progression || {}; return c.missions.reduce((s, m) => s + m.xp, 0) + (pr.completionBonus || 0) + (pr.reportBonus || 0); }
+  function cmpAward(key, xp, msg){ let got = 0; try{ got = progOnce(key, xp); }catch(e){} if(got){ try{ showToast(msg + ' +' + got + ' XP'); }catch(e){} } return got; }
+  /* Submit an attempt (used by the UI and by tests). Returns the stored attempt. */
+  function cmpSubmit(cid, mid){
+    const c = cmpGet(cid), m = cmpMission(c, mid); if(!c || !m || !cmpUnlocked(c, m)) return null;
+    const st = cmpMState(cid, mid), g = cmpGrade(m, st.draft.ans, st.draft.ev);
+    const att = { ts: Date.now(), score: g.score, ans: Object.assign({}, st.draft.ans), ev: st.draft.ev.slice(), evOk: g.evOk, missing: g.missing, passed: g.passed, assisted: !!st.draft.assisted };
+    st.attempts.push(att); if(st.attempts.length > 40) st.attempts = st.attempts.slice(-40);
+    const s = cmpState(cid); if(!s.started) s.started = att.ts; s.last = att.ts;
+    if(g.passed && !st.passed){ st.passed = true; st.passedTs = att.ts; }
+    st.best = Math.max(st.best || 0, g.score);
+    cmpSave();
+    if(g.passed){
+      cmpAward(cmpXpKey(cid, mid), m.xp, `${m.title} complete.`);
+      if(cmpAllPassed(c)) cmpAward(cmpXpKey(cid, 'all'), (c.progression || {}).completionBonus || 0, `${c.title} complete.`);
+      try{ if(typeof logActivity === 'function') logActivity(`🛡️ CAMPAIGN — ${c.title}: ${m.title} passed (${g.score}/100)`); }catch(e){}
+    }
+    return att;
+  }
+  /* Campaign performance, kept apart from certification readiness. */
+  function cmpStats(c){
+    const s = cmpState(c.id); let atts = 0, firstTry = 0, assisted = 0, sum = 0, nScored = 0, evHit = 0, evNeed = 0;
+    c.missions.forEach(m => { const st = s.missions[m.id]; if(!st || !st.attempts || !st.attempts.length) return;
+      atts += st.attempts.length; assisted += st.attempts.filter(a => a.assisted).length;
+      if(st.attempts[0].passed) firstTry++;
+      const best = st.attempts.reduce((b, a) => Math.max(b, a.score), 0); sum += best; nScored++;
+      const last = st.attempts[st.attempts.length - 1]; evNeed += m.requiredEvidence.length; evHit += m.requiredEvidence.length - (last.missing || []).length; });
+    return { passed: c.missions.filter(m => cmpPassed(c.id, m.id)).length, total: c.missions.length, attempts: atts, firstTry, assisted,
+      avg: nScored ? Math.round(sum / nScored) : null, evidence: evNeed ? Math.round(100 * evHit / evNeed) : null, xp: cmpXpEarned(c), maxXp: cmpMaxXp(c) };
+  }
+
+  /* ---------- helpers ---------- */
+  function cmpSeedShuffle(arr, seed){
+    let h = 2166136261; for(let i = 0; i < seed.length; i++){ h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    const a = arr.slice(); for(let i = a.length - 1; i > 0; i--){ h = Math.imul(h ^ (h >>> 15), 2246822519) >>> 0; const j = h % (i + 1); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
+  function cmpEventHtml(t){
+    return String(t || '').split(/\s+/).filter(Boolean).map(tok => { const i = tok.indexOf('=');
+      return i > 0 ? `<span class="cmp-kv"><b>${escapeHtml(tok.slice(0, i).replace(/_/g, ' '))}</b>${escapeHtml(tok.slice(i + 1).replace(/_/g, ' '))}</span>` : `<span class="cmp-kv">${escapeHtml(tok.replace(/_/g, ' '))}</span>`; }).join('');
+  }
+  function cmpCaseEvidence(c, uptoIdx){
+    /* evidence marked in earlier missions (latest attempt or draft), carried forward as the case file */
+    const s = cmpState(c.id), out = [];
+    c.missions.slice(0, uptoIdx).forEach(m => { const st = s.missions[m.id]; if(!st) return;
+      const sel = new Set(st.passed && st.attempts.length ? (st.attempts.filter(a => a.passed).slice(-1)[0] || {}).ev || [] : (st.draft && st.draft.ev) || []);
+      m.evidence.forEach(e => { if(sel.has(e.id)) out.push(Object.assign({ mission: m.id }, e)); }); });
+    return out;
+  }
+  function cmpIcon(n){ try{ return progIcon(n); }catch(e){ return ''; } }
+  function cmpUi(){ const d = cmpData(); return d.ui; }
+  function cmpArea(){ return document.getElementById('campaign-area'); }
+
+  /* ---------- views ---------- */
+  function cmpShowView(v){
+    const ui = cmpUi(); ui.view = v === 'campaigns' ? 'campaigns' : 'shifts'; cmpSave();
+    const a = cmpArea(), s = document.getElementById('soc-area');
+    if(a) a.hidden = ui.view !== 'campaigns'; if(s) s.hidden = ui.view === 'campaigns';
+    document.querySelectorAll('.cmp-switch button').forEach(b => { const on = b.getAttribute('data-v') === ui.view; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    if(ui.view === 'campaigns') cmpRender();
+  }
+  function cmpInit(){
+    const sw = document.querySelector('.cmp-switch'); if(!sw || cmpInit.done) return; cmpInit.done = true;
+    sw.querySelectorAll('button').forEach(b => b.addEventListener('click', () => cmpShowView(b.getAttribute('data-v'))));
+    cmpShowView(cmpUi().view || 'shifts');
+  }
+  function cmpOpen(cid, mid, mode){
+    const ui = cmpUi(); ui.cid = cid; ui.mid = mid || null; ui.mode = mode || (mid ? 'mission' : 'landing'); cmpSave();
+    try{ if(typeof currentView === 'undefined' || currentView !== 'soc') switchTab('soc'); }catch(e){}
+    cmpShowView('campaigns');
+    try{ const m = document.getElementById('main'); if(m) m.scrollTop = 0; }catch(e){}
+  }
+  function cmpRender(){
+    const a = cmpArea(); if(!a) return;
+    const ui = cmpUi(), list = campaignRegistry();
+    if(!list.length){ a.innerHTML = '<div class="qz-pool-info">No campaigns are installed.</div>'; return; }
+    const c = cmpGet(ui.cid) || (list.length === 1 ? list[0] : null);
+    if(!c){ a.innerHTML = cmpListHtml(list); cmpWire(a); return; }
+    const m = cmpMission(c, ui.mid);
+    if(ui.mode === 'report') a.innerHTML = cmpReportHtml(c);
+    else if(m && cmpUnlocked(c, m)) a.innerHTML = cmpMissionHtml(c, m);
+    else a.innerHTML = cmpLandingHtml(c, list.length > 1);
+    cmpWire(a);
+  }
+  function cmpListHtml(list){
+    return `<div class="cmp-list">${list.map((c, i) => { const st = cmpStats(c);
+      return `<button type="button" class="cmp-list-card" data-open="${escapeHtml(c.id)}"><span class="cmp-list-img" style="background-image:url('${escapeHtml(c.banner)}')"></span><span class="cmp-list-txt"><span class="cmp-eyebrow">Campaign ${String(i + 1).padStart(3, '0')}</span><b>${escapeHtml(c.title)}</b><span>${st.passed}/${st.total} missions · ${st.xp.toLocaleString()} / ${st.maxXp.toLocaleString()} XP</span></span></button>`; }).join('')}</div>`;
+  }
+  function cmpLandingHtml(c, multi){
+    const st = cmpStats(c), nx = cmpNext(c), all = cmpAllPassed(c), pr = c.progression || {}, idx = campaignRegistry().indexOf(c) + 1;
+    const cta = nx ? { label: st.attempts ? `Continue: ${nx.title}` : `Start mission 1: ${nx.title}`, attr: `data-mission="${nx.id}"` } : { label: 'Write the final incident report', attr: 'data-report="1"' };
+    const map = c.missions.map((m, i) => { const done = cmpPassed(c.id, m.id), open = cmpUnlocked(c, m), cur = !done && open;
+      const ico = done ? 'circle-check' : cur ? 'play' : 'lock';
+      return `<li><button type="button" class="cmp-node ${done ? 'done' : cur ? 'cur' : 'locked'}" ${open ? `data-mission="${m.id}"` : 'disabled aria-disabled="true"'} aria-label="Mission ${i + 1}: ${escapeHtml(m.title)}, ${done ? 'complete' : open ? 'available' : 'locked'}">
+        <span class="cmp-node-ic">${cmpIcon(ico)}</span><span class="cmp-node-img" style="background-image:url('${escapeHtml(m.art)}')"></span>
+        <span class="cmp-node-txt"><b>${escapeHtml(m.title)}</b><span>${escapeHtml(m.sub || m.difficulty)}</span></span><span class="cmp-node-tag">${String(i + 1).padStart(2, '0')}</span></button></li>`; }).join('');
+    const reportDone = (() => { try{ return !!progLoad().once[cmpXpKey(c.id, 'report')]; }catch(e){ return false; } })();
+    return `${multi ? '<button type="button" class="btn cmp-back" data-list="1">All campaigns</button>' : ''}
+      <section class="cmp-hero">${c.banner ? `<img class="cmp-hero-img" src="${escapeHtml(c.banner)}" alt="${escapeHtml(c.title)} campaign art" decoding="async">` : ''}<div class="cmp-hero-txt">
+        <div class="cmp-eyebrow">Campaign ${String(idx).padStart(3, '0')}</div><h3 class="cmp-title">${escapeHtml(c.title)}</h3>
+        <div class="cmp-sub">${escapeHtml(c.subtitle || '')}${c.organization ? ' · ' + escapeHtml(c.organization) : ''}</div>
+        <button type="button" class="btn primary cmp-cta" ${cta.attr}>${cmpIcon('play')} ${escapeHtml(cta.label)}</button></div></section>
+      <div class="cmp-stats">
+        <div><b>${st.passed}/${st.total}</b><span>Missions complete</span></div>
+        <div><b>${st.xp.toLocaleString()}</b><span>of ${st.maxXp.toLocaleString()} campaign XP</span></div>
+        <div><b>${st.avg === null ? '—' : st.avg + '/100'}</b><span>Average best score</span></div>
+        <div><b>${st.evidence === null ? '—' : st.evidence + '%'}</b><span>Key evidence found</span></div>
+        <div><b>${st.firstTry}</b><span>Passed first try</span></div>
+        <div><b>${st.assisted}</b><span>TALON-assisted attempts</span></div>
+      </div>
+      <p class="cmp-note">Campaign results are training scores for this simulation only. They do not count toward certification readiness.</p>
+      <div class="cmp-grid">
+        <section class="cmp-card"><h4>Mission progression</h4><ol class="cmp-map">${map}</ol>
+          <button type="button" class="cmp-node ${all ? (reportDone ? 'done' : 'cur') : 'locked'}" ${all ? 'data-report="1"' : 'disabled aria-disabled="true"'}><span class="cmp-node-ic">${cmpIcon(all ? (reportDone ? 'circle-check' : 'file-text') : 'lock')}</span><span class="cmp-node-txt"><b>Final incident report</b><span>${all ? 'Write, self-review and export' : 'Unlocks after the last mission'}</span></span></button></section>
+        <div class="cmp-side">
+          <section class="cmp-card"><h4>The storyline</h4><p>${escapeHtml(c.storyline || '')}</p></section>
+          <section class="cmp-card"><h4>Campaign overview</h4><ul class="cmp-facts"><li><b>Difficulty</b> ${escapeHtml(c.difficultyRange || '')}</li><li><b>Missions</b> ${c.missions.length}, one connected case</li><li><b>Focus</b> ${escapeHtml((c.focus || []).join(' · '))}</li></ul></section>
+          <section class="cmp-card"><h4>Learning objectives</h4><ul class="cmp-checks">${(c.objectives || []).map(o => `<li>${cmpIcon('check')}${escapeHtml(o)}</li>`).join('')}</ul></section>
+          <section class="cmp-card"><h4>Rewards</h4><ul class="cmp-facts">
+            <li><b>XP</b> ${c.missions[0] ? c.missions[0].xp : 0} per mission, ${pr.completionBonus || 0} for finishing, ${pr.reportBonus || 0} for a reviewed passing report (up to ${cmpMaxXp(c).toLocaleString()})</li>
+            <li><b>Badge</b> ${escapeHtml(pr.badge || '')}${all ? ' · earned' : ''}</li><li><b>Title</b> ${escapeHtml(pr.title || '')}${all ? ' · earned' : ''}</li>
+            <li><b>Portfolio</b> an exportable incident report (simulated training, not work experience)</li></ul></section>
+        </div>
+      </div>`;
+  }
+  function cmpMissionHtml(c, m){
+    const idx = c.missions.indexOf(m), st = cmpMState(c.id, m.id), s = cmpState(c.id), last = st.attempts[st.attempts.length - 1] || null;
+    const showResult = cmpUi().result === m.id && last;
+    const caseEv = cmpCaseEvidence(c, idx), prior = c.missions.slice(0, idx).filter(p => (s.notes[p.id] || '').trim());
+    const sel = new Set(st.draft.ev), seed = m.id + ':' + Math.max(0, st.attempts.length - (showResult ? 1 : 0));
+    const evRows = m.evidence.map(e => `<tr><td><label class="cmp-pick"><input type="checkbox" class="cmp-ev" value="${escapeHtml(e.id)}" ${sel.has(e.id) ? 'checked' : ''} ${showResult ? 'disabled' : ''}><span>${escapeHtml(e.id)}</span></label></td><td>${escapeHtml(e.time)}</td><td>${escapeHtml(e.source)}</td><td class="cmp-evt">${cmpEventHtml(e.event)}</td></tr>`).join('');
+    const qs = m.questions.map((q, qi) => { const opts = cmpSeedShuffle(q.options, seed + ':' + q.id), pickd = st.draft.ans[q.id];
+      return `<fieldset class="cmp-q"><legend><span class="cmp-qn">Decision ${qi + 1}</span>${escapeHtml(q.prompt)} <span class="cmp-pts">${q.points} pts</span></legend>
+        ${opts.map(o => `<label class="cmp-opt"><input type="radio" name="cmp-${escapeHtml(q.id)}" value="${escapeHtml(o.id)}" data-q="${escapeHtml(q.id)}" ${pickd === o.id ? 'checked' : ''} ${showResult ? 'disabled' : ''}><span>${escapeHtml(o.text)}</span></label>`).join('')}</fieldset>`; }).join('');
+    let res = '';
+    if(showResult){
+      const nx = cmpNext(c), g = last;
+      res = `<section class="cmp-result ${g.passed ? 'ok' : 'no'}" aria-live="polite"><div class="cmp-res-head"><b>${g.passed ? 'Mission passed' : 'Not passed yet'}</b><span>${g.score}/100 · key evidence ${g.evOk ? 'found' : 'incomplete'}${g.assisted ? ' · TALON-assisted' : ''}</span></div>
+        ${m.questions.map((q, qi) => { const ok = g.ans[q.id] === q.correctOptionId, right = q.options.find(o => o.id === q.correctOptionId), picked = q.options.find(o => o.id === g.ans[q.id]);
+          return `<div class="cmp-fb ${ok ? 'ok' : 'no'}">${cmpIcon(ok ? 'circle-check' : 'x')}<div><b>Decision ${qi + 1}: ${ok ? 'correct' : 'not quite'}</b>${!ok && picked ? `<div>You chose: ${escapeHtml(picked.text)}</div>` : ''}<div>Best answer: ${escapeHtml(right ? right.text : '')}</div><div class="cmp-why">${escapeHtml(q.feedback || '')}</div></div></div>`; }).join('')}
+        <div class="cmp-fb ${g.evOk ? 'ok' : 'no'}">${cmpIcon(g.evOk ? 'circle-check' : 'x')}<div><b>Key evidence</b><div>${g.evOk ? 'You marked the evidence this finding depends on.' : 'Still needed: ' + escapeHtml((g.missing || []).join(', ')) + '. Mark the lines your finding relies on.'}</div></div></div>
+        <div class="cmp-res-actions">${g.passed ? (nx ? `<button type="button" class="btn primary" data-mission="${nx.id}">Next mission: ${escapeHtml(nx.title)}</button>` : `<button type="button" class="btn primary" data-report="1">Write the final incident report</button>`) : ''}
+          <button type="button" class="btn" data-retry="1">${g.passed ? 'Practice this mission again' : 'Try again'}</button><button type="button" class="btn" data-map="1">Campaign map</button></div></section>`;
+    }
+    return `<button type="button" class="btn cmp-back" data-map="1">${cmpIcon('compass')} Campaign map</button>
+      <section class="cmp-mhead" style="background-image:url('${escapeHtml(m.art)}')"><div class="cmp-mhead-txt"><div class="cmp-eyebrow">${escapeHtml(c.title)} · Mission ${String(idx + 1).padStart(2, '0')} · ${escapeHtml(m.difficulty)}${st.passed ? ' · complete' : ''}</div><h3 class="cmp-title sm">${escapeHtml(m.title)}</h3><p>${escapeHtml(m.brief)}</p></div></section>
+      ${idx > 0 ? `<details class="cmp-card cmp-case" ${caseEv.length || prior.length ? 'open' : ''}><summary>Case file so far (${caseEv.length} key evidence item${caseEv.length === 1 ? '' : 's'}, ${prior.length} finding${prior.length === 1 ? '' : 's'})</summary>
+        ${caseEv.length ? `<table class="exposure-table cmp-evtable"><thead><tr><th>ID</th><th>Mission</th><th>UTC</th><th>Source</th><th>Event</th></tr></thead><tbody>${caseEv.map(e => `<tr><td>${escapeHtml(e.id)}</td><td>${escapeHtml(e.mission)}</td><td>${escapeHtml(e.time)}</td><td>${escapeHtml(e.source)}</td><td class="cmp-evt">${cmpEventHtml(e.event)}</td></tr>`).join('')}</tbody></table>` : '<p class="cmp-muted">No key evidence marked in earlier missions yet.</p>'}
+        ${prior.map(p => `<div class="cmp-prior"><b>${escapeHtml(p.id)} ${escapeHtml(p.title)}</b><p>${escapeHtml(s.notes[p.id])}</p></div>`).join('')}</details>` : ''}
+      <section class="cmp-card"><h4>${cmpIcon('search')} Evidence (synthetic)</h4><p class="cmp-muted">Mark the lines your finding depends on. All hosts, people, IPs (documentation ranges) and domains (.example) are fictional.</p>
+        <div class="exposure-table-wrap"><table class="exposure-table cmp-evtable"><thead><tr><th>Key</th><th>UTC</th><th>Source</th><th>Event</th></tr></thead><tbody>${evRows}</tbody></table></div></section>
+      <section class="cmp-card"><h4>${cmpIcon('target')} Analyst decisions</h4>${qs}
+        <div class="cmp-talon"><button type="button" class="btn" data-hint="1" ${showResult ? 'disabled' : ''}>${cmpIcon('lightbulb')} Ask TALON for a hint</button><span class="cmp-muted">${st.draft.assisted ? 'Hint used: this attempt is marked as TALON-assisted.' : 'A hint marks this attempt as TALON-assisted.'}</span></div>
+        <div id="cmp-hint" class="cmp-hint" ${st.draft.assisted && !showResult ? '' : 'hidden'}><b>TALON:</b> ${escapeHtml(m.talonHint || 'Compare timestamps, entities and sources. Separate what you observed from what you conclude.')}</div>
+        ${showResult ? '' : `<div class="cmp-submit"><button type="button" class="btn primary" data-submit="1">Submit decisions</button><span id="cmp-msg" class="cmp-muted" role="status"></span></div>`}</section>
+      ${res}
+      <section class="cmp-card"><h4>${cmpIcon('file-text')} Your finding for this mission</h4><p class="cmp-muted">${escapeHtml(m.deliverable)} It carries into later missions and your final report.</p>
+        <textarea class="cmp-ta" id="cmp-note" rows="4" maxlength="4000" placeholder="Finding, evidence IDs, confidence, next action">${escapeHtml(s.notes[m.id] || '')}</textarea></section>
+      <details class="cmp-card"><summary>Case notebook (whole campaign)</summary><textarea class="cmp-ta" id="cmp-notebook" rows="6" maxlength="20000" placeholder="Running notes, open questions, hypotheses">${escapeHtml(s.notebook || '')}</textarea></details>`;
+  }
+  function cmpReportSections(c){
+    return String(c.reportTemplate || '').split('\n').filter(l => /^##\s+/.test(l)).map(l => l.replace(/^##\s+/, '').trim());
+  }
+  function cmpReportHtml(c){
+    const s = cmpState(c.id), r = s.report, secs = cmpReportSections(c), all = cmpAllPassed(c), crit = c.reportCriteria || [];
+    const total = crit.reduce((t, k) => t + (+r.self[k[0]] || 0), 0);
+    let bonus = false; try{ bonus = !!progLoad().once[cmpXpKey(c.id, 'report')]; }catch(e){}
+    if(!all) return `<button type="button" class="btn cmp-back" data-map="1">${cmpIcon('compass')} Campaign map</button><div class="qz-pool-info">The final report unlocks after the last mission is passed.</div>`;
+    return `<button type="button" class="btn cmp-back" data-map="1">${cmpIcon('compass')} Campaign map</button>
+      <section class="cmp-card"><h3 class="cmp-title sm">${escapeHtml(c.title)}: simulated incident report</h3>
+        <p class="cmp-muted">Write in your own words. Helpers below copy in your marked evidence and your mission findings so you can edit them.</p>
+        <div class="cmp-two"><label>Analyst<input type="text" class="cmp-rf" data-f="_analyst" value="${escapeHtml(r.fields._analyst || '')}" maxlength="80"></label><label>Date<input type="text" class="cmp-rf" data-f="_date" value="${escapeHtml(r.fields._date || new Date().toISOString().slice(0, 10))}" maxlength="40"></label></div>
+        <div class="cmp-helpers"><button type="button" class="btn" data-fill="timeline">${cmpIcon('clock')} Insert evidence timeline</button><button type="button" class="btn" data-fill="findings">${cmpIcon('file-text')} Insert my mission findings</button><button type="button" class="btn" data-fill="register">${cmpIcon('layers')} Insert evidence register</button></div>
+        ${secs.map(h => `<label class="cmp-rsec"><span>${escapeHtml(h)}</span><textarea class="cmp-ta cmp-rf" data-f="${escapeHtml(h)}" rows="4" maxlength="8000">${escapeHtml(r.fields[h] || '')}</textarea></label>`).join('')}</section>
+      <section class="cmp-card"><h4>${cmpIcon('clipboard-check')} Self-assessment (not automated grading)</h4><p class="cmp-muted">Score your report honestly against each criterion. ${80}/100 with the review box ticked earns the report bonus once.</p>
+        ${crit.map(k => `<div class="cmp-crit"><div><b>${escapeHtml(k[1])}</b><span>${escapeHtml(k[2])}</span></div><select class="cmp-self" data-k="${escapeHtml(k[0])}" aria-label="${escapeHtml(k[1])} score">${[0, 10, 20].map(v => `<option value="${v}" ${(+r.self[k[0]] || 0) === v ? 'selected' : ''}>${v} / 20${v === 0 ? ' · missing' : v === 10 ? ' · partly' : ' · fully'}</option>`).join('')}</select></div>`).join('')}
+        <label class="cmp-pick cmp-rev"><input type="checkbox" id="cmp-reviewed" ${r.reviewed ? 'checked' : ''}><span>I reviewed my report against these criteria</span></label>
+        <div class="cmp-submit"><b id="cmp-total">${total}/100</b><button type="button" class="btn primary" data-selfcheck="1">Record self-assessment</button><span id="cmp-rmsg" class="cmp-muted" role="status">${bonus ? 'Report bonus earned.' : ''}</span></div></section>
+      <section class="cmp-card"><h4>${cmpIcon('database')} Export</h4><div class="cmp-helpers"><button type="button" class="btn primary" data-export="md">Download report (.md)</button><button type="button" class="btn" data-export="print">Print or save as PDF</button></div>
+        <p class="cmp-muted">Simulated training only, not employment experience.</p></section>`;
+  }
+  function cmpReportMarkdown(c){
+    const r = cmpState(c.id).report, secs = cmpReportSections(c);
+    return `# ${c.title} — simulated incident report\nAnalyst: ${r.fields._analyst || '___'} | Date: ${r.fields._date || '___'}\n\n`
+      + secs.map(h => `## ${h}\n${(r.fields[h] || '').trim() || '_Not written yet._'}\n`).join('\n')
+      + `\nSimulated training only — not employment experience. Organization, hosts, accounts and indicators are fictional.\n`;
+  }
+  function cmpFill(c, kind){
+    const s = cmpState(c.id), r = s.report, secs = cmpReportSections(c), pick = re => secs.find(h => re.test(h)) || secs[0];
+    const ev = cmpCaseEvidence(c, c.missions.length).sort((a, b) => a.time.localeCompare(b.time));
+    let key, text;
+    if(kind === 'timeline'){ key = pick(/timeline/i); text = ev.map(e => `- ${e.time} UTC — ${e.id} (${e.source}): ${e.event.replace(/_/g, ' ')}`).join('\n'); }
+    else if(kind === 'register'){ key = pick(/evidence register/i); text = ev.map(e => `- ${e.id} · ${e.mission} · ${e.source} · synthetic`).join('\n'); }
+    else { key = pick(/executive summary/i); text = c.missions.filter(m => (s.notes[m.id] || '').trim()).map(m => `- ${m.title}: ${s.notes[m.id].trim()}`).join('\n'); }
+    if(!text) return false;
+    r.fields[key] = ((r.fields[key] || '').trim() ? r.fields[key].trim() + '\n' : '') + text; cmpSave(); return true;
+  }
+  function cmpSelfCheck(c){
+    const r = cmpState(c.id).report, total = (c.reportCriteria || []).reduce((t, k) => t + (+r.self[k[0]] || 0), 0);
+    const pass = r.reviewed && total >= 80; r.selfTotal = total; r.selfTs = Date.now(); cmpSave();
+    const got = pass ? cmpAward(cmpXpKey(c.id, 'report'), (c.progression || {}).reportBonus || 0, 'Incident report reviewed.') : 0;
+    return { total, pass, got };
+  }
+  function cmpDownload(name, text, type){
+    try{ const blob = new Blob([text], { type }), url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); }catch(e){ alert('Could not create the file on this device.'); }
+  }
+  function cmpPrint(c){
+    let box = document.getElementById('cmp-print'); if(!box){ box = document.createElement('div'); box.id = 'cmp-print'; document.body.appendChild(box); }
+    const md = cmpReportMarkdown(c);
+    box.innerHTML = md.split('\n').map(l => l.startsWith('# ') ? `<h1>${escapeHtml(l.slice(2))}</h1>` : l.startsWith('## ') ? `<h2>${escapeHtml(l.slice(3))}</h2>` : l.startsWith('- ') ? `<p>• ${escapeHtml(l.slice(2))}</p>` : l.trim() ? `<p>${escapeHtml(l)}</p>` : '').join('');
+    document.body.classList.add('cmp-printing');
+    const done = () => { document.body.classList.remove('cmp-printing'); window.removeEventListener('afterprint', done); };
+    window.addEventListener('afterprint', done); setTimeout(() => { try{ window.print(); }catch(e){} setTimeout(done, 1500); }, 50);
+  }
+  function cmpWire(a){
+    const ui = cmpUi(), c = cmpGet(ui.cid) || (campaignRegistry().length === 1 ? campaignRegistry()[0] : null);
+    a.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => cmpOpen(b.getAttribute('data-open'))));
+    a.querySelectorAll('[data-list]').forEach(b => b.addEventListener('click', () => { ui.cid = null; ui.mid = null; cmpSave(); cmpRender(); }));
+    if(!c) return;
+    a.querySelectorAll('[data-mission]').forEach(b => b.addEventListener('click', () => { ui.result = null; cmpOpen(c.id, b.getAttribute('data-mission'), 'mission'); }));
+    a.querySelectorAll('[data-map]').forEach(b => b.addEventListener('click', () => { ui.result = null; cmpOpen(c.id, null, 'landing'); }));
+    a.querySelectorAll('[data-report]').forEach(b => b.addEventListener('click', () => cmpOpen(c.id, null, 'report')));
+    const m = cmpMission(c, ui.mid);
+    if(m && ui.mode === 'mission'){
+      const st = cmpMState(c.id, m.id), s = cmpState(c.id);
+      a.querySelectorAll('.cmp-ev').forEach(cb => cb.addEventListener('change', () => { const set = new Set(st.draft.ev); if(cb.checked) set.add(cb.value); else set.delete(cb.value); st.draft.ev = Array.from(set); cmpSave(); }));
+      a.querySelectorAll('.cmp-opt input').forEach(r => r.addEventListener('change', () => { st.draft.ans[r.getAttribute('data-q')] = r.value; cmpSave(); }));
+      const hint = a.querySelector('[data-hint]'); if(hint) hint.addEventListener('click', () => cmpHint());
+      const sub = a.querySelector('[data-submit]'); if(sub) sub.addEventListener('click', () => {
+        const missing = m.questions.filter(q => !st.draft.ans[q.id]).length, msg = document.getElementById('cmp-msg');
+        if(missing){ if(msg) msg.textContent = 'Answer both decisions first.'; return; }
+        if(!st.draft.ev.length){ if(msg) msg.textContent = 'Mark at least one key evidence line first.'; return; }
+        cmpSubmit(c.id, m.id); ui.result = m.id; cmpSave(); cmpRender(); });
+      const retry = a.querySelector('[data-retry]'); if(retry) retry.addEventListener('click', () => { st.draft.ans = {}; st.draft.assisted = false; ui.result = null; cmpSave(); cmpRender(); });
+      const note = document.getElementById('cmp-note'); if(note) note.addEventListener('input', () => { s.notes[m.id] = note.value; clearTimeout(cmpWire.t1); cmpWire.t1 = setTimeout(cmpSave, 400); });
+    }
+    const nb = document.getElementById('cmp-notebook'); if(nb) nb.addEventListener('input', () => { cmpState(c.id).notebook = nb.value; clearTimeout(cmpWire.t2); cmpWire.t2 = setTimeout(cmpSave, 400); });
+    if(ui.mode === 'report'){
+      const r = cmpState(c.id).report;
+      a.querySelectorAll('.cmp-rf').forEach(f => f.addEventListener('input', () => { r.fields[f.getAttribute('data-f')] = f.value; clearTimeout(cmpWire.t3); cmpWire.t3 = setTimeout(cmpSave, 400); }));
+      a.querySelectorAll('[data-fill]').forEach(b => b.addEventListener('click', () => { if(!cmpFill(c, b.getAttribute('data-fill'))){ try{ showToast('Nothing to insert yet.'); }catch(e){} } cmpRender(); }));
+      const upd = () => { const t = (c.reportCriteria || []).reduce((x, k) => x + (+r.self[k[0]] || 0), 0), el = document.getElementById('cmp-total'); if(el) el.textContent = t + '/100'; };
+      a.querySelectorAll('.cmp-self').forEach(sl => sl.addEventListener('change', () => { r.self[sl.getAttribute('data-k')] = +sl.value; cmpSave(); upd(); }));
+      const rv = document.getElementById('cmp-reviewed'); if(rv) rv.addEventListener('change', () => { r.reviewed = rv.checked; cmpSave(); });
+      const sc = a.querySelector('[data-selfcheck]'); if(sc) sc.addEventListener('click', () => { const out = cmpSelfCheck(c), msg = document.getElementById('cmp-rmsg');
+        if(msg) msg.textContent = out.pass ? (out.got ? `Recorded: ${out.total}/100. Report bonus earned.` : `Recorded: ${out.total}/100. Report bonus already earned.`) : `Recorded: ${out.total}/100. ${r.reviewed ? 'The bonus needs 80 or more.' : 'Tick the review box to qualify for the bonus.'}`; });
+      a.querySelectorAll('[data-export]').forEach(b => b.addEventListener('click', () => { if(b.getAttribute('data-export') === 'md') cmpDownload(`${c.id}-incident-report-${new Date().toISOString().slice(0, 10)}.md`, cmpReportMarkdown(c), 'text/markdown'); else cmpPrint(c); }));
+    }
+  }
+  /* TALON hint for the open mission (training mode); marks the attempt as assisted. */
+  function cmpHint(){
+    const ui = cmpUi(), c = cmpGet(ui.cid), m = cmpMission(c, ui.mid); if(!c || !m || ui.result === m.id) return false;
+    const st = cmpMState(c.id, m.id); st.draft.assisted = true; cmpSave();
+    const h = document.getElementById('cmp-hint'); if(h) h.hidden = false;
+    try{ botSay('Hint for ' + m.title + ': ' + (m.talonHint || ''), 9000); }catch(e){}
+    return true;
+  }
+  /* Extra TALON actions: continue the campaign, or a hint for the mission on screen. */
+  function campaignTalonActions(){
+    const out = [];
+    try{
+      const ui = cmpUi(), c = cmpGet(ui.cid), m = cmpMission(c, ui.mid);
+      if(typeof currentView !== 'undefined' && currentView === 'soc' && ui.view === 'campaigns' && m && ui.mode === 'mission' && ui.result !== m.id)
+        out.push({ ico: 'lightbulb', label: `Hint for ${m.title} (marks the attempt as assisted)`, go: () => { cmpHint(); } });
+      campaignRegistry().forEach(cc => { const s = cmpData().c[cc.id]; if(!s || !s.started) return; const nx = cmpNext(cc);
+        if(nx) out.push({ ico: 'shield-check', label: `Continue ${cc.title}: ${nx.title}`, go: () => cmpOpen(cc.id, nx.id, 'mission') }); });
+    }catch(e){}
+    return out;
+  }
+  function campaignBadgeDefs(){
+    return campaignRegistry().filter(c => c.progression && c.progression.badge).map(c => ({ ico: 'shield-check', title: c.progression.badge, group: 'mastery',
+      desc: `Complete every mission of ${c.title}.`, check: () => { try{ return cmpAllPassed(c); }catch(e){ return false; } } }));
+  }
+  /* CAMPAIGNS_END */
+  /* CAMPAIGNS_JS_END */
   /* ---------- Boot sequence ---------- */
   const BOOT_SESSION_KEY = 'cybersec_boot_shown_v1';
   function runBootSequence(onDone){
@@ -57316,7 +57780,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
   const EXAM_DATE_KEY = 'cybersec_exam_date_v1';
   const BACKUP_KEYS = [
     STORAGE_KEY, TRACK_KEY, MISSED_QUEUE_KEY, PROGRESS_KEY, XP_KEY,
-    SOUND_KEY, FC_MASTERY_KEY, BADGE_SEEN_KEY, ACTIVITY_LOG_KEY, THEME_KEY, 'cybersec_nav_v1', 'cybersec_bg_v1', 'cybersec_xpl_v1', EXAM_DATE_KEY,
+    SOUND_KEY, FC_MASTERY_KEY, BADGE_SEEN_KEY, ACTIVITY_LOG_KEY, THEME_KEY, 'cybersec_nav_v1', 'cybersec_bg_v1', 'cybersec_xpl_v1', 'cybersec_campaigns_v1', EXAM_DATE_KEY,
     EXPOSURE_STORAGE_KEY, EXAM_POLICY_KEY, EXAM_SUPPLEMENTAL_KEY, CLI_MASTERY_KEY, CLI_LAB_KEY, 'cybersec_cmd_cards_v1', 'cybersec_ports_v1', 'cybersec_simrec_v1', 'cybersec_attacks_v1', 'cybersec_helpdrill_v1', 'cybersec_atc_v1', 'cybersec_acronyms_v1', 'cybersec_recognition_v1', 'cybersec_cmdquery_v1', 'cybersec_invest_v1', 'cybersec_evidence_v1', 'cybersec_soc_v1', 'cybersec_qsb_v1',
     'cybersec_daily_goal_v1', 'cybersec_study_planner_v1', 'cybersec_daily_challenge_v1', 'cybersec_career_checklist_v1', 'cybersec_reconops_v1', 'cybersec_jobsim_v1', 'cybersec_exam_inprogress_v1', 'cybersec_recent_examq_v1', 'cybersec_exam_instant_feedback_v1', 'cybersec_text_size_v1', 'cybersec_density_v1', 'cybersec_dyslexia_font_v1', 'cybersec_acr_expand_v1', 'cybersec_traps_v1', 'cybersec_academy_v1'
   ];

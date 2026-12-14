@@ -1,0 +1,506 @@
+{
+  "id": "black-feather",
+  "title": "Operation Black Feather",
+  "organization": "Rivershore Technologies (fictional)",
+  "banner": "images/banner.webp",
+  "missions": [
+    {
+      "id": "BF-01",
+      "title": "The Bait",
+      "difficulty": "Foundation",
+      "art": "images/soc.webp",
+      "brief": "A finance employee reports an unexpected invoice. Determine whether the message warrants escalation.",
+      "prerequisite": null,
+      "evidence": "evidence/BF-01.csv",
+      "questions": [
+        {
+          "id": "BF-01-Q1",
+          "prompt": "Which evidence most warrants escalation?",
+          "options": [
+            {
+              "id": "o0",
+              "text": "E01 and E02 together"
+            },
+            {
+              "id": "o1",
+              "text": "E03 alone"
+            },
+            {
+              "id": "o2",
+              "text": "The invoice subject alone"
+            }
+          ],
+          "correctOptionId": "o0",
+          "feedback": "The mismatched reply address and reported interaction justify investigation.",
+          "points": 50
+        },
+        {
+          "id": "BF-01-Q2",
+          "prompt": "What should happen next?",
+          "options": [
+            {
+              "id": "o0",
+              "text": "Delete all finance mail"
+            },
+            {
+              "id": "o1",
+              "text": "Preserve message and headers; escalate and scope recipients"
+            },
+            {
+              "id": "o2",
+              "text": "Close because no malware is confirmed"
+            }
+          ],
+          "correctOptionId": "o1",
+          "feedback": "Preservation and scoping support investigation.",
+          "points": 50
+        }
+      ],
+      "requiredEvidence": [
+        "E01",
+        "E02"
+      ],
+      "passScore": 70,
+      "xp": 500,
+      "deliverable": "Record a finding, cite evidence IDs, state confidence and recommend next action.",
+      "talonHint": "Compare timestamps, entities and source reliability. Separate observations from conclusions."
+    },
+    {
+      "id": "BF-02",
+      "title": "Unusual Access",
+      "difficulty": "Foundation",
+      "art": "images/soc.webp",
+      "brief": "The identity team reports suspicious activity for the same employee.",
+      "prerequisite": "BF-01",
+      "evidence": "evidence/BF-02.csv",
+      "questions": [
+        {
+          "id": "BF-02-Q1",
+          "prompt": "Which event is most concerning?",
+          "options": [
+            {
+              "id": "o0",
+              "text": "E06 managed login"
+            },
+            {
+              "id": "o1",
+              "text": "E05 following E04"
+            },
+            {
+              "id": "o2",
+              "text": "E04 proves compromise alone"
+            }
+          ],
+          "correctOptionId": "o1",
+          "feedback": "The successful unknown-device session following a denial merits urgent review.",
+          "points": 50
+        },
+        {
+          "id": "BF-02-Q2",
+          "prompt": "What is the best response?",
+          "options": [
+            {
+              "id": "o0",
+              "text": "Revoke suspicious sessions and coordinate credential reset"
+            },
+            {
+              "id": "o1",
+              "text": "Disable every employee account"
+            },
+            {
+              "id": "o2",
+              "text": "Ignore successful MFA"
+            }
+          ],
+          "correctOptionId": "o0",
+          "feedback": "Targeted identity containment limits impact.",
+          "points": 50
+        }
+      ],
+      "requiredEvidence": [
+        "E04",
+        "E05"
+      ],
+      "passScore": 70,
+      "xp": 500,
+      "deliverable": "Record a finding, cite evidence IDs, state confidence and recommend next action.",
+      "talonHint": "Compare timestamps, entities and source reliability. Separate observations from conclusions."
+    },
+    {
+      "id": "BF-03",
+      "title": "Compromised Endpoint",
+      "difficulty": "Intermediate",
+      "art": "images/infrastructure.webp",
+      "brief": "Endpoint telemetry links the finance workstation to unusual activity.",
+      "prerequisite": "BF-02",
+      "evidence": "evidence/BF-03.csv",
+      "questions": [
+        {
+          "id": "BF-03-Q1",
+          "prompt": "What is the strongest correlation?",
+          "options": [
+            {
+              "id": "o0",
+              "text": "E09 alone"
+            },
+            {
+              "id": "o1",
+              "text": "E07 and E08 on FIN-07"
+            },
+            {
+              "id": "o2",
+              "text": "All browser activity is malicious"
+            }
+          ],
+          "correctOptionId": "o1",
+          "feedback": "Process and network evidence on the same host strengthen the finding.",
+          "points": 50
+        },
+        {
+          "id": "BF-03-Q2",
+          "prompt": "Choose the containment recommendation.",
+          "options": [
+            {
+              "id": "o0",
+              "text": "Reimage before preserving evidence"
+            },
+            {
+              "id": "o1",
+              "text": "Ignore until a signature appears"
+            },
+            {
+              "id": "o2",
+              "text": "Isolate FIN-07 through approved EDR and preserve evidence"
+            }
+          ],
+          "correctOptionId": "o2",
+          "feedback": "Isolation and preservation balance response and investigation.",
+          "points": 50
+        }
+      ],
+      "requiredEvidence": [
+        "E07",
+        "E08"
+      ],
+      "passScore": 70,
+      "xp": 500,
+      "deliverable": "Record a finding, cite evidence IDs, state confidence and recommend next action.",
+      "talonHint": "Compare timestamps, entities and source reliability. Separate observations from conclusions."
+    },
+    {
+      "id": "BF-04",
+      "title": "Moving Laterally",
+      "difficulty": "Intermediate",
+      "art": "images/infrastructure.webp",
+      "brief": "Internal authentication alerts suggest the incident extends beyond one endpoint.",
+      "prerequisite": "BF-03",
+      "evidence": "evidence/BF-04.csv",
+      "questions": [
+        {
+          "id": "BF-04-Q1",
+          "prompt": "Which additional asset requires scoping?",
+          "options": [
+            {
+              "id": "o0",
+              "text": "FILE-02"
+            },
+            {
+              "id": "o1",
+              "text": "FILE-03 solely because backup ran"
+            },
+            {
+              "id": "o2",
+              "text": "Every server is confirmed compromised"
+            }
+          ],
+          "correctOptionId": "o0",
+          "feedback": "FILE-02 has correlated access and a denied restricted request.",
+          "points": 50
+        },
+        {
+          "id": "BF-04-Q2",
+          "prompt": "How should FILE-02 be classified?",
+          "options": [
+            {
+              "id": "o0",
+              "text": "Confirmed data theft"
+            },
+            {
+              "id": "o1",
+              "text": "Potentially affected; investigate further"
+            },
+            {
+              "id": "o2",
+              "text": "Definitely clean"
+            }
+          ],
+          "correctOptionId": "o1",
+          "feedback": "Access is established, but compromise and theft are not.",
+          "points": 50
+        }
+      ],
+      "requiredEvidence": [
+        "E10",
+        "E11"
+      ],
+      "passScore": 70,
+      "xp": 500,
+      "deliverable": "Record a finding, cite evidence IDs, state confidence and recommend next action.",
+      "talonHint": "Compare timestamps, entities and source reliability. Separate observations from conclusions."
+    },
+    {
+      "id": "BF-05",
+      "title": "The Bigger Picture",
+      "difficulty": "Advanced",
+      "art": "images/intelligence.webp",
+      "brief": "A threat intelligence bulletin resembles the observed activity. Assess the confidence of attribution.",
+      "prerequisite": "BF-04",
+      "evidence": "evidence/BF-05.csv",
+      "questions": [
+        {
+          "id": "BF-05-Q1",
+          "prompt": "What attribution is justified?",
+          "options": [
+            {
+              "id": "o0",
+              "text": "Named actor confirmed"
+            },
+            {
+              "id": "o1",
+              "text": "No incident occurred"
+            },
+            {
+              "id": "o2",
+              "text": "Activity resembles fictional Black Feather cluster; attribution uncertain"
+            }
+          ],
+          "correctOptionId": "o2",
+          "feedback": "Indicator overlap supports a hypothesis, not definitive attribution.",
+          "points": 50
+        },
+        {
+          "id": "BF-05-Q2",
+          "prompt": "Which evidence is strongest for incident scope?",
+          "options": [
+            {
+              "id": "o0",
+              "text": "Correlated internal telemetry"
+            },
+            {
+              "id": "o1",
+              "text": "Low-confidence shared hosting alone"
+            },
+            {
+              "id": "o2",
+              "text": "The campaign name"
+            }
+          ],
+          "correctOptionId": "o0",
+          "feedback": "Internal evidence directly supports observed activity.",
+          "points": 50
+        }
+      ],
+      "requiredEvidence": [
+        "E13",
+        "E14"
+      ],
+      "passScore": 70,
+      "xp": 500,
+      "deliverable": "Record a finding, cite evidence IDs, state confidence and recommend next action.",
+      "talonHint": "Compare timestamps, entities and source reliability. Separate observations from conclusions."
+    },
+    {
+      "id": "BF-06",
+      "title": "Data at Risk",
+      "difficulty": "Advanced",
+      "art": "images/infrastructure.webp",
+      "brief": "Network monitoring identifies an unusual outbound transfer. Determine what can be established.",
+      "prerequisite": "BF-05",
+      "evidence": "evidence/BF-06.csv",
+      "questions": [
+        {
+          "id": "BF-06-Q1",
+          "prompt": "What can you conclude?",
+          "options": [
+            {
+              "id": "o0",
+              "text": "Sensitive data theft confirmed"
+            },
+            {
+              "id": "o1",
+              "text": "Suspicious transfer observed; content and sensitivity unknown"
+            },
+            {
+              "id": "o2",
+              "text": "All large transfers are malicious"
+            }
+          ],
+          "correctOptionId": "o1",
+          "feedback": "Transfer volume does not establish content or sensitivity.",
+          "points": 50
+        },
+        {
+          "id": "BF-06-Q2",
+          "prompt": "What should be preserved?",
+          "options": [
+            {
+              "id": "o0",
+              "text": "Only a screenshot"
+            },
+            {
+              "id": "o1",
+              "text": "Nothing until legal responds"
+            },
+            {
+              "id": "o2",
+              "text": "Proxy, endpoint and DLP records with timestamps and provenance"
+            }
+          ],
+          "correctOptionId": "o2",
+          "feedback": "Multiple sources support impact assessment and evidence integrity.",
+          "points": 50
+        }
+      ],
+      "requiredEvidence": [
+        "E16",
+        "E17"
+      ],
+      "passScore": 70,
+      "xp": 500,
+      "deliverable": "Record a finding, cite evidence IDs, state confidence and recommend next action.",
+      "talonHint": "Compare timestamps, entities and source reliability. Separate observations from conclusions."
+    },
+    {
+      "id": "BF-07",
+      "title": "Contain and Recover",
+      "difficulty": "Advanced",
+      "art": "images/soc.webp",
+      "brief": "The incident commander requests a coordinated recovery plan.",
+      "prerequisite": "BF-06",
+      "evidence": "evidence/BF-07.csv",
+      "questions": [
+        {
+          "id": "BF-07-Q1",
+          "prompt": "What is the safest recovery gate?",
+          "options": [
+            {
+              "id": "o0",
+              "text": "Validate clean state, review scope and obtain approval before reconnecting"
+            },
+            {
+              "id": "o1",
+              "text": "Reconnect immediately because isolation succeeded"
+            },
+            {
+              "id": "o2",
+              "text": "Erase all logs"
+            }
+          ],
+          "correctOptionId": "o0",
+          "feedback": "Recovery requires validation and authorized release.",
+          "points": 50
+        },
+        {
+          "id": "BF-07-Q2",
+          "prompt": "What remains open?",
+          "options": [
+            {
+              "id": "o0",
+              "text": "Nothing"
+            },
+            {
+              "id": "o1",
+              "text": "FILE-02 scope and recovery validation"
+            },
+            {
+              "id": "o2",
+              "text": "Only the campaign badge"
+            }
+          ],
+          "correctOptionId": "o1",
+          "feedback": "Both items remain pending in the evidence.",
+          "points": 50
+        }
+      ],
+      "requiredEvidence": [
+        "E19",
+        "E20"
+      ],
+      "passScore": 70,
+      "xp": 500,
+      "deliverable": "Record a finding, cite evidence IDs, state confidence and recommend next action.",
+      "talonHint": "Compare timestamps, entities and source reliability. Separate observations from conclusions."
+    },
+    {
+      "id": "BF-08",
+      "title": "Final Briefing",
+      "difficulty": "Capstone",
+      "art": "images/briefing.webp",
+      "brief": "Present an executive briefing that separates observed facts, hypotheses and unresolved risks.",
+      "prerequisite": "BF-07",
+      "evidence": "evidence/BF-08.csv",
+      "questions": [
+        {
+          "id": "BF-08-Q1",
+          "prompt": "Which summary is accurate?",
+          "options": [
+            {
+              "id": "o0",
+              "text": "All systems restored and actor confirmed"
+            },
+            {
+              "id": "o1",
+              "text": "No incident because attribution is unknown"
+            },
+            {
+              "id": "o2",
+              "text": "Identity and endpoint affected; scope, data impact and recovery remain open"
+            }
+          ],
+          "correctOptionId": "o2",
+          "feedback": "This reflects the evidence without overstating conclusions.",
+          "points": 50
+        },
+        {
+          "id": "BF-08-Q2",
+          "prompt": "Which recommendation is appropriate?",
+          "options": [
+            {
+              "id": "o0",
+              "text": "Close immediately"
+            },
+            {
+              "id": "o1",
+              "text": "Assign owners and deadlines for scope, impact and recovery validation"
+            },
+            {
+              "id": "o2",
+              "text": "Publish unverified attribution"
+            }
+          ],
+          "correctOptionId": "o1",
+          "feedback": "Explicit ownership and follow-up support accountable response.",
+          "points": 50
+        }
+      ],
+      "requiredEvidence": [
+        "E22",
+        "E23"
+      ],
+      "passScore": 70,
+      "xp": 500,
+      "deliverable": "Record a finding, cite evidence IDs, state confidence and recommend next action.",
+      "talonHint": "Compare timestamps, entities and source reliability. Separate observations from conclusions."
+    }
+  ],
+  "progression": {
+    "missionXP": 500,
+    "completionBonus": 500,
+    "reportBonus": 500,
+    "maxXP": 5000,
+    "awardOnce": true,
+    "badge": "Black Feather Defender",
+    "title": "Campaign Response Analyst",
+    "passingScore": 70
+  }
+}

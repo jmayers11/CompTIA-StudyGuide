@@ -629,3 +629,8 @@ Useful commands:
 - progress.js: talonRole/talonTip/talonInsight/talonActions/talonSearch/talonRender/talonOpen/talonToggle. inject_nav2.py section 10 renames labels, routes mascot click to talonToggle, and routes sgtSay through botSay (silent for isColdRun or form exams). nav2Sync re-renders an open panel.
 - Owner said to ignore the browser-tab title suggestion (already "JIRSN CyberSec Academy").
 
+## Session 91 (2026-12-14, Claude): Security Operations Campaigns (Operation Black Feather)
+- Pack unpacked to campaigns/black-feather/ (concept.png kept only as reference, not shown). tools/make_campaigns.py builds tools/campaigns/campaign_data.js; tools/campaigns/campaigns.js + campaigns.css are injected by inject_nav2.py section 11 (CAMPAIGNS_JS / CAMPAIGNS_CSS markers). Mode switch + #campaign-area added inside #soc-panel.
+- XP keys: cmp:<campaign>:<mission>, cmp:<campaign>:all, cmp:<campaign>:report (progOnce ledger). Badge via campaignBadgeDefs() appended to BADGE_DEFS. TALON via campaignTalonActions().
+- Gaps to raise with the owner: the pack's decisions have length tells and some throwaway distractors; storyline/objectives text was taken from the pack's concept board into data/extras.json; mission art is 244x139 (soft when large); answer keys are in the page source (offline, not tamper-proof).
+

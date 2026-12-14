@@ -1,0 +1,4 @@
+id,time_utc,source,synthetic_event
+E22,10:15,case status,identity=affected endpoint=affected file_server=under_review data_content=unknown
+E23,10:20,case status,containment=partial recovery=not_validated attribution=unconfirmed
+E24,10:25,management,request=impact_summary next_actions owners confidence

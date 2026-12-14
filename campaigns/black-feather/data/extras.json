@@ -1,0 +1,31 @@
+{
+  "subtitle": "A multi-mission SOC investigation",
+  "difficultyRange": "Progressive (Foundation to Capstone)",
+  "storyline": "Rivershore Technologies, a growing fictional technology company, begins to see a series of security incidents that look unrelated. What starts as a routine phishing alert grows into a coordinated intrusion that resembles a fictional threat cluster known as Black Feather. Work the case from the first report to the executive briefing.",
+  "focus": ["Detection", "Analysis", "Investigation", "Response", "Reporting"],
+  "objectives": [
+    "Analyze and correlate security logs",
+    "Identify and investigate attack indicators",
+    "Use threat intelligence carefully when weighing attribution",
+    "Assess the impact and scope of a compromise",
+    "Recommend containment and recovery steps",
+    "Document findings in a professional report"
+  ],
+  "missionSubtitles": {
+    "BF-01": "Phishing alert and initial analysis",
+    "BF-02": "Suspicious authentication activity",
+    "BF-03": "Investigate and confirm compromise",
+    "BF-04": "Identify internal spread",
+    "BF-05": "Correlate data and weigh attribution",
+    "BF-06": "Assess potential data exfiltration",
+    "BF-07": "Plan response and restoration",
+    "BF-08": "Present findings and recommendations"
+  },
+  "reportCriteria": [
+    ["timeline", "Accurate timeline", "Events in order with UTC times and evidence IDs."],
+    ["citations", "Evidence citations", "Each claim points to evidence IDs."],
+    ["scope", "Scope and impact with uncertainty", "Affected assets and accounts, what is known and what is not."],
+    ["containment", "Justified containment and recovery", "Actions taken or recommended, with reasons and validation gates."],
+    ["recs", "Actionable recommendations with owners", "Each recommendation has an owner and a deadline."]
+  ]
+}

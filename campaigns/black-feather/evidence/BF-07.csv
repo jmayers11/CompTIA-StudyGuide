@@ -1,0 +1,4 @@
+id,time_utc,source,synthetic_event
+E19,09:30,response,FIN-07 isolation=confirmed sessions_revoked=yes
+E20,09:35,response,FILE-02 review=pending owner=storage-team
+E21,10:00,recovery,clean_image=available validation=pending

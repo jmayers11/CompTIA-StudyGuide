@@ -1,0 +1,4 @@
+id,time_utc,source,synthetic_event
+E13,09:00,intel,indicator=203.0.113.77 confidence=medium cluster=Black Feather fictional
+E14,09:05,intel,indicator=vendor-check.example confidence=low shared_hosting=yes
+E15,09:10,analyst note,identity_endpoint_network_correlation=strong actor_identity=unknown

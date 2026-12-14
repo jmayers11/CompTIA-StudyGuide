@@ -83,7 +83,7 @@ const tick = () => new Promise(r => setTimeout(r, 0));
     ok('exam pass bonus is paid once per exam form', H.progExamBonus('cysa', 3, 85, true) === 75 && H.progExamBonus('cysa', 3, 85, true) === 25 && H.progExamBonus('cysa', 4, 85, false) === 25);
     ok('flashcards pay only when new or due, capped', H.progFlashXp(false, 'easy') === 0 && H.progFlashXp(true, 'again') === 0 && H.progFlashXp(true, 'good') === 2);
     ok('XP ledger is in the backup', H.BACKUP_KEYS.includes('cybersec_xpl_v1') && /OBJ = \['cybersec_nav_v1', 'cybersec_xpl_v1'/.test(html));
-    ok('old badges kept and 9 mastery badges added', H.BADGE_DEFS.length === 17 && ['Level 5','Exam Passer','Cold Run Cleared','PBQ Operator','Full Spectrum','Misconceptions Cleared','30-Day Discipline'].every(t => H.BADGE_DEFS.some(b => b.title === t)));
+    ok('old badges kept and 9 mastery badges added', H.BADGE_DEFS.length === 18 && ['Level 5','Exam Passer','Cold Run Cleared','PBQ Operator','Full Spectrum','Misconceptions Cleared','30-Day Discipline'].every(t => H.BADGE_DEFS.some(b => b.title === t)));
     H = boot({ cybersec_track_v1: 'cysa', cybersec_badges_seen_v1: JSON.stringify(['Level 5']) });
     const bh = H.progRenderBadges();
     ok('an earned badge stays earned even if its condition no longer holds', /badge-tile unlocked[^"]*" title="Reach Level 5/.test(bh) && !/[\u{1F300}-\u{1FAFF}]/u.test(bh));

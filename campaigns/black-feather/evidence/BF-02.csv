@@ -1,0 +1,4 @@
+id,time_utc,source,synthetic_event
+E04,08:24,identity,user=finance-07 source=192.0.2.44 result=denied mfa=denied
+E05,08:26,identity,user=finance-07 source=192.0.2.44 result=success mfa=approved device=unknown
+E06,08:28,identity,user=finance-08 source=198.51.100.12 result=success device=managed

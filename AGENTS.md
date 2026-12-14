@@ -52,6 +52,7 @@ Bash equivalent: `for f in tests/*.test.js; do node "$f" academy_build.html >/de
 - The sidebar is built by `tools/inject_nav2.py` from `tools/nav2/nav2.css` and `tools/nav2/nav2.js` (edits the base between NAV2 markers). Edit those files, re-run the injector, then build.
 - Other base injectors: `tools/inject_recall_cards.py`, `tools/inject_pwa.py`, `tools/inject_brand.py`. All are safe to re-run.
 - Progression and the Home command center live in `tools/nav2/progress.js` (same injector). XP rules: answers earn XP only through `progOnEvidence` (called by `evidenceAdd`); never add a new uncapped `awardXp(...)` call — use `progOnce(key, xp)` for one-time work or `progCapTake(kind, xp)` for repeatable work. Never lower or reset a user's existing XP; earned badges stay earned (`cybersec_badges_seen_v1`).
+- Security Operations Campaigns: see CAMPAIGNS.md. Content in campaigns/<id>/, built by tools/make_campaigns.py; never route campaign answers into evidenceAdd or readiness.
 - Section banners: put owner-supplied art in `images/source/sections/<academy|soc|invest|command|exam|career>.*`, run `tools/make_section_banners.py`, then the injector. Sections without an image get no banner. No third-party or watermarked images.
 
 ## Academy source files (`academy_src/`)

@@ -1,0 +1,4 @@
+id,time_utc,source,synthetic_event
+E10,08:40,auth,source=FIN-07 destination=FILE-02 account=finance-07 result=success
+E11,08:42,file audit,host=FILE-02 account=finance-07 access=restricted_project result=denied
+E12,08:43,change record,host=FILE-03 account=backup-svc approved=yes

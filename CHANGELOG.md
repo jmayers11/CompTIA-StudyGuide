@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-14: Security Operations Campaigns — Operation Black Feather
+- SOC Simulator now has two modes: SOC shifts and Security Operations Campaigns. Operation Black Feather (from the owner's campaign pack) is the first campaign: eight connected missions at the fictional Rivershore Technologies.
+- Landing page: campaign art, overview, storyline, objectives, rewards, campaign stats (missions, XP, average best score, key evidence found, first-try passes, TALON-assisted attempts) and an interactive mission map with locked, current and completed missions.
+- Missions: synthetic evidence viewer (key=value chips), mark the key evidence lines, two scored analyst decisions (options shuffled per attempt), a written finding per mission, and a whole-campaign notebook. Evidence you marked and your findings carry into every later mission as the case file.
+- Rules follow the pack README: 70/100 plus all required evidence to pass and unlock the next mission, free retries, feedback after submission, TALON hints mark the attempt as assisted, 500 XP once per mission, 500 for finishing and 500 for a self-reviewed report scoring 80/100 or more (5,000 total). Badge "Black Feather Defender" and the title "Campaign Response Analyst" on completion.
+- Final incident report: the pack's template sections, helpers that insert your evidence timeline, findings and evidence register, a five-criterion self-assessment (clearly labelled, not automated grading), and export as Markdown or print/PDF.
+- TALON offers "Continue Operation Black Feather" and a hint for the open mission.
+- Campaign results are stored in cybersec_campaigns_v1 (backed up) and never affect certification readiness or the evidence log. New campaigns can be added by dropping a pack into campaigns/<id>/ and running tools/make_campaigns.py (see CAMPAIGNS.md). sw.js v42 caches the campaign art. New test: tests/campaigns.test.js (24 checks).
+
 ## 2026-12-13 (late night, 9): PBQ count wording
 - Removed the last "3-5 PBQs" claim (a code comment in the page source). The only remaining PBQ counts describe this app's own practice exams (for example "86 questions + 4 PBQs"), which are accurate.
 

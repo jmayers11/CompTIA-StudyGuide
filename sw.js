@@ -3,7 +3,7 @@
 // MAINTENANCE NOTE: index.html is fetched network-first (see the fetch handler below), so page
 // updates appear on the next load without any change here. Bump CACHE_VERSION only when sw.js
 // itself or the list of cached library URLs changes, so old caches are cleared.
-const CACHE_VERSION = 'v41';
+const CACHE_VERSION = 'v42';
 const CACHE_NAME = `cybersec-notes-${CACHE_VERSION}`;
 
 // Everything needed for the app to run fully offline: the app shell itself plus the
@@ -28,6 +28,11 @@ const OPTIONAL_URLS = [
   './icons/favicon-32.png',
   './images/hero-hawk-1254.webp',
   './images/bot-hawk-128.webp',
+  './images/campaigns/black-feather/banner.webp',
+  './images/campaigns/black-feather/soc.webp',
+  './images/campaigns/black-feather/infrastructure.webp',
+  './images/campaigns/black-feather/intelligence.webp',
+  './images/campaigns/black-feather/briefing.webp',
   './images/bot-hawk-256.webp',
   './images/hero-hawk-720.webp',
   './images/boot-hawk.webp',

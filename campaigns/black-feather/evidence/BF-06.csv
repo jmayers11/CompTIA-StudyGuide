@@ -1,0 +1,4 @@
+id,time_utc,source,synthetic_event
+E16,09:15,proxy,host=FIN-07 destination=203.0.113.77 bytes_out=84000000 action=allowed
+E17,09:16,dlp,host=FIN-07 classification=unknown inspection=unavailable
+E18,09:17,backup,host=BACKUP-01 bytes_out=90000000 destination=approved_service
