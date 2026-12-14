@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-14 (evening, 4): JIRSN redesign integrated
+- Every section except Home and Operations Campaigns now opens with a JIRSN page header: title, a short subtitle and the section's artwork on the right 30% (assets/jirsn/headers). The section's old heading becomes a small context line under the title (so track-specific details such as "(CySA+)" stay visible) and the older photo banners are hidden on those pages.
+- Progress Analytics follows the new layout using the existing calculations: four lifetime KPIs (overall accuracy, average exam score labelled as an unofficial estimate, exams passed, questions to review), "This week: accuracy by domain" shown separately from lifetime accuracy, and a Recommended practice card for the weakest domain that opens the quiz builder with only that domain selected. The recommendation is hidden when there are no results this week. The heatmap, score trends, rank ladder, achievements, radar, lifetime accuracy by domain, recent activity, activity log and Refresh all stay; the old gauges and stat tiles moved into an "Additional study metrics" section.
+- Settings, Data Management, Keyboard Shortcuts and the Binary/Decimal reference show their JIRSN card art as a small thumbnail.
+- The design preview (index.html, pages.js, style.css) is kept for reference in assets/jirsn/source and is not loaded by the app. Raven, medal and diamond artwork are copied but not used yet (optional rewards). All artwork is cached offline (sw.js v44). New test: tests/jirsn.test.js (10 checks).
+
 ## 2026-12-14 (evening, 3): Home shortcut tiles removed
 - The eight shortcut tiles at the bottom of Home (Notes, Flashcards, Quizzes, Exam Mode, Recon Ops, Dashboard, Readiness, Cram Sheet) are hidden because the sidebar already links to every section; they also overflowed the right column on wide screens. The element stays in the page (hidden) so nothing else breaks.
 

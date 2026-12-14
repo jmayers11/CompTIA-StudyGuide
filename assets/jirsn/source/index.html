@@ -1,0 +1,22 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>JIRSN • Preview</title><link rel=stylesheet href=style.css>
+<aside><strong><img src=cards/home.webp alt="">JIRSN CYBERSEC</strong><nav></nav></aside>
+<main><small>CYSA+　 /　 DESIGN PREVIEW　 •　 SAMPLE DATA</small><div id=view></div></main>
+<script src=pages.js></script><script>
+const nav=document.querySelector('nav'), groups={home:'Workspace',academy:'Academy',campaigns:'Operations',exam:'Certification',careerprep:'Career',settings:'System'}
+for(let [k,v] of Object.entries(pages))nav.innerHTML+=(groups[k]?'<small>'+groups[k]+'</small>':'')+'<a href="#'+k+'">'+v.split('|')[0]+'</a>'
+function show(){
+let k=location.hash.slice(1);if(!Object.hasOwn(pages,k))k='dashboard'
+let [title,sub,...list]=pages[k].split('|')
+nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.hash==='#'+k))
+let hero='<header style="background-image:url(headers/'+k+'.webp)"><small>JIRSN　 /　 CERTIFICATION ACADEMY</small><h1>'+title+'</h1>'+(k==='dashboard'?'Level 5　 ·　 1,005 XP　 ·　 3-day streak':sub)+'</header>'
+view.innerHTML=hero+(k==='dashboard'?
+`<section>${['30%|Overall accuracy','511|Average exam score','4 / 12|Exams passed','879|Questions to review'].map(t=>'<article><b>'+t.replace('|','</b>')+'</article>').join('')}</section>
+<div class=duo><article><small>THIS WEEK</small><h2>Accuracy by domain</h2>${['Security Operations','Incident Response & Management','Vulnerability Management'].map((t,i)=>{let n=[61,73,76][i];return '<p><em>'+n+'%</em>'+t+'</p><div class=bar><div style="width:'+n+'%"></div></div>'}).join('')}</article>
+<article><small>RECOMMENDED PRACTICE</small><h2>Security Operations</h2>Your lowest accuracy this week was 61%. Try a short quiz, then review the questions you missed.<br><a class=go href="#quizzes">Choose a quiz →</a></article></div>
+<article><small>STUDY ACTIVITY　 /　 12 WEEKS</small><h2>6 sessions this week · 474 questions</h2><div class=grid aria-label="Illustrative daily activity, oldest week on left">${Array.from({length:84},(_,i)=>'<i style="background:'+['#243345','#243345','#243345','#68443e','#b85a39','#ff8047'][(i*17+i*i*3+Math.floor(i/5))%6]+'"></i>').join('')}</div>Older weeks on the left · Brighter cells indicate more activity</article>
+<details><summary>Additional study metrics</summary>0 quizzes taken · 0 flashcards known · 0 due · Best streak 3 days · 0/3 freezes</details>`:
+'<h2>'+sub+'</h2><section class=choices>'+list.map((s,i)=>{let id=Object.keys(pages).find(x=>pages[x].split('|')[0]===s);return '<article><small>0'+(i+1)+'</small><h3>'+(id?'<a href="#'+id+'">'+s+' →</a>':s)+'</h3></article>'}).join('')+'</section>')
+window.scrollTo(0,0)
+}
+onhashchange=show;show()
+</script></html>

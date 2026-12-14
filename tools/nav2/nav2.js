@@ -130,6 +130,7 @@
   }
   function nav2Sync(tab){
     try{ const tp = document.getElementById('talon-panel'); if(tp && tp.classList.contains('open')) setTimeout(talonRender, 0); }catch(e){}
+    try{ jxSync(tab); }catch(e){}
     try{ document.body.classList.toggle('ops-wide', ['home', 'campaigns', 'soc', 'invest', 'analyst', 'recognition', 'reconops', 'jobsim', 'attacks', 'cmdquery', 'climastery', 'dashboard', 'readiness'].includes(tab)); }catch(e){}
     document.querySelectorAll('#tab-bar .tab-btn').forEach(b => { if(b.getAttribute('data-tab') === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     const a = document.querySelector('#tab-bar .tab-btn[data-tab="' + tab + '"]');
@@ -188,7 +189,7 @@
     const nNotes = (typeof notes !== 'undefined' && Array.isArray(notes)) ? notes.length : 0;
     const row = (t, d, ctl) => `<div class="st-row"><div class="st-l"><div class="st-t">${t}</div>${d ? `<div class="st-d">${d}</div>` : ''}</div><div class="st-c">${ctl}</div></div>`;
     return `<div class="st-panel" role="dialog" aria-modal="true" aria-labelledby="dm-title">
-      <div class="st-head"><h2 id="dm-title">Data Management</h2><button type="button" class="st-x" id="st-close" aria-label="Close data management">✕</button></div>
+      <div class="st-head"><h2 id="dm-title"><img class="jx-thumb" src="assets/jirsn/cards/data.webp" alt="" width="40" height="40">Data Management</h2><button type="button" class="st-x" id="st-close" aria-label="Close data management">✕</button></div>
       <div class="st-note">Everything is stored in this browser on this device. Back up regularly, and restore the file on another device to move your progress.</div>
       <div class="dm-stats"><div><strong>${nNotes}</strong><span>notes</span></div><div><strong>${nav2StorageKb()} KB</strong><span>saved data</span></div><div><strong>${escapeHtml(nav2CertShort() || 'None')}</strong><span>active track</span></div></div>
       <div class="st-group">Full backup</div>

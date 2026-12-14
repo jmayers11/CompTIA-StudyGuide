@@ -105,7 +105,7 @@ once("    const theme = document.body.classList.contains('theme-light') ? 'light
      "contains('theme-redtail') ? 'redtail'")
 once('<div class="st-group">Display</div>', '<div class="st-group" id="st-appearance">Appearance</div>', 'id="st-appearance"')
 once("[['dark', 'Dark'], ['light', 'Light'], ['violet', 'Violet']]", "[['dark', 'Dark'], ['light', 'Light'], ['violet', 'Violet'], ['redtail', 'Redtail']]", "['redtail', 'Redtail']")
-once('<h2 id="st-title">⚙️ Settings</h2>', '<h2 id="st-title">Settings</h2>', '<h2 id="st-title">Settings</h2>')
+h = h.replace('<h2 id="st-title">⚙️ Settings</h2>', '<h2 id="st-title">Settings</h2>')
 once("""      <div class="st-group">Your data</div>
       <div class="st-note">Everything is saved on this device only. Back up regularly, and restore the file on another device to move your progress.</div>
       <div class="st-actions"><button type="button" class="btn st-btn" data-act="backup">💾 Back up</button><button type="button" class="btn st-btn" data-act="restore">📤 Restore</button><button type="button" class="btn st-btn" data-act="export">📄 Export notes</button><button type="button" class="btn st-btn" data-act="import">📥 Import notes</button></div>""",
@@ -299,6 +299,9 @@ exec(open(os.path.join(APP, 'tools', 'campaigns', 'inject_campaigns_tab.py'), en
 
 # ---------- 13) Home wide desktop layout (tools/nav2/home_wide.py) ----------
 exec(open(os.path.join(APP, 'tools', 'nav2', 'home_wide.py'), encoding='utf-8').read())
+
+# ---------- 14) JIRSN redesign (tools/nav2/jirsn_inject.py) ----------
+exec(open(os.path.join(APP, 'tools', 'nav2', 'jirsn_inject.py'), encoding='utf-8').read())
 
 open(BASE, 'w', encoding='utf-8', newline='\n').write(h)
 print('nav2 applied to base:', 'id="nav2-shell"' in h, '| js', 'NAV2_END' in h, '| css', 'NAV2_CSS_END' in h)

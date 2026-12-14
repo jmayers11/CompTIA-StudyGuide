@@ -640,3 +640,7 @@ Useful commands:
 - extras.json immersion block (mission art, locations, narrative, debrief lines, organization, adversary reveal rules, competencies, estimatedTime); make_campaigns.py copies '/images/...' paths into images/campaigns/<id>/immersion/.
 - Unused on purpose: auth_log_analysis, containment_recovery, data_exfiltration, endpoint_compromise, phishing_email_alert, threat_intelligence (text conflicts with evidence).
 
+## Session 93 (2026-12-14, Claude): JIRSN redesign
+- tools/nav2/jirsn.js (JIRSN_START/END block): jxPages (subtitles), jxSync(tab) called from nav2Sync (shared #jx-head at top of #main-inner; hides the panel's matching h2; body.jx-on hides .sec-banner), jxAnalyticsTop/jxWireAnalytics/jxQuizDomain. tools/nav2/jirsn_inject.py (inject_nav2.py section 14) rewires renderDashboard and adds dialog thumbnails. Data Management thumbnail lives in nav2.js dataSheetHtml.
+- Not done: per-page "choice" layouts from the preview (they are layout examples only), App Tour thumbnail, optional reward art.
+
