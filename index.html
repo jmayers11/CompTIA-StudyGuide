@@ -4674,6 +4674,42 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
   .sec-banner.sec-exam{ background-position:center 45%; }
   .ni-topic .ui-ic{ display:inline-flex; color:var(--muted); margin-right:6px; vertical-align:-2px; }
   .ni-topic .ui-ic .nav2-ic{ width:14px; height:14px; }
+  /* ---- Study-Bot hawk avatar ---- */
+  #bot-mascot.has-art{ width:60px; height:60px; padding:0; border:none; background:transparent; overflow:visible;
+    box-shadow:0 6px 18px rgba(0,0,0,0.5), 0 0 16px rgba(239,68,68,0.35); animation:botIdleArt 3.6s ease-in-out infinite; }
+  #bot-mascot.has-art img{ display:block; width:60px; height:60px; border-radius:50%; pointer-events:none; }
+  @keyframes botIdleArt{ 0%, 100%{ transform:translateY(0); box-shadow:0 6px 18px rgba(0,0,0,0.5), 0 0 12px rgba(239,68,68,0.28); } 50%{ transform:translateY(-3px); box-shadow:0 6px 18px rgba(0,0,0,0.5), 0 0 22px rgba(239,68,68,0.5); } }
+  #bot-mascot.has-art.bot-mood-happy{ box-shadow:0 0 0 2px var(--good), 0 0 18px rgba(34,197,94,0.45); }
+  #bot-mascot.has-art.bot-mood-concerned{ box-shadow:0 0 0 2px var(--warn), 0 0 18px rgba(245,158,11,0.45); }
+  #bot-mascot.has-art.bot-mood-alert{ box-shadow:0 0 0 2px var(--danger), 0 0 18px rgba(239,68,68,0.6); }
+  #bot-mascot.has-art.bot-react{ animation:botReactPop 0.5s cubic-bezier(0.34,1.56,0.64,1); }
+  #bot-mascot:focus-visible{ outline:none; box-shadow:var(--focus-ring); }
+  @media (max-width:860px){ #bot-mascot.has-art, #bot-mascot.has-art img{ width:50px; height:50px; } }
+  @media (prefers-reduced-motion: reduce){ #bot-mascot.has-art{ animation:none; } }
+
+  /* ---- Depth: soft charcoal-to-ember gradients on dark themes (palette colors unchanged) ---- */
+  body:not(.theme-light){
+    background-image:radial-gradient(1100px 700px at 100% 0%, rgba(var(--accent-rgb),0.07), transparent 60%),
+      radial-gradient(900px 700px at 0% 100%, rgba(90,40,24,0.16), transparent 62%),
+      linear-gradient(180deg, rgba(255,255,255,0.015), rgba(0,0,0,0.25));
+    background-attachment:fixed; }
+  body.theme-redtail{
+    background-image:radial-gradient(1100px 700px at 100% 0%, rgba(150,28,34,0.16), transparent 60%),
+      radial-gradient(900px 700px at 0% 100%, rgba(96,46,26,0.22), transparent 62%),
+      linear-gradient(180deg, #141518, #0b0c0e); }
+  body:not(.theme-light) #sidebar.nav2{ background-image:linear-gradient(180deg, rgba(255,255,255,0.025), rgba(0,0,0,0.28)); }
+  body.theme-redtail #sidebar.nav2{ background-image:linear-gradient(180deg, rgba(120,24,28,0.10), rgba(0,0,0,0.0) 30%, rgba(60,28,18,0.18)); }
+  body:not(.theme-light) :is(.home-card, .track-card, .dash-stat-card, .today-card, .home-recommend-card, .home-countdown-card, .whatsnew-card, .daily-fact-card,
+    .daily-challenge-card, .weekly-recap-card, .saved-exam-card, .ops-scenario-card, .mo-card, .atc-card, .rs-card, .inv-card, .cmdc-card, .cmdq-card,
+    .cc-kpi, .cc-goal, .rk-card, .cc-tile, .badge-tile, .quiz-question-card, .exposure-table-wrap, .modal-box, #home-hero .home-hero-text){
+    background-image:linear-gradient(180deg, rgba(255,255,255,0.035) 0%, rgba(255,255,255,0) 40%, rgba(0,0,0,0.20) 100%); }
+  body.theme-redtail :is(.cc-kpi, .cc-goal, .atc-card, .cmdq-card, .home-card, .today-card, .cc-tile, .rk-card, .badge-tile, .quiz-question-card){
+    background-image:linear-gradient(160deg, rgba(150,40,40,0.10) 0%, rgba(255,255,255,0.02) 35%, rgba(0,0,0,0.26) 100%); }
+  body.bg-image.theme-redtail #main::before{ background-image:radial-gradient(900px 600px at 100% 0%, rgba(150,28,34,0.22), transparent 60%),
+    linear-gradient(rgba(10,8,8,0.62), rgba(12,9,8,0.74) 55%, rgba(8,7,7,0.88)), url('images/bg-server-1376.webp'); }
+  body.bg-image.theme-redtail #main::before{ filter:grayscale(0.55) sepia(0.28) brightness(0.9); }
+  @media (max-width:860px){ body.bg-image.theme-redtail #main::before{ background-image:radial-gradient(600px 400px at 100% 0%, rgba(150,28,34,0.22), transparent 60%),
+    linear-gradient(rgba(10,8,8,0.64), rgba(12,9,8,0.76) 55%, rgba(8,7,7,0.9)), url('images/bg-server-900.webp'); } }
   /* NAV2_CSS_END */
   /* ACADEMY_CSS_START */
   .ac-row{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:10px 0; }
@@ -4778,7 +4814,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
   </div>
 </div>
 
-<div id="bot-mascot" title="Study bot">🤖</div>
+<div id="bot-mascot" class="has-art" title="Study bot" role="button" tabindex="0" aria-label="Study bot"><img src="images/bot-hawk-128.webp" srcset="images/bot-hawk-128.webp 1x, images/bot-hawk-256.webp 2x" alt="" width="60" height="60" decoding="async"></div>
 <div id="bot-mood-badge"></div>
 <div id="bot-bubble"><div class="bot-bubble-label">STUDY-BOT</div><div id="bot-bubble-text"></div></div>
 
@@ -43161,8 +43197,8 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
       questions: 'What does Nmap\'s decoy scanning (-D) technique actually do to disguise a scan\'s real source?\nWhat does -D RND:5 specifically generate, and where is the real source IP placed among the decoys?\nWhy is it important that decoy IPs correspond to real, reachable hosts?\nWhy do ISPs and routers often filter out purely random decoy traffic even from a plausible network range?\nWhat advantage do manually specified decoy IPs (such as a tester\'s own VPS instances) have over random decoys?\nWhich Nmap scan types are compatible with decoy scanning?\nWhat does the -S flag do, and why is it often paired with -e?\nWhy are Nmap\'s default reverse DNS queries usually allowed through firewalls without issue?\nWhat is the historical difference in how UDP port 53 and TCP port 53 have each been used for DNS?\nWhat does --dns-server let you specify, and why is it especially useful from a DMZ position?\nHow can --source-port 53 be used to bypass a firewall/IDS misconfiguration, and why does that technique work?\nHow can ncat be used to verify and interact with a port made reachable through source-port manipulation?'
     },
     {
-      topic: 'Network+ Gap-Fill: PoE Power Modes, Ethernet Frame Fields & Fiber Optics Math (Professor Messer Course Notes)',
-      module: 'CompTIA Network+ N10-009 — Professor Messer Course Notes Gap-Fill',
+      topic: 'Network+ Gap-Fill: PoE Power Modes, Ethernet Frame Fields & Fiber Optics Math',
+      module: 'CompTIA Network+ N10-009 — Gap-Fill',
       examCert: 'network_plus',
       examDomain: 'implementation',
       tags: ['network_plus','n10-009','poe','ethernet','fiber','decibels'],
@@ -47228,9 +47264,13 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
       return slim;
     }));
   }
+  /* Built-in notes that were renamed: old title -> [new title, old module, new module]. Saved copies are
+     renamed on load so their stored text still matches the built-in note. */
+  const SEED_TOPIC_RENAMES = { 'Network+ Gap-Fill: PoE Power Modes, Ethernet Frame Fields & Fiber Optics Math (Professor Messer Course Notes)': ['Network+ Gap-Fill: PoE Power Modes, Ethernet Frame Fields & Fiber Optics Math', 'CompTIA Network+ N10-009 — Professor Messer Course Notes Gap-Fill', 'CompTIA Network+ N10-009 — Gap-Fill'] };
   function hydrateNotes(list){
     const seeds = getSeedByTopic();
     list.forEach(n => {
+      if(n && SEED_TOPIC_RENAMES[n.topic]){ const r = SEED_TOPIC_RENAMES[n.topic]; n.topic = r[0]; if(n.module === r[1]) n.module = r[2]; }
       if(!n || !Array.isArray(n._seedFields)) return;
       const seed = seeds.get(n.topic);
       n._seedFields.forEach(f => { if(n[f] === undefined) n[f] = seed ? seed[f] : ''; });
@@ -57083,10 +57123,17 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
     if(!root || !root.querySelectorAll) return;
     root.querySelectorAll('.cc-tile[data-go]').forEach(b => b.addEventListener('click', () => { try{ switchTab(b.getAttribute('data-go')); }catch(e){} }));
   }
+  /* Study-Bot avatar: fall back to the robot emoji if the image file is missing; Enter/Space opens it like a click. */
+  function botAvatarInit(){
+    const m = document.getElementById('bot-mascot'); if(!m || !m.querySelector) return;
+    const img = m.querySelector('img');
+    if(img){ const fb = () => { m.classList.remove('has-art'); m.textContent = '🤖'; }; img.addEventListener('error', fb); if(img.complete && img.naturalWidth === 0 && img.getAttribute('src')) fb(); }
+    m.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); m.click(); } });
+  }
   /* PROG_END */
   /* SECBAN_START: generated by tools/inject_nav2.py from images/sections/ */
   function secBannerList(){ return [{"key": "academy", "title": "Cyber Academy", "sub": "Knowledge and learning", "panels": ["academy-panel"], "tile": true}, {"key": "soc", "title": "SOC Simulation Center", "sub": "Operational training", "panels": ["soc-panel"], "tile": true}, {"key": "invest", "title": "Investigations", "sub": "Evidence and threat analysis", "panels": ["invest-panel"], "tile": true}, {"key": "command", "title": "Command Center", "sub": "Technical proficiency", "panels": ["climastery-panel", "cmdquery-panel"], "tile": true}, {"key": "exam", "title": "Certification Center", "sub": "Exams and assessments", "panels": ["exam-panel"], "tile": true}, {"key": "career", "title": "Career Center", "sub": "Professional development", "panels": ["careerprep-panel"], "tile": true}, {"key": "ops", "title": "Operations", "sub": "Apply your skills in hands-on simulations", "panels": ["soc-panel", "invest-panel", "analyst-panel", "climastery-panel", "cmdquery-panel", "recognition-panel", "reconops-panel", "jobsim-panel", "attacks-panel"], "tile": true}]; }
-  (function(){ try{ secBannerInit(); }catch(e){} try{ uiIconizeStart(); }catch(e){} })();
+  (function(){ try{ secBannerInit(); }catch(e){} try{ uiIconizeStart(); }catch(e){} try{ botAvatarInit(); }catch(e){} })();
   /* SECBAN_END */
   /* ---------- Boot sequence ---------- */
   const BOOT_SESSION_KEY = 'cybersec_boot_shown_v1';

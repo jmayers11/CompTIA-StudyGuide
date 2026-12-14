@@ -622,4 +622,6 @@ Useful commands:
 - Owner images in images/source/sections/*.png (from JIRSN_Redtail_Section_Images.zip); built with tools/make_section_banners.py. Banner priority = SECTIONS order (specific keys before ops).
 - inject_nav2.py section 7: title, apple title, notes welcome (.nw-cert, filled by nav2Cert), PBQ count text, static heading emoji -> <span class="ui-ic" data-ic>, legacy block aria-hidden. academy_src/patch.py heading uses an icon slot. sw.js comment renamed (no version bump needed).
 - Observation for the owner: one built-in note is titled "Professor Messer Course Notes Gap-Fill" (Network+). It is the owner's own note data and was left unchanged.
+- Follow-up (session 89): renamed the "Professor Messer Course Notes" built-in note (inject_nav2.py section 8). SEED_TOPIC_RENAMES in hydrateNotes maps old saved titles to the new one so slim saved copies still hydrate. recognition.test.js has a rare random flake (mixed session < 4 types).
+- Session 89, later: Study-Bot avatar (inject_nav2.py section 9, botAvatarInit in progress.js, make_bot_avatar.py), depth gradients in nav2.css (body/sidebar/cards; Redtail warm variants; Redtail backdrop filter now grayscale 0.55 + sepia 0.28). sw.js v41.
 

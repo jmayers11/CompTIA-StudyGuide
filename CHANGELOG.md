@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-13 (late night, 7): hawk Study-Bot + depth gradients
+- Study-Bot's corner button is now the owner's red-tailed hawk badge (headset, red ring) with a soft red glow; mood colors show as a ring around it. Keyboard users can open it with Enter or Space. If the image is missing it falls back to the robot emoji. Source: images/source/bot-hawk.png; tools/make_bot_avatar.py writes images/bot-hawk-128.webp and -256.webp; sw.js v41 caches both.
+- Dark themes get gentle depth: charcoal-to-black page gradients with a faint accent glow, and cards that fade from a lighter top edge to a darker base. Redtail adds warm crimson and ember tones to the page, sidebar, cards and the server-room backdrop for a more rustic look. Theme colors themselves are unchanged; the light theme is untouched.
+
+## 2026-12-13 (late night, 6): built-in note renamed
+- The built-in Network+ note "PoE Power Modes, Ethernet Frame Fields & Fiber Optics Math" no longer names a third-party course in its title or module. Saved copies are renamed automatically on load and keep their text; nothing else changes. New test: tests/note-rename.test.js (4 checks).
+- Known flaky check: tests/recognition.test.js "mixed session spans several types" can fail rarely because the session is random; it passed on re-run.
+
 ## 2026-12-13 (late night, 5): Redtail section images + consistency fixes
 - Six owner-supplied section images (soc, invest, command, exam, academy, career; 1600x900, no watermarks) now drive the four Home tiles and the banners for SOC Simulator, Investigations, Command Line Lab and Commands & Queries, Practice Exams, Academy and Career Prep. Other Operations pages keep the analyst-console hawk banner. The Academy banner puts its title on the right because the hawk sits on the left.
 - Browser tab and iOS home-screen titles now read "JIRSN CyberSec Academy" / "JIRSN CyberSec" (was "CyberSec Notes").

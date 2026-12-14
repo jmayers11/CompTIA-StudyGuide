@@ -322,4 +322,11 @@
     if(!root || !root.querySelectorAll) return;
     root.querySelectorAll('.cc-tile[data-go]').forEach(b => b.addEventListener('click', () => { try{ switchTab(b.getAttribute('data-go')); }catch(e){} }));
   }
+  /* Study-Bot avatar: fall back to the robot emoji if the image file is missing; Enter/Space opens it like a click. */
+  function botAvatarInit(){
+    const m = document.getElementById('bot-mascot'); if(!m || !m.querySelector) return;
+    const img = m.querySelector('img');
+    if(img){ const fb = () => { m.classList.remove('has-art'); m.textContent = '🤖'; }; img.addEventListener('error', fb); if(img.complete && img.naturalWidth === 0 && img.getAttribute('src')) fb(); }
+    m.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); m.click(); } });
+  }
   /* PROG_END */
