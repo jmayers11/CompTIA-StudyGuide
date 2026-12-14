@@ -2,6 +2,7 @@
 Usage: python tools/make_brand_images.py
 Writes:
   images/hero-hawk-1254.webp, images/hero-hawk-720.webp   Home banner (head, shoulders and dashboards)
+  images/bg-server-1376.webp, -900.webp                  main-area background
   images/boot-hawk.webp                                    faded background behind the boot animation
   images/splash/splash-<w>x<h>.jpg                         iPhone/iPad launch screens (apple-touch-startup-image)
 Also prints the <link> tags for the splash screens (inject_brand.py uses SPLASHES below).
@@ -44,6 +45,10 @@ if __name__ == '__main__':
     band.resize((720, int(720 / band.width * band.height)), Image.LANCZOS).save(os.path.join(IMG, 'hero-hawk-720.webp'), quality=78, method=6)
     # boot background
     src.save(os.path.join(IMG, 'boot-hawk.webp'), quality=80, method=6)   # full 1254 px: shown clearly on the launch screen
+    # app background (server corridor), behind the main area
+    bg = Image.open(os.path.join(IMG, 'source', 'server-room.jpg')).convert('RGB')
+    bg.save(os.path.join(IMG, 'bg-server-1376.webp'), quality=72, method=6)
+    bg.resize((900, int(900 / bg.width * bg.height)), Image.LANCZOS).save(os.path.join(IMG, 'bg-server-900.webp'), quality=70, method=6)
     # iOS launch screens
     for cw, ch, r in SPLASHES:
         w, h = cw * r, ch * r

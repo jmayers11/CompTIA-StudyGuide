@@ -115,6 +115,9 @@ once("""      <div class="st-group">Your data</div>
 once("          else if(act){ const map = {",
      "          else if(act === 'data' || act === 'back'){ ov.innerHTML = act === 'data' ? dataSheetHtml() : settingsSheetHtml(); const f = document.getElementById('st-close'); if(f && f.focus) f.focus(); return; }\n          else if(act){ const map = {",
      "act === 'data' || act === 'back'")
+once("      ${row('Sound effects', '', sw('sound', !!soundEnabled))}",
+     "      ${row('Background image', 'Server-room backdrop behind pages (dark themes).', sw('bgimg', document.body.classList.contains('bg-image')))}\n      ${row('Sound effects', '', sw('sound', !!soundEnabled))}", "sw('bgimg',")
+once("          else if(k === 'sound') toggleSound();", "          else if(k === 'sound') toggleSound();\n          else if(k === 'bgimg') nav2SetBg(!document.body.classList.contains('bg-image'), true);", "else if(k === 'bgimg')")
 # onboarding tour points at the new sidebar
 a = h.index('  const ONBOARDING_STEPS = ['); b = h.index('  ];', a) + 4
 h = h[:a] + """  const ONBOARDING_STEPS = [
@@ -126,6 +129,7 @@ h = h[:a] + """  const ONBOARDING_STEPS = [
   ];""" + h[b:]
 # new storage key: backed up and covered by storage repair
 once('THEME_KEY, EXAM_DATE_KEY,', "THEME_KEY, 'cybersec_nav_v1', EXAM_DATE_KEY,", "THEME_KEY, 'cybersec_nav_v1',")
+once("THEME_KEY, 'cybersec_nav_v1', EXAM_DATE_KEY,", "THEME_KEY, 'cybersec_nav_v1', 'cybersec_bg_v1', EXAM_DATE_KEY,", "'cybersec_bg_v1', EXAM_DATE_KEY,")
 once("    const OBJ = ['cybersec_progress_v1',", "    const OBJ = ['cybersec_nav_v1', 'cybersec_progress_v1',", "const OBJ = ['cybersec_nav_v1',")
 
 open(BASE, 'w', encoding='utf-8', newline='\n').write(h)

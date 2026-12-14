@@ -596,3 +596,4 @@ Useful commands:
 - New key cybersec_nav_v1 {rail, closed[]} in BACKUP_KEYS and storage-repair OBJ. Analyst rank is display-only (nav2Meta().ranks).
 - Verified in a real browser preview: 44/44 (all 8 tracks, all 22 sections reachable, every item opens its panel, dialogs, rail, sections, overflow). tests/nav2.test.js added; acronyms/analyst-training/recognition mobile-title assertions updated. Deployed 20:19.
 - Not done: PBQ Simulator nav item (no standalone PBQ mode exists).
+- Background: server-room image behind #main via a fixed #main::before (nav2.css), toggle in Settings (nav2SetBg, key cybersec_bg_v1). Source images/source/server-room.jpg; regenerate with tools/make_brand_images.py. Deployed 20:34.

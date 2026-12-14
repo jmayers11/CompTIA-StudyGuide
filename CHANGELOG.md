@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-13 (late night): server-room background
+- Dark themes (Dark, Violet, Redtail) now show a darkened server-corridor image behind the main area; Redtail gets a desaturated version and Violet a tinted one. Light theme is unchanged.
+- Settings > Appearance > Background image turns it off (saved as cybersec_bg_v1, included in backups). Images: images/bg-server-1376.webp and -900.webp (phones), cached offline; sw.js v40.
+
 ## 2026-12-13 (night): JIRSN CyberSec Academy sidebar redesign
 - New 260px sidebar: JIRSN emblem and branding, system status, a compact certification selector (replaces Switch Track), a Ctrl+K quick-search field, and collapsible sections — Workspace, Knowledge Center, Training Operations, Reference Library, More Tools (tools not central to the active track) and System. Choices are remembered.
 - Collapsible 64px icon rail with tooltips; remembered. Lucide icons replace the emoji in the sidebar, phone top bar and bottom bar. 38px rows, subtle hover, accent bar on the current page, visible keyboard focus.

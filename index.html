@@ -4461,6 +4461,16 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
   .dm-stats > div{ border:1px solid var(--border); border-radius:10px; padding:10px; background:var(--panel2); display:flex; flex-direction:column; gap:2px; min-width:0; }
   .dm-stats strong{ font-size:15px; color:var(--text); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .dm-stats span{ font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; }
+  /* server-corridor background behind the main area (dark themes; Settings > Appearance > Background image) */
+  body.bg-image:not(.theme-light) #main{ background-image:none; }
+  body.bg-image:not(.theme-light) #main::before{ content:''; position:fixed; top:0; right:0; bottom:0; left:260px; z-index:-1; pointer-events:none;
+    background:linear-gradient(180deg, rgba(7,10,17,0.60) 0%, rgba(7,10,17,0.72) 50%, rgba(7,10,17,0.86) 100%), url('images/bg-server-1376.webp') center 35% / cover no-repeat, var(--bg); }
+  body.bg-image.nav-rail:not(.theme-light):not(.m-shell) #main::before{ left:64px; }
+  body.bg-image.focus-mode:not(.theme-light) #main::before{ left:0; }
+  body.bg-image.theme-redtail #main::before{ filter:grayscale(0.85) brightness(0.92); }
+  body.bg-image.theme-violet #main::before{ filter:hue-rotate(30deg) saturate(0.9); }
+  @media (max-width:860px){ body.bg-image:not(.theme-light) #main::before{ left:0; background-image:linear-gradient(180deg, rgba(7,10,17,0.62) 0%, rgba(7,10,17,0.76) 50%, rgba(7,10,17,0.88) 100%), url('images/bg-server-900.webp'); } }
+  @media print{ #main::before{ display:none !important; } }
   /* floating Focus Mode button clears the sidebar */
   body:not(.m-shell) #focus-mode-btn{ left:276px; right:auto; }
   body.nav-rail:not(.m-shell) #focus-mode-btn{ left:80px; }
@@ -56068,6 +56078,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
       ${row('Text size', '', seg('text', [['normal', 'A'], ['large', 'A+'], ['xlarge', 'A++']], ts))}
       ${row('Compact layout', 'Tighter spacing to fit more on screen.', sw('density', document.body.classList.contains('density-compact')))}
       ${row('Dyslexia-friendly font', '', sw('dys', document.body.classList.contains('dyslexia-font')))}
+      ${row('Background image', 'Server-room backdrop behind pages (dark themes).', sw('bgimg', document.body.classList.contains('bg-image')))}
       ${row('Sound effects', '', sw('sound', !!soundEnabled))}
       <div class="st-group">Your data</div>
       ${row('Data Management', 'Back up, restore, export or import your notes and progress.', '<button type="button" class="btn st-btn" data-act="data">Open</button>')}
@@ -56089,6 +56100,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
           else if(k === 'density') applyDensity(document.body.classList.contains('density-compact') ? 'comfortable' : 'compact');
           else if(k === 'dys') applyDyslexiaFont(!document.body.classList.contains('dyslexia-font'));
           else if(k === 'sound') toggleSound();
+          else if(k === 'bgimg') nav2SetBg(!document.body.classList.contains('bg-image'), true);
           else if(k === 'acr') setAcrExpand(!acrExpandOn);
           else if(act === 'data' || act === 'back'){ ov.innerHTML = act === 'data' ? dataSheetHtml() : settingsSheetHtml(); const f = document.getElementById('st-close'); if(f && f.focus) f.focus(); return; }
           else if(act){ const map = { backup:'backup-data-btn', restore:'restore-data-btn', export:'export-md-btn', import:'import-md-btn', track:'switch-track-btn', tour:'replay-tour-btn' };
@@ -56509,6 +56521,10 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
     ov.innerHTML = dataSheetHtml();
     const x = document.getElementById('st-close'); if(x && x.focus) x.focus();
   }
+  function nav2SetBg(on, save){
+    document.body.classList.toggle('bg-image', !!on);
+    if(save){ try{ lsSet('cybersec_bg_v1', on ? '1' : '0'); }catch(e){} }
+  }
   function nav2ExpandAll(){ document.querySelectorAll('#tab-bar .nav2-list[hidden]').forEach(l => { l.hidden = false; const h = l.parentNode.querySelector('.nav2-sec-head'); if(h) h.setAttribute('aria-expanded', 'true'); }); }
   function nav2DoAct(act){
     if(act === 'settings') openSettings();
@@ -56532,6 +56548,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
     const bnIcons = { home: 'layout-dashboard', academy: 'graduation-cap', quizzes: 'target', exam: 'clipboard-check', readiness: 'gauge' };
     document.querySelectorAll('#m-bottomnav .m-bn').forEach(b => { const i = b.querySelector('.m-bn-i'); const ic = bnIcons[b.getAttribute('data-tab')]; if(i && ic) i.innerHTML = navIcon(ic); });
     nav2SetRail(nav2Load().rail && !mIsShell(), false);
+    { let bg = '1'; try{ bg = localStorage.getItem('cybersec_bg_v1') || '1'; }catch(e){} nav2SetBg(bg !== '0', false); }
     sb.addEventListener('click', e => {
       const t = e.target && e.target.closest ? e.target : null; if(!t) return;
       const head = t.closest('.nav2-sec-head');
@@ -56605,7 +56622,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
   const EXAM_DATE_KEY = 'cybersec_exam_date_v1';
   const BACKUP_KEYS = [
     STORAGE_KEY, TRACK_KEY, MISSED_QUEUE_KEY, PROGRESS_KEY, XP_KEY,
-    SOUND_KEY, FC_MASTERY_KEY, BADGE_SEEN_KEY, ACTIVITY_LOG_KEY, THEME_KEY, 'cybersec_nav_v1', EXAM_DATE_KEY,
+    SOUND_KEY, FC_MASTERY_KEY, BADGE_SEEN_KEY, ACTIVITY_LOG_KEY, THEME_KEY, 'cybersec_nav_v1', 'cybersec_bg_v1', EXAM_DATE_KEY,
     EXPOSURE_STORAGE_KEY, EXAM_POLICY_KEY, EXAM_SUPPLEMENTAL_KEY, CLI_MASTERY_KEY, CLI_LAB_KEY, 'cybersec_cmd_cards_v1', 'cybersec_ports_v1', 'cybersec_simrec_v1', 'cybersec_attacks_v1', 'cybersec_helpdrill_v1', 'cybersec_atc_v1', 'cybersec_acronyms_v1', 'cybersec_recognition_v1', 'cybersec_cmdquery_v1', 'cybersec_invest_v1', 'cybersec_evidence_v1', 'cybersec_soc_v1', 'cybersec_qsb_v1',
     'cybersec_daily_goal_v1', 'cybersec_study_planner_v1', 'cybersec_daily_challenge_v1', 'cybersec_career_checklist_v1', 'cybersec_reconops_v1', 'cybersec_jobsim_v1', 'cybersec_exam_inprogress_v1', 'cybersec_recent_examq_v1', 'cybersec_exam_instant_feedback_v1', 'cybersec_text_size_v1', 'cybersec_density_v1', 'cybersec_dyslexia_font_v1', 'cybersec_acr_expand_v1', 'cybersec_traps_v1', 'cybersec_academy_v1'
   ];

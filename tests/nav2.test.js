@@ -96,6 +96,8 @@ ok('thin scrollbar replaces the glowing one', /::-webkit-scrollbar\{ width:8px; 
 ok('scanlines reduced', /--scan-line:rgba\(var\(--accent-rgb\),0\.012\)/.test(html));
 ok('Lucide icons embedded with attribution (offline)', /Icons: Lucide \(https:\/\/lucide\.dev\), ISC License/.test(html));
 ok('tab side panels move into the main area on all screen sizes', /nav2: the tab's own controls live in the main area/.test(html) && /dashboard: 'dashboard-tab', readiness: 'readiness-tab' \}/.test(html));
+ok('server-room background on dark themes, with an Appearance switch and saved choice', /body\.bg-image:not\(\.theme-light\) #main::before\{/.test(html) && /images\/bg-server-1376\.webp/.test(html) && /sw\('bgimg'/.test(html) && /'cybersec_bg_v1', EXAM_DATE_KEY/.test(html));
+ok('background images exist and are cached best-effort', ['images/bg-server-1376.webp', 'images/bg-server-900.webp'].every(f => require('fs').existsSync(require('path').join(__dirname, '..', f))) && /'\.\/images\/bg-server-900\.webp'/.test(require('fs').readFileSync(require('path').join(__dirname, '..', 'sw.js'), 'utf8')));
 let fail = 0; checks.forEach(([n, c]) => { if(!c){ fail++; console.log('FAIL', n); } });
 errors.forEach(e => { fail++; console.log('ERROR', e); });
 console.log(`nav2: ${checks.filter(c => c[1]).length} passed, ${fail} failed`);

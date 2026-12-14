@@ -201,6 +201,10 @@
     ov.innerHTML = dataSheetHtml();
     const x = document.getElementById('st-close'); if(x && x.focus) x.focus();
   }
+  function nav2SetBg(on, save){
+    document.body.classList.toggle('bg-image', !!on);
+    if(save){ try{ lsSet('cybersec_bg_v1', on ? '1' : '0'); }catch(e){} }
+  }
   function nav2ExpandAll(){ document.querySelectorAll('#tab-bar .nav2-list[hidden]').forEach(l => { l.hidden = false; const h = l.parentNode.querySelector('.nav2-sec-head'); if(h) h.setAttribute('aria-expanded', 'true'); }); }
   function nav2DoAct(act){
     if(act === 'settings') openSettings();
@@ -224,6 +228,7 @@
     const bnIcons = { home: 'layout-dashboard', academy: 'graduation-cap', quizzes: 'target', exam: 'clipboard-check', readiness: 'gauge' };
     document.querySelectorAll('#m-bottomnav .m-bn').forEach(b => { const i = b.querySelector('.m-bn-i'); const ic = bnIcons[b.getAttribute('data-tab')]; if(i && ic) i.innerHTML = navIcon(ic); });
     nav2SetRail(nav2Load().rail && !mIsShell(), false);
+    { let bg = '1'; try{ bg = localStorage.getItem('cybersec_bg_v1') || '1'; }catch(e){} nav2SetBg(bg !== '0', false); }
     sb.addEventListener('click', e => {
       const t = e.target && e.target.closest ? e.target : null; if(!t) return;
       const head = t.closest('.nav2-sec-head');
