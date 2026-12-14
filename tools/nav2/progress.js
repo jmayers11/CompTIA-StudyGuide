@@ -271,7 +271,10 @@
     if(!root || !root.querySelectorAll) return;
     const re = /^\s*((?:\p{Extended_Pictographic}|\p{Regional_Indicator})(?:️|⃣|[\u{1F3FB}-\u{1F3FF}]|‍\p{Extended_Pictographic}️?)*)\s*/u;
     const M = uiEmojiIcons();
-    root.querySelectorAll('h2, h3, h4, .dash-section-title, .home-countdown-label, button.btn, .home-countdown-edit-btn, .today-ico').forEach(el => {
+    root.querySelectorAll(['h2, h3, h4, summary, label, .dash-section-title, .home-countdown-label, button.btn, .home-countdown-edit-btn, .today-ico',
+      '.atc-card-head, .cmdc-head > span, .cmdc-label, .mo-card-title, .ops-scenario-title, .ops-phase-title, .rs-title, .lab-title, .saved-exam-title',
+      '.daily-challenge-title, .track-card-title, .home-card-title, .cram-domain-title, .section-title, .section-head, .pbq-exhibit-title',
+      '.cli-card-head, .cmdc-alt-title, .trap-row-head, .exam-topbar-title, .whatsnew-card li, .qz-pool-info > strong:first-child'].join(', ')).forEach(el => {
       let tn = null;
       for(const n of Array.from(el.childNodes)){ if(n.nodeType === 3){ if(n.nodeValue.trim()){ tn = n; break; } } else break; }
       if(!tn) return;
@@ -279,7 +282,7 @@
       const key = m[1].replace(/[️‍]|[\u{1F3FB}-\u{1F3FF}]/gu, '').slice(0, 2), name = M[key] || M[Array.from(key)[0]];
       const rest = tn.nodeValue.slice(m[0].length);
       if(el.classList.contains('today-ico')){ tn.nodeValue = ''; el.innerHTML = progIcon(name || 'target'); return; }
-      if(!rest.trim()) return; // an emoji-only button keeps its emoji (it is its only label)
+      if(!rest.trim() && !tn.nextSibling) return; // an emoji-only label keeps its emoji (it is its only label)
       tn.nodeValue = rest;
       if(name){ const s = document.createElement('span'); s.className = 'ui-ic'; s.setAttribute('aria-hidden', 'true'); s.innerHTML = progIcon(name); el.insertBefore(s, tn); }
     });

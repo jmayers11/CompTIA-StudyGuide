@@ -317,4 +317,37 @@
   .cc-tile-s{ font-size:var(--fs-sm); color:var(--muted); }
   body.theme-light .cc-tile-mark{ color:#fff; }
   @media (max-width:420px){ .cc-tiles{ gap:8px; } .cc-tile-txt{ padding:8px 10px 10px; } }
+  /* ---- design system round 2: tables, charts, in-session screens, card titles ---- */
+  .exposure-table, .bc-table, .ac-table, .pbq-con-table{ font-size:13px; border-collapse:separate; border-spacing:0; }
+  .exposure-table th, .bc-table th, .ac-table th, .pbq-con-table th{ font-family:inherit; font-size:11px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--muted); background:rgba(255,255,255,0.025); padding:8px 10px; border-bottom:1px solid var(--border); }
+  .exposure-table td, .bc-table td, .pbq-con-table td{ padding:8px 10px; border-bottom:1px solid var(--border); }
+  .exposure-table tbody tr:last-child td, .bc-table tbody tr:last-child td{ border-bottom:none; }
+  .exposure-table tbody tr:hover td, .bc-table tbody tr:hover td{ background:rgba(var(--accent-rgb),0.05); }
+  body.theme-light .exposure-table th, body.theme-light .bc-table th{ background:rgba(0,0,0,0.03); }
+  .exposure-table-wrap, .bc-table-wrap, .ac-tablewrap{ border:1px solid var(--border); border-radius:var(--r-lg); background:var(--panel); overflow-x:auto; }
+  .exposure-table-wrap .exposure-table, .bc-table-wrap .bc-table{ margin:0; }
+  .ac-table th, .ac-table td{ padding:8px 10px; }
+  .dash-chart-svg text, #main-inner svg text{ font-family:inherit; }
+  .dash-chart-legend{ font-family:inherit; font-size:var(--fs-sm); }
+  /* in-session screens */
+  .cmdc-wrap{ max-width:760px; }
+  .cmdc-head{ font-size:var(--fs-sm); }
+  .cmdc-head > span:first-child{ display:inline-flex; align-items:center; font-weight:700; color:var(--text); }
+  .cmdc-head .ui-ic, .cmdc-label .ui-ic, .atc-card-head .ui-ic, .mo-card-title .ui-ic, .ops-scenario-title .ui-ic, .rs-title .ui-ic, .lab-title .ui-ic,
+  .daily-challenge-title .ui-ic, .home-card-title .ui-ic, .section-title .ui-ic, .section-head .ui-ic, .cli-card-head .ui-ic, .trap-row-head .ui-ic,
+  .exam-topbar-title .ui-ic, summary .ui-ic, label .ui-ic, .whatsnew-card li .ui-ic, .cram-domain-title .ui-ic, .pbq-exhibit-title .ui-ic{
+    display:inline-flex; color:var(--accent); margin-right:6px; vertical-align:-3px; }
+  .cmdc-head .ui-ic .nav2-ic, .cmdc-label .ui-ic .nav2-ic, .atc-card-head .ui-ic .nav2-ic, .mo-card-title .ui-ic .nav2-ic, .ops-scenario-title .ui-ic .nav2-ic,
+  .rs-title .ui-ic .nav2-ic, .lab-title .ui-ic .nav2-ic, .daily-challenge-title .ui-ic .nav2-ic, .home-card-title .ui-ic .nav2-ic, .section-title .ui-ic .nav2-ic,
+  .section-head .ui-ic .nav2-ic, .cli-card-head .ui-ic .nav2-ic, .trap-row-head .ui-ic .nav2-ic, .exam-topbar-title .ui-ic .nav2-ic, summary .ui-ic .nav2-ic,
+  label .ui-ic .nav2-ic, .whatsnew-card li .ui-ic .nav2-ic, .cram-domain-title .ui-ic .nav2-ic, .pbq-exhibit-title .ui-ic .nav2-ic{ width:var(--ic-sm); height:var(--ic-sm); }
+  .cmdc-label{ font-family:inherit; display:flex; align-items:center; }
+  .cmdq-card{ border-radius:var(--r-lg); }
+  .cmdq-prompt{ font-size:18px; }
+  .atc-card-head{ font-size:var(--fs-md); font-weight:800; }
+  .atc-tag{ font-family:inherit; }
+  #focus-mode-btn{ font-family:inherit; text-transform:none; letter-spacing:0; font-size:var(--fs-sm); border-radius:var(--r-md); box-shadow:var(--elev-1); }
+  #focus-mode-btn:hover{ transform:none; }
+  .exam-domain-tag, .qz-domain-tag{ font-family:inherit; }
+  summary{ cursor:pointer; }
   /* NAV2_CSS_END */

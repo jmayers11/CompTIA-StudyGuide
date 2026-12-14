@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-13 (late night, 4): design system round 2
+- Tables (SOC queue, readiness and practice-exam tables, exposure, coverage, attack comparisons, cram tables, lesson tables) share one style: framed with rounded corners, small uppercase column headers, roomier rows, row highlight on hover.
+- Charts use the app font for labels and legends.
+- In-session screens: investigation and command drills use a wider column; drill, SOC and case headers are bolder with icons; the Focus Mode button matches the other buttons.
+- Card titles that started with an emoji (investigation cases, SOC shifts, drills, labs, daily challenge, cram domains, collapsible "How these are calculated" sections and others) now show a Lucide icon instead.
+
 ## 2026-12-13 (late night, 3): Home landing redesign
 - Home now opens like the owner's concept: the red-tailed hawk banner as an image card with "Redtail · Training environment / Your mission continues. / Detect. Analyze. Respond. Certify." underneath, then four image tiles — SOC Operations, Investigations, Command Center (Commands & Queries on CySA+, Command Line Lab elsewhere) and Certification Center — then the command center.
 - Tiles use the owner's art: images/source/sections/<soc|invest|command|exam>.* become images/sections/<key>-tile.webp via tools/make_section_banners.py. SOC uses the Operations hawk art until a dedicated image is added; the other three use a tinted crop of the server-room photo with the section icon.

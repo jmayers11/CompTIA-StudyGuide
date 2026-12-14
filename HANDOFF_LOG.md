@@ -614,3 +614,7 @@ Useful commands:
 - progress.js: progTiles/progTilesHtml/progWireTiles; tiles are prepended to the command center HTML. inject_nav2.py rewrites the hero text (eyebrow/title/sub) and wires tiles in renderHome. make_section_banners.py now also writes <key>-tile.webp (16:10, 640x400); secBannerList entries carry tile:true/false.
 - Waiting on owner art for soc, invest, command, exam tiles (realistic, owned or licensed, no watermarks).
 
+## Session 88 (2026-12-13, Claude): design system round 2
+- nav2.css: table, chart, in-session and card-title rules (round 2 block). progress.js uiIconize: wider selector list (card titles, summary, label, drill headers); an emoji followed by other markup is now replaced too (only a lone emoji label is kept).
+- Still waiting on owner art for tiles/banners: soc, invest, command, exam, academy, career.
+
