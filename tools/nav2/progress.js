@@ -247,7 +247,7 @@
     const small = !!(window.matchMedia && window.matchMedia('(max-width:720px)').matches);
     list.forEach(b => b.panels.forEach(id => {
       const p = document.getElementById(id); if(!p || !p.insertBefore || p.querySelector('.sec-banner')) return;
-      const el = document.createElement('div'); el.className = 'sec-banner'; el.setAttribute('role', 'img'); el.setAttribute('aria-label', b.title + ': ' + b.sub);
+      const el = document.createElement('div'); el.className = 'sec-banner sec-' + b.key; el.setAttribute('role', 'img'); el.setAttribute('aria-label', b.title + ': ' + b.sub);
       el.style.backgroundImage = `url('images/sections/${b.key}-${small ? 720 : 1400}.webp')`;
       el.innerHTML = `<div class="sec-banner-text"><div class="sec-banner-title">${escapeHtml(b.title)}</div><div class="sec-banner-sub">${escapeHtml(b.sub)}</div></div>`;
       p.insertBefore(el, p.firstChild);
@@ -271,10 +271,11 @@
     if(!root || !root.querySelectorAll) return;
     const re = /^\s*((?:\p{Extended_Pictographic}|\p{Regional_Indicator})(?:️|⃣|[\u{1F3FB}-\u{1F3FF}]|‍\p{Extended_Pictographic}️?)*)\s*/u;
     const M = uiEmojiIcons();
+    root.querySelectorAll('.ui-ic[data-ic]').forEach(el => { if(!el.firstChild) el.innerHTML = progIcon(el.getAttribute('data-ic')); });
     root.querySelectorAll(['h2, h3, h4, summary, label, .dash-section-title, .home-countdown-label, button.btn, .home-countdown-edit-btn, .today-ico',
       '.atc-card-head, .cmdc-head > span, .cmdc-label, .mo-card-title, .ops-scenario-title, .ops-phase-title, .rs-title, .lab-title, .saved-exam-title',
       '.daily-challenge-title, .track-card-title, .home-card-title, .cram-domain-title, .section-title, .section-head, .pbq-exhibit-title',
-      '.cli-card-head, .cmdc-alt-title, .trap-row-head, .exam-topbar-title, .whatsnew-card li, .qz-pool-info > strong:first-child'].join(', ')).forEach(el => {
+      '.cli-card-head, .cmdc-alt-title, .trap-row-head, .exam-topbar-title, .whatsnew-card li, .qz-pool-info > strong:first-child, .ni-topic'].join(', ')).forEach(el => {
       let tn = null;
       for(const n of Array.from(el.childNodes)){ if(n.nodeType === 3){ if(n.nodeValue.trim()){ tn = n; break; } } else break; }
       if(!tn) return;

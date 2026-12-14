@@ -139,6 +139,7 @@
     const n = document.getElementById('nav2-cert-name'), s = document.getElementById('nav2-cert-sub'), ic = document.querySelector('#nav2-cert-btn .nav2-cert-ic'), b = document.getElementById('nav2-cert-btn');
     if(n) n.textContent = c ? c[0] : (activeTrack && TRACKS[activeTrack] ? TRACKS[activeTrack].label : 'Choose a certification');
     if(s) s.textContent = c ? c[1] : '';
+    try{ document.querySelectorAll('.nw-cert').forEach(e => { e.textContent = (c ? c[0] : '') || 'certification'; }); }catch(e){}
     if(ic) ic.textContent = c ? c[2] : '?';
     if(b) b.setAttribute('data-tip', 'Certification: ' + (c ? c[0] : 'not chosen'));
   }

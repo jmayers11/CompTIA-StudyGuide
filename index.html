@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CyberSec Notes</title>
+<title>JIRSN CyberSec Academy</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="CyberSec">
+<meta name="apple-mobile-web-app-title" content="JIRSN CyberSec">
 <meta name="theme-color" content="#0f1420">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4669,6 +4669,11 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
   #focus-mode-btn:hover{ transform:none; }
   .exam-domain-tag, .qz-domain-tag{ font-family:inherit; }
   summary{ cursor:pointer; }
+  .sec-banner.sec-academy::after{ background:linear-gradient(270deg, rgba(7,10,17,0.86) 0%, rgba(7,10,17,0.5) 45%, rgba(7,10,17,0.05) 100%); }
+  .sec-banner.sec-academy .sec-banner-text{ left:auto; right:20px; text-align:right; }
+  .sec-banner.sec-exam{ background-position:center 45%; }
+  .ni-topic .ui-ic{ display:inline-flex; color:var(--muted); margin-right:6px; vertical-align:-2px; }
+  .ni-topic .ui-ic .nav2-ic{ width:14px; height:14px; }
   /* NAV2_CSS_END */
   /* ACADEMY_CSS_START */
   .ac-row{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:10px 0; }
@@ -4875,7 +4880,8 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
     </div>
     </div>
     <div class="nav2-foot" id="nav2-foot"></div>
-    <div id="nav2-legacy" hidden>
+    <!-- Original sidebar controls, kept hidden: scripts, shortcuts and tests still use their IDs. The visible versions are in the sidebar System section and Data Management. -->
+    <div id="nav2-legacy" hidden aria-hidden="true">
     <div id="theme-picker" role="group" aria-label="Color theme">
       <button class="theme-swatch-btn" data-theme="dark" title="Dark (default)" aria-label="Dark theme"><span class="theme-swatch theme-swatch-dark"></span></button>
       <button class="theme-swatch-btn" data-theme="light" title="Light" aria-label="Light theme"><span class="theme-swatch theme-swatch-light"></span></button>
@@ -5039,7 +5045,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
     <div id="welcome">
       <div style="font-size:52px; line-height:1; margin-bottom:10px;">📝</div>
       <h2>Welcome 👋</h2>
-      <p>Select a note on the left, or click "+ New Note" to start taking notes for your Network+ course. You can also upload a PowerPoint or a PDF (e.g. slides exported to PDF) to auto-generate a note from your slides.</p>
+      <p>Select a note on the left, or click "+ New Note" to start taking notes for your <span class="nw-cert">certification</span> course. You can also upload a PowerPoint or a PDF (e.g. slides exported to PDF) to auto-generate a note from your slides.</p>
     </div>
 
     <div id="editor" style="display:none;">
@@ -5285,7 +5291,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
                 <div class="qz-config-label" style="margin-top:0;">Number of PBQs</div>
                 <input type="number" id="exam-pbq-count" min="1" max="46" value="4" aria-label="Number of PBQs">
               </div>
-              <div class="qz-pool-info" style="margin:0;" id="exam-pbq-info">The real exam typically includes 3–5 PBQs, usually near the start.</div>
+              <div class="qz-pool-info" style="margin:0;" id="exam-pbq-info">CompTIA does not publish a fixed number of PBQs. Real exams usually include a few, often near the start, and the count varies between exams.</div>
             </div>
             <button type="button" id="exam-allpbq-practice-btn" class="btn primary" style="width:100%; margin-top:10px; font-size:12px; padding:6px 10px;">🧩 Practice All PBQ Types (log analysis, firewall/ACL, diagrams, certificates, matching, ordering, CLI, untimed)</button>
             <button type="button" id="exam-subnet-practice-btn" class="btn" style="width:100%; margin-top:8px; font-size:12px; padding:6px 10px;">📐 Practice Subnetting Math Only (network/broadcast/host calcs, untimed)</button>
@@ -5337,7 +5343,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
 
       <div id="exam-review-screen" style="display:none;">
         <div class="quiz-question-card">
-          <h3 style="margin-top:0;">📋 Review Before Submitting</h3>
+          <h3 style="margin-top:0;"><span class="ui-ic" data-ic="clipboard-check" aria-hidden="true"></span>Review Before Submitting</h3>
           <div id="exam-review-stats" style="margin-bottom:12px; color:var(--muted); font-size:13px;"></div>
           <div id="exam-review-grid" class="exam-qgrid"></div>
           <div id="exam-review-nav" class="exam-review-nav">
@@ -5457,7 +5463,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
     </div>
 
     <div id="ports-panel" style="display:none;">
-      <h2>🔌 Ports Quiz</h2>
+      <h2><span class="ui-ic" data-ic="network" aria-hidden="true"></span>Ports Quiz</h2>
       <div class="qz-pool-info" style="margin-top:0;">Practice the port numbers and protocols that Security+ and Network+ expect. Select an answer, then Submit Answer to see the explanation.</div>
       <div class="cmdc-controls">
         <label>Questions<select id="pq-count"><option value="10">10</option><option value="20" selected>20</option><option value="40">40</option></select></label>
@@ -5470,7 +5476,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
     </div>
 
     <div id="attacks-panel" style="display:none;">
-      <h2>🛡️ Attack Recognition</h2>
+      <h2><span class="ui-ic" data-ic="shield-alert" aria-hidden="true"></span>Attack Recognition</h2>
       <div class="qz-pool-info" style="margin-top:0;">Security+ SY0-701 attacks that are easy to mix up. Four question types: description → attack, attack → description, scenario or log → attack, and attack → best mitigation. Select an answer, then Submit Answer for the memory hook and how it differs from the look-alikes. Supplemental drill, kept separate from practice exam scores.</div>
       <div class="cmdc-controls">
         <label>Questions<select id="atk-count"><option value="10">10</option><option value="20" selected>20</option><option value="40">40</option><option value="full">Full bank</option></select></label>
@@ -5483,7 +5489,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
     </div>
 
     <div id="analyst-panel" style="display:none;">
-      <h2>🧪 Analyst Training Center (CySA+)</h2>
+      <h2><span class="ui-ic" data-ic="scan-eye" aria-hidden="true"></span>Analyst Training Center (CySA+)</h2>
       <div class="qz-pool-info panel-intro" style="margin-top:0;">Read the evidence, then answer like an analyst: what it shows, what matters most and what to do next. Six modules: SIEM, vulnerability management, threat hunting, network traffic, incident response and forensics, and reporting. All logs, hosts and data are synthetic. Supplemental practice, kept separate from practice exam scores; it is not an official CompTIA measure.</div>
       <div class="cmdc-controls">
         <label>Drills per session<select id="atc-count"><option value="2">2</option><option value="4" selected>4</option><option value="8">8</option><option value="all">All</option></select></label>
@@ -5493,7 +5499,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
     </div>
 
     <div id="acronyms-panel" style="display:none;">
-      <h2>🔤 Acronym Trainer</h2>
+      <h2><span class="ui-ic" data-ic="case-sensitive" aria-hidden="true"></span>Acronym Trainer</h2>
       <div class="qz-pool-info panel-intro" style="margin-top:0;">Every acronym on the official CompTIA lists: CySA+ CS0-004 (81) and Security+ SY0-701 (336), plus SecAI+ CY0-001 (46), Linux+ XK0-006 (75), Cloud+ CV0-004 (119) and SecurityX CAS-005 (139) study lists built from the exam objectives (not official CompTIA lists). Expansions are shown as CompTIA prints them, with a note where the common name differs. Each card also says what the term does and gives a short example, because the exam asks you to apply acronyms, not just spell them out. Supplemental practice, separate from practice exam scores.</div>
       <div class="acr-views"><button type="button" class="btn acr-view-btn" data-v="cards">🗂️ Flashcards</button><button type="button" class="btn acr-view-btn" data-v="quiz">❓ Quiz</button><button type="button" class="btn acr-view-btn" data-v="list">📖 List</button></div>
       <div class="cmdc-controls">
@@ -5509,14 +5515,14 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
     </div>
 
     <div id="recognition-panel" style="display:none;">
-      <h2>🧠 Recognition Quizzes (CySA+)</h2>
+      <h2><span class="ui-ic" data-ic="lightbulb" aria-hidden="true"></span>Recognition Quizzes (CySA+)</h2>
       <div class="qz-pool-info panel-intro" style="margin-top:0;">Quick items across many quiz types: Windows Event IDs, Linux logs, SIEM alerts, MITRE ATT&amp;CK tactics, scanner output, threat intelligence terms, tool selection, incident response actions, CVSS metrics, traffic anomalies and reporting metrics. Event IDs and CVSS values are asked both ways. All log lines and hosts are synthetic. Supplemental practice, separate from practice exam scores.</div>
       <div class="cmdc-controls"><label>Questions<select id="rec-count"><option value="10">10</option><option value="15" selected>15</option><option value="25">25</option><option value="all">All of the type</option></select></label></div>
       <div id="rec-area" style="margin-top:14px;"></div>
     </div>
 
     <div id="cmdquery-panel" style="display:none;">
-      <h2>🧾 Commands &amp; Queries (CySA+)</h2>
+      <h2><span class="ui-ic" data-ic="file-text" aria-hidden="true"></span>Commands &amp; Queries (CySA+)</h2>
       <div class="qz-pool-info panel-intro" style="margin-top:0;">17 short lessons with 60 interpretation questions. Each lesson covers what the tool is for, the patterns to recognize and a worked example. CompTIA lists tools and skills, not command syntax, so the focus is reading output and choosing the right tool rather than memorizing flags.</div>
       <div class="qz-pool-info"><strong>Tiers</strong> are this app's study guidance, not CompTIA's: <strong>Core</strong> = the tool or skill is named in the CS0-004 objectives; <strong>Supplemental</strong> = common analyst tools that support the objectives; <strong>Advanced</strong> = beyond the objectives, for extra practice.</div>
       <div class="cmdc-controls"><label>Tier<select id="cq-tier"><option value="all" selected>All tiers</option><option value="core">Core</option><option value="supplemental">Supplemental</option><option value="advanced">Advanced</option></select></label>
@@ -5526,25 +5532,25 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
     </div>
 
     <div id="academy-panel" style="display:none;">
-      <h2 id="academy-heading">🎓 JIRSN Cyber Academy · CySA+ CS0-004</h2>
+      <h2 id="academy-heading"><span class="ui-ic" data-ic="graduation-cap" aria-hidden="true"></span>JIRSN Cyber Academy · CySA+ CS0-004</h2>
       <div class="qz-pool-info panel-intro" id="academy-intro" style="margin-top:0;">A self-paced course built on the official CS0-004 objectives. Each lesson is a slide presentation with diagrams, a worked demonstration, checkpoints, a scenario exercise and an assessment. Original study material; not affiliated with CompTIA.</div>
       <div id="academy-area" style="margin-top:12px;"></div>
     </div>
 
     <div id="soc-panel" style="display:none;">
-      <h2>🖥️ SOC Simulation Center (CySA+)</h2>
+      <h2><span class="ui-ic" data-ic="monitor" aria-hidden="true"></span>SOC Simulation Center (CySA+)</h2>
       <div class="qz-pool-info panel-intro" style="margin-top:0;">Work a shift. As Tier 1, open each alert, pick the telemetry line that matters, choose a disposition and priority, and write a ticket note. Then, as Tier 2, decide the next step for each incident you escalated. The shift report scores triage, escalations and missed incidents. All hosts, users and logs are synthetic. Scored separately from exams, and not an official CompTIA measure.</div>
       <div id="soc-area" style="margin-top:14px;"></div>
     </div>
 
     <div id="invest-panel" style="display:none;">
-      <h2>🕵️ Investigations (CySA+)</h2>
+      <h2><span class="ui-ic" data-ic="search" aria-hidden="true"></span>Investigations (CySA+)</h2>
       <div class="qz-pool-info panel-intro" style="margin-top:0;">Multi-stage cases that follow an incident from the first alert through containment, eradication, recovery and reporting. Each case runs at three levels: <strong>Beginner</strong> (core stages, three choices, hints shown), <strong>Intermediate</strong> (more stages, four choices, optional hints for half credit) and <strong>Advanced</strong> (every stage, all choices, no hints). All people, hosts and data are fictional. These are training exercises, kept separate from practice exam scores.</div>
       <div id="inv-area" style="margin-top:14px;"></div>
     </div>
 
     <div id="climastery-panel" style="display:none;">
-      <h2 id="cli-mastery-heading">⌨️ Security+ Command-Line Mastery</h2>
+      <h2 id="cli-mastery-heading"><span class="ui-ic" data-ic="keyboard" aria-hidden="true"></span>Security+ Command-Line Mastery</h2>
       <div class="cli-actions" style="margin:0 0 10px;"><button type="button" class="btn primary" id="cli-sec-btn-cards">🗂️ Flashcards</button><button type="button" class="btn" id="cli-sec-btn-quiz">🎯 Command Quiz</button><button type="button" class="btn" id="cli-sec-btn-lab">🧪 Terminal Lab</button><button type="button" class="btn" id="cli-sec-btn-simq">🧩 Sim Command Recognition</button><button type="button" class="btn" id="cli-sec-btn-helpd">🆘 Help Drill</button></div>
       <div id="cli-section-helpd" style="display:none;">
         <div class="qz-pool-info" style="margin-top:0;">Find it with help: each task needs an option you may not have memorized. Like the help function in the real exam terminal, type <code>help</code> to list commands, or <code>COMMAND --help</code> (Linux) / <code>COMMAND /?</code> (Windows) to read a command's options, then build the command. Lookups are free; the score counts commands that work on the first try.</div>
@@ -6176,7 +6182,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
       </div>`;
     const certOptions = Object.keys(CERTIFICATIONS).filter(k => CERTIFICATIONS[k].passingScore).map(k => `<option value="${k}" ${k === ck ? 'selected' : ''}>${escapeHtml(CERTIFICATIONS[k].label)}</option>`).join('');
     el.innerHTML = `
-      <h2>🎯 Exam Readiness</h2>
+      <h2><span class="ui-ic" data-ic="target" aria-hidden="true"></span>Exam Readiness</h2>
       <div class="cli-controls"><label>Certification<select id="readiness-cert">${certOptions}</select></label></div>
       ${trend30Html(ck)}
       ${certIsPassFail(ck) ? `<div class="readiness-disclaimer"><strong>Practice score only.</strong> SecurityX is a pass/fail exam and CompTIA publishes no score or passing mark. This app scores in points (multiple choice 1 point; PBQs 3–6 points with partial credit) and shows the points percentage against a ${CERTIFICATIONS[ck].practiceTarget}% practice target chosen for study purposes. Treat every number here as a study signal, not a prediction of passing.</div>` : ''}
@@ -56631,6 +56637,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
     const n = document.getElementById('nav2-cert-name'), s = document.getElementById('nav2-cert-sub'), ic = document.querySelector('#nav2-cert-btn .nav2-cert-ic'), b = document.getElementById('nav2-cert-btn');
     if(n) n.textContent = c ? c[0] : (activeTrack && TRACKS[activeTrack] ? TRACKS[activeTrack].label : 'Choose a certification');
     if(s) s.textContent = c ? c[1] : '';
+    try{ document.querySelectorAll('.nw-cert').forEach(e => { e.textContent = (c ? c[0] : '') || 'certification'; }); }catch(e){}
     if(ic) ic.textContent = c ? c[2] : '?';
     if(b) b.setAttribute('data-tip', 'Certification: ' + (c ? c[0] : 'not chosen'));
   }
@@ -57001,7 +57008,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
     const small = !!(window.matchMedia && window.matchMedia('(max-width:720px)').matches);
     list.forEach(b => b.panels.forEach(id => {
       const p = document.getElementById(id); if(!p || !p.insertBefore || p.querySelector('.sec-banner')) return;
-      const el = document.createElement('div'); el.className = 'sec-banner'; el.setAttribute('role', 'img'); el.setAttribute('aria-label', b.title + ': ' + b.sub);
+      const el = document.createElement('div'); el.className = 'sec-banner sec-' + b.key; el.setAttribute('role', 'img'); el.setAttribute('aria-label', b.title + ': ' + b.sub);
       el.style.backgroundImage = `url('images/sections/${b.key}-${small ? 720 : 1400}.webp')`;
       el.innerHTML = `<div class="sec-banner-text"><div class="sec-banner-title">${escapeHtml(b.title)}</div><div class="sec-banner-sub">${escapeHtml(b.sub)}</div></div>`;
       p.insertBefore(el, p.firstChild);
@@ -57025,10 +57032,11 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
     if(!root || !root.querySelectorAll) return;
     const re = /^\s*((?:\p{Extended_Pictographic}|\p{Regional_Indicator})(?:️|⃣|[\u{1F3FB}-\u{1F3FF}]|‍\p{Extended_Pictographic}️?)*)\s*/u;
     const M = uiEmojiIcons();
+    root.querySelectorAll('.ui-ic[data-ic]').forEach(el => { if(!el.firstChild) el.innerHTML = progIcon(el.getAttribute('data-ic')); });
     root.querySelectorAll(['h2, h3, h4, summary, label, .dash-section-title, .home-countdown-label, button.btn, .home-countdown-edit-btn, .today-ico',
       '.atc-card-head, .cmdc-head > span, .cmdc-label, .mo-card-title, .ops-scenario-title, .ops-phase-title, .rs-title, .lab-title, .saved-exam-title',
       '.daily-challenge-title, .track-card-title, .home-card-title, .cram-domain-title, .section-title, .section-head, .pbq-exhibit-title',
-      '.cli-card-head, .cmdc-alt-title, .trap-row-head, .exam-topbar-title, .whatsnew-card li, .qz-pool-info > strong:first-child'].join(', ')).forEach(el => {
+      '.cli-card-head, .cmdc-alt-title, .trap-row-head, .exam-topbar-title, .whatsnew-card li, .qz-pool-info > strong:first-child, .ni-topic'].join(', ')).forEach(el => {
       let tn = null;
       for(const n of Array.from(el.childNodes)){ if(n.nodeType === 3){ if(n.nodeValue.trim()){ tn = n; break; } } else break; }
       if(!tn) return;
@@ -57077,7 +57085,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
   }
   /* PROG_END */
   /* SECBAN_START: generated by tools/inject_nav2.py from images/sections/ */
-  function secBannerList(){ return [{"key": "ops", "title": "Operations", "sub": "Apply your skills in hands-on simulations", "panels": ["soc-panel", "invest-panel", "analyst-panel", "climastery-panel", "cmdquery-panel", "recognition-panel", "reconops-panel", "jobsim-panel", "attacks-panel"], "tile": true}]; }
+  function secBannerList(){ return [{"key": "academy", "title": "Cyber Academy", "sub": "Knowledge and learning", "panels": ["academy-panel"], "tile": true}, {"key": "soc", "title": "SOC Simulation Center", "sub": "Operational training", "panels": ["soc-panel"], "tile": true}, {"key": "invest", "title": "Investigations", "sub": "Evidence and threat analysis", "panels": ["invest-panel"], "tile": true}, {"key": "command", "title": "Command Center", "sub": "Technical proficiency", "panels": ["climastery-panel", "cmdquery-panel"], "tile": true}, {"key": "exam", "title": "Certification Center", "sub": "Exams and assessments", "panels": ["exam-panel"], "tile": true}, {"key": "career", "title": "Career Center", "sub": "Professional development", "panels": ["careerprep-panel"], "tile": true}, {"key": "ops", "title": "Operations", "sub": "Apply your skills in hands-on simulations", "panels": ["soc-panel", "invest-panel", "analyst-panel", "climastery-panel", "cmdquery-panel", "recognition-panel", "reconops-panel", "jobsim-panel", "attacks-panel"], "tile": true}]; }
   (function(){ try{ secBannerInit(); }catch(e){} try{ uiIconizeStart(); }catch(e){} })();
   /* SECBAN_END */
   /* ---------- Boot sequence ---------- */

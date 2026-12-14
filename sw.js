@@ -1,4 +1,4 @@
-// Service worker for CyberSec Notes — enables full offline use after the first online load.
+// Service worker for JIRSN CyberSec Academy — enables full offline use after the first online load.
 //
 // MAINTENANCE NOTE: index.html is fetched network-first (see the fetch handler below), so page
 // updates appear on the next load without any change here. Bump CACHE_VERSION only when sw.js

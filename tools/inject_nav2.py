@@ -210,5 +210,21 @@ once("    { const cb = document.getElementById('hh-continue'); if(cb) cb.addEven
      "    { const cb = document.getElementById('hh-continue'); if(cb) cb.addEventListener('click', () => { try{ cont.go(); }catch(e){} }); }\n    try{ progWireTiles(document.getElementById('home-greeting')); }catch(e){}",
      "progWireTiles(document.getElementById('home-greeting'))")
 
+# ---------- 7) consistency fixes ----------
+once('<title>CyberSec Notes</title>', '<title>JIRSN CyberSec Academy</title>', '<title>JIRSN CyberSec Academy</title>')
+once('<meta name="apple-mobile-web-app-title" content="CyberSec">', '<meta name="apple-mobile-web-app-title" content="JIRSN CyberSec">', 'content="JIRSN CyberSec"')
+once('to start taking notes for your Network+ course.', 'to start taking notes for your <span class="nw-cert">certification</span> course.', 'class="nw-cert"')
+once('The real exam typically includes 3–5 PBQs, usually near the start.',
+     'CompTIA does not publish a fixed number of PBQs. Real exams usually include a few, often near the start, and the count varies between exams.',
+     'does not publish a fixed number of PBQs')
+# static panel headings: a leading emoji becomes a Lucide icon slot (filled at runtime), so the page reads cleanly without scripts too
+_EMO = {'📋': 'clipboard-check', '🔌': 'network', '🛡️': 'shield-alert', '🧪': 'scan-eye', '🔤': 'case-sensitive', '🧠': 'lightbulb', '🧾': 'file-text',
+        '🖥️': 'monitor', '🕵️': 'search', '⌨️': 'keyboard', '🎯': 'target'}
+def _h(m):
+    ic = _EMO.get(m.group(2))
+    return m.group(1) + (f'<span class="ui-ic" data-ic="{ic}" aria-hidden="true"></span>' if ic else '')
+h = re.sub(r"(<h[234][^>]*>)\s*(📋|🔌|🛡️|🧪|🔤|🧠|🧾|🖥️|🕵️|⌨️|🎯)\s*", _h, h)
+
+once('    <div id="nav2-legacy" hidden>', '    <!-- Original sidebar controls, kept hidden: scripts, shortcuts and tests still use their IDs. The visible versions are in the sidebar System section and Data Management. -->\n    <div id="nav2-legacy" hidden aria-hidden="true">', 'id="nav2-legacy" hidden aria-hidden="true"')
 open(BASE, 'w', encoding='utf-8', newline='\n').write(h)
 print('nav2 applied to base:', 'id="nav2-shell"' in h, '| js', 'NAV2_END' in h, '| css', 'NAV2_CSS_END' in h)

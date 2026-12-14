@@ -350,4 +350,9 @@
   #focus-mode-btn:hover{ transform:none; }
   .exam-domain-tag, .qz-domain-tag{ font-family:inherit; }
   summary{ cursor:pointer; }
+  .sec-banner.sec-academy::after{ background:linear-gradient(270deg, rgba(7,10,17,0.86) 0%, rgba(7,10,17,0.5) 45%, rgba(7,10,17,0.05) 100%); }
+  .sec-banner.sec-academy .sec-banner-text{ left:auto; right:20px; text-align:right; }
+  .sec-banner.sec-exam{ background-position:center 45%; }
+  .ni-topic .ui-ic{ display:inline-flex; color:var(--muted); margin-right:6px; vertical-align:-2px; }
+  .ni-topic .ui-ic .nav2-ic{ width:14px; height:14px; }
   /* NAV2_CSS_END */

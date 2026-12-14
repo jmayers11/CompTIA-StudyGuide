@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-13 (late night, 5): Redtail section images + consistency fixes
+- Six owner-supplied section images (soc, invest, command, exam, academy, career; 1600x900, no watermarks) now drive the four Home tiles and the banners for SOC Simulator, Investigations, Command Line Lab and Commands & Queries, Practice Exams, Academy and Career Prep. Other Operations pages keep the analyst-console hawk banner. The Academy banner puts its title on the right because the hawk sits on the left.
+- Browser tab and iOS home-screen titles now read "JIRSN CyberSec Academy" / "JIRSN CyberSec" (was "CyberSec Notes").
+- The Notes welcome message names the active certification instead of always saying Network+.
+- Exam Mode no longer claims a fixed "3-5 PBQs": CompTIA publishes no fixed PBQ count.
+- The hidden original sidebar controls (kept because scripts, shortcuts and tests use their IDs) are now also aria-hidden and commented in the page source; their visible versions are in System and Data Management.
+- Panel headings in the page source use icon slots instead of leading emoji, so the page reads cleanly even before scripts run; note titles in the Notes list use an icon too.
+
 ## 2026-12-13 (late night, 4): design system round 2
 - Tables (SOC queue, readiness and practice-exam tables, exposure, coverage, attack comparisons, cram tables, lesson tables) share one style: framed with rounded corners, small uppercase column headers, roomier rows, row highlight on hover.
 - Charts use the app font for labels and legends.

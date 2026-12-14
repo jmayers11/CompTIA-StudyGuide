@@ -618,3 +618,8 @@ Useful commands:
 - nav2.css: table, chart, in-session and card-title rules (round 2 block). progress.js uiIconize: wider selector list (card titles, summary, label, drill headers); an emoji followed by other markup is now replaced too (only a lone emoji label is kept).
 - Still waiting on owner art for tiles/banners: soc, invest, command, exam, academy, career.
 
+## Session 89 (2026-12-13, Claude): section images + consistency fixes
+- Owner images in images/source/sections/*.png (from JIRSN_Redtail_Section_Images.zip); built with tools/make_section_banners.py. Banner priority = SECTIONS order (specific keys before ops).
+- inject_nav2.py section 7: title, apple title, notes welcome (.nw-cert, filled by nav2Cert), PBQ count text, static heading emoji -> <span class="ui-ic" data-ic>, legacy block aria-hidden. academy_src/patch.py heading uses an icon slot. sw.js comment renamed (no version bump needed).
+- Observation for the owner: one built-in note is titled "Professor Messer Course Notes Gap-Fill" (Network+). It is the owner's own note data and was left unchanged.
+
