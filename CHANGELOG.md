@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-13 (late night, 9): PBQ count wording
+- Removed the last "3-5 PBQs" claim (a code comment in the page source). The only remaining PBQ counts describe this app's own practice exams (for example "86 questions + 4 PBQs"), which are accurate.
+
 ## 2026-12-13 (late night, 8): TALON training assistant
 - Study-Bot and Sgt. Byte are now one assistant, TALON. Clicking the hawk opens a panel: a greeting by rank, one insight from your own results (strongest and weakest domain from recent full exams, or from first-attempt answers), a module-specific role and tip (training advisor, cybersecurity instructor, supervising analyst, investigation mentor, technical instructor, performance analyst, career development advisor), and up to five recommended actions that run real steps (continue training, Today's mission items, Exam Readiness, search).
 - "Ask TALON" answers from the app's own material on this device: the acronym list, quick-recall cards and the active course's lessons, with a link into full search for notes, questions and PBQs. No AI service is called and nothing is made up; unmatched questions say so.

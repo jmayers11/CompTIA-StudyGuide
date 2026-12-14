@@ -276,5 +276,10 @@ once("""  function sgtSay(message, holdMs){
     const mascot = document.getElementById('sgt-mascot');""", "TALON speaks for the exam proctor too")
 once("  /* ---------- Second character: Sgt. Byte (Exam Mode only) ---------- */", "  /* ---------- Exam proctor lines (spoken by TALON; Exam Mode only) ---------- */", "Exam proctor lines (spoken by TALON")
 
+
+# PBQ count: CompTIA publishes no fixed number, so code comments should not state one either
+once("     The real N10-009 exam mixes in 3-5 performance-based items alongside\n     multiple choice",
+     "     Real CompTIA exams mix a varying number of performance-based items (CompTIA publishes no fixed\n     count) in with multiple choice", "CompTIA publishes no fixed\n     count")
+
 open(BASE, 'w', encoding='utf-8', newline='\n').write(h)
 print('nav2 applied to base:', 'id="nav2-shell"' in h, '| js', 'NAV2_END' in h, '| css', 'NAV2_CSS_END' in h)
