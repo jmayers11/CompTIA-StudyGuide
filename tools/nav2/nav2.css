@@ -433,4 +433,21 @@
   body.theme-light .tl-msg, body.theme-light .tl-act{ background:rgba(0,0,0,0.02); }
   @media (max-width:860px){ #talon-panel{ right:12px; left:12px; width:auto; bottom:calc(130px + env(safe-area-inset-bottom)); max-height:calc(100vh - 200px); } }
   @media (prefers-reduced-motion: reduce){ #talon-panel.open{ animation:none; } }
+  /* ---- Home: wide desktop layout ---- */
+  .home-col-main, .home-col-side{ display:contents; }
+  .home-cols{ display:flex; flex-direction:column; }
+  #home-countdown{ order:1; } #home-recommend{ order:2; } #home-saved-exam{ order:3; } #home-daily-challenge{ order:4; } #home-weekly-recap{ order:5; }
+  #home-daily-fact{ order:6; } #home-status-board{ order:7; } .home-act-title{ order:8; } #home-activity-feed{ order:9; } #home-card-grid{ order:10; }
+  @media (min-width:1200px){
+    body.ops-wide:not(.m-shell) #main-inner.wide{ max-width:1360px; }
+    body.ops-wide:not(.m-shell) #home-hero.home-hero img{ max-height:340px; object-position:60% 22%; }
+    body.ops-wide:not(.m-shell) .cc-tiles{ grid-template-columns:repeat(4, minmax(0, 1fr)); }
+    body.ops-wide:not(.m-shell) .cc-tile-img{ max-height:170px; }
+    body.ops-wide:not(.m-shell) .cc-actions{ grid-template-columns:minmax(0, 2fr) minmax(0, 1fr); }
+    body.ops-wide:not(.m-shell) .home-cols{ display:grid; grid-template-columns:minmax(0, 1.55fr) minmax(0, 1fr); gap:16px; align-items:start; }
+    body.ops-wide:not(.m-shell) .home-col-main, body.ops-wide:not(.m-shell) .home-col-side{ display:flex; flex-direction:column; min-width:0; }
+    body.ops-wide:not(.m-shell) .home-cols #home-recommend{ max-width:none; margin:0 0 16px; }
+    body.ops-wide:not(.m-shell) .home-cols .hh-card, body.ops-wide:not(.m-shell) .home-cols .home-recommend-card, body.ops-wide:not(.m-shell) .home-cols .today-card,
+    body.ops-wide:not(.m-shell) .home-cols .whatsnew-card, body.ops-wide:not(.m-shell) .home-cols .daily-challenge-card{ max-width:none; margin-left:0; margin-right:0; }
+  }
   /* NAV2_CSS_END */

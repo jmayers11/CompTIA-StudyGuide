@@ -297,5 +297,8 @@ once("    const OBJ = ['cybersec_nav_v1', 'cybersec_xpl_v1',", "    const OBJ = 
 # ---------- 12) Operations Campaigns page (tools/campaigns/inject_campaigns_tab.py) ----------
 exec(open(os.path.join(APP, 'tools', 'campaigns', 'inject_campaigns_tab.py'), encoding='utf-8').read())
 
+# ---------- 13) Home wide desktop layout (tools/nav2/home_wide.py) ----------
+exec(open(os.path.join(APP, 'tools', 'nav2', 'home_wide.py'), encoding='utf-8').read())
+
 open(BASE, 'w', encoding='utf-8', newline='\n').write(h)
 print('nav2 applied to base:', 'id="nav2-shell"' in h, '| js', 'NAV2_END' in h, '| css', 'NAV2_CSS_END' in h)

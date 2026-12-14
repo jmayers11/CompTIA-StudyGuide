@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-14 (evening, 2): wide Home on desktop
+- On screens 1200 px and wider, Home uses the same wide workspace as the operations pages (up to 1360 px): a shorter hero, the four training tiles in one row, and two columns below (mission, what's new, daily challenge and weekly recap on the left; exam countdown, knowledge briefing, status board and activity log on the right). Phones and narrow windows keep the single-column order. Source: tools/nav2/home_wide.py (inject_nav2.py section 13) and nav2.css.
+
 ## 2026-12-14 (evening): Operations Campaigns — immersive workspace
 - Operations Campaigns now has its own sidebar page under Operations · Apply (first item), separate from SOC shifts; the SOC page links to it. Operational pages (campaigns, SOC, investigations, labs, drills, readiness, analytics) use up to 1360 px on large screens; lessons and notes keep their narrower reading width.
 - Campaign landing: the cinematic campaign art, difficulty, mission count, estimated time, XP available, a completion ring, Begin Operation / Resume Operation, live stats, a mission timeline with locked, available, completed and mastered states (mastered = 100/100 without a hint), analyst competency bars, achievements, a fictional organization profile and an adversary dossier that reveals the symbol after mission 4 and the full profile after mission 5.
