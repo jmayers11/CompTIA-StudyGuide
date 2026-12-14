@@ -579,3 +579,8 @@ Useful commands:
 - Owner compared the app's CySA+ exams with the Chapple/Seidl CySA+ Study Guide (CS0-004): no topic gaps; owner keeps the current exam style. Asked for quick-review flashcards for recall items (mostly Security+ carry-over).
 - Added banks/recall_cards.py (128 original cards) + tools/inject_recall_cards.py (idempotent; edits the BASE file between RECALL_CARDS markers and wires the 'recall' flashcard source, due-review and domain filter). Re-run it, then build, after editing cards. Editing a card's text resets its schedule (key is front::back).
 - tests/recall-cards.test.js added (13 checks). Full suite passed; deployed 20:17. Base backup in backups/.
+
+## Session 82 (2026-12-13, Claude): installable app (PWA) + icon
+- Owner chose: installable web app (not Electron), original teal 'cyber falcon' icon in the style of his Forge brand.
+- Files: manifest.webmanifest, icons/* (from tools/make_app_icon.py, pycairo), tools/inject_pwa.py (head tags in BASE), sw.js v36 (OPTIONAL_URLS cached best-effort), tests/pwa-install.test.js.
+- The icons/ folder and manifest MUST be uploaded to GitHub next to index.html, or install shows a generic icon.
