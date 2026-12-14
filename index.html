@@ -4804,6 +4804,23 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
   .jx-mtitle{ display:flex; align-items:center; } #st-title, #dm-title{ display:flex; align-items:center; }
   @media (max-width:1050px){ .jx-kpis{ grid-template-columns:repeat(2, minmax(0, 1fr)); } .jx-duo{ grid-template-columns:minmax(0, 1fr); } }
   @media (max-width:780px){ .jx-head{ padding:20px 27% 20px 16px; background-size:auto 135px; box-shadow:inset 0 0 0 400px rgba(7,19,34,0.4); min-height:0; } #main-inner .jx-title{ overflow-wrap:anywhere; } .jx-kpi, .jx-card{ padding:15px; } .jx-kpi b{ font-size:26px; } }
+  /* ---- JIRSN choosers: Study Notes domains, Flashcards decks ---- */
+  .jx-chooser{ margin:0 0 14px; } .jx-chooser:empty{ display:none; }
+  .jx-pick-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+  .jx-clear{ font:inherit; font-size:12px; font-weight:700; background:none; border:none; color:#ff935e; cursor:pointer; padding:4px 0; }
+  .jx-picks{ display:grid; grid-template-columns:repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap:10px; }
+  #notes-tab .jx-picks, #m-tabctx #notes-tab .jx-picks{ grid-template-columns:repeat(auto-fill, minmax(min(150px, 100%), 1fr)); }
+  .jx-pick{ display:flex; flex-direction:column; align-items:flex-start; gap:2px; text-align:left; padding:12px 14px; min-height:84px; background:#101926; border:1px solid #243448; border-radius:12px; color:#becddd; font:inherit; cursor:pointer; transition:border-color .15s ease; }
+  body.theme-light .jx-pick{ background:var(--panel); border-color:var(--border); color:var(--text); }
+  .jx-pick:hover:not([disabled]){ border-color:rgba(255,135,80,0.6); }
+  .jx-pick:focus-visible{ outline:none; box-shadow:var(--focus-ring); }
+  .jx-pick.on{ border-color:#ff8750; box-shadow:inset 0 0 0 1px #ff8750; background:linear-gradient(160deg, rgba(255,135,80,0.12), #101926 70%); }
+  body.theme-light .jx-pick.on{ background:rgba(255,135,80,0.1); }
+  .jx-pick[disabled]{ opacity:0.5; cursor:not-allowed; }
+  .jx-pick-n{ font-size:24px; font-weight:800; line-height:1.1; color:var(--text); } body:not(.theme-light) .jx-pick-n{ color:#f4f7fb; }
+  .jx-pick-t{ font-weight:700; font-size:14px; color:var(--text); } body:not(.theme-light) .jx-pick-t{ color:#e8eef5; }
+  .jx-pick-s{ font-size:12px; color:#8fa3b8; line-height:1.35; }
+  .jx-pick.ext .jx-pick-t{ color:#8fd9ec; }
   /* NAV2_CSS_END */
   /* CAMPAIGNS_CSS_START: Security Operations Campaigns */
   .cmp-switch{ display:inline-flex; gap:4px; padding:4px; margin:12px 0 4px; border:1px solid var(--border); border-radius:var(--r-lg); background:var(--panel); }
@@ -5317,6 +5334,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
       <input type="file" id="pptx-upload-input" accept=".pptx,.pdf,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/pdf" style="display:none;">
     </div>
     <div id="upload-status"></div>
+    <div id="jx-note-domains" class="jx-chooser"></div>
     <div id="note-list"></div>
   </div>
 
@@ -5756,6 +5774,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
     </div>
 
     <div id="flashcards-panel" style="display:none;">
+      <div id="jx-fc-decks" class="jx-chooser"></div>
       <div class="fc-toolbar">
         <div class="fc-toolbar-summary" id="fc-toolbar-summary-row">
           <div id="fc-toolbar-summary-text" class="fc-toolbar-summary-text"></div>
@@ -47944,7 +47963,9 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
   function renderList(){
     const listEl = document.getElementById('note-list');
     const q = document.getElementById('search').value.trim();
+    try{ jxRenderNoteDomains(); }catch(e){}
     let filtered = visibleNotes().filter(n => matchesSearch(n, q));
+    try{ filtered = jxNoteFilter(filtered); }catch(e){}
     if(activeTagFilter){
       filtered = filtered.filter(n => (n.tags||[]).includes(activeTagFilter));
     }
@@ -54391,6 +54412,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
       const sel = document.getElementById('fc-source-select');
       sel.value = btn.getAttribute('data-value');
       sel.dispatchEvent(new Event('change'));
+      try{ jxRenderFcDecks(); }catch(e){}
     });
   });
   document.getElementById('fc-domain-select').addEventListener('change', fcApplyFilters);
@@ -58195,6 +58217,8 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
     const P = jxPages(), on = Object.prototype.hasOwnProperty.call(P, tab);
     document.body.classList.toggle('jx-on', on); h.hidden = !on;
     if(!on) return;
+    if(tab === 'flashcards') try{ jxRenderFcDecks(); }catch(e){}
+    if(tab === 'notes') try{ jxRenderNoteDomains(); }catch(e){}
     let label = tab; try{ label = nav2Meta().labels[tab] || tab; }catch(e){}
     let sub = P[tab];
     if(tab === 'dashboard'){ try{ const lv = levelFromXp(xpState.xp); sub = `Level ${lv} · ${(xpState.xp || 0).toLocaleString()} XP · ${xpState.currentStreak || 0}-day streak`; }catch(e){} }
@@ -58244,6 +58268,49 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
   function jxWireAnalytics(el){
     if(!el || !el.querySelectorAll) return;
     el.querySelectorAll('[data-jxdom]').forEach(b => b.addEventListener('click', () => { const k = b.getAttribute('data-jxdom'); if(k) jxQuizDomain(k); else { try{ switchTab('quizzes'); }catch(e){} } }));
+  }
+  /* ---- Study Notes: domain chooser (filters the notes list; counts are this track's notes) ---- */
+  function jxNoteDomains(){
+    const track = (typeof activeTrack !== 'undefined' && activeTrack) || 'network_plus', ck = (TRACKS[track] && TRACKS[track].cert) || track;
+    const doms = ((CERTIFICATIONS[ck] || {}).domains || []).map(d => ({ key: d.key, label: d.label }));
+    const keys = new Set(doms.map(d => d.key)), list = visibleNotes(), cnt = {}; let other = 0;
+    list.forEach(n => { const k = n.examDomain || ''; if(keys.has(k)) cnt[k] = (cnt[k] || 0) + 1; else other++; });
+    return { track, total: list.length, doms: doms.map(d => Object.assign(d, { n: cnt[d.key] || 0 })), other };
+  }
+  function jxNoteFilter(arr){
+    const st = jxNoteFilter.s; if(!st || st.track !== activeTrack || !st.dom) return arr;
+    const D = jxNoteDomains(), keys = new Set(D.doms.map(d => d.key));
+    return st.dom === '_other' ? arr.filter(n => !keys.has(n.examDomain || '')) : arr.filter(n => (n.examDomain || '') === st.dom);
+  }
+  function jxRenderNoteDomains(){
+    const el = document.getElementById('jx-note-domains'); if(!el) return;
+    const D = jxNoteDomains(), st = jxNoteFilter.s && jxNoteFilter.s.track === activeTrack ? jxNoteFilter.s.dom : '';
+    if(!D.total){ el.innerHTML = ''; return; }
+    const card = (k, label, n, sub) => `<button type="button" class="jx-pick${st === k ? ' on' : ''}" data-ndom="${escapeHtml(k)}" aria-pressed="${st === k}"${n || !k ? '' : ' disabled'}><span class="jx-pick-n">${n}</span><span class="jx-pick-t">${escapeHtml(label)}</span><span class="jx-pick-s">${escapeHtml(sub)}</span></button>`;
+    el.innerHTML = `<div class="jx-pick-head"><small class="jx-k">Browse by domain</small>${st ? '<button type="button" class="jx-clear" data-ndom="">Show all</button>' : ''}</div>
+      <div class="jx-picks">${card('', 'All notes', D.total, 'Every note for this track')}${D.doms.map(d => card(d.key, d.label.replace(/^\d+\.0\s*/, ''), d.n, d.label.match(/^\d+\.0/) ? 'Domain ' + d.label.match(/^\d+/)[0] : 'Domain')).join('')}${D.other ? card('_other', 'Other notes', D.other, 'No domain or another track\'s domain') : ''}</div>`;
+    el.querySelectorAll('[data-ndom]').forEach(b => b.addEventListener('click', () => { jxNoteFilter.s = { track: activeTrack, dom: b.getAttribute('data-ndom') }; try{ renderList(); }catch(e){} }));
+  }
+  /* ---- Flashcards: deck chooser (drives the existing source buttons) ---- */
+  function jxFcDecks(){
+    const safe = f => { try{ return f(); }catch(e){ return null; } };
+    const notesN = safe(() => fcCollectNoteCards().length), bankN = safe(() => fcCollectBankCards().length), recallN = safe(() => fcCollectRecallCards().length), dueN = safe(() => fcCollectDueCards().length);
+    let acr = null; safe(() => { const pool = acrPool(acrDefaultSet(), 'all'), m = acrMastery(pool); acr = { n: pool.length, due: m.due, fresh: m.fresh }; });
+    return [
+      { k: 'terms', t: 'My notes', n: notesN, s: 'Key terms from your notes' },
+      { k: 'recall', t: 'Quick Recall', n: recallN, s: 'One-line facts and tool details' },
+      { k: 'bank', t: 'Built-in bank', n: bankN, s: 'Objective facts from the question bank' },
+      { k: 'due', t: 'Due for review', n: dueN, s: 'Missed or scheduled cards' },
+      { k: 'acronyms', t: 'Acronyms', n: acr ? acr.n : null, s: acr ? `${acr.due} due · ${acr.fresh} new` : 'Acronym library', tab: true }
+    ];
+  }
+  function jxRenderFcDecks(){
+    const el = document.getElementById('jx-fc-decks'); if(!el) return;
+    const cur = (document.getElementById('fc-source-select') || {}).value || 'terms';
+    el.innerHTML = `<div class="jx-pick-head"><small class="jx-k">Choose a deck</small></div><div class="jx-picks">${jxFcDecks().map(d => `<button type="button" class="jx-pick${!d.tab && d.k === cur ? ' on' : ''}${d.tab ? ' ext' : ''}" data-deck="${d.k}" aria-pressed="${!d.tab && d.k === cur}"${d.n === 0 && !d.tab && d.k !== cur ? ' disabled' : ''}><span class="jx-pick-n">${d.n === null ? '—' : d.n.toLocaleString()}</span><span class="jx-pick-t">${escapeHtml(d.t)}${d.tab ? ' →' : ''}</span><span class="jx-pick-s">${escapeHtml(d.s)}</span></button>`).join('')}</div>`;
+    el.querySelectorAll('[data-deck]').forEach(b => b.addEventListener('click', () => { const k = b.getAttribute('data-deck');
+      if(k === 'acronyms'){ try{ switchTab('acronyms'); }catch(e){} return; }
+      const sb = document.querySelector('.fc-source-btn[data-value="' + k + '"]'); if(sb) sb.click(); jxRenderFcDecks(); }));
   }
   /* JIRSN_END */
   /* ---------- Boot sequence ---------- */

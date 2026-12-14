@@ -38,7 +38,7 @@ const windowObj = new Proxy({ localStorage, document, addEventListener(){}, remo
   { get(t, p){ if(p in t) return t[p]; if(p in globalThis) return globalThis[p]; return anything(); } });
 
 const BASE = code;
-const hooked = BASE.replace(/\}\)\(\);\s*$/, '  ;globalThis.__hooks = { jxPages, jxAnalyticsTop, jxPanelId, M_TAB_NAMES };\n})();');
+const hooked = BASE.replace(/\}\)\(\);\s*$/, '  ;globalThis.__hooks = { jxPages, jxAnalyticsTop, jxPanelId, M_TAB_NAMES, jxNoteDomains, jxNoteFilter, jxFcDecks, visibleNotes, fcCollectBankCards, RECALL_CARDS, setTrack: t => { activeTrack = t; } };\n})();');
 globalThis.pdfjsLib = anything(); globalThis.JSZip = anything(); globalThis.sessionStorage = localStorage; globalThis.getComputedStyle = () => anything(); globalThis.HTMLElement = function(){}; globalThis.Element = function(){};
 class Ev { constructor(t){ this.type = t; } }
 let pendingReader = null;
@@ -72,6 +72,27 @@ try{
   ok('Progress Analytics keeps heatmap, trends, radar, history, refresh and moves the old gauges into a details section', /jxAnalyticsTop\(\{ digest,/.test(html) && /renderActivityHeatmap\(\)/.test(html) && /renderScoreTrendChart\(\)/.test(html) && /renderDomainRadarChart\(domainStats\)/.test(html) && /Additional study metrics/.test(html) && /dashboard-refresh-btn/.test(html));
   ok('dialog thumbnails: settings, data management, shortcuts and binary', /cards\/settings\.webp/.test(html) && /cards\/data\.webp/.test(html) && /cards\/shortcuts\.webp/.test(html) && /cards\/binary\.webp/.test(html));
   ok('the design preview itself is not loaded into the app', !/pages\.js/.test(html) && !/JIRSN • Preview/.test(html));
+  // Study Notes domain chooser
+  const mk = (i, cert, dom) => ({ id: 'n' + i, name: 'N' + i, content: 'x', tags: [], examCert: cert, examDomain: dom, created: i, updated: i });
+  const seedNotes = [mk(1,'cysa','secops'), mk(2,'cysa','secops'), mk(3,'cysa','vulnmgmt'), mk(4,'cysa',''), mk(5,'cysa','threats'), mk(6,'security_plus','general')];
+  const N = boot({ cybersec_track_v1: 'cysa', cybersec_notes_v1: JSON.stringify(seedNotes) });
+  const D = N.jxNoteDomains(), cnt = k => (D.doms.find(d => d.key === k) || {}).n;
+  ok('notes chooser counts only this track\'s notes, per official domain', D.total === 5 && D.doms.length === 4 && cnt('secops') === 2 && cnt('vulnmgmt') === 1 && cnt('ir_mgmt') === 0 && D.other === 2);
+  const all = N.visibleNotes();
+  N.jxNoteFilter.s = { track: 'cysa', dom: 'secops' };
+  ok('picking a domain filters the list to that domain', N.jxNoteFilter(all).map(n => n.id).join() === 'n1,n2');
+  N.jxNoteFilter.s = { track: 'cysa', dom: '_other' };
+  ok('"Other notes" holds notes with no domain or another track\'s domain', N.jxNoteFilter(all).map(n => n.id).join() === 'n4,n5');
+  N.jxNoteFilter.s = { track: 'cysa', dom: '' };
+  ok('"All notes" leaves the list unfiltered', N.jxNoteFilter(all).length === 5);
+  N.jxNoteFilter.s = { track: 'security_plus', dom: 'general' };
+  ok('a domain picked on another track does not filter this one', N.jxNoteFilter(all).length === 5);
+  ok('notes chooser sits above the list and the filter runs inside renderList before tag filtering', /id="jx-note-domains"[^>]*><\/div>\s*<div id="note-list">/.test(html) && /jxRenderNoteDomains\(\); \}catch\(e\)\{\}\s*let filtered = visibleNotes\(\)[^\n]*\n\s*try\{ filtered = jxNoteFilter\(filtered\)/.test(html));
+  // Flashcards deck chooser
+  const F = N.jxFcDecks(), byK = k => F.find(d => d.k === k);
+  ok('flashcard decks: My notes, Quick Recall, Built-in bank, Due for review, Acronyms', F.map(d => d.k).join() === 'terms,recall,bank,due,acronyms');
+  ok('deck counts come from the real card sources', byK('recall').n === N.RECALL_CARDS.length && byK('bank').n === N.fcCollectBankCards().length && byK('bank').n > 0 && typeof byK('due').n === 'number' && byK('acronyms').n > 0);
+  ok('deck cards drive the existing source buttons and Acronyms opens its own page', /\.fc-source-btn\[data-value="' \+ k \+ '"\]'\)/.test(html) && /switchTab\('acronyms'\)/.test(html) && /id="jx-fc-decks"[^>]*><\/div>\s*<div class="fc-toolbar">/.test(html));
 }catch(err){ errors.push(err.message + ' ' + (err.stack || '').split('\n')[1]); }
 let fail = 0; checks.forEach(([n, c]) => { console.log(c ? '  ok  ' : 'FAIL', n); if(!c) fail++; });
 errors.forEach(e => { fail++; console.log('ERROR', e); });

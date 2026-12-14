@@ -34,6 +34,8 @@
     const P = jxPages(), on = Object.prototype.hasOwnProperty.call(P, tab);
     document.body.classList.toggle('jx-on', on); h.hidden = !on;
     if(!on) return;
+    if(tab === 'flashcards') try{ jxRenderFcDecks(); }catch(e){}
+    if(tab === 'notes') try{ jxRenderNoteDomains(); }catch(e){}
     let label = tab; try{ label = nav2Meta().labels[tab] || tab; }catch(e){}
     let sub = P[tab];
     if(tab === 'dashboard'){ try{ const lv = levelFromXp(xpState.xp); sub = `Level ${lv} · ${(xpState.xp || 0).toLocaleString()} XP · ${xpState.currentStreak || 0}-day streak`; }catch(e){} }
@@ -83,5 +85,48 @@
   function jxWireAnalytics(el){
     if(!el || !el.querySelectorAll) return;
     el.querySelectorAll('[data-jxdom]').forEach(b => b.addEventListener('click', () => { const k = b.getAttribute('data-jxdom'); if(k) jxQuizDomain(k); else { try{ switchTab('quizzes'); }catch(e){} } }));
+  }
+  /* ---- Study Notes: domain chooser (filters the notes list; counts are this track's notes) ---- */
+  function jxNoteDomains(){
+    const track = (typeof activeTrack !== 'undefined' && activeTrack) || 'network_plus', ck = (TRACKS[track] && TRACKS[track].cert) || track;
+    const doms = ((CERTIFICATIONS[ck] || {}).domains || []).map(d => ({ key: d.key, label: d.label }));
+    const keys = new Set(doms.map(d => d.key)), list = visibleNotes(), cnt = {}; let other = 0;
+    list.forEach(n => { const k = n.examDomain || ''; if(keys.has(k)) cnt[k] = (cnt[k] || 0) + 1; else other++; });
+    return { track, total: list.length, doms: doms.map(d => Object.assign(d, { n: cnt[d.key] || 0 })), other };
+  }
+  function jxNoteFilter(arr){
+    const st = jxNoteFilter.s; if(!st || st.track !== activeTrack || !st.dom) return arr;
+    const D = jxNoteDomains(), keys = new Set(D.doms.map(d => d.key));
+    return st.dom === '_other' ? arr.filter(n => !keys.has(n.examDomain || '')) : arr.filter(n => (n.examDomain || '') === st.dom);
+  }
+  function jxRenderNoteDomains(){
+    const el = document.getElementById('jx-note-domains'); if(!el) return;
+    const D = jxNoteDomains(), st = jxNoteFilter.s && jxNoteFilter.s.track === activeTrack ? jxNoteFilter.s.dom : '';
+    if(!D.total){ el.innerHTML = ''; return; }
+    const card = (k, label, n, sub) => `<button type="button" class="jx-pick${st === k ? ' on' : ''}" data-ndom="${escapeHtml(k)}" aria-pressed="${st === k}"${n || !k ? '' : ' disabled'}><span class="jx-pick-n">${n}</span><span class="jx-pick-t">${escapeHtml(label)}</span><span class="jx-pick-s">${escapeHtml(sub)}</span></button>`;
+    el.innerHTML = `<div class="jx-pick-head"><small class="jx-k">Browse by domain</small>${st ? '<button type="button" class="jx-clear" data-ndom="">Show all</button>' : ''}</div>
+      <div class="jx-picks">${card('', 'All notes', D.total, 'Every note for this track')}${D.doms.map(d => card(d.key, d.label.replace(/^\d+\.0\s*/, ''), d.n, d.label.match(/^\d+\.0/) ? 'Domain ' + d.label.match(/^\d+/)[0] : 'Domain')).join('')}${D.other ? card('_other', 'Other notes', D.other, 'No domain or another track\'s domain') : ''}</div>`;
+    el.querySelectorAll('[data-ndom]').forEach(b => b.addEventListener('click', () => { jxNoteFilter.s = { track: activeTrack, dom: b.getAttribute('data-ndom') }; try{ renderList(); }catch(e){} }));
+  }
+  /* ---- Flashcards: deck chooser (drives the existing source buttons) ---- */
+  function jxFcDecks(){
+    const safe = f => { try{ return f(); }catch(e){ return null; } };
+    const notesN = safe(() => fcCollectNoteCards().length), bankN = safe(() => fcCollectBankCards().length), recallN = safe(() => fcCollectRecallCards().length), dueN = safe(() => fcCollectDueCards().length);
+    let acr = null; safe(() => { const pool = acrPool(acrDefaultSet(), 'all'), m = acrMastery(pool); acr = { n: pool.length, due: m.due, fresh: m.fresh }; });
+    return [
+      { k: 'terms', t: 'My notes', n: notesN, s: 'Key terms from your notes' },
+      { k: 'recall', t: 'Quick Recall', n: recallN, s: 'One-line facts and tool details' },
+      { k: 'bank', t: 'Built-in bank', n: bankN, s: 'Objective facts from the question bank' },
+      { k: 'due', t: 'Due for review', n: dueN, s: 'Missed or scheduled cards' },
+      { k: 'acronyms', t: 'Acronyms', n: acr ? acr.n : null, s: acr ? `${acr.due} due · ${acr.fresh} new` : 'Acronym library', tab: true }
+    ];
+  }
+  function jxRenderFcDecks(){
+    const el = document.getElementById('jx-fc-decks'); if(!el) return;
+    const cur = (document.getElementById('fc-source-select') || {}).value || 'terms';
+    el.innerHTML = `<div class="jx-pick-head"><small class="jx-k">Choose a deck</small></div><div class="jx-picks">${jxFcDecks().map(d => `<button type="button" class="jx-pick${!d.tab && d.k === cur ? ' on' : ''}${d.tab ? ' ext' : ''}" data-deck="${d.k}" aria-pressed="${!d.tab && d.k === cur}"${d.n === 0 && !d.tab && d.k !== cur ? ' disabled' : ''}><span class="jx-pick-n">${d.n === null ? '—' : d.n.toLocaleString()}</span><span class="jx-pick-t">${escapeHtml(d.t)}${d.tab ? ' →' : ''}</span><span class="jx-pick-s">${escapeHtml(d.s)}</span></button>`).join('')}</div>`;
+    el.querySelectorAll('[data-deck]').forEach(b => b.addEventListener('click', () => { const k = b.getAttribute('data-deck');
+      if(k === 'acronyms'){ try{ switchTab('acronyms'); }catch(e){} return; }
+      const sb = document.querySelector('.fc-source-btn[data-value="' + k + '"]'); if(sb) sb.click(); jxRenderFcDecks(); }));
   }
   /* JIRSN_END */

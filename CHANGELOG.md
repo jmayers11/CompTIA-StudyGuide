@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-14 — Study Notes domain chooser, Flashcards deck chooser
+- Study Notes: "Browse by domain" cards above the list (All notes, each official domain of the active track, Other notes) with real note counts. Picking one filters the list; search and tag filters still apply on top. The choice is per track and not stored.
+- Flashcards: "Choose a deck" cards (My notes, Quick Recall, Built-in bank, Due for review, Acronyms) with real counts. They drive the existing source buttons; Acronyms opens the Acronym Library. Nothing removed.
+- Code: tools/nav2/jirsn.js (jxNoteDomains, jxNoteFilter, jxRenderNoteDomains, jxFcDecks, jxRenderFcDecks), tools/nav2/jirsn_inject.py (markup + renderList hook), nav2.css (.jx-pick*). Tests: tests/jirsn.test.js now 19 checks.
+
 ## 2026-12-14 (evening, 4): JIRSN redesign integrated
 - Every section except Home and Operations Campaigns now opens with a JIRSN page header: title, a short subtitle and the section's artwork on the right 30% (assets/jirsn/headers). The section's old heading becomes a small context line under the title (so track-specific details such as "(CySA+)" stay visible) and the older photo banners are hidden on those pages.
 - Progress Analytics follows the new layout using the existing calculations: four lifetime KPIs (overall accuracy, average exam score labelled as an unofficial estimate, exams passed, questions to review), "This week: accuracy by domain" shown separately from lifetime accuracy, and a Recommended practice card for the weakest domain that opens the quiz builder with only that domain selected. The recommendation is hidden when there are no results this week. The heatmap, score trends, rank ladder, achievements, radar, lifetime accuracy by domain, recent activity, activity log and Refresh all stay; the old gauges and stat tiles moved into an "Additional study metrics" section.

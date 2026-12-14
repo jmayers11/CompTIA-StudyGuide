@@ -37,3 +37,13 @@ once('      <div style="font-size:16px; font-weight:700;">⌨️ Keyboard Shortc
      '      <div style="font-size:16px; font-weight:700;" class="jx-mtitle"><img class="jx-thumb" src="assets/jirsn/cards/shortcuts.webp" alt="" width="40" height="40">Keyboard Shortcuts</div>', 'cards/shortcuts.webp')
 once('<div id="binary-chart-title">🔢 Binary ↔ Decimal Octet Cheat Sheet</div>',
      '<div id="binary-chart-title" class="jx-mtitle"><img class="jx-thumb" src="assets/jirsn/cards/binary.webp" alt="" width="40" height="40">Binary ↔ Decimal Octet Cheat Sheet</div>', 'cards/binary.webp')
+
+# Study Notes domain chooser and Flashcards deck chooser
+once('    <div id="upload-status"></div>\n    <div id="note-list"></div>', '    <div id="upload-status"></div>\n    <div id="jx-note-domains" class="jx-chooser"></div>\n    <div id="note-list"></div>', 'id="jx-note-domains"')
+once("""    let filtered = visibleNotes().filter(n => matchesSearch(n, q));
+    if(activeTagFilter){""", """    try{ jxRenderNoteDomains(); }catch(e){}
+    let filtered = visibleNotes().filter(n => matchesSearch(n, q));
+    try{ filtered = jxNoteFilter(filtered); }catch(e){}
+    if(activeTagFilter){""", 'filtered = jxNoteFilter(filtered)')
+once('    <div id="flashcards-panel" style="display:none;">\n      <div class="fc-toolbar">', '    <div id="flashcards-panel" style="display:none;">\n      <div id="jx-fc-decks" class="jx-chooser"></div>\n      <div class="fc-toolbar">', 'id="jx-fc-decks"')
+once("      sel.value = btn.getAttribute('data-value');\n      sel.dispatchEvent(new Event('change'));\n    });", "      sel.value = btn.getAttribute('data-value');\n      sel.dispatchEvent(new Event('change'));\n      try{ jxRenderFcDecks(); }catch(e){}\n    });", "try{ jxRenderFcDecks(); }catch(e){}\n    });")
