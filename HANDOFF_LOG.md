@@ -584,3 +584,4 @@ Useful commands:
 - Owner chose: installable web app (not Electron), original teal 'cyber falcon' icon in the style of his Forge brand.
 - Files: manifest.webmanifest, icons/* (from tools/make_app_icon.py, pycairo), tools/inject_pwa.py (head tags in BASE), sw.js v36 (OPTIONAL_URLS cached best-effort), tests/pwa-install.test.js.
 - The icons/ folder and manifest MUST be uploaded to GitHub next to index.html, or install shows a generic icon.
+- Icon replaced the same day with the owner's 'Cyber Hawk Shield' emblem (icons/source/). Re-run tools/make_app_icon.py after replacing the source PNG; bump CACHE_VERSION in sw.js so installed apps pick up new icons (now v37).
