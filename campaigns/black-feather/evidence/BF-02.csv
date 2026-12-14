@@ -1,4 +1,7 @@
 id,time_utc,source,synthetic_event
-E04,08:24,identity,user=finance-07 source=192.0.2.44 result=denied mfa=denied
-E05,08:26,identity,user=finance-07 source=192.0.2.44 result=success mfa=approved device=unknown
-E06,08:28,identity,user=finance-08 source=198.51.100.12 result=success device=managed
+E06,08:24,identity,user=finance-07 src=192.0.2.44 geo=unfamiliar result=fail reason=mfa_denied
+E07,08:25,identity,user=finance-07 src=192.0.2.44 mfa_push_sent=6 window=60s
+E08,08:26,identity,user=finance-07 src=192.0.2.44 result=success mfa=approved device=unregistered
+E09,08:27,identity,user=finance-07 src=198.51.100.20 result=success device=FIN-07 managed=yes
+E10,08:28,identity,user=finance-08 src=198.51.100.12 result=success device=managed
+E11,08:29,mail,"user=finance-07 new_inbox_rule=move_to_RSS_Feeds match=invoice,payment session_src=192.0.2.44"

@@ -1,4 +1,6 @@
 id,time_utc,source,synthetic_event
-E01,08:12,mail,sender=invoice@billing-rivershore.example reply_to=payments@vendor-check.example attachment=invoice.html
-E02,08:15,user report,employee=finance-07 opened_attachment=yes entered_credentials=unknown
-E03,08:17,mail,sender=approved-vendor.example authentication=pass attachment=invoice.pdf
+E01,08:11,mail gateway,sender=invoice@billing-rivershore.example reply_to=payments@vendor-check.example spf=pass dkim=none attachment=invoice.html verdict=delivered
+E02,08:13,mail gateway,"subject=""Overdue invoice 4471"" recipients=4 department=finance first_seen=08:11"
+E03,08:15,user report,employee=finance-07 opened_attachment=yes entered_password=unsure reported_via=phish_button
+E04,08:16,proxy,user=finance-07 url=https://billing-rivershore.example/login category=uncategorized action=allowed
+E05,08:17,mail gateway,sender=ap@approved-vendor.example spf=pass dkim=pass attachment=invoice.pdf verdict=delivered

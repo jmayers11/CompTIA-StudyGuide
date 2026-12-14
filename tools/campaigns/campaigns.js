@@ -45,10 +45,19 @@
   function cmpNext(c){ return c.missions.find(m => cmpUnlocked(c, m) && !cmpPassed(c.id, m.id)) || null; }
   /* Grade an attempt: points for correct decisions, plus the required evidence must be among those marked. */
   function cmpGrade(m, ans, ev){
-    let score = 0; const per = m.questions.map(q => { const ok = ans[q.id] === q.correctOptionId; if(ok) score += q.points; return { id: q.id, ok, picked: ans[q.id] || null }; });
+    let score = 0; const per = m.questions.map(q => { const r = cmpQScore(q, ans[q.id]); score += r.pts; return { id: q.id, ok: r.ok, pts: r.pts, picked: ans[q.id] || null }; });
     const sel = new Set(ev || []), missing = m.requiredEvidence.filter(e => !sel.has(e));
     return { score, per, missing, evOk: !missing.length, passed: score >= m.passScore && !missing.length };
   }
+  /* single choice: all or nothing. Select-all: credit for each correct pick minus each wrong pick, never below zero. */
+  function cmpCorrectIds(q){ return q.type === 'multi' ? (q.correctOptionIds || []) : [q.correctOptionId]; }
+  function cmpQScore(q, a){
+    if(q.type === 'multi'){ const C = new Set(q.correctOptionIds || []), P = Array.isArray(a) ? a : [];
+      const hits = P.filter(x => C.has(x)).length, wrong = P.filter(x => !C.has(x)).length, frac = C.size ? Math.max(0, (hits - wrong) / C.size) : 0;
+      return { pts: Math.round(q.points * frac), ok: frac === 1 }; }
+    const ok = a === q.correctOptionId; return { pts: ok ? q.points : 0, ok };
+  }
+  function cmpAnswered(q, a){ return q.type === 'multi' ? Array.isArray(a) && a.length > 0 : !!a; }
   function cmpXpKey(cid, part){ return 'cmp:' + cid + ':' + part; }
   function cmpXpEarned(c){
     let once = {}; try{ once = progLoad().once || {}; }catch(e){}
@@ -189,21 +198,23 @@
     const caseEv = cmpCaseEvidence(c, idx), prior = c.missions.slice(0, idx).filter(p => (s.notes[p.id] || '').trim());
     const sel = new Set(st.draft.ev), seed = m.id + ':' + Math.max(0, st.attempts.length - (showResult ? 1 : 0));
     const evRows = m.evidence.map(e => `<tr><td><label class="cmp-pick"><input type="checkbox" class="cmp-ev" value="${escapeHtml(e.id)}" ${sel.has(e.id) ? 'checked' : ''} ${showResult ? 'disabled' : ''}><span>${escapeHtml(e.id)}</span></label></td><td>${escapeHtml(e.time)}</td><td>${escapeHtml(e.source)}</td><td class="cmp-evt">${cmpEventHtml(e.event)}</td></tr>`).join('');
-    const qs = m.questions.map((q, qi) => { const opts = cmpSeedShuffle(q.options, seed + ':' + q.id), pickd = st.draft.ans[q.id];
-      return `<fieldset class="cmp-q"><legend><span class="cmp-qn">Decision ${qi + 1}</span>${escapeHtml(q.prompt)} <span class="cmp-pts">${q.points} pts</span></legend>
-        ${opts.map(o => `<label class="cmp-opt"><input type="radio" name="cmp-${escapeHtml(q.id)}" value="${escapeHtml(o.id)}" data-q="${escapeHtml(q.id)}" ${pickd === o.id ? 'checked' : ''} ${showResult ? 'disabled' : ''}><span>${escapeHtml(o.text)}</span></label>`).join('')}</fieldset>`; }).join('');
+    const qs = m.questions.map((q, qi) => { const opts = cmpSeedShuffle(q.options, seed + ':' + q.id), pickd = st.draft.ans[q.id], multi = q.type === 'multi';
+      const on = o => multi ? Array.isArray(pickd) && pickd.includes(o.id) : pickd === o.id;
+      return `<fieldset class="cmp-q${multi ? ' multi' : ''}"><legend><span class="cmp-qn">Decision ${qi + 1}${multi ? ' · select all that apply' : ''}</span>${escapeHtml(q.prompt.replace(/\s*Select all that apply\.?$/i, ''))} <span class="cmp-pts">${q.points} pts</span></legend>
+        ${opts.map(o => `<label class="cmp-opt"><input type="${multi ? 'checkbox' : 'radio'}" name="cmp-${escapeHtml(q.id)}" value="${escapeHtml(o.id)}" data-q="${escapeHtml(q.id)}" data-multi="${multi ? 1 : 0}" ${on(o) ? 'checked' : ''} ${showResult ? 'disabled' : ''}><span>${escapeHtml(o.text)}</span></label>`).join('')}</fieldset>`; }).join('');
     let res = '';
     if(showResult){
       const nx = cmpNext(c), g = last;
       res = `<section class="cmp-result ${g.passed ? 'ok' : 'no'}" aria-live="polite"><div class="cmp-res-head"><b>${g.passed ? 'Mission passed' : 'Not passed yet'}</b><span>${g.score}/100 · key evidence ${g.evOk ? 'found' : 'incomplete'}${g.assisted ? ' · TALON-assisted' : ''}</span></div>
-        ${m.questions.map((q, qi) => { const ok = g.ans[q.id] === q.correctOptionId, right = q.options.find(o => o.id === q.correctOptionId), picked = q.options.find(o => o.id === g.ans[q.id]);
-          return `<div class="cmp-fb ${ok ? 'ok' : 'no'}">${cmpIcon(ok ? 'circle-check' : 'x')}<div><b>Decision ${qi + 1}: ${ok ? 'correct' : 'not quite'}</b>${!ok && picked ? `<div>You chose: ${escapeHtml(picked.text)}</div>` : ''}<div>Best answer: ${escapeHtml(right ? right.text : '')}</div><div class="cmp-why">${escapeHtml(q.feedback || '')}</div></div></div>`; }).join('')}
+        ${m.questions.map((q, qi) => { const r = cmpQScore(q, g.ans[q.id]), ok = r.ok, rightIds = cmpCorrectIds(q), txt = id => (q.options.find(o => o.id === id) || {}).text || '';
+          const pickedIds = q.type === 'multi' ? (Array.isArray(g.ans[q.id]) ? g.ans[q.id] : []) : (g.ans[q.id] ? [g.ans[q.id]] : []);
+          return `<div class="cmp-fb ${ok ? 'ok' : 'no'}">${cmpIcon(ok ? 'circle-check' : 'x')}<div><b>Decision ${qi + 1}: ${ok ? 'correct' : r.pts ? 'partly right' : 'not quite'} (${r.pts}/${q.points})</b>${!ok && pickedIds.length ? `<div>You chose: ${pickedIds.map(id => escapeHtml(txt(id))).join('; ')}</div>` : ''}<div>${rightIds.length > 1 ? 'Correct choices' : 'Best answer'}: ${rightIds.map(id => escapeHtml(txt(id))).join('; ')}</div><div class="cmp-why">${escapeHtml(q.feedback || '')}</div></div></div>`; }).join('')}
         <div class="cmp-fb ${g.evOk ? 'ok' : 'no'}">${cmpIcon(g.evOk ? 'circle-check' : 'x')}<div><b>Key evidence</b><div>${g.evOk ? 'You marked the evidence this finding depends on.' : 'Still needed: ' + escapeHtml((g.missing || []).join(', ')) + '. Mark the lines your finding relies on.'}</div></div></div>
         <div class="cmp-res-actions">${g.passed ? (nx ? `<button type="button" class="btn primary" data-mission="${nx.id}">Next mission: ${escapeHtml(nx.title)}</button>` : `<button type="button" class="btn primary" data-report="1">Write the final incident report</button>`) : ''}
           <button type="button" class="btn" data-retry="1">${g.passed ? 'Practice this mission again' : 'Try again'}</button><button type="button" class="btn" data-map="1">Campaign map</button></div></section>`;
     }
     return `<button type="button" class="btn cmp-back" data-map="1">${cmpIcon('compass')} Campaign map</button>
-      <section class="cmp-mhead" style="background-image:url('${escapeHtml(m.art)}')"><div class="cmp-mhead-txt"><div class="cmp-eyebrow">${escapeHtml(c.title)} · Mission ${String(idx + 1).padStart(2, '0')} · ${escapeHtml(m.difficulty)}${st.passed ? ' · complete' : ''}</div><h3 class="cmp-title sm">${escapeHtml(m.title)}</h3><p>${escapeHtml(m.brief)}</p></div></section>
+      <section class="cmp-mhead" style="background-image:url('${escapeHtml(m.art)}')"><div class="cmp-mhead-txt"><div class="cmp-eyebrow">${escapeHtml(c.title)} · Mission ${String(idx + 1).padStart(2, '0')} · ${escapeHtml(m.difficulty)}${st.passed ? ' · complete' : ''}</div><h3 class="cmp-title sm">${escapeHtml(m.title)}</h3><p>${escapeHtml(m.brief)}</p><div class="cmp-mmeta">${m.questions.length} decisions · ${m.evidence.length} evidence lines · ${m.requiredEvidence.length} key lines to find · pass at ${m.passScore}/100</div></div></section>
       ${idx > 0 ? `<details class="cmp-card cmp-case" ${caseEv.length || prior.length ? 'open' : ''}><summary>Case file so far (${caseEv.length} key evidence item${caseEv.length === 1 ? '' : 's'}, ${prior.length} finding${prior.length === 1 ? '' : 's'})</summary>
         ${caseEv.length ? `<table class="exposure-table cmp-evtable"><thead><tr><th>ID</th><th>Mission</th><th>UTC</th><th>Source</th><th>Event</th></tr></thead><tbody>${caseEv.map(e => `<tr><td>${escapeHtml(e.id)}</td><td>${escapeHtml(e.mission)}</td><td>${escapeHtml(e.time)}</td><td>${escapeHtml(e.source)}</td><td class="cmp-evt">${cmpEventHtml(e.event)}</td></tr>`).join('')}</tbody></table>` : '<p class="cmp-muted">No key evidence marked in earlier missions yet.</p>'}
         ${prior.map(p => `<div class="cmp-prior"><b>${escapeHtml(p.id)} ${escapeHtml(p.title)}</b><p>${escapeHtml(s.notes[p.id])}</p></div>`).join('')}</details>` : ''}
@@ -284,11 +295,13 @@
     if(m && ui.mode === 'mission'){
       const st = cmpMState(c.id, m.id), s = cmpState(c.id);
       a.querySelectorAll('.cmp-ev').forEach(cb => cb.addEventListener('change', () => { const set = new Set(st.draft.ev); if(cb.checked) set.add(cb.value); else set.delete(cb.value); st.draft.ev = Array.from(set); cmpSave(); }));
-      a.querySelectorAll('.cmp-opt input').forEach(r => r.addEventListener('change', () => { st.draft.ans[r.getAttribute('data-q')] = r.value; cmpSave(); }));
+      a.querySelectorAll('.cmp-opt input').forEach(r => r.addEventListener('change', () => { const qid = r.getAttribute('data-q');
+        if(r.getAttribute('data-multi') === '1'){ const set = new Set(Array.isArray(st.draft.ans[qid]) ? st.draft.ans[qid] : []); if(r.checked) set.add(r.value); else set.delete(r.value); st.draft.ans[qid] = Array.from(set); }
+        else st.draft.ans[qid] = r.value; cmpSave(); }));
       const hint = a.querySelector('[data-hint]'); if(hint) hint.addEventListener('click', () => cmpHint());
       const sub = a.querySelector('[data-submit]'); if(sub) sub.addEventListener('click', () => {
-        const missing = m.questions.filter(q => !st.draft.ans[q.id]).length, msg = document.getElementById('cmp-msg');
-        if(missing){ if(msg) msg.textContent = 'Answer both decisions first.'; return; }
+        const missing = m.questions.filter(q => !cmpAnswered(q, st.draft.ans[q.id])).length, msg = document.getElementById('cmp-msg');
+        if(missing){ if(msg) msg.textContent = `Answer every decision first (${missing} left).`; return; }
         if(!st.draft.ev.length){ if(msg) msg.textContent = 'Mark at least one key evidence line first.'; return; }
         cmpSubmit(c.id, m.id); ui.result = m.id; cmpSave(); cmpRender(); });
       const retry = a.querySelector('[data-retry]'); if(retry) retry.addEventListener('click', () => { st.draft.ans = {}; st.draft.assisted = false; ui.result = null; cmpSave(); cmpRender(); });

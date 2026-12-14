@@ -17,5 +17,5 @@ No application code changes are needed; the landing page lists every installed c
 - Storage: `cybersec_campaigns_v1` (in backups and storage repair). Campaigns never call `evidenceAdd` and never change exam history.
 - The page works offline, so answer keys are in the page source; they are only shown after submitting. This is not tamper-proof.
 
-## Content notes for Operation Black Feather
-The 16 decisions are the pack's baseline. Several correct answers are noticeably longer or more careful-sounding than their distractors, and some distractors are easy to rule out (for example "Erase all logs"). The pack's README asks for independently reviewed scenarios before public release.
+## Content notes for Operation Black Feather (v2)
+Decisions were rewritten on 2026-12-14 with a difficulty curve (2 → 5 decisions, 2 → 4 key evidence lines), select-all questions with partial credit and balanced option lengths. Edit campaigns/black-feather/data/build_content.py, run it, then tools/make_campaigns.py. Question types: "single" (correctOptionId) and "multi" (correctOptionIds; needs at least one wrong option). The content is self-reviewed, not independently validated.

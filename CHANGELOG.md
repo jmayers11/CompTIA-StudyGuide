@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-14 (later): Operation Black Feather v2 — rewritten decisions, rising difficulty
+- All decisions and evidence were rewritten as a realistic, continuous case (look-alike invoice domain, MFA push fatigue, inbox-rule hiding, a script loader with scheduled-task persistence, a stolen service account, staged data and an upload to the C2, a second infected PC, legal and comms pressure).
+- Difficulty climbs: missions 1-2 (Foundation) have 2-3 decisions, 5-6 evidence lines and 2 key lines; missions 3-4 (Intermediate) 3 decisions and 3 key lines; missions 5-7 (Advanced) 4 decisions; mission 8 (Capstone) 5 decisions and 4 key lines among 8. Every mission still totals 100 points and passes at 70.
+- New select-all decisions from mission 2 on, with partial credit: each correct pick earns its share, each wrong pick takes one away, full marks only for exactly the right set.
+- Every option is plausible and options are balanced in length (no correct answer is the uniquely longest); feedback explains why each wrong choice is wrong. Decoy evidence lines (approved jobs, normal sign-ins, streaming traffic, unverified forum claims) must be told apart from real signals. Mission-specific TALON hints.
+- Mission headers show the number of decisions, evidence lines and key lines to find. Content source: campaigns/black-feather/data/build_content.py (previous version kept in backups/campaign_black-feather_v1). Tests: campaigns.test.js now 27 checks, including the difficulty curve, select-all scoring and the length check.
+
 ## 2026-12-14: Security Operations Campaigns — Operation Black Feather
 - SOC Simulator now has two modes: SOC shifts and Security Operations Campaigns. Operation Black Feather (from the owner's campaign pack) is the first campaign: eight connected missions at the fictional Rivershore Technologies.
 - Landing page: campaign art, overview, storyline, objectives, rewards, campaign stats (missions, XP, average best score, key evidence found, first-try passes, TALON-assisted attempts) and an interactive mission map with locked, current and completed missions.

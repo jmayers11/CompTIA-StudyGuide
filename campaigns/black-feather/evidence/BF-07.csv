@@ -1,4 +1,8 @@
 id,time_utc,source,synthetic_event
-E19,09:30,response,FIN-07 isolation=confirmed sessions_revoked=yes
-E20,09:35,response,FILE-02 review=pending owner=storage-team
-E21,10:00,recovery,clean_image=available validation=pending
+E39,09:30,response,FIN-07 isolation=confirmed finance-07_sessions_revoked=yes
+E40,09:32,response,"svc-backup password_rotated=yes logon_restricted_to=FILE-02,FILE-03"
+E41,09:35,response,FILE-02 review=pending owner=storage-team
+E42,09:40,response,proxy_block=203.0.113.77 status=active
+E43,09:45,hunt,"indicator=EdgeUpdateCheck hosts_found=FIN-07,FIN-11"
+E44,10:00,recovery,FIN-07 clean_image=available validation=pending
+E45,10:02,change request,reconnect=FIN-07 requested_by=finance_manager approval=none

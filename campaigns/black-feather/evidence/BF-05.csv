@@ -1,4 +1,8 @@
 id,time_utc,source,synthetic_event
-E13,09:00,intel,indicator=203.0.113.77 confidence=medium cluster=Black Feather fictional
-E14,09:05,intel,indicator=vendor-check.example confidence=low shared_hosting=yes
-E15,09:10,analyst note,identity_endpoint_network_correlation=strong actor_identity=unknown
+E25,09:00,intel,indicator=203.0.113.77 type=ip first_seen=2026-10 cluster=BlackFeather confidence=medium
+E26,09:02,intel,indicator=vendor-check.example type=domain hosting=shared confidence=low
+E27,09:04,intel,"ttps=mfa_push_fatigue,inbox_rule_hiding,wscript_loader cluster=BlackFeather source=vendor_report"
+E28,09:06,intel,indicator=203.0.113.77 note=reassigned_by_hosting_provider date=2026-11-28
+E29,09:08,analyst note,internal_correlation=identity+endpoint+file_server timeline=consistent
+E30,09:10,intel,indicator=198.51.100.20 cluster=none note=rivershore_vpn_egress
+E31,09:12,osint,claim=BlackFeather_posted_rivershore_data source=unverified_forum

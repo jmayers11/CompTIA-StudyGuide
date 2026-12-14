@@ -1,4 +1,9 @@
 id,time_utc,source,synthetic_event
-E22,10:15,case status,identity=affected endpoint=affected file_server=under_review data_content=unknown
-E23,10:20,case status,containment=partial recovery=not_validated attribution=unconfirmed
-E24,10:25,management,request=impact_summary next_actions owners confidence
+E46,10:15,case status,"identity=finance-07_compromised endpoints=FIN-07,FIN-11 file_server=FILE-02_accessed"
+E47,10:16,case status,data=Finance\Restricted staged_and_sent volume=84MB content=unconfirmed
+E48,10:18,case status,containment=partial FIN-11=isolation_pending FIN-07=validation_pending
+E49,10:20,case status,attribution=hypothesis cluster=BlackFeather confidence=low-moderate
+E50,10:22,management,"request=summary,impact,next_actions,owners,deadlines"
+E51,10:24,legal,privacy_review=started notification_deadline=under_assessment
+E52,10:25,communications,customer_statement=draft approval=not_given
+E53,10:26,case status,"root_cause=phishing+mfa_fatigue gaps=no_number_matching,service_account_unrestricted"

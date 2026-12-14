@@ -58,6 +58,8 @@
   .cmp-mhead{ position:relative; border-radius:var(--r-xl); overflow:hidden; border:1px solid var(--border); background:#0b0d12 center/cover no-repeat; margin-bottom:14px; }
   .cmp-mhead::before{ content:''; position:absolute; inset:0; background:linear-gradient(90deg, rgba(8,8,10,0.94), rgba(8,8,10,0.7) 60%, rgba(8,8,10,0.35)); }
   .cmp-mhead-txt{ position:relative; padding:18px 20px; max-width:720px; }
+  .cmp-mmeta{ margin-top:8px; font-size:12px; color:#cbd5e1; }
+  .cmp-q.multi .cmp-opt input{ border-radius:4px; }
   .cmp-mhead-txt p{ color:#d6dbe3; margin:6px 0 0; line-height:1.55; }
   .cmp-evtable td{ vertical-align:top; white-space:normal !important; }
   .cmp-evt{ display:flex; flex-wrap:wrap; gap:4px; }

@@ -1,4 +1,8 @@
 id,time_utc,source,synthetic_event
-E10,08:40,auth,source=FIN-07 destination=FILE-02 account=finance-07 result=success
-E11,08:42,file audit,host=FILE-02 account=finance-07 access=restricted_project result=denied
-E12,08:43,change record,host=FILE-03 account=backup-svc approved=yes
+E18,08:40,auth,src=FIN-07 dst=FILE-02 account=finance-07 logon=network result=success
+E19,08:42,file audit,host=FILE-02 account=finance-07 share=Finance\Restricted access=read result=denied
+E20,08:44,auth,src=FIN-07 dst=FILE-02 account=svc-backup logon=network result=success
+E21,08:45,file audit,host=FILE-02 account=svc-backup share=Finance\Restricted files_read=312
+E22,08:46,auth,src=FIN-07 dst=DC-01 account=svc-backup logon=network result=fail
+E23,08:47,change record,host=FILE-03 account=svc-backup job=nightly_backup approved=yes
+E24,08:50,edr,host=FIN-07 process=procdump.exe target=lsass.exe verdict=blocked

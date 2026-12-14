@@ -1,4 +1,7 @@
 id,time_utc,source,synthetic_event
-E07,08:31,edr,host=FIN-07 parent=browser child=script_host verdict=suspicious
-E08,08:33,edr,host=FIN-07 outbound=203.0.113.77 verdict=unusual
-E09,08:34,edr,host=FIN-08 process=approved_updater verdict=allow
+E12,08:31,edr,host=FIN-07 parent=msedge.exe child=wscript.exe cmd=invoice.html.js user=finance-07
+E13,08:32,edr,host=FIN-07 process=wscript.exe action=file_write path=%APPDATA%\update\svc.js
+E14,08:33,edr,host=FIN-07 process=wscript.exe dest=203.0.113.77:443 interval=60s bytes_each=~400
+E15,08:34,edr,host=FIN-07 action=scheduled_task_created name=EdgeUpdateCheck runs=%APPDATA%\update\svc.js
+E16,08:34,edr,host=FIN-08 process=approved_updater.exe signed=yes verdict=allow
+E17,08:35,antivirus,host=FIN-07 scan=quick result=clean

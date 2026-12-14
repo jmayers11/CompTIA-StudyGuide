@@ -38,7 +38,7 @@ const windowObj = new Proxy({ localStorage, document, addEventListener(){}, remo
   { get(t, p){ if(p in t) return t[p]; if(p in globalThis) return globalThis[p]; return anything(); } });
 
 const BASE = code;
-const hooked = BASE.replace(/\}\)\(\);\s*$/, '  ;globalThis.__hooks = { campaignRegistry, cmpGet, cmpMission, cmpUnlocked, cmpMState, cmpState, cmpSubmit, cmpStats, cmpXpEarned, cmpMaxXp, cmpSelfCheck, cmpReportMarkdown, cmpFill, cmpSeedShuffle, cmpMissionHtml, cmpLandingHtml, cmpAllPassed, campaignBadgeDefs, BACKUP_KEYS, xp: () => xpState.xp, evLen: () => evidenceLoad().ev.length, exams: () => progressHistory.examAttempts.length };\n})();');
+const hooked = BASE.replace(/\}\)\(\);\s*$/, '  ;globalThis.__hooks = { campaignRegistry, cmpGet, cmpMission, cmpUnlocked, cmpMState, cmpState, cmpSubmit, cmpStats, cmpXpEarned, cmpMaxXp, cmpSelfCheck, cmpReportMarkdown, cmpFill, cmpSeedShuffle, cmpMissionHtml, cmpLandingHtml, cmpQScore, cmpAllPassed, campaignBadgeDefs, BACKUP_KEYS, xp: () => xpState.xp, evLen: () => evidenceLoad().ev.length, exams: () => progressHistory.examAttempts.length };\n})();');
 globalThis.pdfjsLib = anything(); globalThis.JSZip = anything(); globalThis.sessionStorage = localStorage; globalThis.getComputedStyle = () => anything(); globalThis.HTMLElement = function(){}; globalThis.Element = function(){};
 class Ev { constructor(t){ this.type = t; } }
 let pendingReader = null;
@@ -62,19 +62,21 @@ try{
   let H = boot({ cybersec_track_v1: 'cysa' });
   const C = H.cmpGet('black-feather'), M = id => H.cmpMission(C, id);
   const answer = (mid, right, ev) => { const m = M(mid), st = H.cmpMState('black-feather', mid);
-    m.questions.forEach(q => { st.draft.ans[q.id] = right ? q.correctOptionId : q.options.find(o => o.id !== q.correctOptionId).id; });
+    m.questions.forEach(q => { const keys = q.type === 'multi' ? q.correctOptionIds : [q.correctOptionId], wrong = q.options.find(o => !keys.includes(o.id)).id; st.draft.ans[q.id] = right ? (q.type === 'multi' ? keys.slice() : keys[0]) : (q.type === 'multi' ? [wrong] : wrong); });
     st.draft.ev = ev === undefined ? m.requiredEvidence.slice() : ev; return H.cmpSubmit('black-feather', mid); };
   ok('campaign registry: Operation Black Feather, 8 missions, 5,000 XP maximum', C && C.missions.length === 8 && H.cmpMaxXp(C) === 5000);
-  ok('every mission has 2 decisions worth 100 points and evidence lines', C.missions.every(m => m.questions.length === 2 && m.questions.reduce((s, q) => s + q.points, 0) === 100 && m.evidence.length >= 3));
+  ok('every mission is worth 100 points; decisions and key evidence grow from 2 to 5 and 2 to 4', C.missions.every(m => m.questions.reduce((s, q) => s + q.points, 0) === 100) && C.missions.every((m, i) => i === 0 || (m.questions.length >= C.missions[i - 1].questions.length && m.requiredEvidence.length >= C.missions[i - 1].requiredEvidence.length)) && C.missions[0].questions.length === 2 && C.missions[7].questions.length === 5 && C.missions[7].requiredEvidence.length === 4);
+  ok('later missions use select-all decisions', C.missions.slice(1).filter(m => m.questions.some(q => q.type === 'multi')).length >= 6);
+  ok('no single-choice key is the uniquely longest option', C.missions.every(m => m.questions.filter(q => q.type !== 'multi').every(q => { const L = q.options.map(o => o.text.length), mx = Math.max(...L); return !(L.filter(x => x === mx).length === 1 && q.options[L.indexOf(mx)].id === q.correctOptionId); })));
   ok('only mission 1 is open at the start', H.cmpUnlocked(C, M('BF-01')) && !H.cmpUnlocked(C, M('BF-02')));
   ok('a locked mission cannot be submitted', H.cmpSubmit('black-feather', 'BF-02') === null);
   const x0 = H.xp(), ev0 = H.evLen(), ex0 = H.exams();
   const html0 = H.cmpMissionHtml(C, M('BF-01'));
-  ok('answer key and feedback stay hidden before submitting', !/mismatched reply address/.test(html0) && !/correctOptionId/.test(html0) && /data-submit/.test(html0));
+  ok('answer key and feedback stay hidden before submitting', !/look-alike sender/.test(html0) && !/correctOption/.test(html0) && /data-submit/.test(html0));
   let a = answer('BF-01', false);
   ok('wrong decisions: not passed, next mission stays locked, no XP', a && !a.passed && a.score === 0 && !H.cmpUnlocked(C, M('BF-02')) && H.xp() === x0);
   a = answer('BF-01', true, ['E01']);
-  ok('right decisions but missing key evidence: not passed', !a.passed && a.score === 100 && a.missing.join() === 'E02');
+  ok('right decisions but missing key evidence: not passed', !a.passed && a.score === 100 && a.missing.join() === 'E04');
   H.cmpMState('black-feather', 'BF-01').draft.assisted = true;
   H.cmpState('black-feather').notes['BF-01'] = 'Phishing confirmed by E01 and E02; escalate.';
   a = answer('BF-01', true);
@@ -89,7 +91,7 @@ try{
   H = boot(saved);
   const C2 = H.cmpGet('black-feather');
   ok('progress survives a reload', H.cmpUnlocked(C2, H.cmpMission(C2, 'BF-02')) && H.cmpState('black-feather').missions['BF-01'].attempts.length === 4);
-  const answer2 = mid => { const m = H.cmpMission(C2, mid), st = H.cmpMState('black-feather', mid); m.questions.forEach(q => { st.draft.ans[q.id] = q.correctOptionId; }); st.draft.ev = m.requiredEvidence.slice(); return H.cmpSubmit('black-feather', mid); };
+  const answer2 = mid => { const m = H.cmpMission(C2, mid), st = H.cmpMState('black-feather', mid); m.questions.forEach(q => { st.draft.ans[q.id] = q.type === 'multi' ? q.correctOptionIds.slice() : q.correctOptionId; }); st.draft.ev = m.requiredEvidence.slice(); return H.cmpSubmit('black-feather', mid); };
   const xa = H.xp();
   ['BF-02', 'BF-03', 'BF-04', 'BF-05', 'BF-06', 'BF-07', 'BF-08'].forEach(answer2); await tick();
   ok('all eight missions: 7 more x 500 + 500 completion bonus', H.xp() - xa === 7 * 500 + 500 && H.cmpAllPassed(C2));
@@ -106,10 +108,13 @@ try{
   ok('report bonus is not paid twice; campaign total is exactly 5,000 XP', sc.got === 0 && H.cmpXpEarned(C2) === 5000);
   H.cmpFill(C2, 'timeline');
   const md = H.cmpReportMarkdown(C2);
-  ok('report export: template sections, timeline from marked evidence, training disclaimer', /## Executive summary/.test(md) && /## Timeline \(UTC, evidence IDs\)/.test(md) && /08:12 UTC — E01 \(mail\)/.test(md) && /not employment experience/.test(md));
+  ok('report export: template sections, timeline from marked evidence, training disclaimer', /## Executive summary/.test(md) && /## Timeline \(UTC, evidence IDs\)/.test(md) && /08:11 UTC — E01 \(mail gateway\)/.test(md) && /not employment experience/.test(md));
   ok('campaign play never touches certification readiness (evidence log and exam history)', H.evLen() === ev0 && H.exams() === ex0);
   const s1 = H.cmpSeedShuffle([1, 2, 3, 4, 5], 'BF-01:0:Q1').join(), s2 = H.cmpSeedShuffle([1, 2, 3, 4, 5], 'BF-01:0:Q1').join();
   ok('option order is stable for a given attempt', s1 === s2);
+  const mq = C2.missions[1].questions.find(q => q.type === 'multi'), k = mq.correctOptionIds, w = mq.options.find(o => !k.includes(o.id)).id;
+  const sc1 = H.cmpQScore(mq, [k[0]]), sc2 = H.cmpQScore(mq, k.concat([w])), sc3 = H.cmpQScore(mq, k.slice());
+  ok('select-all scoring: partial credit, wrong picks cost credit, full marks only for exactly the right set', sc1.pts > 0 && sc1.pts < mq.points && !sc1.ok && sc2.pts < mq.points && sc3.pts === mq.points && sc3.ok);
   ok('campaign progress is in backups', H.BACKUP_KEYS.includes('cybersec_campaigns_v1'));
   const land = H.cmpLandingHtml(C2, false);
   ok('landing shows 8/8, XP and the separation note', /8\/8/.test(land) && /5,000/.test(land) && /do not count toward certification readiness/.test(land));

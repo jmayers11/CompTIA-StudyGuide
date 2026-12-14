@@ -37,7 +37,10 @@ for cid in sorted(os.listdir(SRC)):
         if m['prerequisite'] and m['prerequisite'] not in ids: errors.append(f'{m["id"]}: prerequisite {m["prerequisite"]} must come earlier')
         pts = 0
         for q in m['questions']:
-            if q['correctOptionId'] not in {o['id'] for o in q['options']}: errors.append(f'{q["id"]}: correct option missing')
+            ids_ = {o['id'] for o in q['options']}
+            keys = q.get('correctOptionIds') if q.get('type') == 'multi' else [q.get('correctOptionId')]
+            if not keys or any(k not in ids_ for k in keys): errors.append(f'{q["id"]}: correct option missing')
+            if q.get('type') == 'multi' and len(keys) >= len(ids_): errors.append(f'{q["id"]}: select-all needs at least one wrong option')
             pts += q['points']
         if pts != 100: errors.append(f'{m["id"]}: points add to {pts}, expected 100')
         ids.add(m['id'])
