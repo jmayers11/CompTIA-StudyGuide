@@ -4476,6 +4476,97 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
   body.nav-rail:not(.m-shell) #focus-mode-btn{ left:80px; }
   body.focus-mode:not(.m-shell) #focus-mode-btn{ left:12px; }
   @media (prefers-reduced-motion: reduce){ #sidebar.nav2{ transition:none; } }
+  /* ---- progression: rank insignia, badges, rank ladder ---- */
+  .sr-only{ position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+  .rank-badge{ display:block; flex:0 0 auto; }
+  .nav2-lvl.has-badge{ position:relative; background:none; border:none; width:36px; height:40px; }
+  .nav2-lvl-n{ position:absolute; right:-4px; bottom:-2px; min-width:17px; height:17px; padding:0 3px; border-radius:9px; background:var(--panel2); border:1px solid var(--border); color:var(--text); font-size:11px; font-weight:800; line-height:15px; text-align:center; }
+  .badge-grid{ grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); }
+  .badge-tile{ text-align:left; padding:12px; display:grid; grid-template-columns:auto 1fr; column-gap:10px; row-gap:2px; align-items:start; }
+  .badge-tile-icon{ grid-row:span 2; width:36px; height:36px; border-radius:10px; display:grid; place-items:center; margin:0; font-size:0; color:var(--muted); background:var(--panel2); border:1px solid var(--border); }
+  .badge-tile-icon svg{ width:19px; height:19px; }
+  .badge-tile.unlocked .badge-tile-icon{ color:var(--accent); background:rgba(var(--accent-rgb),0.12); border-color:rgba(var(--accent-rgb),0.4); }
+  .badge-tile.unlocked.mastery .badge-tile-icon{ color:#f59e0b; background:rgba(245,158,11,0.12); border-color:rgba(245,158,11,0.45); }
+  .badge-tile-title{ font-family:inherit; text-transform:none; letter-spacing:0; font-size:13px; }
+  .badge-tile-desc{ font-size:11px; color:var(--muted); line-height:1.35; }
+  .badge-tile.unlocked, .badge-tile.unlocked:hover{ background:var(--panel); border-color:var(--border); box-shadow:none; transform:none; }
+  .badge-tile.locked{ opacity:0.55; filter:none; }
+  .rk-card{ border:1px solid var(--border); border-radius:12px; background:var(--panel); padding:14px 16px; margin-bottom:14px; }
+  .rk-sum{ display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+  .rk-cur{ font-size:18px; font-weight:800; }
+  .rk-sub{ font-size:13px; color:var(--muted); }
+  .rk-ladder{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:6px; }
+  .rk-row{ display:flex; align-items:center; gap:8px; padding:6px 8px; border-radius:8px; border:1px solid transparent; font-size:13px; }
+  .rk-row.rk-cur{ border-color:var(--rk); background:rgba(255,255,255,0.03); }
+  .rk-row.rk-next{ opacity:0.55; }
+  .rk-name{ font-weight:700; }
+  .rk-lv{ margin-left:auto; color:var(--muted); font-size:11px; white-space:nowrap; }
+  .rk-you{ font-size:11px; font-weight:800; color:var(--rk); }
+  .rk-note{ margin:10px 0 0; font-size:12px; color:var(--muted); line-height:1.5; }
+
+  /* ---- Home command center ---- */
+  #home-greeting .cc-head{ display:flex; align-items:center; gap:14px; text-align:left; margin:4px 0 12px; }
+  #home-greeting .cc-id{ flex:1 1 auto; min-width:0; }
+  #home-greeting .cc-kicker{ font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); }
+  #home-greeting h2.cc-title{ margin:2px 0 6px; padding:0; border:none; font-family:inherit; text-transform:none; letter-spacing:0; font-size:22px; font-weight:800; line-height:1.2; color:var(--text); text-align:left; }
+  #home-greeting h2.cc-title::before{ content:none; }
+  .cc-xp{ display:flex; align-items:center; gap:8px; font-size:12px; color:var(--muted); max-width:420px; }
+  .cc-xp-bar{ flex:1 1 auto; height:6px; border-radius:6px; background:var(--border); overflow:hidden; }
+  .cc-xp-bar > span{ display:block; height:100%; border-radius:6px; }
+  .cc-kpis{ display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin:0 0 12px; text-align:left; }
+  .cc-kpi{ border:1px solid var(--border); border-radius:12px; background:var(--panel); padding:12px 14px; min-width:0; }
+  .cc-kpi-l{ font-size:11px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; color:var(--muted); }
+  .cc-kpi-v{ font-size:24px; font-weight:800; color:var(--text); margin:4px 0 2px; line-height:1.15; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .cc-kpi-s{ font-size:12px; color:var(--muted); line-height:1.35; }
+  .cc-kpi-bar{ height:4px; border-radius:4px; background:var(--border); margin:4px 0 6px; overflow:hidden; }
+  .cc-kpi-bar > span{ display:block; height:100%; background:var(--accent); }
+  .cc-kpi.tone-ready .cc-kpi-v{ color:var(--green, #22c55e); }
+  .cc-kpi.tone-borderline .cc-kpi-v{ color:#f59e0b; }
+  .cc-kpi.tone-not-yet .cc-kpi-v{ color:#ef4444; }
+  .cc-actions{ display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:10px; align-items:stretch; margin-bottom:6px; }
+  #home-greeting .cc-actions .hh-continue{ max-width:none; margin:0; height:100%; }
+  #home-greeting .hh-c-main{ display:inline-flex; align-items:center; gap:8px; }
+  .hh-c-main .nav2-ic{ display:inline-block; width:16px; height:16px; flex:0 0 auto; }
+  .cc-goal{ border:1px solid var(--border); border-radius:14px; background:var(--panel); padding:10px 14px; display:flex; flex-direction:column; justify-content:center; gap:6px; text-align:left; }
+  .cc-goal-top{ display:flex; justify-content:space-between; font-size:12px; color:var(--muted); }
+  .cc-goal-top b{ color:var(--text); }
+  .cc-goal-bar{ height:6px; border-radius:6px; background:var(--border); overflow:hidden; }
+  .cc-goal-bar > span{ display:block; height:100%; background:var(--accent); }
+  .cc-goal-bar.done > span{ background:var(--green, #22c55e); }
+  .cc-due{ align-self:flex-start; display:inline-flex; align-items:center; gap:6px; font:inherit; font-size:12px; font-weight:700; color:var(--accent); background:none; border:1px solid rgba(var(--accent-rgb),0.4); border-radius:999px; padding:3px 10px; cursor:pointer; }
+  .cc-due .nav2-ic{ width:14px; height:14px; }
+  .cc-note{ font-size:11px; color:var(--muted); text-align:left; margin:4px 0 12px; }
+  .today-card h3{ font-family:inherit; text-transform:uppercase; letter-spacing:0.08em; font-size:12px; color:var(--muted); }
+  @media (max-width:640px){
+    .cc-actions{ grid-template-columns:1fr; }
+    .cc-kpis{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .cc-kpi-v{ font-size:20px; }
+    #home-greeting h2.cc-title{ font-size:19px; }
+  }
+  /* ---- visual refinement: one type scale, calmer surfaces, fewer decorations ---- */
+  .hud-corners::before, .hud-corners::after, .dash-stat-card::before, .dash-stat-card::after, .track-card::before, .track-card::after,
+  .home-card::before, .home-card::after, .quiz-question-card::before, .quiz-question-card::after, .fc-flip-scene::before, .fc-flip-scene::after{ content:none; }
+  #main-inner h2{ font-family:inherit; text-transform:none; letter-spacing:-0.01em; font-size:21px; font-weight:800; line-height:1.25; }
+  #main-inner h2::before{ content:none; }
+  .dash-section-title{ font-family:inherit; font-size:12px; letter-spacing:0.08em; color:var(--muted); }
+  .dash-section-title::before{ content:none; }
+  .dash-stat-card{ border-radius:12px; }
+  .dash-stat-card:hover{ transform:none; }
+  .dash-stat-value{ font-family:inherit; font-weight:800; }
+  .dash-stat-label{ font-family:inherit; }
+  button.btn{ text-transform:none; letter-spacing:0; font-size:13px; border-radius:8px; }
+  button.btn:active, button.btn.primary:active{ transform:none; }
+  button.btn.primary:hover{ box-shadow:var(--shadow-sm); filter:brightness(1.06); }
+  .home-hero-eyebrow{ font-family:inherit; }
+
+  /* ---- section banners (shown only when the image exists; see tools/make_section_banners.py) ---- */
+  .sec-banner{ position:relative; height:132px; border-radius:14px; overflow:hidden; margin:0 0 16px; border:1px solid var(--border); background:#0b0e14 center/cover no-repeat; }
+  .sec-banner::after{ content:''; position:absolute; inset:0; background:linear-gradient(90deg, rgba(7,10,17,0.86) 0%, rgba(7,10,17,0.55) 45%, rgba(7,10,17,0.05) 100%); }
+  .sec-banner-text{ position:absolute; left:20px; bottom:16px; z-index:1; }
+  .sec-banner-title{ font-size:22px; font-weight:800; color:#f1f5f9; line-height:1.2; }
+  .sec-banner-sub{ font-size:13px; color:#cbd5e1; margin-top:2px; }
+  @media (max-width:640px){ .sec-banner{ height:96px; } .sec-banner-title{ font-size:18px; } }
+  @media print{ .sec-banner{ display:none; } }
   /* NAV2_CSS_END */
   /* ACADEMY_CSS_START */
   .ac-row{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:10px 0; }
@@ -5493,7 +5584,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
   let storageRepairCount = 0;
   (function repairStoredData(){
     const ARR = ['cybersec_notes_v1', 'cybersec_missed_queue_v1', 'cybersec_badges_seen_v1', 'cybersec_activity_log_v1'];
-    const OBJ = ['cybersec_nav_v1', 'cybersec_progress_v1', 'cybersec_xp_v1', 'cybersec_flashcard_mastery_v1', 'cybersec_exposure_v1', 'cybersec_cli_mastery_v1', 'cybersec_cli_lab_v1', 'cybersec_cmd_cards_v1', 'cybersec_ports_v1', 'cybersec_simrec_v1', 'cybersec_attacks_v1', 'cybersec_helpdrill_v1', 'cybersec_atc_v1', 'cybersec_acronyms_v1', 'cybersec_recognition_v1', 'cybersec_cmdquery_v1', 'cybersec_invest_v1', 'cybersec_evidence_v1', 'cybersec_soc_v1', 'cybersec_qsb_v1', 'cybersec_study_planner_v1', 'cybersec_daily_challenge_v1', 'cybersec_career_checklist_v1', 'cybersec_reconops_v1', 'cybersec_jobsim_v1', 'cybersec_exam_inprogress_v1', 'cybersec_recent_examq_v1', 'cybersec_traps_v1', 'cybersec_academy_v1'];
+    const OBJ = ['cybersec_nav_v1', 'cybersec_xpl_v1', 'cybersec_progress_v1', 'cybersec_xp_v1', 'cybersec_flashcard_mastery_v1', 'cybersec_exposure_v1', 'cybersec_cli_mastery_v1', 'cybersec_cli_lab_v1', 'cybersec_cmd_cards_v1', 'cybersec_ports_v1', 'cybersec_simrec_v1', 'cybersec_attacks_v1', 'cybersec_helpdrill_v1', 'cybersec_atc_v1', 'cybersec_acronyms_v1', 'cybersec_recognition_v1', 'cybersec_cmdquery_v1', 'cybersec_invest_v1', 'cybersec_evidence_v1', 'cybersec_soc_v1', 'cybersec_qsb_v1', 'cybersec_study_planner_v1', 'cybersec_daily_challenge_v1', 'cybersec_career_checklist_v1', 'cybersec_reconops_v1', 'cybersec_jobsim_v1', 'cybersec_exam_inprogress_v1', 'cybersec_recent_examq_v1', 'cybersec_traps_v1', 'cybersec_academy_v1'];
     const ELEM_OBJ = new Set(['cybersec_missed_queue_v1', 'cybersec_activity_log_v1']);
     let ls; try{ ls = window.localStorage; if(!ls) return; }catch(e){ return; }
     const bad = {};
@@ -48012,7 +48103,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
       if(l.correct) quizDomainStats[l.domain].correct++;
     });
     recordQuizAttempt(quizState.score, quizState.questions.length, quizDomainStats, quizState.source);
-    const xpGain = 10 + quizState.score * 3;
+    const xpGain = progQuizBonus(quizState.questions.length); // answers earn XP through the evidence log
     awardXp(xpGain);
     logActivity(`❓ Quiz completed — ${quizState.score}/${quizState.questions.length} (${pct}%)`);
     const missedQs = quizState.questions.filter((q, i) => quizState.log[i] && !quizState.log[i].correct);
@@ -52870,7 +52961,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
       repeatTotal: rp0.length, repeatCorrect: rp0.filter(r => r.correct).length,
       weightedPct: (function(){ const ds = (CERTIFICATIONS[ckEarly] || {}).domains || []; let w = 0, t = 0; ds.forEach(d => { const st = domainStats[d.key]; if(st && st.total){ w += d.weight; t += d.weight * st.correct / st.total; } }); return w ? t / w : null; })() });
     recordExamAttempt(ckEarly, correctCount, total, scaledScore, passed, domainStats, xs);
-    awardXp(50 + (passed ? 100 : 0));
+    awardXp(progExamBonus(ckEarly, examState.form, total, passed));
     const certLbl = CERTIFICATIONS[examState.certKey] ? CERTIFICATIONS[examState.certKey].label : (examState.certKey || 'Network+');
     logActivity(certIsPassFail(ckEarly) ? `🎓 Exam completed — ${certLbl} · practice score ${scaledToPct(scaledScore)}% · ${passed ? 'at/above practice target' : 'below practice target'}`
       : `🎓 Exam completed — ${certLbl} · unofficial est. ${scaledScore}/900 · ${passed ? 'at/above passing line' : 'below passing line'}`);
@@ -53735,8 +53826,9 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
   function fcMark(rating){
     const card = fcPool[fcIndex];
     if(!card) return;
+    const fcWasDue = !fcMastery[card._key] || fcIsDue(card._key);
     fcMastery[card._key] = fcNextState(card._key, rating);
-    if(rating === 'good' || rating === 'easy') awardXp(rating === 'easy' ? 3 : 2);
+    awardXp(progFlashXp(fcWasDue, rating));
     if(rating === 'easy' && Math.random() < 0.5){
       botSay(BOT_EASY_LINES[Math.floor(Math.random() * BOT_EASY_LINES.length)], 3500, 'happy');
     }else if(rating === 'again' && Math.random() < 0.3){
@@ -53928,6 +54020,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
   /* Home "Today's plan": up to four concrete next steps from the active track's own progress. */
   function buildTodayPlan(){
     const items = [], ck = (activeTrack && TRACKS[activeTrack] && TRACKS[activeTrack].cert) || 'security_plus';
+    let ext = { pre: [], post: [] }; try{ ext = progMissionExtras(ck); }catch(e){}
     const safe = f => { try{ f(); }catch(e){} };
     safe(() => {
       const st = practiceFormStatus(ck); if(!st || !st.length) return;
@@ -53953,11 +54046,11 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
       const v = INVESTIGATIONS.find(x => !(invData.runs[x.id] && invData.runs[x.id].b)) || INVESTIGATIONS.find(x => !(invData.runs[x.id] && invData.runs[x.id].i));
       if(v) items.push({ ico: '🕵️', title: `Work a case: ${v.title}`, detail: v.brief, cta: 'Open case', go: () => switchTab('invest') });
     });
-    return items.slice(0, 4);
+    return ext.pre.concat(items.slice(0, 1), ext.post, items.slice(1)).slice(0, 4);
   }
   function renderTodayPlan(el){
     const items = buildTodayPlan(); if(!items.length || !el) return false;
-    el.innerHTML = `<div class="today-card"><h3>📋 Today's plan</h3>${items.map((it, i) => `<div class="today-item"><div class="today-ico">${it.ico}</div><div class="today-body"><div class="today-title">${escapeHtml(it.title)}</div><div class="today-detail">${escapeHtml(it.detail)}</div></div><button type="button" class="btn primary today-go" data-i="${i}">${escapeHtml(it.cta)} →</button></div>`).join('')}</div>`;
+    el.innerHTML = `<div class="today-card"><h3>Today's mission</h3>${items.map((it, i) => `<div class="today-item"><div class="today-ico">${it.ico}</div><div class="today-body"><div class="today-title">${escapeHtml(it.title)}</div><div class="today-detail">${escapeHtml(it.detail)}</div></div><button type="button" class="btn primary today-go" data-i="${i}">${escapeHtml(it.cta)} →</button></div>`).join('')}</div>`;
     el.querySelectorAll('.today-go').forEach(b => b.addEventListener('click', () => items[+b.getAttribute('data-i')].go()));
     return true;
   }
@@ -54779,7 +54872,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
       if(!id) return;
       const d = evidenceLoad(), key = (cert || '') + '|' + id, first = evidenceSeen.has(key) ? 0 : 1;
       evidenceSeen.add(key);
-      const c = Math.max(0, Math.min(1, +credit || 0));
+      const c = Math.max(0, Math.min(1, +credit || 0)), wasRes = d.resolved[key] !== undefined;
       d.ev.push([Date.now(), src, cert || '', String(id), obj || '', Math.round(c * 100) / 100, first, [0, 1, 2, 3].includes(conf) ? conf : 0]);
       if(c >= 1 && d.resolved[key] === undefined){
         // two correct answers in a row after the latest miss resolves a notebook entry automatically
@@ -54789,6 +54882,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
       }
       if(c < 1 && d.resolved[key] !== undefined) delete d.resolved[key];
       evidenceSave();
+      if(typeof progOnEvidence === 'function') progOnEvidence(src, key, c, first, !wasRes && d.resolved[key] !== undefined);
     }catch(e){}
   }
   const CONF_LABELS = { 1: 'Sure', 2: 'Unsure', 3: 'Guessing' };
@@ -55294,28 +55388,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
     const goal = dailyGoalXp(), today = xpState.xpDay === todayDateStr() ? (xpState.xpToday || 0) : 0;
     const gPct = Math.min(100, Math.round(100 * today / goal)), cont = homeContinueTarget();
     const R = 30, C = 2 * Math.PI * R;
-    document.getElementById('home-greeting').innerHTML = `
-      <h2>${homeGreeting()}</h2>
-      <div class="hh-card">
-        <div class="hh-ring" role="img" aria-label="Daily goal: ${today} of ${goal} XP">
-          <svg viewBox="0 0 72 72" width="76" height="76" aria-hidden="true"><circle cx="36" cy="36" r="${R}" class="hh-ring-bg"/><circle cx="36" cy="36" r="${R}" class="hh-ring-fg${gPct >= 100 ? ' done' : ''}" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - gPct / 100)).toFixed(1)}" transform="rotate(-90 36 36)"/></svg>
-          <div class="hh-ring-txt"><b>${gPct >= 100 ? '✓' : today}</b><span>${gPct >= 100 ? 'goal met' : '/ ' + goal + ' XP'}</span></div>
-        </div>
-        <div class="hh-meta">
-          <div class="hh-goal">${gPct >= 100 ? 'Daily goal reached. Nice work.' : today ? `${goal - today} XP to today's goal` : "Today's goal: " + goal + ' XP'}</div>
-          <div class="hh-chips"><span class="hh-chip hh-streak">🔥 ${xpState.currentStreak ? xpState.currentStreak + '-day streak' : 'Start a streak today'}${xpState.streakFreezes ? ` · 🧊×${xpState.streakFreezes}` : ''}</span><span class="hh-chip">⭐ Level ${level}</span>${reviewDueCount() ? `<button type="button" class="hh-chip hh-due" id="hh-due">🔁 ${reviewDueCount()} review${reviewDueCount() === 1 ? '' : 's'} due</button>` : ''}</div>
-          <div class="hh-sub">${intoLevel} / ${XP_PER_LEVEL} XP to Level ${level + 1}</div>
-        </div>
-      </div>
-      <button type="button" class="btn primary hh-continue" id="hh-continue"><span class="hh-c-main">▶ ${escapeHtml(cont.cta)}</span><span class="hh-c-sub">${escapeHtml(cont.label)}</span></button>
-      <p class="hh-hint">Or choose something from Today's plan below.</p>
-      <div class="home-level-row hh-legacy">
-        <div class="home-level-badge">⭐ Level ${level}</div>
-        <div class="home-xp-bar"><div class="home-xp-bar-fill" style="width:${levelPct}%"></div></div>
-        <div class="home-xp-text">${intoLevel} / ${XP_PER_LEVEL} XP</div>
-        ${xpState.currentStreak > 0 ? `<div class="home-streak-badge">🔥 ${xpState.currentStreak}-day streak${xpState.streakFreezes ? ` · 🧊×${xpState.streakFreezes}` : ''}</div>` : ''}
-      </div>
-    `;
+    document.getElementById('home-greeting').innerHTML = progCommandCenterHtml(cont);
 
     { const cb = document.getElementById('hh-continue'); if(cb) cb.addEventListener('click', () => { try{ cont.go(); }catch(e){} }); }
     { const db = document.getElementById('hh-due'); if(db) db.addEventListener('click', startReviewSession); }
@@ -55578,30 +55651,26 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
     { icon:'🔥', title:'3-Day Streak', desc:'Study 3 days in a row.', check: () => xpState.longestStreak >= 3 },
     { icon:'🔥🔥', title:'7-Day Streak', desc:'Study 7 days in a row.', check: () => xpState.longestStreak >= 7 },
     { icon:'🏆', title:'Level 5', desc:'Reach Level 5 overall.', check: () => levelFromXp(xpState.xp) >= 5 }
-  ];
+  ].concat(progBadgeDefs());
 
   const BADGE_SEEN_KEY = 'cybersec_badges_seen_v1';
   function checkForNewBadges(){
     let seen = [];
     try{ seen = JSON.parse(localStorage.getItem(BADGE_SEEN_KEY) || '[]'); }catch(e){ seen = []; }
-    const unlockedNow = BADGE_DEFS.filter(b => b.check()).map(b => b.title);
+    if(!Array.isArray(seen)) seen = [];
+    const unlockedNow = BADGE_DEFS.filter(b => { try{ return b.check(); }catch(e){ return false; } }).map(b => b.title);
     const newOnes = unlockedNow.filter(t => !seen.includes(t));
     if(newOnes.length > 0){
-      lsSet(BADGE_SEEN_KEY, JSON.stringify(unlockedNow));
+      lsSet(BADGE_SEEN_KEY, JSON.stringify(Array.from(new Set(seen.concat(unlockedNow)))));
       fireConfetti(80);
       showToast('🏆 Badge unlocked: ' + newOnes.join(', '));
     }
   }
 
   function renderBadges(){
-    return BADGE_DEFS.map(b => {
-      const unlocked = b.check();
-      return `<div class="badge-tile ${unlocked ? 'unlocked' : 'locked'}" title="${escapeHtml(b.desc)}">
-        <div class="badge-tile-icon">${b.icon}</div>
-        <div class="badge-tile-title">${escapeHtml(b.title)}</div>
-      </div>`;
-    }).join('');
+    return progRenderBadges();
   }
+
 
   /* Builds a small dependency-free inline SVG line chart of quiz-score % over
      the most recent attempts, plus exam scaled scores on a second line if any
@@ -55972,6 +56041,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
       ${weeklyHtml}
       ${renderActivityHeatmap()}
       ${renderScoreTrendChart()}
+      ${progRankLadderHtml()}
       <div class="dash-section-title">Achievements</div>
       <div class="badge-grid">${renderBadges()}</div>
       ${renderDomainRadarChart(domainStats)}
@@ -56070,7 +56140,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
     return `<div class="st-panel" role="dialog" aria-modal="true" aria-labelledby="st-title">
       <div class="st-head"><h2 id="st-title">Settings</h2><button type="button" class="st-x" id="st-close" aria-label="Close settings">✕</button></div>
       <div class="st-group">Study</div>
-      ${row('Daily goal', 'XP to earn each day. A correct answer is worth about 10 XP.', seg('goal', DAILY_GOALS.map(g => [g, g]), dailyGoalXp()))}
+      ${row('Daily goal', 'XP to earn each day. A new question answered correctly is worth about 4 to 5 XP.', seg('goal', DAILY_GOALS.map(g => [g, g]), dailyGoalXp()))}
       ${row('Certification track', escapeHtml(tr), '<button type="button" class="btn st-btn" data-act="track">Switch</button>')}
       ${row('Abbreviation meanings', 'Show what acronyms stand for in questions.', sw('acr', !!acrExpandOn))}
       <div class="st-group" id="st-appearance">Appearance</div>
@@ -56082,8 +56152,6 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
       ${row('Sound effects', '', sw('sound', !!soundEnabled))}
       <div class="st-group">Your data</div>
       ${row('Data Management', 'Back up, restore, export or import your notes and progress.', '<button type="button" class="btn st-btn" data-act="data">Open</button>')}
-      <div class="st-group">Help</div>
-      <div class="st-actions"><button type="button" class="btn st-btn" data-act="tour">🧭 Replay app tour</button></div>
     </div>`;
   }
   function openSettings(){
@@ -56127,7 +56195,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
     { selector: '#nav2-cert-btn', title: 'Your certification', desc: 'Switch between CySA+, Security+, Network+ and the other tracks here. Notes and progress stay with each track.' },
     { selector: '#command-palette-hint', title: 'Quick search', desc: 'Press Ctrl+K (or Cmd+K on Mac) anywhere to search notes, flashcards, questions and PBQs, or jump to any section.' },
     { selector: '#tab-bar', title: 'Navigation', desc: 'Sections are grouped by purpose: Workspace, Knowledge Center, Training Operations, Reference Library and System. Click a section title to collapse it, or use the panel button at the top to shrink the sidebar to icons.' },
-    { selector: '#nav2-foot', title: 'Your progress', desc: 'Your level, analyst rank and XP toward the next level. Settings and Data Management are one click away here too.' }
+    { selector: '#nav2-foot', title: 'Your progress', desc: 'Your analyst rank, level and XP. XP comes mostly from questions right on the first try and from fixing ones you missed. Settings and Data Management are in the System section.' }
   ];
   let obStepIndex = 0;
 
@@ -56391,7 +56459,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
         network_plus: ['CompTIA Network+', 'Networking · N10-009', 'N+'], securityx: ['CompTIA SecurityX', 'Security architect · CAS-005', 'SX'],
         cloud_plus: ['CompTIA Cloud+', 'Cloud operations · CV0-004', 'C+'], linux_plus: ['CompTIA Linux+', 'Linux administration · XK0-006', 'L+'],
         secai: ['CompTIA SecAI+', 'AI security · CY0-001', 'AI+'], linux_fundamentals: ['Linux Fundamentals', 'Hack The Box path', 'LF'] },
-      ranks: [[1, 'Trainee Analyst'], [2, 'SOC Analyst I'], [4, 'SOC Analyst II'], [7, 'Senior Analyst'], [11, 'Threat Hunter'], [16, 'Incident Lead'], [21, 'SOC Principal']]
+      ranks: [[1, 'Recruit'], [5, 'Junior Analyst'], [10, 'SOC Analyst'], [20, 'Threat Hunter'], [30, 'Incident Commander'], [40, 'Redtail Elite']]
     });
   }
   function nav2Load(){
@@ -56400,7 +56468,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
     return { rail: false, closed: ['more'] };
   }
   function nav2Save(s){ try{ lsSet('cybersec_nav_v1', JSON.stringify({ rail: !!s.rail, closed: s.closed || [] })); }catch(e){} }
-  function nav2Rank(level){ let r = 'Trainee Analyst'; nav2Meta().ranks.forEach(([min, name]) => { if(level >= min) r = name; }); return r; }
+  function nav2Rank(level){ let r = 'Recruit'; nav2Meta().ranks.forEach(([min, name]) => { if(level >= min) r = name; }); return r; }
   function nav2CertShort(){ const c = nav2Meta().certs[activeTrack]; return c ? c[0].replace(/^CompTIA /, '') : (TRACKS[activeTrack] ? TRACKS[activeTrack].label : ''); }
   /* reusable nav row: an existing tab button gets an icon and a label; an action row is created once */
   function nav2Enhance(btn){
@@ -56474,11 +56542,11 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
   function nav2Footer(){
     const el = document.getElementById('nav2-foot'); if(!el || typeof xpState === 'undefined' || !xpState) return;
     const xp = Math.max(0, Number(xpState.xp) || 0), lv = levelFromXp(xp), into = xpIntoLevel(xp), pct = Math.round(into / XP_PER_LEVEL * 100), rank = nav2Rank(lv);
-    el.innerHTML = `<div class="nav2-lvl" role="img" aria-label="Level ${lv}, ${escapeHtml(rank)}" data-tip="Level ${lv} · ${escapeHtml(rank)} · ${into}/${XP_PER_LEVEL} XP">${lv}</div>
-      <div class="nav2-xp-body"><div class="nav2-xp-top"><span class="nav2-rank">${escapeHtml(rank)}</span><span class="nav2-xp-lv">Level ${lv}</span></div>
+    const rk = typeof progRank === 'function' ? progRank(lv) : null;
+    el.innerHTML = `<div class="nav2-lvl${rk ? ' has-badge' : ''}" role="img" aria-label="Level ${lv}, ${escapeHtml(rank)}" data-tip="Level ${lv} · ${escapeHtml(rank)} · ${into}/${XP_PER_LEVEL} XP">${rk ? rankBadgeSvg(rk.tier, 32) + `<span class="nav2-lvl-n">${lv}</span>` : lv}</div>
+      <div class="nav2-xp-body"><div class="nav2-xp-top"><span class="nav2-rank"${rk ? ` style="color:${rk.color}"` : ''}>${escapeHtml(rank)}</span><span class="nav2-xp-lv">Level ${lv}</span></div>
       <div class="nav2-xp-bar" role="progressbar" aria-label="XP toward level ${lv + 1}" aria-valuemin="0" aria-valuemax="${XP_PER_LEVEL}" aria-valuenow="${into}"><span style="width:${pct}%"></span></div>
-      <div class="nav2-xp-sub">${into} / ${XP_PER_LEVEL} XP · ${xp.toLocaleString()} total</div></div>
-      <div class="nav2-foot-actions"><button type="button" class="nav2-iconbtn nav2-act" data-act="settings" aria-label="Settings" data-tip="Settings">${navIcon('settings')}</button><button type="button" class="nav2-iconbtn nav2-act" data-act="data" aria-label="Data management" data-tip="Data management">${navIcon('database')}</button></div>`;
+      <div class="nav2-xp-sub">${into} / ${XP_PER_LEVEL} XP · ${xp.toLocaleString()} total</div></div>`;
   }
   function nav2SetRail(on, save){
     document.body.classList.toggle('nav-rail', !!on);
@@ -56579,6 +56647,265 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
     nav2Footer();
   })();
   /* NAV2_END */
+  /* PROG_START: progression (analyst ranks, mastery-based XP, achievement badges) and the Home
+     command center. XP now comes mainly from demonstrated learning: first-attempt correct answers,
+     fixing a question you missed before, and finishing real work once. Repeating easy activity is
+     capped per day. XP earned before this change is kept as it was. Defined lazily like NAV2. */
+  function progRanks(){
+    return progRanks.R || (progRanks.R = [
+      { tier: 1, min: 1,  name: 'Recruit',            color: '#8b97ae' },
+      { tier: 2, min: 5,  name: 'Junior Analyst',     color: '#4f8ff7' },
+      { tier: 3, min: 10, name: 'SOC Analyst',        color: '#22c55e' },
+      { tier: 4, min: 20, name: 'Threat Hunter',      color: '#a78bfa' },
+      { tier: 5, min: 30, name: 'Incident Commander', color: '#f59e0b' },
+      { tier: 6, min: 40, name: 'Redtail Elite',      color: '#ef4444' }
+    ]);
+  }
+  function progRank(level){
+    const R = progRanks(); let r = R[0];
+    R.forEach(x => { if(level >= x.min) r = x; });
+    return Object.assign({ next: R[r.tier] || null }, r);
+  }
+  /* Shield rank insignia: dark shield, rank-colored border, wing chevron, white diamond, one pip per tier. */
+  function rankBadgeSvg(tier, size, label){
+    const r = progRanks()[Math.max(1, Math.min(6, tier | 0 || 1)) - 1], c = r.color, s = size || 40;
+    let pips = ''; const n = r.tier, gap = 5.4, x0 = 24 - (n - 1) * gap / 2;
+    for(let i = 0; i < n; i++) pips += `<circle cx="${(x0 + i * gap).toFixed(1)}" cy="13" r="1.7" fill="${c}"/>`;
+    return `<svg class="rank-badge" viewBox="0 0 48 56" width="${s}" height="${Math.round(s * 56 / 48)}" ${label ? `role="img" aria-label="${escapeHtml(label)}"` : 'aria-hidden="true"'} focusable="false">`
+      + `<path d="M24 2 44 9v17c0 14-9 23-20 28C13 49 4 40 4 26V9Z" fill="#11151c" stroke="${c}" stroke-width="2.6" stroke-linejoin="round"/>`
+      + `<path d="M24 7 39.5 12.5V26c0 11-7 18.5-15.5 22.6C15.5 44.5 8.5 37 8.5 26V12.5Z" fill="none" stroke="${c}" stroke-opacity="0.3" stroke-width="1"/>`
+      + pips
+      + `<path d="M11 20.5 24 29.5 37 20.5" fill="none" stroke="${c}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`
+      + `<path d="M15 26 24 32 33 26" fill="none" stroke="${c}" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`
+      + `<path d="M24 34.5 28.2 39 24 43.5 19.8 39Z" fill="#fff"/></svg>`;
+  }
+
+  /* ---- XP ledger: once-only awards and daily caps ---- */
+  function progLoad(){
+    if(progLoad.d) return progLoad.d;
+    let d = null; try{ d = JSON.parse(localStorage.getItem('cybersec_xpl_v1') || 'null'); }catch(e){ d = null; }
+    if(!d || typeof d !== 'object') d = {};
+    if(!d.once || typeof d.once !== 'object') d.once = {};
+    if(!d.cap || typeof d.cap !== 'object') d.cap = {};
+    d.v = 1;
+    return (progLoad.d = d);
+  }
+  function progSave(){ try{ lsSet('cybersec_xpl_v1', JSON.stringify(progLoad())); }catch(e){} }
+  function progDay(){ try{ return todayDateStr(); }catch(e){ return new Date().toISOString().slice(0, 10); } }
+  /* Daily allowances for activity that can be repeated: grant what is left of today's cap. */
+  function progCaps(){ return { rep: 25, fc: 40, qz: 30, ex: 75 }; }
+  function progCapTake(kind, want){
+    const d = progLoad(), day = progDay();
+    if(d.cap.day !== day) d.cap = { day };
+    const max = progCaps()[kind] || 0, used = +d.cap[kind] || 0, give = Math.max(0, Math.min(want, max - used));
+    if(give){ d.cap[kind] = used + give; progSave(); }
+    return give;
+  }
+  function progOnce(key, xp){
+    if(!(xp > 0)) return 0;
+    const d = progLoad(); if(d.once[key]) return 0;
+    d.once[key] = 1; progSave();
+    try{ awardXp(xp); }catch(e){}
+    return xp;
+  }
+  /* Evidence rows arrive one per graded answer; batch them into a single award. */
+  function progQueue(xp){
+    progQueue.n = (progQueue.n || 0) + xp;
+    if(progQueue.q) return; progQueue.q = true;
+    const f = () => { progQueue.q = false; const n = progQueue.n; progQueue.n = 0; if(n > 0){ try{ awardXp(n); }catch(e){} } };
+    if(typeof queueMicrotask === 'function') queueMicrotask(f); else Promise.resolve().then(f);
+  }
+  /* Called by evidenceAdd for every graded answer.
+     first-attempt: about 4 XP per item (5 for exams, SOC shifts and investigations), scaled by partial credit;
+     a previously missed item fixed (two right in a row): 6 XP, once per item;
+     a repeat correct answer: 1 XP, at most 25 a day; a wrong answer: nothing. */
+  function progOnEvidence(src, key, credit, first, fixed){
+    try{
+      const mult = (src === 'exam' || src === 'soc' || src === 'inv') ? 1.25 : 1;
+      let xp = 0;
+      if(fixed){ const d = progLoad(); if(!d.once['fx:' + key]){ d.once['fx:' + key] = 1; progSave(); xp = 6; } }
+      else if(first) xp = Math.round(4 * credit * mult);
+      else if(credit >= 1) xp = progCapTake('rep', 1);
+      if(xp > 0) progQueue(xp);
+    }catch(e){}
+  }
+  function progQuizBonus(n){ return n >= 5 ? progCapTake('qz', 5) : 0; }
+  function progExamBonus(ck, form, total, passed){
+    let xp = total >= 20 ? progCapTake('ex', 25) : 0;
+    if(passed && total >= 40){ const d = progLoad(), k = 'pass:' + ck + ':' + (form || 'mixed'); if(!d.once[k]){ d.once[k] = 1; progSave(); xp += 50; } }
+    return xp;
+  }
+  function progFlashXp(wasNewOrDue, rating){
+    if(!wasNewOrDue || (rating !== 'good' && rating !== 'easy')) return 0;
+    return progCapTake('fc', rating === 'easy' ? 3 : 2);
+  }
+
+  /* ---- stats from the evidence log and exam history (cached until either changes) ---- */
+  function progDom(obj){ obj = String(obj || ''); const m = obj.match(/^(\d+)\./); return m ? m[1] : obj; }
+  function progStats(){
+    let d = { ev: [], resolved: {} }; try{ d = evidenceLoad(); }catch(e){}
+    const ex = (typeof progressHistory !== 'undefined' && progressHistory && progressHistory.examAttempts) || [];
+    const ev = d.ev || [], sig = ev.length + ':' + (ev.length ? ev[ev.length - 1][0] : 0) + ':' + ex.length + ':' + Object.keys(d.resolved || {}).length;
+    if(progStats.c && progStats.sig === sig) return progStats.c;
+    const s = { cert: {}, dom: {}, ops: 0, academy: 0, resolved: Object.keys(d.resolved || {}).length };
+    ev.forEach(r => {
+      const src = r[1], ck = r[2], cr = +r[5] || 0, first = r[6] === 1;
+      if((src === 'soc' || src === 'inv') && cr >= 0.8) s.ops++;
+      if(!first) return;
+      if(src === 'academy' && cr >= 1) s.academy++;
+      const c = s.cert[ck] || (s.cert[ck] = { n: 0, c: 0 }); c.n++; c.c += cr;
+      const dk = progDom(r[4]); if(!dk) return;
+      const t = s.dom[ck + '|' + dk] || (s.dom[ck + '|' + dk] = { ck, dk, n: 0, c: 0 }); t.n++; t.c += cr;
+    });
+    progStats.sig = sig; progStats.c = s;
+    return s;
+  }
+  function progActiveCert(){ try{ return (activeTrack && TRACKS[activeTrack] && TRACKS[activeTrack].cert) || 'security_plus'; }catch(e){ return 'security_plus'; } }
+
+  /* ---- badges added to BADGE_DEFS (earned badges are never taken away) ---- */
+  function progBadgeDefs(){
+    const ex = () => (progressHistory.examAttempts || []);
+    return [
+      { ico: 'flag', title: 'Baseline Established', group: 'mastery', desc: 'Finish a full-length practice exam (60+ questions).', check: () => ex().some(a => a.total >= 60) },
+      { ico: 'snowflake', title: 'Cold Run Cleared', group: 'mastery', desc: '80% or better on 40+ never-seen questions in one exam.', check: () => ex().some(a => a.freshTotal >= 40 && a.freshCorrect / a.freshTotal >= 0.8) },
+      { ico: 'clipboard-check', title: 'PBQ Operator', group: 'mastery', desc: '80% of PBQ points on a full-length exam.', check: () => ex().some(a => a.total >= 60 && a.pbqPointsPossible >= 4 && a.pbqPoints / a.pbqPointsPossible >= 0.8) },
+      { ico: 'crosshair', title: 'Domain Specialist', group: 'mastery', desc: '40+ first-attempt questions in one domain at 85% or better.', check: () => Object.values(progStats().dom).some(t => t.n >= 40 && t.c / t.n >= 0.85) },
+      { ico: 'layers', title: 'Full Spectrum', group: 'mastery', desc: 'Every domain of your active certification: 15+ first-attempt questions at 70% or better.', check: () => { const ck = progActiveCert(), ds = ((CERTIFICATIONS[ck] || {}).domains || []).length; if(!ds) return false; return Object.values(progStats().dom).filter(t => t.ck === ck && t.n >= 15 && t.c / t.n >= 0.7).length >= ds; } },
+      { ico: 'lightbulb', title: 'Misconceptions Cleared', group: 'mastery', desc: 'Fix 10 questions you had missed (two right in a row).', check: () => progStats().resolved >= 10 },
+      { ico: 'scan-eye', title: 'Analyst in the Loop', group: 'mastery', desc: '25 strong results in SOC shifts or investigations.', check: () => progStats().ops >= 25 },
+      { ico: 'book-open', title: 'Academy Scholar', group: 'mastery', desc: '100 Academy checks right on the first try.', check: () => progStats().academy >= 100 },
+      { ico: 'calendar-check', title: '30-Day Discipline', group: 'habit', desc: 'Study 30 days in a row.', check: () => (xpState.longestStreak || 0) >= 30 }
+    ];
+  }
+  function progBadgeIcon(title){
+    return ({ 'First Quiz': 'circle-help', 'Perfect Score': 'star', 'Exam Passer': 'graduation-cap', 'Quiz Master': 'circle-check',
+      'Flashcard Fan': 'layers', '3-Day Streak': 'flame', '7-Day Streak': 'flame', 'Level 5': 'trophy' })[title] || 'award';
+  }
+  function progBadgeSeen(){ try{ const v = JSON.parse(localStorage.getItem(BADGE_SEEN_KEY) || '[]'); return Array.isArray(v) ? v : []; }catch(e){ return []; } }
+  function progRenderBadges(){
+    const seen = new Set(progBadgeSeen());
+    const tiles = BADGE_DEFS.map(b => {
+      let on = seen.has(b.title); if(!on){ try{ on = !!b.check(); }catch(e){} }
+      const ic = b.ico || progBadgeIcon(b.title);
+      return { on, html: `<div class="badge-tile ${on ? 'unlocked' : 'locked'}${b.group === 'mastery' ? ' mastery' : ''}" title="${escapeHtml(b.desc)}">
+        <div class="badge-tile-icon" aria-hidden="true">${progIcon(ic)}</div>
+        <div class="badge-tile-title">${escapeHtml(b.title)}</div>
+        <div class="badge-tile-desc">${escapeHtml(b.desc)}</div>
+        <span class="sr-only">${on ? 'Earned' : 'Not earned yet'}</span>
+      </div>` };
+    });
+    return tiles.map(t => t.html).join('');
+  }
+  function progRankLadderHtml(){
+    const xp = Math.max(0, Number(xpState.xp) || 0), lv = levelFromXp(xp), cur = progRank(lv);
+    const rows = progRanks().map(r => {
+      const st = r.tier < cur.tier ? 'done' : r.tier === cur.tier ? 'cur' : 'next';
+      const hi = progRanks()[r.tier] ? 'Levels ' + r.min + '–' + (progRanks()[r.tier].min - 1) : 'Level ' + r.min + '+';
+      return `<li class="rk-row rk-${st}" style="--rk:${r.color}">${rankBadgeSvg(r.tier, 30)}<span class="rk-name">${r.name}</span><span class="rk-lv">${hi}</span>${st === 'cur' ? '<span class="rk-you">You</span>' : ''}</li>`;
+    }).join('');
+    const nx = cur.next, need = nx ? (nx.min - 1) * XP_PER_LEVEL - xp : 0;
+    return `<div class="dash-section-title">Analyst rank</div>
+      <div class="rk-card"><div class="rk-sum">${rankBadgeSvg(cur.tier, 52, cur.name)}<div><div class="rk-cur" style="color:${cur.color}">${cur.name}</div><div class="rk-sub">Level ${lv} · ${xp.toLocaleString()} XP${nx ? ` · ${need.toLocaleString()} XP to ${nx.name}` : ''}</div></div></div>
+      <ol class="rk-ladder">${rows}</ol>
+      <p class="rk-note">XP comes mostly from learning you can show: questions right on the first try, fixing questions you missed, passing a practice exam for the first time and finishing labs and cases. Repeating the same easy items earns a little, up to a daily limit.</p></div>`;
+  }
+  function progIcon(name){
+    const P = progIcon.P || (progIcon.P = {
+      'flame': '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+      'award': '<path d="m15.48 12.89 1.51 8.53a.5.5 0 0 1-.81.47l-3.58-2.69a1 1 0 0 0-1.2 0l-3.59 2.69a.5.5 0 0 1-.81-.47l1.51-8.53"/><circle cx="12" cy="8" r="6"/>',
+      'trophy': '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+      'star': '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+      'circle-check': '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+      'book-open': '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+      'lightbulb': '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
+      'calendar-check': '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/>',
+      'flag': '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/>',
+      'snowflake': '<line x1="2" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="22"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/>',
+      'play': '<polygon points="6 3 20 12 6 21 6 3"/>',
+      'rotate-ccw': '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+      'trending-up': '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
+      'clock': '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>'
+    });
+    if(!P[name]){ try{ return navIcon(name); }catch(e){ return ''; } }
+    return `<svg class="nav2-ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${P[name]}</svg>`;
+  }
+
+  /* ---- Home command center ---- */
+  function progKpis(){
+    const ck = progActiveCert(), cert = CERTIFICATIONS[ck] || {}, out = [];
+    let R = null; try{ R = readinessData(ck); }catch(e){}
+    const pct = x => Math.round(x * 100) + '%';
+    { const lv = R ? R.level : 'insufficient', est = R && R.fresh ? readinessEstimateFromRaw(R.fresh.p) : null;
+      out.push({ k: 'ready', label: 'Exam readiness', value: R && R.level !== 'insufficient' ? R.label : 'Building',
+        sub: R && R.level !== 'insufficient' ? (cert.passFail || est === null ? 'Practice estimate, not official' : `~${est} practice estimate`) : 'Needs 60+ never-seen exam questions', tone: lv }); }
+    { let v = null, sub = '';
+      if(R && R.fresh && R.freshTotal){ v = R.fresh.p; sub = R.freshTotal + ' never-seen exam questions'; }
+      else { const c = progStats().cert[ck]; if(c && c.n){ v = c.c / c.n; sub = c.n + ' first-attempt answers'; } }
+      out.push({ k: 'fresh', label: 'Unseen-question accuracy', value: v === null ? '—' : pct(v), sub: sub || 'Answer new questions to start' }); }
+    { const full = (progressHistory.examAttempts || []).filter(a => a.cert === ck && a.total >= 40).slice(-5);
+      let value = '—', sub = 'Take a full practice exam';
+      if(full.length){
+        if(cert.passFail){ const m = full.reduce((s, a) => s + (a.pointsPossible ? a.points / a.pointsPossible : a.correctCount / a.total), 0) / full.length; value = pct(m); }
+        else value = String(Math.round(full.reduce((s, a) => s + (+a.scaledScore || 0), 0) / full.length));
+        sub = `Last ${full.length} full exam${full.length === 1 ? '' : 's'} · unofficial`;
+      }
+      out.push({ k: 'avg', label: 'Average practice score', value, sub }); }
+    out.push({ k: 'streak', label: 'Study streak', value: (xpState.currentStreak || 0) + (xpState.currentStreak === 1 ? ' day' : ' days'), sub: 'Best ' + (xpState.longestStreak || 0) + (xpState.streakFreezes ? ` · ${xpState.streakFreezes} freeze${xpState.streakFreezes === 1 ? '' : 's'}` : '') });
+    { let forms = []; try{ forms = practiceFormsFor(ck) || []; }catch(e){}
+      const passed = new Set((progressHistory.examAttempts || []).filter(a => a.cert === ck && a.form && a.passed).map(a => a.form));
+      out.push({ k: 'cert', label: 'Certification progress', value: forms.length ? `${passed.size}/${forms.length}` : String((progressHistory.examAttempts || []).filter(a => a.cert === ck && a.passed).length),
+        sub: forms.length ? 'Practice exams passed' : 'Practice exams passed', bar: forms.length ? passed.size / forms.length : null }); }
+    return out;
+  }
+  function progCommandCenterHtml(cont){
+    const xp = Math.max(0, Number(xpState.xp) || 0), lv = levelFromXp(xp), into = xpIntoLevel(xp), rk = progRank(lv);
+    const goal = dailyGoalXp(), today = xpState.xpDay === todayDateStr() ? (xpState.xpToday || 0) : 0, gPct = Math.min(100, Math.round(100 * today / goal));
+    const due = reviewDueCount(), certName = (function(){ try{ return nav2CertShort(); }catch(e){ return ''; } })();
+    const kp = progKpis().map(k => `<div class="cc-kpi cc-${k.k}${k.tone ? ' tone-' + k.tone : ''}"><div class="cc-kpi-l">${escapeHtml(k.label)}</div><div class="cc-kpi-v">${escapeHtml(k.value)}</div>${k.bar !== null && k.bar !== undefined ? `<div class="cc-kpi-bar"><span style="width:${Math.round(k.bar * 100)}%"></span></div>` : ''}<div class="cc-kpi-s">${escapeHtml(k.sub)}</div></div>`).join('');
+    return `<div class="cc-head">
+        <div class="cc-rank">${rankBadgeSvg(rk.tier, 46, rk.name + ', level ' + lv)}</div>
+        <div class="cc-id"><div class="cc-kicker">JIRSN CyberSec Academy${certName ? ' · ' + escapeHtml(certName) : ''}</div>
+          <h2 class="cc-title">Welcome back, ${escapeHtml(rk.name)}.</h2>
+          <div class="cc-xp"><span class="cc-xp-t">Level ${lv}</span><span class="cc-xp-bar" role="progressbar" aria-label="XP toward level ${lv + 1}" aria-valuemin="0" aria-valuemax="${XP_PER_LEVEL}" aria-valuenow="${into}"><span style="width:${Math.round(into / XP_PER_LEVEL * 100)}%;background:${rk.color}"></span></span><span class="cc-xp-t">${into}/${XP_PER_LEVEL} XP</span></div>
+        </div>
+      </div>
+      <div class="cc-kpis">${kp}</div>
+      <div class="cc-actions">
+        <button type="button" class="btn primary hh-continue" id="hh-continue"><span class="hh-c-main">${progIcon('play')} Continue training: ${escapeHtml(cont.cta)}</span><span class="hh-c-sub">${escapeHtml(cont.label)}</span></button>
+        <div class="cc-goal" role="img" aria-label="Daily goal: ${today} of ${goal} XP"><div class="cc-goal-top"><span>Daily goal</span><b>${gPct >= 100 ? 'Done' : today + ' / ' + goal + ' XP'}</b></div><div class="cc-goal-bar${gPct >= 100 ? ' done' : ''}"><span style="width:${gPct}%"></span></div>${due ? `<button type="button" class="cc-due" id="hh-due">${progIcon('rotate-ccw')} ${due} review${due === 1 ? '' : 's'} due</button>` : ''}</div>
+      </div>
+      <p class="cc-note">Readiness and scores are practice estimates from this app, not official CompTIA results.</p>`;
+  }
+  /* Extra mission steps for Today's mission: exam-date urgency, overdue reviews, weakest domain. */
+  function progMissionExtras(ck){
+    const pre = [], post = [];
+    try{
+      const ds = localStorage.getItem('cybersec_exam_date_v1') || '';
+      if(ds){ const days = Math.ceil((new Date(ds + 'T00:00:00') - new Date(todayDateStr() + 'T00:00:00')) / 86400000);
+        if(days >= 0 && days <= 14) pre.push({ ico: '⏳', title: days === 0 ? 'Exam day: light review only' : `Exam in ${days} day${days === 1 ? '' : 's'}: take a timed practice exam`, detail: days <= 2 ? 'Skim your cram sheet and weakest notes. Rest matters more than new material now.' : 'Run a full timed exam under real conditions, then review every miss.', cta: days <= 2 ? 'Open cram sheet' : 'Open exam', go: () => switchTab(days <= 2 ? 'cram' : 'exam') }); }
+    }catch(e){}
+    try{ const due = reviewDueCount(); if(due) pre.push({ ico: '🔁', title: `Clear ${due} overdue review${due === 1 ? '' : 's'}`, detail: 'Questions you missed come back on a schedule. Clearing them is the fastest way to fix weak spots.', cta: 'Review', go: startReviewSession }); }catch(e){}
+    if(ck !== 'cysa') try{ const R = readinessData(ck), w = R && R.weakest; if(w && w.pct !== null && w.pct < 0.8 && w.total >= 5) post.push({ ico: '🎯', title: `Strengthen ${w.label}`, detail: `${Math.round(w.pct * 100)}% across your recent full exams. A focused quiz on this domain will help most.`, cta: 'Practice', go: () => switchTab('quizzes') }); }catch(e){}
+    return { pre, post };
+  }
+  /* Section banners: secBannerList() is generated by tools/inject_nav2.py and lists only the banner
+     images that exist in images/sections/, so a section without artwork shows nothing. */
+  function secBannerInit(){
+    const list = typeof secBannerList === 'function' ? secBannerList() : [];
+    const small = !!(window.matchMedia && window.matchMedia('(max-width:720px)').matches);
+    list.forEach(b => b.panels.forEach(id => {
+      const p = document.getElementById(id); if(!p || !p.insertBefore || p.querySelector('.sec-banner')) return;
+      const el = document.createElement('div'); el.className = 'sec-banner'; el.setAttribute('role', 'img'); el.setAttribute('aria-label', b.title + ': ' + b.sub);
+      el.style.backgroundImage = `url('images/sections/${b.key}-${small ? 720 : 1400}.webp')`;
+      el.innerHTML = `<div class="sec-banner-text"><div class="sec-banner-title">${escapeHtml(b.title)}</div><div class="sec-banner-sub">${escapeHtml(b.sub)}</div></div>`;
+      p.insertBefore(el, p.firstChild);
+    }));
+  }
+  /* PROG_END */
+  /* SECBAN_START: generated by tools/inject_nav2.py from images/sections/ */
+  function secBannerList(){ return []; }
+  (function(){ try{ secBannerInit(); }catch(e){} })();
+  /* SECBAN_END */
   /* ---------- Boot sequence ---------- */
   const BOOT_SESSION_KEY = 'cybersec_boot_shown_v1';
   function runBootSequence(onDone){
@@ -56622,7 +56949,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
   const EXAM_DATE_KEY = 'cybersec_exam_date_v1';
   const BACKUP_KEYS = [
     STORAGE_KEY, TRACK_KEY, MISSED_QUEUE_KEY, PROGRESS_KEY, XP_KEY,
-    SOUND_KEY, FC_MASTERY_KEY, BADGE_SEEN_KEY, ACTIVITY_LOG_KEY, THEME_KEY, 'cybersec_nav_v1', 'cybersec_bg_v1', EXAM_DATE_KEY,
+    SOUND_KEY, FC_MASTERY_KEY, BADGE_SEEN_KEY, ACTIVITY_LOG_KEY, THEME_KEY, 'cybersec_nav_v1', 'cybersec_bg_v1', 'cybersec_xpl_v1', EXAM_DATE_KEY,
     EXPOSURE_STORAGE_KEY, EXAM_POLICY_KEY, EXAM_SUPPLEMENTAL_KEY, CLI_MASTERY_KEY, CLI_LAB_KEY, 'cybersec_cmd_cards_v1', 'cybersec_ports_v1', 'cybersec_simrec_v1', 'cybersec_attacks_v1', 'cybersec_helpdrill_v1', 'cybersec_atc_v1', 'cybersec_acronyms_v1', 'cybersec_recognition_v1', 'cybersec_cmdquery_v1', 'cybersec_invest_v1', 'cybersec_evidence_v1', 'cybersec_soc_v1', 'cybersec_qsb_v1',
     'cybersec_daily_goal_v1', 'cybersec_study_planner_v1', 'cybersec_daily_challenge_v1', 'cybersec_career_checklist_v1', 'cybersec_reconops_v1', 'cybersec_jobsim_v1', 'cybersec_exam_inprogress_v1', 'cybersec_recent_examq_v1', 'cybersec_exam_instant_feedback_v1', 'cybersec_text_size_v1', 'cybersec_density_v1', 'cybersec_dyslexia_font_v1', 'cybersec_acr_expand_v1', 'cybersec_traps_v1', 'cybersec_academy_v1'
   ];
@@ -57595,7 +57922,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
         st.checked = cb.checked;
         persistReconOps();
         if(cb.checked && !wasChecked){
-          awardXp(15);
+          progOnce('rp:' + sId + ':' + pId, 15);
           if(typeof logActivity === 'function') logActivity(`🎯 RECON OPS — completed "${scenario.phases.find(p=>p.id===pId).title}" (${scenario.title})`);
         }
         renderReconOps();
@@ -57627,7 +57954,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
         persistReconOps();
         const phase = scenario.phases.find(p => p.id === pId);
         const wasCorrect = phase.interpret.options[optIdx].correct;
-        awardXp(wasCorrect ? 10 : 3);
+        progOnce('ri:' + sId + ':' + pId, wasCorrect ? 10 : 0);
         if(typeof logActivity === 'function') logActivity(`🎯 RECON OPS — interpreted "${phase.title}" (${scenario.title}) — ${wasCorrect ? 'correct' : 'incorrect'}`);
         renderReconOps();
       });
@@ -58485,7 +58812,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
         st.checked = cb.checked;
         persistJobSim();
         if(cb.checked && !wasChecked){
-          awardXp(15);
+          progOnce('jp:' + sId + ':' + pId, 15);
           if(typeof logActivity === 'function') logActivity(`💼 JOB SIM — completed "${scenario.phases.find(p=>p.id===pId).title}" (${scenario.title})`);
         }
         renderJobSim();
@@ -58503,7 +58830,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
           persistJobSim();
           const phase = scenario.phases.find(p => p.id === pId);
           const wasCorrect = phase.decision.options[optIdx].correct;
-          awardXp(wasCorrect ? 10 : 3);
+          progOnce('jd:' + sId + ':' + pId, wasCorrect ? 10 : 0);
           if(typeof logActivity === 'function') logActivity(`💼 JOB SIM — decision made in "${phase.title}" (${scenario.title}) — ${wasCorrect ? 'correct' : 'incorrect'}`);
           renderJobSim();
         });
@@ -58549,7 +58876,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
             pState.decision = timeoutIdx;
             persistJobSim();
             const wasCorrect = phase.decision.options[timeoutIdx].correct;
-            awardXp(wasCorrect ? 10 : 3);
+            progOnce('jd:' + sId + ':' + pId, wasCorrect ? 10 : 0);
             if(typeof logActivity === 'function') logActivity(`⏱ JOB SIM — time expired in "${phase.title}" (${scenario.title}) — defaulted to "${phase.decision.options[timeoutIdx].text}"`);
             if(typeof botSay === 'function') botSay('Time\'s up — in a real incident, no decision IS a decision.', 4000, 'concerned');
           }
@@ -58786,7 +59113,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
         const id = cb.getAttribute('data-id');
         careerPrepChecklistState[id] = cb.checked;
         persistCareerPrepChecklist();
-        if(cb.checked && typeof awardXp === 'function') awardXp(5);
+        if(cb.checked && typeof progOnce === 'function') progOnce('cp:' + id, 5);
         if(cb.checked && typeof logActivity === 'function') logActivity(`✅ CAREER PREP — checked off "${JOB_READINESS_CHECKLIST.find(i => i.id === id).label}"`);
         renderCareerPrep();
       });

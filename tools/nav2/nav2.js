@@ -71,7 +71,7 @@
         network_plus: ['CompTIA Network+', 'Networking · N10-009', 'N+'], securityx: ['CompTIA SecurityX', 'Security architect · CAS-005', 'SX'],
         cloud_plus: ['CompTIA Cloud+', 'Cloud operations · CV0-004', 'C+'], linux_plus: ['CompTIA Linux+', 'Linux administration · XK0-006', 'L+'],
         secai: ['CompTIA SecAI+', 'AI security · CY0-001', 'AI+'], linux_fundamentals: ['Linux Fundamentals', 'Hack The Box path', 'LF'] },
-      ranks: [[1, 'Trainee Analyst'], [2, 'SOC Analyst I'], [4, 'SOC Analyst II'], [7, 'Senior Analyst'], [11, 'Threat Hunter'], [16, 'Incident Lead'], [21, 'SOC Principal']]
+      ranks: [[1, 'Recruit'], [5, 'Junior Analyst'], [10, 'SOC Analyst'], [20, 'Threat Hunter'], [30, 'Incident Commander'], [40, 'Redtail Elite']]
     });
   }
   function nav2Load(){
@@ -80,7 +80,7 @@
     return { rail: false, closed: ['more'] };
   }
   function nav2Save(s){ try{ lsSet('cybersec_nav_v1', JSON.stringify({ rail: !!s.rail, closed: s.closed || [] })); }catch(e){} }
-  function nav2Rank(level){ let r = 'Trainee Analyst'; nav2Meta().ranks.forEach(([min, name]) => { if(level >= min) r = name; }); return r; }
+  function nav2Rank(level){ let r = 'Recruit'; nav2Meta().ranks.forEach(([min, name]) => { if(level >= min) r = name; }); return r; }
   function nav2CertShort(){ const c = nav2Meta().certs[activeTrack]; return c ? c[0].replace(/^CompTIA /, '') : (TRACKS[activeTrack] ? TRACKS[activeTrack].label : ''); }
   /* reusable nav row: an existing tab button gets an icon and a label; an action row is created once */
   function nav2Enhance(btn){
@@ -154,11 +154,11 @@
   function nav2Footer(){
     const el = document.getElementById('nav2-foot'); if(!el || typeof xpState === 'undefined' || !xpState) return;
     const xp = Math.max(0, Number(xpState.xp) || 0), lv = levelFromXp(xp), into = xpIntoLevel(xp), pct = Math.round(into / XP_PER_LEVEL * 100), rank = nav2Rank(lv);
-    el.innerHTML = `<div class="nav2-lvl" role="img" aria-label="Level ${lv}, ${escapeHtml(rank)}" data-tip="Level ${lv} · ${escapeHtml(rank)} · ${into}/${XP_PER_LEVEL} XP">${lv}</div>
-      <div class="nav2-xp-body"><div class="nav2-xp-top"><span class="nav2-rank">${escapeHtml(rank)}</span><span class="nav2-xp-lv">Level ${lv}</span></div>
+    const rk = typeof progRank === 'function' ? progRank(lv) : null;
+    el.innerHTML = `<div class="nav2-lvl${rk ? ' has-badge' : ''}" role="img" aria-label="Level ${lv}, ${escapeHtml(rank)}" data-tip="Level ${lv} · ${escapeHtml(rank)} · ${into}/${XP_PER_LEVEL} XP">${rk ? rankBadgeSvg(rk.tier, 32) + `<span class="nav2-lvl-n">${lv}</span>` : lv}</div>
+      <div class="nav2-xp-body"><div class="nav2-xp-top"><span class="nav2-rank"${rk ? ` style="color:${rk.color}"` : ''}>${escapeHtml(rank)}</span><span class="nav2-xp-lv">Level ${lv}</span></div>
       <div class="nav2-xp-bar" role="progressbar" aria-label="XP toward level ${lv + 1}" aria-valuemin="0" aria-valuemax="${XP_PER_LEVEL}" aria-valuenow="${into}"><span style="width:${pct}%"></span></div>
-      <div class="nav2-xp-sub">${into} / ${XP_PER_LEVEL} XP · ${xp.toLocaleString()} total</div></div>
-      <div class="nav2-foot-actions"><button type="button" class="nav2-iconbtn nav2-act" data-act="settings" aria-label="Settings" data-tip="Settings">${navIcon('settings')}</button><button type="button" class="nav2-iconbtn nav2-act" data-act="data" aria-label="Data management" data-tip="Data management">${navIcon('database')}</button></div>`;
+      <div class="nav2-xp-sub">${into} / ${XP_PER_LEVEL} XP · ${xp.toLocaleString()} total</div></div>`;
   }
   function nav2SetRail(on, save){
     document.body.classList.toggle('nav-rail', !!on);

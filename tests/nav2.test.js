@@ -70,7 +70,7 @@ try{
   ok('System actions: Settings, Appearance, Data Management, Keyboard Shortcuts, App Tour, plus Binary/Decimal', ['settings', 'appearance', 'data', 'shortcuts', 'tour', 'binary'].every(a => M.acts.some(x => x[0] === a)));
   ok('no emoji in nav labels', Object.values(M.labels).concat(M.acts.map(a => a[1])).every(l => !/[\u{1F300}-\u{1FAFF}☀-➿]/u.test(l)));
   ok('every certification track has selector text', Object.keys(M.certs).length >= 8 && Object.values(M.certs).every(c => c[0] && c[2]));
-  ok('analyst rank is derived from level', H.nav2Rank(1) === 'Trainee Analyst' && H.nav2Rank(5) === 'SOC Analyst II' && H.nav2Rank(12) === 'Threat Hunter' && H.nav2Rank(40) === 'SOC Principal');
+  ok('analyst rank is derived from level', H.nav2Rank(1) === 'Recruit' && H.nav2Rank(4) === 'Recruit' && H.nav2Rank(5) === 'Junior Analyst' && H.nav2Rank(12) === 'SOC Analyst' && H.nav2Rank(25) === 'Threat Hunter' && H.nav2Rank(30) === 'Incident Commander' && H.nav2Rank(40) === 'Redtail Elite');
   const st = H.nav2Load();
   ok('corrupted nav preferences fall back safely', typeof st.rail === 'boolean' && Array.isArray(st.closed));
   ok('nav preference key is backed up', H.BACKUP_KEYS.includes('cybersec_nav_v1'));
@@ -96,7 +96,7 @@ ok('thin scrollbar replaces the glowing one', /::-webkit-scrollbar\{ width:8px; 
 ok('scanlines reduced', /--scan-line:rgba\(var\(--accent-rgb\),0\.012\)/.test(html));
 ok('Lucide icons embedded with attribution (offline)', /Icons: Lucide \(https:\/\/lucide\.dev\), ISC License/.test(html));
 ok('tab side panels move into the main area on all screen sizes', /nav2: the tab's own controls live in the main area/.test(html) && /dashboard: 'dashboard-tab', readiness: 'readiness-tab' \}/.test(html));
-ok('server-room background on dark themes, with an Appearance switch and saved choice', /body\.bg-image:not\(\.theme-light\) #main::before\{/.test(html) && /images\/bg-server-1376\.webp/.test(html) && /sw\('bgimg'/.test(html) && /'cybersec_bg_v1', EXAM_DATE_KEY/.test(html));
+ok('server-room background on dark themes, with an Appearance switch and saved choice', /body\.bg-image:not\(\.theme-light\) #main::before\{/.test(html) && /images\/bg-server-1376\.webp/.test(html) && /sw\('bgimg'/.test(html) && /'cybersec_bg_v1',[^\n]*EXAM_DATE_KEY/.test(html));
 ok('background images exist and are cached best-effort', ['images/bg-server-1376.webp', 'images/bg-server-900.webp'].every(f => require('fs').existsSync(require('path').join(__dirname, '..', f))) && /'\.\/images\/bg-server-900\.webp'/.test(require('fs').readFileSync(require('path').join(__dirname, '..', 'sw.js'), 'utf8')));
 let fail = 0; checks.forEach(([n, c]) => { if(!c){ fail++; console.log('FAIL', n); } });
 errors.forEach(e => { fail++; console.log('ERROR', e); });

@@ -60,7 +60,7 @@ try{
   ok('Today plan offers up to 4 concrete steps, starting with the next practice exam', plan.length >= 2 && plan.length <= 4 && /Practice Exam 1\b/.test(plan[0].title));
   ok('Today plan includes the acronym deck and a case for CySA+', plan.some(p => /acronym/i.test(p.title)) && plan.some(p => /case/i.test(p.title)));
   const slot = document.getElementById('test-today-slot');
-  ok('Home plan renders with one button per step', H.renderTodayPlan(slot) && /Today's plan/.test(slot.innerHTML) && (slot.innerHTML.match(/today-go/g) || []).length === plan.length);
+  ok('Home plan renders with one button per step', H.renderTodayPlan(slot) && /Today's mission/.test(slot.innerHTML) && (slot.innerHTML.match(/today-go/g) || []).length === plan.length);
   H.switchTab('exam'); H.renderExamQuickStart();
   ok('Exam Mode shows quick start buttons', /Practice Exam 1/.test(document.getElementById('exam-quick').innerHTML) && /Quick 20/.test(document.getElementById('exam-quick').innerHTML));
   document.getElementById('eq-quick').click();

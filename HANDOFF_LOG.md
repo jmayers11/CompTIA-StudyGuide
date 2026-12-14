@@ -597,3 +597,11 @@ Useful commands:
 - Verified in a real browser preview: 44/44 (all 8 tracks, all 22 sections reachable, every item opens its panel, dialogs, rail, sections, overflow). tests/nav2.test.js added; acronyms/analyst-training/recognition mobile-title assertions updated. Deployed 20:19.
 - Not done: PBQ Simulator nav item (no standalone PBQ mode exists).
 - Background: server-room image behind #main via a fixed #main::before (nav2.css), toggle in Settings (nav2SetBg, key cybersec_bg_v1). Source images/source/server-room.jpg; regenerate with tools/make_brand_images.py. Deployed 20:34.
+
+## Session 85 (2026-12-13, Claude): refinement pass, phase 1 (command center, ranks, mastery XP, badges)
+- User asked for a full product refinement pass and chose: polish first, then question QA; keep existing XP and apply new rules from now on; they will supply their own section-banner images.
+- Done: tools/nav2/progress.js (ranks + rankBadgeSvg, XP ledger cybersec_xpl_v1 with progOnce/progCapTake, progOnEvidence hooked into evidenceAdd, mastery badges, command-center HTML, Today's mission extras, rank ladder, secBannerInit). inject_nav2.py now also rewires every awardXp call site (quiz, exam, fcMark, recon/jobsim phases and decisions, career prep), BADGE_DEFS, renderBadges, renderHome greeting, buildTodayPlan and the Settings sheet.
+- Known limits: the "first attempt" flag comes from the evidence log, which keeps the latest 6000 rows, so an item last seen before the trim can pay first-attempt XP once more. Mastery badges unlock on the next XP award after their condition is met.
+- Phase 2 checklist: REFINEMENT_QA_CHECKLIST.md (Security+ question QA next).
+- Tests: full suite 0 failures; real-browser sidebar check 44/44; screenshots of Home, Progress Analytics (rank ladder, badges) and a test banner.
+

@@ -129,8 +129,76 @@ h = h[:a] + """  const ONBOARDING_STEPS = [
   ];""" + h[b:]
 # new storage key: backed up and covered by storage repair
 once('THEME_KEY, EXAM_DATE_KEY,', "THEME_KEY, 'cybersec_nav_v1', EXAM_DATE_KEY,", "THEME_KEY, 'cybersec_nav_v1',")
-once("THEME_KEY, 'cybersec_nav_v1', EXAM_DATE_KEY,", "THEME_KEY, 'cybersec_nav_v1', 'cybersec_bg_v1', EXAM_DATE_KEY,", "'cybersec_bg_v1', EXAM_DATE_KEY,")
+once("THEME_KEY, 'cybersec_nav_v1', EXAM_DATE_KEY,", "THEME_KEY, 'cybersec_nav_v1', 'cybersec_bg_v1', EXAM_DATE_KEY,", "'cybersec_nav_v1', 'cybersec_bg_v1'")
 once("    const OBJ = ['cybersec_progress_v1',", "    const OBJ = ['cybersec_nav_v1', 'cybersec_progress_v1',", "const OBJ = ['cybersec_nav_v1',")
+
+# ---------- 5) progression + Home command center (tools/nav2/progress.js) ----------
+pj = open(os.path.join(SRC, 'progress.js'), encoding='utf-8').read()
+block('  /* PROG_START', '/* PROG_END */', pj, '  /* ---------- Boot sequence ---------- */\n')
+# mastery XP from the evidence log
+once("      const c = Math.max(0, Math.min(1, +credit || 0));\n      d.ev.push(",
+     "      const c = Math.max(0, Math.min(1, +credit || 0)), wasRes = d.resolved[key] !== undefined;\n      d.ev.push(", "wasRes = d.resolved[key] !== undefined;")
+once("      if(c < 1 && d.resolved[key] !== undefined) delete d.resolved[key];\n      evidenceSave();\n",
+     "      if(c < 1 && d.resolved[key] !== undefined) delete d.resolved[key];\n      evidenceSave();\n      if(typeof progOnEvidence === 'function') progOnEvidence(src, key, c, first, !wasRes && d.resolved[key] !== undefined);\n",
+     "progOnEvidence(src, key, c, first,")
+# coarse awards: small completion bonuses, capped; pass bonus once per exam
+once("    const xpGain = 10 + quizState.score * 3;", "    const xpGain = progQuizBonus(quizState.questions.length); // answers earn XP through the evidence log", "progQuizBonus(quizState.questions.length)")
+once("    awardXp(50 + (passed ? 100 : 0));", "    awardXp(progExamBonus(ckEarly, examState.form, total, passed));", "progExamBonus(ckEarly,")
+once("    fcMastery[card._key] = fcNextState(card._key, rating);\n    if(rating === 'good' || rating === 'easy') awardXp(rating === 'easy' ? 3 : 2);",
+     "    const fcWasDue = !fcMastery[card._key] || fcIsDue(card._key);\n    fcMastery[card._key] = fcNextState(card._key, rating);\n    awardXp(progFlashXp(fcWasDue, rating));", "progFlashXp(fcWasDue, rating)")
+once("          awardXp(15);\n          if(typeof logActivity === 'function') logActivity(`🎯 RECON OPS — completed",
+     "          progOnce('rp:' + sId + ':' + pId, 15);\n          if(typeof logActivity === 'function') logActivity(`🎯 RECON OPS — completed", "progOnce('rp:'")
+once("          awardXp(15);\n          if(typeof logActivity === 'function') logActivity(`💼 JOB SIM — completed",
+     "          progOnce('jp:' + sId + ':' + pId, 15);\n          if(typeof logActivity === 'function') logActivity(`💼 JOB SIM — completed", "progOnce('jp:'")
+once("        awardXp(wasCorrect ? 10 : 3);\n        if(typeof logActivity === 'function') logActivity(`🎯 RECON OPS — interpreted",
+     "        progOnce('ri:' + sId + ':' + pId, wasCorrect ? 10 : 0);\n        if(typeof logActivity === 'function') logActivity(`🎯 RECON OPS — interpreted", "progOnce('ri:'")
+once("          awardXp(wasCorrect ? 10 : 3);\n          if(typeof logActivity === 'function') logActivity(`💼 JOB SIM — decision made",
+     "          progOnce('jd:' + sId + ':' + pId, wasCorrect ? 10 : 0);\n          if(typeof logActivity === 'function') logActivity(`💼 JOB SIM — decision made", "progOnce('jd:' + sId + ':' + pId, wasCorrect ? 10 : 0);\n          if")
+once("            awardXp(wasCorrect ? 10 : 3);\n            if(typeof logActivity === 'function') logActivity(`⏱ JOB SIM",
+     "            progOnce('jd:' + sId + ':' + pId, wasCorrect ? 10 : 0);\n            if(typeof logActivity === 'function') logActivity(`⏱ JOB SIM", "progOnce('jd:' + sId + ':' + pId, wasCorrect ? 10 : 0);\n            if")
+once("if(cb.checked && typeof awardXp === 'function') awardXp(5);", "if(cb.checked && typeof progOnce === 'function') progOnce('cp:' + id, 5);", "progOnce('cp:' + id, 5)")
+# badges: mastery badges added, earned badges kept
+once("check: () => levelFromXp(xpState.xp) >= 5 }\n  ];", "check: () => levelFromXp(xpState.xp) >= 5 }\n  ].concat(progBadgeDefs());", "].concat(progBadgeDefs());")
+once("    const unlockedNow = BADGE_DEFS.filter(b => b.check()).map(b => b.title);\n    const newOnes = unlockedNow.filter(t => !seen.includes(t));\n    if(newOnes.length > 0){\n      lsSet(BADGE_SEEN_KEY, JSON.stringify(unlockedNow));",
+     "    if(!Array.isArray(seen)) seen = [];\n    const unlockedNow = BADGE_DEFS.filter(b => { try{ return b.check(); }catch(e){ return false; } }).map(b => b.title);\n    const newOnes = unlockedNow.filter(t => !seen.includes(t));\n    if(newOnes.length > 0){\n      lsSet(BADGE_SEEN_KEY, JSON.stringify(Array.from(new Set(seen.concat(unlockedNow)))));",
+     "JSON.stringify(Array.from(new Set(seen.concat(unlockedNow))))")
+if 'return progRenderBadges();' not in h:
+    a = h.index('  function renderBadges(){\n'); b = h.index('\n  }\n', a) + 4
+    h = h[:a] + '  function renderBadges(){\n    return progRenderBadges();\n  }\n' + h[b:]
+once('      <div class="dash-section-title">Achievements</div>', '      ${progRankLadderHtml()}\n      <div class="dash-section-title">Achievements</div>', '${progRankLadderHtml()}')
+# Home: command center replaces the greeting card
+if "innerHTML = progCommandCenterHtml(cont);" not in h:
+    a = h.index("    document.getElementById('home-greeting').innerHTML = `\n      <h2>${homeGreeting()}</h2>")
+    b = h.index("    `;\n", a) + len("    `;\n")
+    h = h[:a] + "    document.getElementById('home-greeting').innerHTML = progCommandCenterHtml(cont);\n" + h[b:]
+# Today's mission: exam date, overdue reviews and weakest domain join the plan
+once("  function buildTodayPlan(){\n    const items = [], ck = (activeTrack && TRACKS[activeTrack] && TRACKS[activeTrack].cert) || 'security_plus';\n",
+     "  function buildTodayPlan(){\n    const items = [], ck = (activeTrack && TRACKS[activeTrack] && TRACKS[activeTrack].cert) || 'security_plus';\n    let ext = { pre: [], post: [] }; try{ ext = progMissionExtras(ck); }catch(e){}\n",
+     "ext = progMissionExtras(ck)")
+once("    return items.slice(0, 4);", "    return ext.pre.concat(items.slice(0, 1), ext.post, items.slice(1)).slice(0, 4);", "return ext.pre.concat(")
+once("<h3>📋 Today's plan</h3>", "<h3>Today's mission</h3>", "<h3>Today's mission</h3>")
+# XP ledger is backed up and covered by storage repair
+once("'cybersec_bg_v1', EXAM_DATE_KEY,", "'cybersec_bg_v1', 'cybersec_xpl_v1', EXAM_DATE_KEY,", "'cybersec_xpl_v1', EXAM_DATE_KEY,")
+once("    const OBJ = ['cybersec_nav_v1',", "    const OBJ = ['cybersec_nav_v1', 'cybersec_xpl_v1',", "OBJ = ['cybersec_nav_v1', 'cybersec_xpl_v1',")
+# onboarding: footer no longer carries the settings shortcuts (they live in the System section)
+h = h.replace("desc: 'Your level, analyst rank and XP toward the next level. Settings and Data Management are one click away here too.' }",
+              "desc: 'Your analyst rank, level and XP. XP comes mostly from questions right on the first try and from fixing ones you missed. Settings and Data Management are in the System section.' }")
+
+# ---------- 6) section banners: only for images that exist (tools/make_section_banners.py) ----------
+import importlib.util, json
+_spec = importlib.util.spec_from_file_location('msb', os.path.join(APP, 'tools', 'make_section_banners.py')); _msb = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_msb)
+_ban = [{'key': k, 'title': t, 'sub': sub, 'panels': ps} for k, (t, sub, ps) in _msb.SECTIONS.items()
+        if os.path.exists(os.path.join(APP, 'images', 'sections', k + '-1400.webp')) and os.path.exists(os.path.join(APP, 'images', 'sections', k + '-720.webp'))]
+block('  /* SECBAN_START', '/* SECBAN_END */',
+      '  /* SECBAN_START: generated by tools/inject_nav2.py from images/sections/ */\n  function secBannerList(){ return ' + json.dumps(_ban) + '; }\n'
+      "  (function(){ try{ secBannerInit(); }catch(e){} })();\n  /* SECBAN_END */",
+      '  /* ---------- Boot sequence ---------- */\n')
+print('section banners:', [b['key'] for b in _ban] or 'none')
+# daily goal hint matches the new XP rules; the app tour lives in the System section
+once("'XP to earn each day. A correct answer is worth about 10 XP.'", "'XP to earn each day. A new question answered correctly is worth about 4 to 5 XP.'", "worth about 4 to 5 XP.")
+h = h.replace("""      <div class="st-group">Help</div>
+      <div class="st-actions"><button type="button" class="btn st-btn" data-act="tour">🧭 Replay app tour</button></div>
+""", "")
 
 open(BASE, 'w', encoding='utf-8', newline='\n').write(h)
 print('nav2 applied to base:', 'id="nav2-shell"' in h, '| js', 'NAV2_END' in h, '| css', 'NAV2_CSS_END' in h)

@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-13 (late night): command center, analyst ranks, mastery-based XP
+- Home opens with a command center under the hawk banner: your rank insignia and "Welcome back, <rank>", XP to the next level, and five KPIs for the active certification (exam readiness, accuracy on never-seen questions, average practice score of the last 5 full exams, study streak, practice exams passed). A large Continue training button and a compact daily-goal bar sit below. Scores and readiness are labelled as practice estimates, not official CompTIA results.
+- "Today's plan" is now "Today's mission". It puts a close exam date (within 14 days) and overdue reviews first, and for non-CySA+ tracks adds your weakest domain from recent full exams.
+- Six analyst ranks by level: Recruit (1-4), Junior Analyst (5-9), SOC Analyst (10-19), Threat Hunter (20-29), Incident Commander (30-39), Redtail Elite (40+), each with a shield insignia (one pip per tier). Shown in the sidebar footer, on Home and as a rank ladder in Progress Analytics.
+- XP now rewards demonstrated learning. About 4 XP per question right on the first try (5 for exams, SOC shifts and investigations, scaled by PBQ partial credit); 6 XP once for fixing a question you had missed; 1 XP for a repeat correct answer (max 25 a day); nothing for wrong answers. Small capped bonuses for finishing quizzes (5, max 30 a day) and exams (25, max 75 a day), plus 50 once per exam form the first time you pass it. Flashcards pay only when the card is new or due (max 40 a day). Recon Ops and Job Sim phases, decisions and career checklist items pay once each, and a wrong decision pays nothing. XP earned before this change is kept.
+- Nine new mastery badges (Baseline Established, Cold Run Cleared, PBQ Operator, Domain Specialist, Full Spectrum, Misconceptions Cleared, Analyst in the Loop, Academy Scholar, 30-Day Discipline) join the original eight. Badges use Lucide icons with descriptions, and a badge once earned stays earned.
+- Visual consistency: page headings and buttons use the regular sans font in sentence case, the corner-bracket decorations and the arrow markers before headings are gone, and button press effects are calmer. The dark palette is unchanged.
+- Section banners: tools/make_section_banners.py turns your own images in images/source/sections/ (academy, soc, invest, command, exam, career) into slim banners. A banner appears only for sections that have an image; none yet.
+- Sidebar footer drops its duplicate Settings/Data buttons (they are in the System section); Settings drops its duplicate app-tour button. The daily-goal hint now states the new XP rates.
+- New storage key cybersec_xpl_v1 (once-only awards and daily caps) is in backups and storage repair. Sources: tools/nav2/progress.js and nav2.css, applied by tools/inject_nav2.py. New test: tests/progression.test.js (22 checks); nav2 and ux tests updated for the new ranks and heading.
+
 ## 2026-12-13 (late night): server-room background
 - Dark themes (Dark, Violet, Redtail) now show a darkened server-corridor image behind the main area; Redtail gets a desaturated version and Violet a tinted one. Light theme is unchanged.
 - Settings > Appearance > Background image turns it off (saved as cybersec_bg_v1, included in backups). Images: images/bg-server-1376.webp and -900.webp (phones), cached offline; sw.js v40.
