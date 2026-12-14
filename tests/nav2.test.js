@@ -66,7 +66,7 @@ try{
   ok('every tab button has a label and a Lucide icon', [...btnTabs].every(t => M.labels[t] && M.icons[t]));
   const placed = new Set([].concat(...M.sections.map(s => s[2])));
   ok('every tab is placed in a named section (none left only to More Tools)', [...btnTabs].every(t => placed.has(t)));
-  ok('sections follow the requested order', M.sections.map(s => s[1]).join('|') === 'Workspace|Knowledge Center|Training Operations|Reference Library');
+  ok('sections follow the three pillars (Academy, Operations, Certification)', M.sections.map(s => s[1]).join('|') === 'Workspace|Academy · Learn|Operations · Apply|Certification · Validate|Career');
   ok('System actions: Settings, Appearance, Data Management, Keyboard Shortcuts, App Tour, plus Binary/Decimal', ['settings', 'appearance', 'data', 'shortcuts', 'tour', 'binary'].every(a => M.acts.some(x => x[0] === a)));
   ok('no emoji in nav labels', Object.values(M.labels).concat(M.acts.map(a => a[1])).every(l => !/[\u{1F300}-\u{1FAFF}☀-➿]/u.test(l)));
   ok('every certification track has selector text', Object.keys(M.certs).length >= 8 && Object.values(M.certs).every(c => c[0] && c[2]));

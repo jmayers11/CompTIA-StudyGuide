@@ -7,6 +7,7 @@ Drop your own artwork into images/source/sections/ using these names (png, jpg, 
     command   -> Command Center           (Technical proficiency; Command Line Lab + Commands & Queries)
     exam      -> Certification Center     (Exams and assessments)
     career    -> Career Center            (Professional development)
+    ops       -> Operations pillar         (all Operations pages without their own banner)
 
 Then run:  python tools/make_section_banners.py  &&  python tools/inject_nav2.py  &&  python academy_src/build.py
 Only images that exist become banners; a section without an image shows no banner at all.
@@ -27,6 +28,9 @@ SECTIONS = {
     'command': ('Command Center', 'Technical proficiency', ['climastery-panel', 'cmdquery-panel']),
     'exam':    ('Certification Center', 'Exams and assessments', ['exam-panel']),
     'career':  ('Career Center', 'Professional development', ['careerprep-panel']),
+    # Operations pillar banner: used on every Operations page that has no banner of its own above
+    'ops':     ('Operations', 'Apply your skills in hands-on simulations', ['soc-panel', 'invest-panel', 'analyst-panel', 'climastery-panel',
+                'cmdquery-panel', 'recognition-panel', 'reconops-panel', 'jobsim-panel', 'attacks-panel']),
 }
 
 def source_for(key):
@@ -39,7 +43,7 @@ def crop_strip(im, ratio=14 / 3):
     w, h = im.size
     if w / h > ratio:
         nw = int(h * ratio); x = (w - nw) // 2; return im.crop((x, 0, x + nw, h))
-    nh = int(w / ratio); y = max(0, (h - nh) // 3)  # keep the upper-middle, where subjects usually sit
+    nh = int(w / ratio); y = max(0, (h - nh) // 5)  # keep the upper part, where heads and subjects usually sit
     return im.crop((0, y, w, y + nh))
 
 def main():

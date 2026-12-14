@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-13 (late night, 2): three pillars and design system round 1
+- Sidebar regrouped into three pillars: Workspace (Dashboard, Progress Analytics); Academy · Learn (Academy, Study Notes, Flashcards, Acronym Library, Cram Sheets, Ports & Protocols, Binary/Decimal Reference, Study Planner); Operations · Apply (SOC Simulator, Investigations, Log Analysis, Command Line Lab, Commands & Queries, Recognition Drills, Recon Ops, Job Simulations, Attack Comparisons); Certification · Validate (Practice Exams, Practice Quizzes, Exam Readiness); then Career and System. Nothing was removed; tools outside the active track still go to More Tools.
+- Operations banner: the owner's analyst-console hawk image heads every Operations page (images/source/sections/ops.jpg, built to images/sections/ops-1400.webp and ops-720.webp).
+- Shared design tokens (type scale, radii, spacing, icon sizes, elevation, focus ring) now drive buttons, cards, form fields, dialogs and toasts. Buttons are a consistent 36px with a visible keyboard focus ring; cards share one radius and shadow; toasts use the regular font.
+- Leading emoji in page and card headings, buttons and Today's mission are replaced with Lucide icons (or removed when there is no good match). Emoji-only buttons keep their emoji as their label.
+- Round 2 (next): tables, charts and in-session screens (exam, SOC shifts, investigations, labs).
+
 ## 2026-12-13 (late night): command center, analyst ranks, mastery-based XP
 - Home opens with a command center under the hawk banner: your rank insignia and "Welcome back, <rank>", XP to the next level, and five KPIs for the active certification (exam readiness, accuracy on never-seen questions, average practice score of the last 5 full exams, study streak, practice exams passed). A large Continue training button and a compact daily-goal bar sit below. Scores and readiness are labelled as practice estimates, not official CompTIA results.
 - "Today's plan" is now "Today's mission". It puts a close exam date (within 14 days) and overdue reviews first, and for non-CySA+ tracks adds your weakest domain from recent full exams.

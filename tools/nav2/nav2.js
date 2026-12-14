@@ -59,10 +59,11 @@
         invest: 'search', soc: 'monitor', reconops: 'crosshair', jobsim: 'briefcase',
         cram: 'scroll-text', ports: 'network', careerprep: 'rocket' },
       sections: [
-        ['workspace', 'Workspace', ['home', 'readiness', 'planner', 'dashboard']],
-        ['knowledge', 'Knowledge Center', ['academy', 'notes', 'flashcards', 'acronyms', 'recognition', 'attacks']],
-        ['training', 'Training Operations', ['exam', 'quizzes', 'climastery', 'analyst', 'cmdquery', 'invest', 'soc', 'reconops', 'jobsim']],
-        ['reference', 'Reference Library', ['cram', 'ports', '@binary', 'careerprep']]
+        ['workspace', 'Workspace', ['home', 'dashboard']],
+        ['academy', 'Academy · Learn', ['academy', 'notes', 'flashcards', 'acronyms', 'cram', 'ports', '@binary', 'planner']],
+        ['operations', 'Operations · Apply', ['soc', 'invest', 'analyst', 'climastery', 'cmdquery', 'recognition', 'reconops', 'jobsim', 'attacks']],
+        ['certification', 'Certification · Validate', ['exam', 'quizzes', 'readiness']],
+        ['career', 'Career', ['careerprep']]
       ],
       always: ['home', 'cram', 'ports'],
       acts: [['binary', 'Binary/Decimal Reference', 'binary'], ['settings', 'Settings', 'settings'], ['appearance', 'Appearance', 'palette'],

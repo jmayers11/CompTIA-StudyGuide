@@ -605,3 +605,8 @@ Useful commands:
 - Phase 2 checklist: REFINEMENT_QA_CHECKLIST.md (Security+ question QA next).
 - Tests: full suite 0 failures; real-browser sidebar check 44/44; screenshots of Home, Progress Analytics (rank ladder, badges) and a test banner.
 
+## Session 86 (2026-12-13, Claude): three pillars + design system round 1
+- User spec: organize around Academy (learn), Operations (apply), Certification (validate); centralized design system; Lucide instead of emoji; premium ops-platform look. Answers: blue hawk image = Operations banner; recommended pillar layout; ship in stages.
+- nav2.js sections changed (ids workspace/academy/operations/certification/career). make_section_banners.py gained an 'ops' key covering all Operations panels (specific soc/invest/command banners, if added later, win). progress.js gained uiIconize/uiIconizeStart (MutationObserver on #main-inner and #settings-sheet; browser only). nav2.css gained the token block.
+- Round 2 to do: tables, charts, in-session screens (exam, SOC shift, investigations, labs), card titles that are not headings (for example investigation case titles still start with an emoji).
+

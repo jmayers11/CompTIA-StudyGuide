@@ -4567,6 +4567,51 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
   .sec-banner-sub{ font-size:13px; color:#cbd5e1; margin-top:2px; }
   @media (max-width:640px){ .sec-banner{ height:96px; } .sec-banner-title{ font-size:18px; } }
   @media print{ .sec-banner{ display:none; } }
+  /* ---- JIRSN design system (round 1): shared tokens and components ----
+     One scale for type, radius, spacing, icon size and elevation, used by buttons, cards, forms,
+     dialogs, toasts, empty states and page headers. Theme colors still come from each theme. */
+  :root{
+    --fs-xs:11px; --fs-sm:12px; --fs-base:14px; --fs-md:16px; --fs-lg:19px; --fs-xl:22px;
+    --r-sm:6px; --r-md:8px; --r-lg:12px; --r-xl:16px;
+    --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px;
+    --ic-sm:16px; --ic-md:18px; --ic-lg:22px;
+    --elev-1:0 1px 2px rgba(0,0,0,0.22); --elev-2:0 8px 24px rgba(0,0,0,0.38);
+    --ctl-h:36px; --focus-ring:0 0 0 2px var(--bg), 0 0 0 4px rgba(var(--accent-rgb),0.7);
+  }
+  /* buttons */
+  button.btn{ min-height:var(--ctl-h); padding:7px 14px; border-radius:var(--r-md); font-size:var(--fs-base); font-weight:600; display:inline-flex; align-items:center; justify-content:center; gap:var(--sp-2); box-shadow:none; }
+  button.btn:hover{ transform:none; box-shadow:none; }
+  button.btn.primary{ box-shadow:none; }
+  button.btn:focus-visible, .home-countdown-edit-btn:focus-visible, .cc-due:focus-visible{ outline:none; box-shadow:var(--focus-ring); }
+  button.btn .ui-ic .nav2-ic, .home-countdown-edit-btn .ui-ic .nav2-ic{ width:var(--ic-sm); height:var(--ic-sm); }
+  .hh-continue.btn{ display:flex !important; }
+  /* cards */
+  .home-card, .track-card, .dash-stat-card, .today-card, .home-recommend-card, .home-countdown-card, .whatsnew-card, .daily-fact-card, .daily-challenge-card,
+  .weekly-recap-card, .saved-exam-card, .ops-scenario-card, .mo-card, .atc-card, .rs-card, .inv-card, .cmdc-card, .cmdq-card, .cc-kpi, .cc-goal, .rk-card{
+    border-radius:var(--r-lg); box-shadow:var(--elev-1); }
+  .quiz-question-card{ border-radius:var(--r-lg); }
+  .home-card:hover, .track-card:hover, .atc-card:hover, .mo-card:hover{ transform:none; }
+  /* page headers and card headers with icons */
+  #main-inner h2 .ui-ic, #main-inner h3 .ui-ic, #main-inner h4 .ui-ic, .dash-section-title .ui-ic, .home-countdown-label .ui-ic{ display:inline-flex; color:var(--accent); margin-right:var(--sp-2); vertical-align:-3px; }
+  #main-inner h2 .ui-ic .nav2-ic{ width:var(--ic-lg); height:var(--ic-lg); }
+  #main-inner h3 .ui-ic .nav2-ic, #main-inner h4 .ui-ic .nav2-ic, .dash-section-title .ui-ic .nav2-ic, .home-countdown-label .ui-ic .nav2-ic{ width:var(--ic-sm); height:var(--ic-sm); }
+  #main-inner h3{ font-family:inherit; letter-spacing:0; }
+  .today-ico{ display:grid; place-items:center; width:36px; height:36px; border-radius:var(--r-md); background:rgba(var(--accent-rgb),0.10); color:var(--accent); font-size:0; flex:0 0 auto; }
+  .today-ico .nav2-ic{ width:var(--ic-md); height:var(--ic-md); }
+  /* forms */
+  #main-inner input[type="text"], #main-inner input[type="number"], #main-inner input[type="search"], #main-inner input[type="date"], #main-inner input[type="time"], #main-inner select, #main-inner textarea,
+  #settings-sheet select, #settings-sheet input[type="text"]{ border-radius:var(--r-md); }
+  #main-inner input:focus-visible, #main-inner select:focus-visible, #main-inner textarea:focus-visible{ outline:none; box-shadow:var(--focus-ring); }
+  /* dialogs */
+  .modal-box{ border-radius:var(--r-xl); box-shadow:var(--elev-2); }
+  .modal-overlay{ background:rgba(4,6,10,0.66); }
+  /* notifications */
+  .toast{ font-family:inherit; border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:var(--r-md); box-shadow:var(--elev-2); font-size:var(--fs-base); }
+  /* empty, intro and loading states */
+  .qz-pool-info{ border-radius:var(--r-md); }
+  /* section banner image framing for the Operations art */
+  .sec-banner{ background-position:center 30%; height:156px; }
+  @media (prefers-reduced-motion: reduce){ .modal-box, .modal-overlay{ animation:none; } }
   /* NAV2_CSS_END */
   /* ACADEMY_CSS_START */
   .ac-row{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:10px 0; }
@@ -56194,7 +56239,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
     { selector: '#nav2-brand', title: 'Welcome to JIRSN CyberSec Academy', desc: 'Your study command center: lessons, notes, flashcards, practice exams and labs. It works offline and saves everything on this device.' },
     { selector: '#nav2-cert-btn', title: 'Your certification', desc: 'Switch between CySA+, Security+, Network+ and the other tracks here. Notes and progress stay with each track.' },
     { selector: '#command-palette-hint', title: 'Quick search', desc: 'Press Ctrl+K (or Cmd+K on Mac) anywhere to search notes, flashcards, questions and PBQs, or jump to any section.' },
-    { selector: '#tab-bar', title: 'Navigation', desc: 'Sections are grouped by purpose: Workspace, Knowledge Center, Training Operations, Reference Library and System. Click a section title to collapse it, or use the panel button at the top to shrink the sidebar to icons.' },
+    { selector: '#tab-bar', title: 'Navigation', desc: 'Everything is grouped into three pillars: Academy to learn, Operations to apply it in hands-on simulations, and Certification to validate with practice exams. Career and System sit below. Click a section title to collapse it, or use the panel button at the top to shrink the sidebar to icons.' },
     { selector: '#nav2-foot', title: 'Your progress', desc: 'Your analyst rank, level and XP. XP comes mostly from questions right on the first try and from fixing ones you missed. Settings and Data Management are in the System section.' }
   ];
   let obStepIndex = 0;
@@ -56447,10 +56492,11 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
         invest: 'search', soc: 'monitor', reconops: 'crosshair', jobsim: 'briefcase',
         cram: 'scroll-text', ports: 'network', careerprep: 'rocket' },
       sections: [
-        ['workspace', 'Workspace', ['home', 'readiness', 'planner', 'dashboard']],
-        ['knowledge', 'Knowledge Center', ['academy', 'notes', 'flashcards', 'acronyms', 'recognition', 'attacks']],
-        ['training', 'Training Operations', ['exam', 'quizzes', 'climastery', 'analyst', 'cmdquery', 'invest', 'soc', 'reconops', 'jobsim']],
-        ['reference', 'Reference Library', ['cram', 'ports', '@binary', 'careerprep']]
+        ['workspace', 'Workspace', ['home', 'dashboard']],
+        ['academy', 'Academy · Learn', ['academy', 'notes', 'flashcards', 'acronyms', 'cram', 'ports', '@binary', 'planner']],
+        ['operations', 'Operations · Apply', ['soc', 'invest', 'analyst', 'climastery', 'cmdquery', 'recognition', 'reconops', 'jobsim', 'attacks']],
+        ['certification', 'Certification · Validate', ['exam', 'quizzes', 'readiness']],
+        ['career', 'Career', ['careerprep']]
       ],
       always: ['home', 'cram', 'ports'],
       acts: [['binary', 'Binary/Decimal Reference', 'binary'], ['settings', 'Settings', 'settings'], ['appearance', 'Appearance', 'palette'],
@@ -56901,10 +56947,48 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
       p.insertBefore(el, p.firstChild);
     }));
   }
+  /* ---- Design system: replace leading emoji in headings, buttons and Home cards with Lucide icons ----
+     Runs in the browser only (MutationObserver), so pages rendered later are handled too. Only a leading
+     emoji is touched; the text after it is kept. Unknown emoji are removed rather than guessed. */
+  function uiEmojiIcons(){
+    return uiEmojiIcons.M || (uiEmojiIcons.M = {
+      '🎓': 'graduation-cap', '🖥': 'monitor', '💻': 'terminal', '⌨': 'keyboard', '🕵': 'search', '🔍': 'search', '🔎': 'search',
+      '📋': 'clipboard-check', '📝': 'file-text', '📄': 'file-text', '📑': 'file-text', '🗂': 'layers', '🃏': 'layers', '🔤': 'case-sensitive', '🔠': 'case-sensitive',
+      '📊': 'chart-column', '📈': 'trending-up', '📅': 'calendar', '🗓': 'calendar', '🎯': 'target', '🔁': 'rotate-ccw', '🔄': 'rotate-ccw', '⏳': 'clock', '⏱': 'clock', '⌛': 'clock',
+      '💼': 'briefcase', '🚀': 'rocket', '🧭': 'compass', '⚙': 'settings', '💾': 'database', '📤': 'database', '📥': 'database', '🛡': 'shield-alert', '🚨': 'shield-alert', '⚠': 'shield-alert',
+      '❓': 'circle-help', '📚': 'book-open', '📖': 'book-open', '🏆': 'trophy', '🥇': 'trophy', '🔥': 'flame', '⭐': 'star', '✨': 'star', '💡': 'lightbulb', '🧠': 'lightbulb',
+      '🌐': 'network', '🔌': 'network', '📡': 'network', '✅': 'circle-check', '✔': 'check', '🏁': 'flag', '🚩': 'flag', '❄': 'snowflake', '🧊': 'snowflake', '▶': 'play', '🎮': 'play',
+      '🔢': 'binary', '🧮': 'binary', '🔬': 'scan-eye', '👁': 'scan-eye', '🧪': 'scan-eye', '🕹': 'crosshair', '🎖': 'award', '🏅': 'award', '📌': 'target'
+    });
+  }
+  function uiIconize(root){
+    if(!root || !root.querySelectorAll) return;
+    const re = /^\s*((?:\p{Extended_Pictographic}|\p{Regional_Indicator})(?:️|⃣|[\u{1F3FB}-\u{1F3FF}]|‍\p{Extended_Pictographic}️?)*)\s*/u;
+    const M = uiEmojiIcons();
+    root.querySelectorAll('h2, h3, h4, .dash-section-title, .home-countdown-label, button.btn, .home-countdown-edit-btn, .today-ico').forEach(el => {
+      let tn = null;
+      for(const n of Array.from(el.childNodes)){ if(n.nodeType === 3){ if(n.nodeValue.trim()){ tn = n; break; } } else break; }
+      if(!tn) return;
+      const m = re.exec(tn.nodeValue); if(!m) return;
+      const key = m[1].replace(/[️‍]|[\u{1F3FB}-\u{1F3FF}]/gu, '').slice(0, 2), name = M[key] || M[Array.from(key)[0]];
+      const rest = tn.nodeValue.slice(m[0].length);
+      if(el.classList.contains('today-ico')){ tn.nodeValue = ''; el.innerHTML = progIcon(name || 'target'); return; }
+      if(!rest.trim()) return; // an emoji-only button keeps its emoji (it is its only label)
+      tn.nodeValue = rest;
+      if(name){ const s = document.createElement('span'); s.className = 'ui-ic'; s.setAttribute('aria-hidden', 'true'); s.innerHTML = progIcon(name); el.insertBefore(s, tn); }
+    });
+  }
+  function uiIconizeStart(){
+    if(typeof MutationObserver === 'undefined' || !document.body || !document.body.classList) return;
+    const run = () => { uiIconizeStart.q = false; ['main-inner', 'settings-sheet'].forEach(id => { try{ uiIconize(document.getElementById(id)); }catch(e){} }); };
+    run();
+    const mo = new MutationObserver(() => { if(uiIconizeStart.q) return; uiIconizeStart.q = true; (window.requestAnimationFrame || setTimeout)(run); });
+    ['main-inner', 'settings-sheet'].forEach(id => { const el = document.getElementById(id); if(el) mo.observe(el, { childList: true, subtree: true }); });
+  }
   /* PROG_END */
   /* SECBAN_START: generated by tools/inject_nav2.py from images/sections/ */
-  function secBannerList(){ return []; }
-  (function(){ try{ secBannerInit(); }catch(e){} })();
+  function secBannerList(){ return [{"key": "ops", "title": "Operations", "sub": "Apply your skills in hands-on simulations", "panels": ["soc-panel", "invest-panel", "analyst-panel", "climastery-panel", "cmdquery-panel", "recognition-panel", "reconops-panel", "jobsim-panel", "attacks-panel"]}]; }
+  (function(){ try{ secBannerInit(); }catch(e){} try{ uiIconizeStart(); }catch(e){} })();
   /* SECBAN_END */
   /* ---------- Boot sequence ---------- */
   const BOOT_SESSION_KEY = 'cybersec_boot_shown_v1';

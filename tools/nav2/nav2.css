@@ -248,4 +248,49 @@
   .sec-banner-sub{ font-size:13px; color:#cbd5e1; margin-top:2px; }
   @media (max-width:640px){ .sec-banner{ height:96px; } .sec-banner-title{ font-size:18px; } }
   @media print{ .sec-banner{ display:none; } }
+  /* ---- JIRSN design system (round 1): shared tokens and components ----
+     One scale for type, radius, spacing, icon size and elevation, used by buttons, cards, forms,
+     dialogs, toasts, empty states and page headers. Theme colors still come from each theme. */
+  :root{
+    --fs-xs:11px; --fs-sm:12px; --fs-base:14px; --fs-md:16px; --fs-lg:19px; --fs-xl:22px;
+    --r-sm:6px; --r-md:8px; --r-lg:12px; --r-xl:16px;
+    --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px;
+    --ic-sm:16px; --ic-md:18px; --ic-lg:22px;
+    --elev-1:0 1px 2px rgba(0,0,0,0.22); --elev-2:0 8px 24px rgba(0,0,0,0.38);
+    --ctl-h:36px; --focus-ring:0 0 0 2px var(--bg), 0 0 0 4px rgba(var(--accent-rgb),0.7);
+  }
+  /* buttons */
+  button.btn{ min-height:var(--ctl-h); padding:7px 14px; border-radius:var(--r-md); font-size:var(--fs-base); font-weight:600; display:inline-flex; align-items:center; justify-content:center; gap:var(--sp-2); box-shadow:none; }
+  button.btn:hover{ transform:none; box-shadow:none; }
+  button.btn.primary{ box-shadow:none; }
+  button.btn:focus-visible, .home-countdown-edit-btn:focus-visible, .cc-due:focus-visible{ outline:none; box-shadow:var(--focus-ring); }
+  button.btn .ui-ic .nav2-ic, .home-countdown-edit-btn .ui-ic .nav2-ic{ width:var(--ic-sm); height:var(--ic-sm); }
+  .hh-continue.btn{ display:flex !important; }
+  /* cards */
+  .home-card, .track-card, .dash-stat-card, .today-card, .home-recommend-card, .home-countdown-card, .whatsnew-card, .daily-fact-card, .daily-challenge-card,
+  .weekly-recap-card, .saved-exam-card, .ops-scenario-card, .mo-card, .atc-card, .rs-card, .inv-card, .cmdc-card, .cmdq-card, .cc-kpi, .cc-goal, .rk-card{
+    border-radius:var(--r-lg); box-shadow:var(--elev-1); }
+  .quiz-question-card{ border-radius:var(--r-lg); }
+  .home-card:hover, .track-card:hover, .atc-card:hover, .mo-card:hover{ transform:none; }
+  /* page headers and card headers with icons */
+  #main-inner h2 .ui-ic, #main-inner h3 .ui-ic, #main-inner h4 .ui-ic, .dash-section-title .ui-ic, .home-countdown-label .ui-ic{ display:inline-flex; color:var(--accent); margin-right:var(--sp-2); vertical-align:-3px; }
+  #main-inner h2 .ui-ic .nav2-ic{ width:var(--ic-lg); height:var(--ic-lg); }
+  #main-inner h3 .ui-ic .nav2-ic, #main-inner h4 .ui-ic .nav2-ic, .dash-section-title .ui-ic .nav2-ic, .home-countdown-label .ui-ic .nav2-ic{ width:var(--ic-sm); height:var(--ic-sm); }
+  #main-inner h3{ font-family:inherit; letter-spacing:0; }
+  .today-ico{ display:grid; place-items:center; width:36px; height:36px; border-radius:var(--r-md); background:rgba(var(--accent-rgb),0.10); color:var(--accent); font-size:0; flex:0 0 auto; }
+  .today-ico .nav2-ic{ width:var(--ic-md); height:var(--ic-md); }
+  /* forms */
+  #main-inner input[type="text"], #main-inner input[type="number"], #main-inner input[type="search"], #main-inner input[type="date"], #main-inner input[type="time"], #main-inner select, #main-inner textarea,
+  #settings-sheet select, #settings-sheet input[type="text"]{ border-radius:var(--r-md); }
+  #main-inner input:focus-visible, #main-inner select:focus-visible, #main-inner textarea:focus-visible{ outline:none; box-shadow:var(--focus-ring); }
+  /* dialogs */
+  .modal-box{ border-radius:var(--r-xl); box-shadow:var(--elev-2); }
+  .modal-overlay{ background:rgba(4,6,10,0.66); }
+  /* notifications */
+  .toast{ font-family:inherit; border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:var(--r-md); box-shadow:var(--elev-2); font-size:var(--fs-base); }
+  /* empty, intro and loading states */
+  .qz-pool-info{ border-radius:var(--r-md); }
+  /* section banner image framing for the Operations art */
+  .sec-banner{ background-position:center 30%; height:156px; }
+  @media (prefers-reduced-motion: reduce){ .modal-box, .modal-overlay{ animation:none; } }
   /* NAV2_CSS_END */
