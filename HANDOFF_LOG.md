@@ -585,3 +585,6 @@ Useful commands:
 - Files: manifest.webmanifest, icons/* (from tools/make_app_icon.py, pycairo), tools/inject_pwa.py (head tags in BASE), sw.js v36 (OPTIONAL_URLS cached best-effort), tests/pwa-install.test.js.
 - The icons/ folder and manifest MUST be uploaded to GitHub next to index.html, or install shows a generic icon.
 - Icon replaced the same day with the owner's 'Cyber Hawk Shield' emblem (icons/source/). Re-run tools/make_app_icon.py after replacing the source PNG; bump CACHE_VERSION in sw.js so installed apps pick up new icons (now v37).
+
+## Session 83 (2026-12-13, Claude): Sentinel Hawk branding
+- Owner chose Home banner + launch splash. Files: images/ (source, hero webp x2, boot webp, splash/*.jpg), tools/make_brand_images.py, tools/inject_brand.py (BASE edits: splash links, CSS, banner markup, JS image fallback), sw.js v38, tests/brand-images.test.js. Deployed 19:41.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-13 (later): Sentinel Hawk branding
+- Home now opens with a banner of the owner's Sentinel Hawk image ("JIRSN CyberSec Academy — Detect. Analyze. Respond. Certify."). If the image file is missing, only the text shows.
+- The boot animation is unchanged but now plays over a faded hawk background.
+- iPhone/iPad launch screens (14 common portrait sizes) show the hawk while the installed app opens.
+- Source image: images/source/sentinel-hawk.png. tools/make_brand_images.py builds the WebP banner/boot images and the JPEG launch screens; tools/inject_brand.py adds the markup to the build base. sw.js v38 caches the banner and boot images best-effort. New test: tests/brand-images.test.js (8 checks).
+
 ## 2026-12-13: Installable app with its own icon
 - The app can now be installed from the GitHub Pages site (Edge/Chrome "Install app" on Windows; "Add to Home Screen" on iPhone/iPad): own window, desktop/Start-menu/home-screen icon, offline after first load.
 - App icon: the owner's Cyber Hawk Shield emblem (icons/source/cyber-hawk-shield.png). tools/make_app_icon.py builds 512, 192, maskable 512 (inside the round safe zone), Apple 180, favicons and a small SVG wrapper from it.

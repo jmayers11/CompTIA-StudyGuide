@@ -3,7 +3,7 @@
 // MAINTENANCE NOTE: index.html is fetched network-first (see the fetch handler below), so page
 // updates appear on the next load without any change here. Bump CACHE_VERSION only when sw.js
 // itself or the list of cached library URLs changes, so old caches are cleared.
-const CACHE_VERSION = 'v37';
+const CACHE_VERSION = 'v38';
 const CACHE_NAME = `cybersec-notes-${CACHE_VERSION}`;
 
 // Everything needed for the app to run fully offline: the app shell itself plus the
@@ -25,7 +25,10 @@ const OPTIONAL_URLS = [
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png',
-  './icons/favicon-32.png'
+  './icons/favicon-32.png',
+  './images/hero-hawk-1254.webp',
+  './images/hero-hawk-720.webp',
+  './images/boot-hawk.webp'
 ];
 
 self.addEventListener('install', (event) => {
