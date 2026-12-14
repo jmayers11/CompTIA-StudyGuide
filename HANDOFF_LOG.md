@@ -610,3 +610,7 @@ Useful commands:
 - nav2.js sections changed (ids workspace/academy/operations/certification/career). make_section_banners.py gained an 'ops' key covering all Operations panels (specific soc/invest/command banners, if added later, win). progress.js gained uiIconize/uiIconizeStart (MutationObserver on #main-inner and #settings-sheet; browser only). nav2.css gained the token block.
 - Round 2 to do: tables, charts, in-session screens (exam, SOC shift, investigations, labs), card titles that are not headings (for example investigation case titles still start with an emoji).
 
+## Session 87 (2026-12-13, Claude): Home landing (hero card + pillar tiles)
+- progress.js: progTiles/progTilesHtml/progWireTiles; tiles are prepended to the command center HTML. inject_nav2.py rewrites the hero text (eyebrow/title/sub) and wires tiles in renderHome. make_section_banners.py now also writes <key>-tile.webp (16:10, 640x400); secBannerList entries carry tile:true/false.
+- Waiting on owner art for soc, invest, command, exam tiles (realistic, owned or licensed, no watermarks).
+

@@ -293,4 +293,28 @@
   /* section banner image framing for the Operations art */
   .sec-banner{ background-position:center 30%; height:156px; }
   @media (prefers-reduced-motion: reduce){ .modal-box, .modal-overlay{ animation:none; } }
+  /* ---- Home: hero card with the mission line below, and the four pillar tiles ---- */
+  #home-hero.home-hero{ border-radius:var(--r-xl); background:var(--panel); box-shadow:var(--elev-1); margin-bottom:12px; }
+  #home-hero.home-hero img{ max-height:360px; aspect-ratio:2.4 / 1; }
+  #home-hero .home-hero-text{ position:static; background:var(--panel); padding:14px 18px 16px; border-top:1px solid var(--border); }
+  #home-hero .home-hero-eyebrow{ font-size:11px; letter-spacing:0.18em; color:#ef5a5f; }
+  #home-hero .home-hero-title{ font-size:clamp(20px, 2.6vw, 26px); color:var(--text); text-shadow:none; margin-top:4px; }
+  .home-hero-sub{ font-size:var(--fs-base); color:var(--muted); margin-top:2px; }
+  .cc-tiles{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px; margin:0 0 16px; }
+  .cc-tile{ display:flex; flex-direction:column; padding:0; text-align:left; border:1px solid var(--border); border-radius:var(--r-lg); background:var(--panel); overflow:hidden; cursor:pointer; color:var(--text); font:inherit; box-shadow:var(--elev-1); transition:border-color 0.15s ease; }
+  .cc-tile:hover{ border-color:rgba(var(--accent-rgb),0.55); }
+  .cc-tile:focus-visible{ outline:none; box-shadow:var(--focus-ring); }
+  .cc-tile-img{ position:relative; display:block; aspect-ratio:16 / 9; max-height:190px; width:100%; background-size:cover; background-position:center; }
+  .cc-tile.no-art .cc-tile-img::before{ content:''; position:absolute; inset:0; background:linear-gradient(160deg, rgba(7,10,17,0.35), rgba(7,10,17,0.82)); }
+  .cc-tile.tile-soc.no-art .cc-tile-img::before{ background:linear-gradient(160deg, rgba(239,68,68,0.28), rgba(7,10,17,0.85)); }
+  .cc-tile.tile-invest .cc-tile-img::before{ background:linear-gradient(160deg, rgba(56,189,248,0.25), rgba(7,10,17,0.85)); }
+  .cc-tile.tile-command .cc-tile-img::before{ background:linear-gradient(160deg, rgba(34,197,94,0.22), rgba(7,10,17,0.86)); }
+  .cc-tile.tile-exam .cc-tile-img::before{ background:linear-gradient(160deg, rgba(239,90,95,0.32), rgba(7,10,17,0.86)); }
+  .cc-tile-mark{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:58px; height:58px; border-radius:16px; display:grid; place-items:center; color:#fff; background:rgba(10,13,20,0.55); border:1px solid rgba(255,255,255,0.18); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); }
+  .cc-tile-mark .nav2-ic{ width:28px; height:28px; }
+  .cc-tile-txt{ display:flex; flex-direction:column; gap:2px; padding:10px 14px 12px; }
+  .cc-tile-t{ font-weight:800; font-size:var(--fs-base); }
+  .cc-tile-s{ font-size:var(--fs-sm); color:var(--muted); }
+  body.theme-light .cc-tile-mark{ color:#fff; }
+  @media (max-width:420px){ .cc-tiles{ gap:8px; } .cc-tile-txt{ padding:8px 10px 10px; } }
   /* NAV2_CSS_END */

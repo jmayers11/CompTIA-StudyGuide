@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-13 (late night, 3): Home landing redesign
+- Home now opens like the owner's concept: the red-tailed hawk banner as an image card with "Redtail · Training environment / Your mission continues. / Detect. Analyze. Respond. Certify." underneath, then four image tiles — SOC Operations, Investigations, Command Center (Commands & Queries on CySA+, Command Line Lab elsewhere) and Certification Center — then the command center.
+- Tiles use the owner's art: images/source/sections/<soc|invest|command|exam>.* become images/sections/<key>-tile.webp via tools/make_section_banners.py. SOC uses the Operations hawk art until a dedicated image is added; the other three use a tinted crop of the server-room photo with the section icon.
+- The concept's watermarked third-party photos were not used.
+
 ## 2026-12-13 (late night, 2): three pillars and design system round 1
 - Sidebar regrouped into three pillars: Workspace (Dashboard, Progress Analytics); Academy · Learn (Academy, Study Notes, Flashcards, Acronym Library, Cram Sheets, Ports & Protocols, Binary/Decimal Reference, Study Planner); Operations · Apply (SOC Simulator, Investigations, Log Analysis, Command Line Lab, Commands & Queries, Recognition Drills, Recon Ops, Job Simulations, Attack Comparisons); Certification · Validate (Practice Exams, Practice Quizzes, Exam Readiness); then Career and System. Nothing was removed; tools outside the active track still go to More Tools.
 - Operations banner: the owner's analyst-console hawk image heads every Operations page (images/source/sections/ops.jpg, built to images/sections/ops-1400.webp and ops-720.webp).

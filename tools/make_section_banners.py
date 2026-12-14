@@ -12,7 +12,7 @@ Drop your own artwork into images/source/sections/ using these names (png, jpg, 
 Then run:  python tools/make_section_banners.py  &&  python tools/inject_nav2.py  &&  python academy_src/build.py
 Only images that exist become banners; a section without an image shows no banner at all.
 Use only artwork you own or are licensed to use (no watermarked or third-party images).
-Output: images/sections/<key>-1400.webp and <key>-720.webp (center-cropped to a slim 14:3 strip).
+Output: images/sections/<key>-1400.webp and <key>-720.webp (a slim 14:3 strip) and <key>-tile.webp (16:10, for the Home tiles).
 """
 import os, sys
 from PIL import Image
@@ -56,6 +56,11 @@ def main():
         for width, q in ((1400, 74), (720, 70)):
             out = im.resize((width, round(width * 3 / 14)), Image.LANCZOS) if im.size[0] > width else im
             out.save(os.path.join(OUT, f'{key}-{width}.webp'), 'WEBP', quality=q, method=6)
+        # Home pillar tile: 16:10, 640 wide
+        full = Image.open(src).convert('RGB'); w, h = full.size
+        if w / h > 1.6: nw = int(h * 1.6); x = (w - nw) // 2; full = full.crop((x, 0, x + nw, h))
+        else: nh = int(w / 1.6); y = max(0, (h - nh) // 5); full = full.crop((0, y, w, y + nh))
+        full.resize((640, 400), Image.LANCZOS).save(os.path.join(OUT, f'{key}-tile.webp'), 'WEBP', quality=72, method=6)
         made.append(key)
     print('banners built:', ', '.join(made) if made else 'none (no images in images/source/sections/)')
 

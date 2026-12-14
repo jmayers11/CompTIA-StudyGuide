@@ -175,7 +175,8 @@
       'play': '<polygon points="6 3 20 12 6 21 6 3"/>',
       'rotate-ccw': '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
       'trending-up': '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
-      'clock': '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>'
+      'clock': '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+      'shield-check': '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>'
     });
     if(!P[name]){ try{ return navIcon(name); }catch(e){ return ''; } }
     return `<svg class="nav2-ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${P[name]}</svg>`;
@@ -213,7 +214,7 @@
     const goal = dailyGoalXp(), today = xpState.xpDay === todayDateStr() ? (xpState.xpToday || 0) : 0, gPct = Math.min(100, Math.round(100 * today / goal));
     const due = reviewDueCount(), certName = (function(){ try{ return nav2CertShort(); }catch(e){ return ''; } })();
     const kp = progKpis().map(k => `<div class="cc-kpi cc-${k.k}${k.tone ? ' tone-' + k.tone : ''}"><div class="cc-kpi-l">${escapeHtml(k.label)}</div><div class="cc-kpi-v">${escapeHtml(k.value)}</div>${k.bar !== null && k.bar !== undefined ? `<div class="cc-kpi-bar"><span style="width:${Math.round(k.bar * 100)}%"></span></div>` : ''}<div class="cc-kpi-s">${escapeHtml(k.sub)}</div></div>`).join('');
-    return `<div class="cc-head">
+    return progTilesHtml() + `<div class="cc-head">
         <div class="cc-rank">${rankBadgeSvg(rk.tier, 46, rk.name + ', level ' + lv)}</div>
         <div class="cc-id"><div class="cc-kicker">JIRSN CyberSec Academy${certName ? ' · ' + escapeHtml(certName) : ''}</div>
           <h2 class="cc-title">Welcome back, ${escapeHtml(rk.name)}.</h2>
@@ -289,5 +290,32 @@
     run();
     const mo = new MutationObserver(() => { if(uiIconizeStart.q) return; uiIconizeStart.q = true; (window.requestAnimationFrame || setTimeout)(run); });
     ['main-inner', 'settings-sheet'].forEach(id => { const el = document.getElementById(id); if(el) mo.observe(el, { childList: true, subtree: true }); });
+  }
+  /* Home pillar tiles (SOC Operations, Investigations, Command Center, Certification Center). Each tile uses
+     the owner's section art when images/sections/<key>-tile.webp exists, then the Operations art for SOC,
+     and otherwise a tinted crop of the server-room background with the section icon. */
+  function progTiles(){
+    let cmd = 'climastery';
+    try{ const lay = NAV_LAYOUTS[activeTrack]; if(lay && [].concat(...lay.map(g => g[1])).includes('cmdquery')) cmd = 'cmdquery'; }catch(e){}
+    return [
+      { key: 'soc', tab: 'soc', title: 'SOC Operations', sub: 'Enter simulation', ico: 'monitor', alt: 'ops', pos: '50% 30%' },
+      { key: 'invest', tab: 'invest', title: 'Investigations', sub: 'Analyze the evidence', ico: 'search', pos: '20% 50%' },
+      { key: 'command', tab: cmd, title: 'Command Center', sub: 'Develop technical skills', ico: 'terminal', pos: '80% 50%' },
+      { key: 'exam', tab: 'exam', title: 'Certification Center', sub: 'Validate your knowledge', ico: 'shield-check', pos: '50% 70%' }
+    ];
+  }
+  function progTilesHtml(){
+    let have = {}; try{ (typeof secBannerList === 'function' ? secBannerList() : []).forEach(b => { if(b.tile) have[b.key] = 1; }); }catch(e){}
+    return `<nav class="cc-tiles" aria-label="Training areas">${progTiles().map(t => {
+      const img = have[t.key] ? t.key : (t.alt && have[t.alt] ? t.alt : '');
+      const bg = img ? `background-image:url('images/sections/${img}-tile.webp')` : `background-image:url('images/bg-server-900.webp');background-position:${t.pos}`;
+      return `<button type="button" class="cc-tile${img ? ' has-art' : ' no-art'} tile-${t.key}" data-go="${t.tab}">
+        <span class="cc-tile-img" style="${bg}" aria-hidden="true">${img ? '' : `<span class="cc-tile-mark">${progIcon(t.ico)}</span>`}</span>
+        <span class="cc-tile-txt"><span class="cc-tile-t">${escapeHtml(t.title)}</span><span class="cc-tile-s">${escapeHtml(t.sub)}</span></span></button>`;
+    }).join('')}</nav>`;
+  }
+  function progWireTiles(root){
+    if(!root || !root.querySelectorAll) return;
+    root.querySelectorAll('.cc-tile[data-go]').forEach(b => b.addEventListener('click', () => { try{ switchTab(b.getAttribute('data-go')); }catch(e){} }));
   }
   /* PROG_END */

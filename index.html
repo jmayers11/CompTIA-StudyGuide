@@ -4612,6 +4612,30 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
   /* section banner image framing for the Operations art */
   .sec-banner{ background-position:center 30%; height:156px; }
   @media (prefers-reduced-motion: reduce){ .modal-box, .modal-overlay{ animation:none; } }
+  /* ---- Home: hero card with the mission line below, and the four pillar tiles ---- */
+  #home-hero.home-hero{ border-radius:var(--r-xl); background:var(--panel); box-shadow:var(--elev-1); margin-bottom:12px; }
+  #home-hero.home-hero img{ max-height:360px; aspect-ratio:2.4 / 1; }
+  #home-hero .home-hero-text{ position:static; background:var(--panel); padding:14px 18px 16px; border-top:1px solid var(--border); }
+  #home-hero .home-hero-eyebrow{ font-size:11px; letter-spacing:0.18em; color:#ef5a5f; }
+  #home-hero .home-hero-title{ font-size:clamp(20px, 2.6vw, 26px); color:var(--text); text-shadow:none; margin-top:4px; }
+  .home-hero-sub{ font-size:var(--fs-base); color:var(--muted); margin-top:2px; }
+  .cc-tiles{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px; margin:0 0 16px; }
+  .cc-tile{ display:flex; flex-direction:column; padding:0; text-align:left; border:1px solid var(--border); border-radius:var(--r-lg); background:var(--panel); overflow:hidden; cursor:pointer; color:var(--text); font:inherit; box-shadow:var(--elev-1); transition:border-color 0.15s ease; }
+  .cc-tile:hover{ border-color:rgba(var(--accent-rgb),0.55); }
+  .cc-tile:focus-visible{ outline:none; box-shadow:var(--focus-ring); }
+  .cc-tile-img{ position:relative; display:block; aspect-ratio:16 / 9; max-height:190px; width:100%; background-size:cover; background-position:center; }
+  .cc-tile.no-art .cc-tile-img::before{ content:''; position:absolute; inset:0; background:linear-gradient(160deg, rgba(7,10,17,0.35), rgba(7,10,17,0.82)); }
+  .cc-tile.tile-soc.no-art .cc-tile-img::before{ background:linear-gradient(160deg, rgba(239,68,68,0.28), rgba(7,10,17,0.85)); }
+  .cc-tile.tile-invest .cc-tile-img::before{ background:linear-gradient(160deg, rgba(56,189,248,0.25), rgba(7,10,17,0.85)); }
+  .cc-tile.tile-command .cc-tile-img::before{ background:linear-gradient(160deg, rgba(34,197,94,0.22), rgba(7,10,17,0.86)); }
+  .cc-tile.tile-exam .cc-tile-img::before{ background:linear-gradient(160deg, rgba(239,90,95,0.32), rgba(7,10,17,0.86)); }
+  .cc-tile-mark{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:58px; height:58px; border-radius:16px; display:grid; place-items:center; color:#fff; background:rgba(10,13,20,0.55); border:1px solid rgba(255,255,255,0.18); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); }
+  .cc-tile-mark .nav2-ic{ width:28px; height:28px; }
+  .cc-tile-txt{ display:flex; flex-direction:column; gap:2px; padding:10px 14px 12px; }
+  .cc-tile-t{ font-weight:800; font-size:var(--fs-base); }
+  .cc-tile-s{ font-size:var(--fs-sm); color:var(--muted); }
+  body.theme-light .cc-tile-mark{ color:#fff; }
+  @media (max-width:420px){ .cc-tiles{ gap:8px; } .cc-tile-txt{ padding:8px 10px 10px; } }
   /* NAV2_CSS_END */
   /* ACADEMY_CSS_START */
   .ac-row{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:10px 0; }
@@ -4955,8 +4979,9 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
       <div id="home-hero" class="home-hero">
         <img src="images/hero-hawk-1254.webp" srcset="images/hero-hawk-720.webp 720w, images/hero-hawk-1254.webp 1254w" sizes="(max-width: 760px) 100vw, 960px" alt="A red-tailed hawk perched on a server in front of security dashboards" decoding="async">
         <div class="home-hero-text">
-          <div class="home-hero-eyebrow">JIRSN CyberSec Academy</div>
-          <div class="home-hero-title">Detect. Analyze. Respond. Certify.</div>
+          <div class="home-hero-eyebrow">Redtail · Training environment</div>
+          <div class="home-hero-title">Your mission continues.</div>
+          <div class="home-hero-sub">Detect. Analyze. Respond. Certify.</div>
         </div>
       </div>
       <div id="home-greeting"></div>
@@ -55436,6 +55461,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
     document.getElementById('home-greeting').innerHTML = progCommandCenterHtml(cont);
 
     { const cb = document.getElementById('hh-continue'); if(cb) cb.addEventListener('click', () => { try{ cont.go(); }catch(e){} }); }
+    try{ progWireTiles(document.getElementById('home-greeting')); }catch(e){}
     { const db = document.getElementById('hh-due'); if(db) db.addEventListener('click', startReviewSession); }
     renderHomeCountdown();
 
@@ -56870,7 +56896,8 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
       'play': '<polygon points="6 3 20 12 6 21 6 3"/>',
       'rotate-ccw': '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
       'trending-up': '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
-      'clock': '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>'
+      'clock': '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+      'shield-check': '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>'
     });
     if(!P[name]){ try{ return navIcon(name); }catch(e){ return ''; } }
     return `<svg class="nav2-ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${P[name]}</svg>`;
@@ -56908,7 +56935,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
     const goal = dailyGoalXp(), today = xpState.xpDay === todayDateStr() ? (xpState.xpToday || 0) : 0, gPct = Math.min(100, Math.round(100 * today / goal));
     const due = reviewDueCount(), certName = (function(){ try{ return nav2CertShort(); }catch(e){ return ''; } })();
     const kp = progKpis().map(k => `<div class="cc-kpi cc-${k.k}${k.tone ? ' tone-' + k.tone : ''}"><div class="cc-kpi-l">${escapeHtml(k.label)}</div><div class="cc-kpi-v">${escapeHtml(k.value)}</div>${k.bar !== null && k.bar !== undefined ? `<div class="cc-kpi-bar"><span style="width:${Math.round(k.bar * 100)}%"></span></div>` : ''}<div class="cc-kpi-s">${escapeHtml(k.sub)}</div></div>`).join('');
-    return `<div class="cc-head">
+    return progTilesHtml() + `<div class="cc-head">
         <div class="cc-rank">${rankBadgeSvg(rk.tier, 46, rk.name + ', level ' + lv)}</div>
         <div class="cc-id"><div class="cc-kicker">JIRSN CyberSec Academy${certName ? ' · ' + escapeHtml(certName) : ''}</div>
           <h2 class="cc-title">Welcome back, ${escapeHtml(rk.name)}.</h2>
@@ -56985,9 +57012,36 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
     const mo = new MutationObserver(() => { if(uiIconizeStart.q) return; uiIconizeStart.q = true; (window.requestAnimationFrame || setTimeout)(run); });
     ['main-inner', 'settings-sheet'].forEach(id => { const el = document.getElementById(id); if(el) mo.observe(el, { childList: true, subtree: true }); });
   }
+  /* Home pillar tiles (SOC Operations, Investigations, Command Center, Certification Center). Each tile uses
+     the owner's section art when images/sections/<key>-tile.webp exists, then the Operations art for SOC,
+     and otherwise a tinted crop of the server-room background with the section icon. */
+  function progTiles(){
+    let cmd = 'climastery';
+    try{ const lay = NAV_LAYOUTS[activeTrack]; if(lay && [].concat(...lay.map(g => g[1])).includes('cmdquery')) cmd = 'cmdquery'; }catch(e){}
+    return [
+      { key: 'soc', tab: 'soc', title: 'SOC Operations', sub: 'Enter simulation', ico: 'monitor', alt: 'ops', pos: '50% 30%' },
+      { key: 'invest', tab: 'invest', title: 'Investigations', sub: 'Analyze the evidence', ico: 'search', pos: '20% 50%' },
+      { key: 'command', tab: cmd, title: 'Command Center', sub: 'Develop technical skills', ico: 'terminal', pos: '80% 50%' },
+      { key: 'exam', tab: 'exam', title: 'Certification Center', sub: 'Validate your knowledge', ico: 'shield-check', pos: '50% 70%' }
+    ];
+  }
+  function progTilesHtml(){
+    let have = {}; try{ (typeof secBannerList === 'function' ? secBannerList() : []).forEach(b => { if(b.tile) have[b.key] = 1; }); }catch(e){}
+    return `<nav class="cc-tiles" aria-label="Training areas">${progTiles().map(t => {
+      const img = have[t.key] ? t.key : (t.alt && have[t.alt] ? t.alt : '');
+      const bg = img ? `background-image:url('images/sections/${img}-tile.webp')` : `background-image:url('images/bg-server-900.webp');background-position:${t.pos}`;
+      return `<button type="button" class="cc-tile${img ? ' has-art' : ' no-art'} tile-${t.key}" data-go="${t.tab}">
+        <span class="cc-tile-img" style="${bg}" aria-hidden="true">${img ? '' : `<span class="cc-tile-mark">${progIcon(t.ico)}</span>`}</span>
+        <span class="cc-tile-txt"><span class="cc-tile-t">${escapeHtml(t.title)}</span><span class="cc-tile-s">${escapeHtml(t.sub)}</span></span></button>`;
+    }).join('')}</nav>`;
+  }
+  function progWireTiles(root){
+    if(!root || !root.querySelectorAll) return;
+    root.querySelectorAll('.cc-tile[data-go]').forEach(b => b.addEventListener('click', () => { try{ switchTab(b.getAttribute('data-go')); }catch(e){} }));
+  }
   /* PROG_END */
   /* SECBAN_START: generated by tools/inject_nav2.py from images/sections/ */
-  function secBannerList(){ return [{"key": "ops", "title": "Operations", "sub": "Apply your skills in hands-on simulations", "panels": ["soc-panel", "invest-panel", "analyst-panel", "climastery-panel", "cmdquery-panel", "recognition-panel", "reconops-panel", "jobsim-panel", "attacks-panel"]}]; }
+  function secBannerList(){ return [{"key": "ops", "title": "Operations", "sub": "Apply your skills in hands-on simulations", "panels": ["soc-panel", "invest-panel", "analyst-panel", "climastery-panel", "cmdquery-panel", "recognition-panel", "reconops-panel", "jobsim-panel", "attacks-panel"], "tile": true}]; }
   (function(){ try{ secBannerInit(); }catch(e){} try{ uiIconizeStart(); }catch(e){} })();
   /* SECBAN_END */
   /* ---------- Boot sequence ---------- */
