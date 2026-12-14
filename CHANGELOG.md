@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-13 (late night, 8): TALON training assistant
+- Study-Bot and Sgt. Byte are now one assistant, TALON. Clicking the hawk opens a panel: a greeting by rank, one insight from your own results (strongest and weakest domain from recent full exams, or from first-attempt answers), a module-specific role and tip (training advisor, cybersecurity instructor, supervising analyst, investigation mentor, technical instructor, performance analyst, career development advisor), and up to five recommended actions that run real steps (continue training, Today's mission items, Exam Readiness, search).
+- "Ask TALON" answers from the app's own material on this device: the acronym list, quick-recall cards and the active course's lessons, with a link into full search for notes, questions and PBQs. No AI service is called and nothing is made up; unmatched questions say so.
+- TALON stays offline while an exam is in progress, and the exam proctor lines are silent during Cold Runs and fixed practice exams.
+- Escape closes the panel; it re-targets itself when you change sections. New test: tests/talon.test.js (9 checks).
+
 ## 2026-12-13 (late night, 7): hawk Study-Bot + depth gradients
 - Study-Bot's corner button is now the owner's red-tailed hawk badge (headset, red ring) with a soft red glow; mood colors show as a ring around it. Keyboard users can open it with Enter or Space. If the image is missing it falls back to the robot emoji. Source: images/source/bot-hawk.png; tools/make_bot_avatar.py writes images/bot-hawk-128.webp and -256.webp; sw.js v41 caches both.
 - Dark themes get gentle depth: charcoal-to-black page gradients with a faint accent glow, and cards that fade from a lighter top edge to a darker base. Redtail adds warm crimson and ember tones to the page, sidebar, cards and the server-room backdrop for a more rustic look. Theme colors themselves are unchanged; the light theme is untouched.

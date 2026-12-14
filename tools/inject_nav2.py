@@ -251,5 +251,30 @@ once('<div id="bot-mascot" title="Study bot">🤖</div>',
      '<div id="bot-mascot" class="has-art" title="Study bot" role="button" tabindex="0" aria-label="Study bot"><img src="images/bot-hawk-128.webp" srcset="images/bot-hawk-128.webp 1x, images/bot-hawk-256.webp 2x" alt="" width="60" height="60" decoding="async"></div>',
      'images/bot-hawk-128.webp')
 
+
+# ---------- 10) TALON replaces Study-Bot and Sgt. Byte (one assistant) ----------
+h = h.replace('title="Study bot" role="button" tabindex="0" aria-label="Study bot"', 'title="TALON" role="button" tabindex="0" aria-label="Open TALON, your training assistant" aria-haspopup="dialog" aria-expanded="false"')
+once('<div id="bot-bubble"><div class="bot-bubble-label">STUDY-BOT</div>', '<div id="bot-bubble"><div class="bot-bubble-label">TALON</div>', '<div class="bot-bubble-label">TALON</div>')
+once('<div id="sgt-bubble"><div class="bot-bubble-label">SGT. BYTE</div>', '<div id="sgt-bubble"><div class="bot-bubble-label">TALON</div>', '<div id="sgt-bubble"><div class="bot-bubble-label">TALON</div>')
+once("'SPINNING UP STUDY-BOT...               [OK]',", "'SPINNING UP TALON...                   [OK]',", "'SPINNING UP TALON...")
+once("""  document.getElementById('bot-mascot').addEventListener('click', () => {
+    const bubble = document.getElementById('bot-bubble');
+    if(bubble.classList.contains('show')){
+      bubble.classList.remove('show');
+    }else{
+      botSay(BOT_IDLE_LINES[Math.floor(Math.random() * BOT_IDLE_LINES.length)], 5000);
+    }
+  });""", """  document.getElementById('bot-mascot').addEventListener('click', () => {
+    const bubble = document.getElementById('bot-bubble');
+    if(bubble.classList.contains('show')) bubble.classList.remove('show');
+    try{ talonToggle(); }catch(e){ botSay(BOT_IDLE_LINES[Math.floor(Math.random() * BOT_IDLE_LINES.length)], 5000); }
+  });""", "try{ talonToggle(); }")
+once("""  function sgtSay(message, holdMs){
+    const mascot = document.getElementById('sgt-mascot');""", """  function sgtSay(message, holdMs){
+    /* TALON speaks for the exam proctor too; nothing is said during Cold Runs or fixed practice exams */
+    try{ if(examState && (examState.isColdRun || examState.form)) return; if(typeof botSay === 'function'){ botSay(message, holdMs); return; } }catch(e){}
+    const mascot = document.getElementById('sgt-mascot');""", "TALON speaks for the exam proctor too")
+once("  /* ---------- Second character: Sgt. Byte (Exam Mode only) ---------- */", "  /* ---------- Exam proctor lines (spoken by TALON; Exam Mode only) ---------- */", "Exam proctor lines (spoken by TALON")
+
 open(BASE, 'w', encoding='utf-8', newline='\n').write(h)
 print('nav2 applied to base:', 'id="nav2-shell"' in h, '| js', 'NAV2_END' in h, '| css', 'NAV2_CSS_END' in h)

@@ -625,3 +625,7 @@ Useful commands:
 - Follow-up (session 89): renamed the "Professor Messer Course Notes" built-in note (inject_nav2.py section 8). SEED_TOPIC_RENAMES in hydrateNotes maps old saved titles to the new one so slim saved copies still hydrate. recognition.test.js has a rare random flake (mixed session < 4 types).
 - Session 89, later: Study-Bot avatar (inject_nav2.py section 9, botAvatarInit in progress.js, make_bot_avatar.py), depth gradients in nav2.css (body/sidebar/cards; Redtail warm variants; Redtail backdrop filter now grayscale 0.55 + sepia 0.28). sw.js v41.
 
+## Session 90 (2026-12-13, Claude): TALON assistant
+- progress.js: talonRole/talonTip/talonInsight/talonActions/talonSearch/talonRender/talonOpen/talonToggle. inject_nav2.py section 10 renames labels, routes mascot click to talonToggle, and routes sgtSay through botSay (silent for isColdRun or form exams). nav2Sync re-renders an open panel.
+- Owner said to ignore the browser-tab title suggestion (already "JIRSN CyberSec Academy").
+

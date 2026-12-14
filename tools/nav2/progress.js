@@ -329,4 +329,100 @@
     if(img){ const fb = () => { m.classList.remove('has-art'); m.textContent = '🤖'; }; img.addEventListener('error', fb); if(img.complete && img.naturalWidth === 0 && img.getAttribute('src')) fb(); }
     m.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); m.click(); } });
   }
+  /* ---- TALON: JIRSN training assistant. Everything is worked out on this device from your own progress
+     (evidence log, exam history, Today's mission). No AI service is called. TALON stays offline while an
+     exam is in progress so the result is your own work. ---- */
+  function talonRole(tab){
+    const R = { home: 'Training advisor', dashboard: 'Training advisor', planner: 'Training advisor',
+      academy: 'Cybersecurity instructor', notes: 'Cybersecurity instructor', flashcards: 'Cybersecurity instructor', acronyms: 'Cybersecurity instructor', cram: 'Cybersecurity instructor', ports: 'Cybersecurity instructor',
+      soc: 'Supervising analyst', invest: 'Investigation mentor',
+      climastery: 'Technical instructor', cmdquery: 'Technical instructor', analyst: 'Technical instructor', recognition: 'Technical instructor', reconops: 'Technical instructor', jobsim: 'Technical instructor', attacks: 'Technical instructor',
+      exam: 'Performance analyst', quizzes: 'Performance analyst', readiness: 'Performance analyst', careerprep: 'Career development advisor' };
+    return R[tab] || 'Training advisor';
+  }
+  function talonTip(role){
+    return ({
+      'Cybersecurity instructor': 'Ask me about any term or acronym below. I will pull its meaning and a short example from the academy material.',
+      'Supervising analyst': 'Read the telemetry before trusting the tool\'s severity. Escalate on evidence, not on the label.',
+      'Investigation mentor': 'Before each choice, say what you would check next and why. The evidence decides, not the first guess.',
+      'Technical instructor': 'Type commands from memory first, then check. Recall builds faster than recognition.',
+      'Career development advisor': 'One finished checklist or portfolio item a week adds up quickly.'
+    })[role] || '';
+  }
+  function talonDomainLabel(ck, dk){
+    try{ const ds = (CERTIFICATIONS[ck] || {}).domains || []; const d = /^\d+$/.test(dk) ? ds[+dk - 1] : ds.find(x => x.key === dk); return d ? String(d.label).replace(/^\d+\.0\s*/, '') : ''; }catch(e){ return ''; }
+  }
+  /* One honest sentence from real data: strongest and weakest domain, or what to do to get one. */
+  function talonInsight(){
+    const ck = progActiveCert();
+    try{ const R = readinessData(ck), rated = (R.domains || []).filter(d => d.pct !== null && d.total >= 10);
+      if(rated.length >= 2){ const s = rated.slice().sort((a, b) => b.pct - a.pct), hi = s[0], lo = s[s.length - 1];
+        if(hi.pct - lo.pct >= 0.05) return `Your recent full exams are strongest in ${String(hi.label).replace(/^\d+\.0\s*/, '')} (${Math.round(hi.pct * 100)}%) and weakest in ${String(lo.label).replace(/^\d+\.0\s*/, '')} (${Math.round(lo.pct * 100)}%). Review the weaker one before your next practice exam.`;
+        return `Your recent full exams are even across domains (${Math.round(lo.pct * 100)}% to ${Math.round(hi.pct * 100)}%). Keep taking fresh practice exams to confirm it.`; } }catch(e){}
+    try{ const doms = Object.values(progStats().dom).filter(t => t.ck === ck && t.n >= 12).map(t => ({ l: talonDomainLabel(ck, t.dk), p: t.c / t.n, n: t.n })).filter(x => x.l);
+      if(doms.length >= 2){ doms.sort((a, b) => b.p - a.p); const hi = doms[0], lo = doms[doms.length - 1];
+        return `On first attempts so far you do best in ${hi.l} (${Math.round(hi.p * 100)}%) and find ${lo.l} hardest (${Math.round(lo.p * 100)}%). A focused quiz on ${lo.l} is a good next step.`; } }catch(e){}
+    return 'I do not have enough results yet to spot strengths and gaps. A full practice exam gives me the most to work with.';
+  }
+  function talonActions(){
+    const out = [], seen = new Set(), add = (ico, label, go) => { if(seen.has(label)) return; seen.add(label); out.push({ ico, label, go }); };
+    try{ const c = homeContinueTarget(); add('play', 'Continue training: ' + c.cta, c.go); }catch(e){}
+    try{ buildTodayPlan().slice(0, 2).forEach(p => add('target', p.title, p.go)); }catch(e){}
+    add('gauge', 'Analyze my exam readiness', () => switchTab('readiness'));
+    add('compass', 'Help me find something in the academy', () => { try{ openCommandPalette(); }catch(e){} });
+    return out.slice(0, 5);
+  }
+  /* Local "ask": acronyms, quick-recall cards and the active course's lessons. */
+  function talonSearch(q){
+    q = String(q || '').trim(); if(q.length < 2) return [];
+    const lq = q.toLowerCase(), words = lq.split(/\s+/).filter(w => w.length > 2), res = [];
+    try{ ACRONYMS.forEach(a => { const e = acrExp(a) || '', hit = a.acr.toLowerCase() === lq ? 3 : (e.toLowerCase().includes(lq) ? 2 : (lq.length >= 3 && a.acr.toLowerCase().startsWith(lq) ? 1 : 0));
+      if(hit) res.push({ s: hit + 1, kind: 'Acronym', title: a.acr + ' · ' + e, body: [a.desc, a.scen ? 'Example: ' + a.scen : ''].filter(Boolean).join(' ') }); }); }catch(e){}
+    try{ RECALL_CARDS.forEach(c => { const f = c.front.toLowerCase(); const sc = f.includes(lq) ? 2 : (words.length && words.every(w => (f + ' ' + c.back.toLowerCase()).includes(w)) ? 1 : 0);
+      if(sc) res.push({ s: sc, kind: 'Quick recall', title: c.front, body: c.back }); }); }catch(e){}
+    try{ const C = (typeof ACADEMY_COURSES !== 'undefined') && (ACADEMY_COURSES[activeTrack] || ACADEMY_COURSES.cysa);
+      if(C) C.lessons.forEach(l => { const t = String(l.title || '').toLowerCase(); const sc = t.includes(lq) ? 2 : (words.length && words.every(w => t.includes(w)) ? 1 : 0);
+        if(sc) res.push({ s: sc, kind: 'Lesson', title: l.title, body: 'Open this lesson in the Academy.', go: () => { switchTab('academy'); try{ acUseCourse(C.key); acOpen(l.id); }catch(e){} } }); }); }catch(e){}
+    return res.sort((a, b) => b.s - a.s).slice(0, 4);
+  }
+  function talonLocked(){ try{ return document.body.classList.contains('exam-active') && currentView === 'exam' && !!examState; }catch(e){ return false; } }
+  function talonGreeting(){ const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; }
+  function talonRender(){
+    const p = document.getElementById('talon-panel'); if(!p) return;
+    const tab = (typeof currentView !== 'undefined' && currentView) || 'home', role = talonRole(tab);
+    let rank = 'Analyst'; try{ rank = progRank(levelFromXp(xpState.xp)).name; }catch(e){}
+    const locked = talonLocked();
+    const head = `<div class="tl-head"><img class="tl-av" src="images/bot-hawk-128.webp" alt="" width="44" height="44"><div class="tl-id"><div class="tl-name">TALON</div><div class="tl-sub">JIRSN training assistant · ${escapeHtml(role)}</div><div class="tl-status${locked ? ' off' : ''}">${locked ? 'Offline during this exam' : 'Operational'}</div></div><button type="button" class="tl-x" id="talon-close" aria-label="Close TALON">${navIcon('x')}</button></div>`;
+    if(locked){ p.innerHTML = head + `<div class="tl-msg"><b>Exam in progress.</b> I stay quiet until you submit, so your score reflects your own work. I will be here for the review.</div>`; talonWire(p, []); return; }
+    const acts = talonActions(), tip = talonTip(role);
+    p.innerHTML = head + `<div class="tl-msg"><b>${talonGreeting()}, ${escapeHtml(rank)}.</b> ${escapeHtml(talonInsight())}${tip ? `<div class="tl-tip">${escapeHtml(tip)}</div>` : ''}</div>
+      <div class="tl-k">Recommended actions</div>
+      <div class="tl-acts">${acts.map((a, i) => `<button type="button" class="tl-act" data-i="${i}">${progIcon(a.ico)}<span>${escapeHtml(a.label)}</span>${navIcon('chevron-down', 'nav2-ic tl-chev')}</button>`).join('')}</div>
+      <form class="tl-ask" id="talon-ask" autocomplete="off"><input type="text" id="talon-q" placeholder="Ask TALON about a term or topic" aria-label="Ask TALON about a term or topic" maxlength="80"><button type="submit" class="tl-send" aria-label="Ask">${progIcon('play')}</button></form>
+      <div class="tl-res" id="talon-res" aria-live="polite"></div>
+      <div class="tl-foot">Answers come from the app's own material on this device. Scores are practice estimates.</div>`;
+    talonWire(p, acts);
+  }
+  function talonWire(p, acts){
+    const x = document.getElementById('talon-close'); if(x) x.addEventListener('click', () => talonOpen(false));
+    p.querySelectorAll('.tl-act').forEach(b => b.addEventListener('click', () => { const a = acts[+b.getAttribute('data-i')]; talonOpen(false); try{ a.go(); }catch(e){} }));
+    const f = document.getElementById('talon-ask');
+    if(f) f.addEventListener('submit', e => { e.preventDefault(); const q = document.getElementById('talon-q').value, out = document.getElementById('talon-res'), r = talonSearch(q);
+      out.innerHTML = r.length ? r.map((x, i) => `<div class="tl-hit"><div class="tl-hit-k">${escapeHtml(x.kind)}</div><div class="tl-hit-t">${escapeHtml(x.title)}</div><div class="tl-hit-b">${escapeHtml(x.body)}</div>${x.go ? `<button type="button" class="btn tl-hit-go" data-i="${i}">Open lesson</button>` : ''}</div>`).join('')
+        + `<button type="button" class="tl-more" id="talon-more">Search notes, questions and PBQs for "${escapeHtml(q)}"</button>`
+        : `<div class="tl-hit"><div class="tl-hit-b">Nothing in the acronym list, quick-recall cards or lessons matches "${escapeHtml(q)}".</div></div><button type="button" class="tl-more" id="talon-more">Search notes, questions and PBQs instead</button>`;
+      out.querySelectorAll('.tl-hit-go').forEach(b => b.addEventListener('click', () => { talonOpen(false); try{ r[+b.getAttribute('data-i')].go(); }catch(e){} }));
+      const m = document.getElementById('talon-more'); if(m) m.addEventListener('click', () => { talonOpen(false); try{ openCommandPalette(); const i = document.getElementById('command-palette-input'); i.value = q; renderCommandPaletteResults(q); }catch(e){} });
+    });
+  }
+  function talonOpen(on){
+    let p = document.getElementById('talon-panel');
+    if(on && !p){ p = document.createElement('div'); p.id = 'talon-panel'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'TALON training assistant'); document.body.appendChild(p);
+      document.addEventListener('keydown', e => { if(e.key === 'Escape' && p.classList.contains('open')) talonOpen(false); }); }
+    if(!p) return;
+    if(on){ try{ const b = document.getElementById('bot-bubble'); if(b) b.classList.remove('show'); }catch(e){} talonRender(); p.classList.add('open'); const f = p.querySelector('.tl-act, #talon-q, #talon-close'); if(f && f.focus) f.focus(); }
+    else{ p.classList.remove('open'); const m = document.getElementById('bot-mascot'); if(m && m.focus) m.focus(); }
+    const m = document.getElementById('bot-mascot'); if(m) m.setAttribute('aria-expanded', on ? 'true' : 'false');
+  }
+  function talonToggle(){ const p = document.getElementById('talon-panel'); talonOpen(!(p && p.classList.contains('open'))); }
   /* PROG_END */
