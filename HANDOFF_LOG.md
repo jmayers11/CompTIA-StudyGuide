@@ -588,3 +588,4 @@ Useful commands:
 
 ## Session 83 (2026-12-13, Claude): Sentinel Hawk branding
 - Owner chose Home banner + launch splash. Files: images/ (source, hero webp x2, boot webp, splash/*.jpg), tools/make_brand_images.py, tools/inject_brand.py (BASE edits: splash links, CSS, banner markup, JS image fallback), sw.js v38, tests/brand-images.test.js. Deployed 19:41.
+- Follow-up: owner thought the hawk looked duplicated (my mockup stacked banner + boot screen). Boot screen now shows the full hawk continuously with the log in a glass panel at the bottom; iOS splashes are full-bleed. sw.js v39. Deployed 19:46.

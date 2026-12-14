@@ -43,19 +43,25 @@ if __name__ == '__main__':
     band.save(os.path.join(IMG, 'hero-hawk-1254.webp'), quality=80, method=6)
     band.resize((720, int(720 / band.width * band.height)), Image.LANCZOS).save(os.path.join(IMG, 'hero-hawk-720.webp'), quality=78, method=6)
     # boot background
-    src.resize((900, 900), Image.LANCZOS).save(os.path.join(IMG, 'boot-hawk.webp'), quality=72, method=6)
+    src.save(os.path.join(IMG, 'boot-hawk.webp'), quality=80, method=6)   # full 1254 px: shown clearly on the launch screen
     # iOS launch screens
     for cw, ch, r in SPLASHES:
         w, h = cw * r, ch * r
-        can = Image.new('RGB', (w, h), BG)
-        n = int(min(w * 0.86, h * 0.52))
-        sq = faded_square(src, n)
-        top = int(h * 0.42 - n / 2)
-        can.paste(sq, ((w - n) // 2, top))
+        # full-bleed: hawk fills the screen from the top, fading to dark behind the title
+        k = max(w / W, h / H); sw_, sh_ = int(W * k + 0.5), int(H * k + 0.5)
+        big = src.resize((sw_, sh_), Image.LANCZOS)
+        cx = int(sw_ * 0.45); left = max(0, min(sw_ - w, cx - w // 2))
+        can = big.crop((left, 0, left + w, h)).convert('RGB')
+        shade = Image.new('L', (1, h))
+        for y in range(h):
+            t = y / h
+            shade.putpixel((0, y), int(255 * (0 if t < 0.55 else min(0.92, (t - 0.55) / 0.25 * 0.92))))
+        can = Image.composite(Image.new('RGB', (w, h), BG), can, shade.resize((w, h)))
         d = ImageDraw.Draw(can)
-        f1, f2 = font(int(n * 0.035)), font(int(n * 0.075))
-        y = top + n + int(n * 0.05)
-        for text, f, col, gap in (('J I R S N', f1, (56, 189, 248), 0.03), ('CYBERSEC ACADEMY', f2, (230, 237, 243), 0)):
-            tw = d.textlength(text, font=f); d.text(((w - tw) / 2, y), text, font=f, fill=col); y += int(f.size * 1.35 + n * gap)
+        unit = min(w, h * 0.6)
+        f1, f2 = font(int(unit * 0.032)), font(int(unit * 0.07))
+        y = int(h * 0.80)
+        for text, f, col, gap in (('J I R S N', f1, (56, 189, 248), 0.02), ('CYBERSEC ACADEMY', f2, (230, 237, 243), 0)):
+            tw = d.textlength(text, font=f); d.text(((w - tw) / 2, y), text, font=f, fill=col); y += int(f.size * 1.35 + unit * gap)
         can.save(os.path.join(SPL, f'splash-{w}x{h}.jpg'), quality=78, optimize=True, progressive=True)
     print('brand images written')

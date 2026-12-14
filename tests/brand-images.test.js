@@ -8,7 +8,7 @@ ok('Home banner sits at the top of the Home panel', /<div id="home-panel"[^>]*>\
 ok('banner image has alt text and both sizes exist', /id="home-hero"[\s\S]{0,400}alt="[^"]{10,}"/.test(html) && exists('images/hero-hawk-1254.webp') && exists('images/hero-hawk-720.webp'));
 ok('banner falls back to text if the image is missing', /Home banner image fallback/.test(html) && /\.home-hero\.no-img img\{ display:none; \}/.test(html));
 ok('no inline event handlers in the banner', !/id="home-hero"[\s\S]{0,600}\son[a-z]+=/.test(html));
-ok('boot animation is kept and gets the faded hawk background', /id="boot-sequence"/.test(html) && /#boot-sequence\{\s*background:linear-gradient\([^)]*\)[^;]*images\/boot-hawk\.webp/.test(html) && exists('images/boot-hawk.webp'));
+ok('boot animation is kept and gets the faded hawk background', /id="boot-sequence"/.test(html) && /#boot-sequence\{\s*background:linear-gradient\([\s\S]*?images\/boot-hawk\.webp/.test(html) && exists('images/boot-hawk.webp'));
 const links = [...html.matchAll(/<link rel="apple-touch-startup-image" media="([^"]+)" href="([^"]+)">/g)];
 ok('at least 12 iPhone/iPad launch screens are linked', links.length >= 12);
 ok('every launch screen file exists and matches its media query size', links.every(([, media, href]) => {
