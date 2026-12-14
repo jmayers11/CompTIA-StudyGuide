@@ -4317,6 +4317,156 @@ body.m-shell #notes-tab #notes-toolbar{ display:none !important; margin:8px 0 10
 body.m-shell.m-notes-filter #notes-tab #notes-toolbar{ display:block !important; }
 body.m-shell #notes-tab #notes-toolbar #search{ display:none; }
 body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !important; width:100%; }
+  /* NAV2_CSS_START: JIRSN CyberSec Academy sidebar and Redtail theme */
+  body{ --nav-bg:#0b111b; --nav-hover:rgba(255,255,255,0.045); --nav-active:rgba(var(--accent-rgb),0.13); --nav-text:#c9d2e3; }
+  body.theme-light{ --nav-bg:#ffffff; --nav-hover:rgba(15,23,42,0.05); --nav-text:#2a3346; }
+  body.theme-violet{ --nav-bg:#0d0f1c; }
+  body.theme-redtail{
+    --bg:#0f1012; --panel:#17191d; --panel2:#1e2126; --border:#2e3238;
+    --text:#ece9e6; --muted:#a3a7ad; --accent:#ef5a5f; --accent2:#b9c0c8;
+    --danger:#ff8a80; --warn:#f2b35b; --good:#6fd08c;
+    --danger-rgb:255,138,128; --warn-rgb:242,179,91; --good-rgb:111,208,140;
+    --accent-rgb:239,90,95; --accent2-rgb:185,192,200;
+    --console-glow:rgba(239,90,95,0.28);
+    --nav-bg:#111215; --nav-text:#d6d2ce;
+  }
+  /* quieter background effects: scanlines down to a hint, no glowing scrollbars */
+  body, body.theme-light, body.theme-violet, body.theme-redtail{ --scan-line:rgba(var(--accent-rgb),0.012); }
+  html, body, #main, .nav2-scroll, #nav2-cert-pop{ scrollbar-width:thin; scrollbar-color:rgba(var(--accent-rgb),0.28) transparent; }
+  ::-webkit-scrollbar{ width:8px; height:8px; }
+  ::-webkit-scrollbar-track{ background:transparent; }
+  ::-webkit-scrollbar-thumb{ background:rgba(var(--accent-rgb),0.22) !important; box-shadow:none !important; border-radius:8px; }
+  ::-webkit-scrollbar-thumb:hover{ background:rgba(var(--accent-rgb),0.42) !important; }
+
+  #sidebar.nav2{ width:260px; min-width:260px; max-width:260px; padding:0; background:var(--nav-bg); box-shadow:none; border-right:1px solid var(--border); overflow:hidden; display:flex; flex-direction:column; height:100vh; transition:width .18s ease, min-width .18s ease, max-width .18s ease; }
+  #sidebar.nav2 > [id$="-tab"]{ display:none !important; }
+  #nav2-shell{ display:flex; flex-direction:column; height:100%; min-height:0; }
+  #nav2-legacy{ display:none !important; }
+  .nav2-top{ padding:14px 12px 12px; border-bottom:1px solid var(--border); display:flex; flex-direction:column; gap:10px; flex:0 0 auto; }
+  .nav2-brand{ display:flex; align-items:center; gap:10px; min-height:36px; }
+  .nav2-logo{ width:36px; height:36px; border-radius:9px; flex:0 0 auto; box-shadow:0 0 0 1px rgba(255,255,255,0.06); }
+  .nav2-brand-text{ flex:1 1 auto; min-width:0; line-height:1.15; }
+  .nav2-brand-name{ font-weight:800; font-size:14px; letter-spacing:0.07em; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .nav2-brand-sub{ font-size:11px; letter-spacing:0.08em; color:var(--accent); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:3px; }
+  .nav2-iconbtn{ all:unset; box-sizing:border-box; width:32px; height:32px; display:grid; place-items:center; border-radius:8px; color:var(--muted); cursor:pointer; flex:0 0 auto; }
+  .nav2-iconbtn:hover{ background:var(--nav-hover); color:var(--text); }
+  .nav2-iconbtn:focus-visible{ outline:2px solid var(--accent); outline-offset:1px; }
+  svg.nav2-ic{ width:18px; height:18px; flex:0 0 auto; display:block; }
+  #sidebar.nav2 #sys-status-line{ margin:0; padding:0 2px; font-size:11px; gap:7px; }
+  #sidebar.nav2 #sys-clock{ margin-left:auto; }
+
+  .nav2-cert{ position:relative; }
+  #nav2-cert-btn{ all:unset; box-sizing:border-box; width:100%; display:flex; align-items:center; gap:10px; padding:9px 10px; border:1px solid var(--border); border-radius:10px; background:var(--panel2); cursor:pointer; color:var(--text); }
+  #nav2-cert-btn:hover{ border-color:rgba(var(--accent-rgb),0.55); }
+  #nav2-cert-btn:focus-visible, .nav2-cert-opt:focus-visible{ outline:2px solid var(--accent); outline-offset:1px; }
+  .nav2-cert-text{ display:flex; flex-direction:column; min-width:0; flex:1 1 auto; line-height:1.25; }
+  .nav2-cert-k{ font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.07em; }
+  .nav2-cert-name{ font-size:14px; font-weight:700; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .nav2-cert-sub{ font-size:11.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .nav2-cert-ic{ width:32px; height:32px; border-radius:8px; display:grid; place-items:center; background:rgba(var(--accent-rgb),0.14); color:var(--accent); flex:0 0 auto; font-size:11px; font-weight:800; letter-spacing:0.02em; }
+  .nav2-cert-chev{ color:var(--muted); flex:0 0 auto; }
+  .nav2-cert-chev svg{ width:16px; height:16px; display:block; }
+  #nav2-cert-pop{ position:absolute; left:0; right:0; top:calc(100% + 6px); z-index:60; background:var(--panel); border:1px solid var(--border); border-radius:10px; box-shadow:var(--shadow-lg); padding:6px; max-height:min(60vh, 420px); overflow:auto; }
+  #nav2-cert-pop[hidden]{ display:none; }
+  .nav2-cert-opt{ all:unset; box-sizing:border-box; display:flex; align-items:center; gap:10px; width:100%; padding:7px 8px; border-radius:8px; cursor:pointer; color:var(--text); }
+  .nav2-cert-opt:hover{ background:var(--nav-hover); }
+  .nav2-cert-opt[aria-selected="true"]{ background:var(--nav-active); }
+  .nav2-cert-opt svg{ width:16px; height:16px; color:var(--accent); flex:0 0 auto; }
+  .nav2-cert-opt .nav2-cert-ic{ width:28px; height:28px; }
+
+  #sidebar.nav2 #command-palette-hint.nav2-search{ all:unset; box-sizing:border-box; display:flex; align-items:center; gap:10px; width:100%; height:38px; padding:0 10px; border:1px solid var(--border); border-radius:10px; background:var(--panel2); color:var(--muted); font-size:13px; font-family:inherit; cursor:pointer; text-transform:none; letter-spacing:0; }
+  #sidebar.nav2 #command-palette-hint.nav2-search:hover{ border-color:rgba(var(--accent-rgb),0.55); color:var(--text); }
+  #sidebar.nav2 #command-palette-hint.nav2-search:focus-visible{ outline:2px solid var(--accent); outline-offset:1px; }
+  .nav2-search-ic svg{ width:16px; height:16px; display:block; }
+  .nav2-search-t{ flex:1 1 auto; text-align:left; }
+  .nav2-kbd{ font-family:var(--mono); font-size:11px; font-weight:600; color:var(--muted); border:1px solid var(--border); border-radius:5px; padding:1px 6px; background:var(--nav-bg); }
+
+  .nav2-scroll{ flex:1 1 auto; min-height:0; overflow-y:auto; overflow-x:hidden; padding:6px 8px 12px; }
+  #sidebar.nav2 #tab-bar{ display:block; margin:0; padding:0; order:0; }
+  .nav2-sec{ margin-top:4px; }
+  .nav2-sec-head{ all:unset; box-sizing:border-box; display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; padding:12px 10px 6px; font-size:11px; font-weight:700; letter-spacing:0.09em; text-transform:uppercase; color:var(--muted); cursor:pointer; border-radius:6px; }
+  .nav2-sec-head:hover{ color:var(--text); }
+  .nav2-sec-head:focus-visible{ outline:2px solid var(--accent); outline-offset:-2px; }
+  .nav2-sec-head svg{ width:14px; height:14px; flex:0 0 auto; transition:transform .15s ease; }
+  .nav2-sec-head[aria-expanded="false"] svg{ transform:rotate(-90deg); }
+  .nav2-list{ display:flex; flex-direction:column; gap:2px; }
+  .nav2-list[hidden]{ display:none; }
+  #sidebar.nav2 .tab-btn, #sidebar.nav2 .nav2-item{ all:unset; box-sizing:border-box; display:flex; align-items:center; gap:11px; width:100%; min-height:38px; padding:0 10px; border-radius:8px; color:var(--nav-text); font-size:13.5px; font-weight:500; line-height:1.2; font-family:inherit; cursor:pointer; position:relative; white-space:nowrap; text-transform:none; letter-spacing:0; }
+  #sidebar.nav2 .tab-btn::after{ content:none; }
+  #sidebar.nav2 .tab-btn svg.nav2-ic, #sidebar.nav2 .nav2-item svg.nav2-ic{ color:var(--muted); }
+  #sidebar.nav2 .nav2-label{ overflow:hidden; text-overflow:ellipsis; min-width:0; }
+  #sidebar.nav2 .tab-btn:hover, #sidebar.nav2 .nav2-item:hover{ background:var(--nav-hover); color:var(--text); }
+  #sidebar.nav2 .tab-btn:hover svg.nav2-ic, #sidebar.nav2 .nav2-item:hover svg.nav2-ic{ color:var(--text); }
+  #sidebar.nav2 .tab-btn:focus-visible, #sidebar.nav2 .nav2-item:focus-visible{ outline:2px solid var(--accent); outline-offset:-2px; }
+  #sidebar.nav2 .tab-btn.active{ background:var(--nav-active); color:var(--text); font-weight:600; box-shadow:none; border:none; }
+  #sidebar.nav2 .tab-btn.active svg.nav2-ic{ color:var(--accent); }
+  #sidebar.nav2 .tab-btn::before{ content:''; position:absolute; left:-8px; top:9px; bottom:9px; width:3px; border-radius:0 3px 3px 0; background:transparent; }
+  #sidebar.nav2 .tab-btn.active::before{ background:var(--accent); }
+
+  .nav2-foot{ flex:0 0 auto; border-top:1px solid var(--border); padding:10px 12px 12px; display:flex; align-items:center; gap:10px; }
+  .nav2-lvl{ width:36px; height:36px; border-radius:10px; display:grid; place-items:center; font-weight:800; font-size:14px; color:var(--accent); background:rgba(var(--accent-rgb),0.14); border:1px solid rgba(var(--accent-rgb),0.35); flex:0 0 auto; }
+  .nav2-xp-body{ flex:1 1 auto; min-width:0; }
+  .nav2-xp-top{ display:flex; justify-content:space-between; align-items:baseline; gap:6px; font-size:12px; }
+  .nav2-rank{ font-weight:700; color:var(--text); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .nav2-xp-lv{ color:var(--muted); white-space:nowrap; font-size:11px; }
+  .nav2-xp-bar{ height:5px; border-radius:5px; background:var(--border); margin:6px 0 4px; overflow:hidden; }
+  .nav2-xp-bar > span{ display:block; height:100%; background:var(--accent); border-radius:5px; }
+  .nav2-xp-sub{ font-size:11px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .nav2-foot-actions{ display:flex; flex-direction:column; gap:2px; }
+  #nav2-tip{ position:fixed; z-index:2000; pointer-events:none; background:var(--panel); color:var(--text); border:1px solid var(--border); box-shadow:var(--shadow-md); border-radius:6px; padding:5px 9px; font-size:12px; white-space:nowrap; opacity:0; transform:translateY(-50%); transition:opacity .1s ease; }
+  #nav2-tip.show{ opacity:1; }
+
+  /* 64px icon rail (desktop only) */
+  body.nav-rail:not(.m-shell) #sidebar.nav2{ width:64px; min-width:64px; max-width:64px; }
+  body.nav-rail:not(.m-shell) .nav2-top{ padding:12px 8px; align-items:center; }
+  body.nav-rail:not(.m-shell) .nav2-brand{ flex-direction:column; gap:8px; }
+  body.nav-rail:not(.m-shell) .nav2-brand-text,
+  body.nav-rail:not(.m-shell) .nav2-cert-text,
+  body.nav-rail:not(.m-shell) .nav2-cert-chev,
+  body.nav-rail:not(.m-shell) .nav2-search-t,
+  body.nav-rail:not(.m-shell) .nav2-kbd,
+  body.nav-rail:not(.m-shell) .nav2-xp-body,
+  body.nav-rail:not(.m-shell) .nav2-sec-head,
+  body.nav-rail:not(.m-shell) #sys-status-line > span:not(.status-led){ display:none; }
+  body.nav-rail:not(.m-shell) #sys-status-line{ justify-content:center; }
+  body.nav-rail:not(.m-shell) #nav2-cert-btn{ padding:4px; justify-content:center; width:40px; border-radius:10px; }
+  body.nav-rail:not(.m-shell) #sidebar.nav2 #command-palette-hint.nav2-search{ width:40px; padding:0; justify-content:center; }
+  body.nav-rail:not(.m-shell) .nav2-scroll{ padding:6px 8px 12px; }
+  body.nav-rail:not(.m-shell) .nav2-list[hidden]{ display:flex; }
+  body.nav-rail:not(.m-shell) .nav2-sec + .nav2-sec{ border-top:1px solid var(--border); margin-top:8px; padding-top:8px; }
+  body.nav-rail:not(.m-shell) #sidebar.nav2 .tab-btn, body.nav-rail:not(.m-shell) #sidebar.nav2 .nav2-item{ justify-content:center; padding:0; height:40px; }
+  body.nav-rail:not(.m-shell) #sidebar.nav2 .nav2-label{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; }
+  body.nav-rail:not(.m-shell) .nav2-foot{ flex-direction:column; padding:10px 8px; }
+
+  /* phone/tablet drawer */
+  body.m-shell #sidebar.nav2{ width:min(86vw, 300px); min-width:0; max-width:none; overflow:hidden; display:flex; flex-direction:column; padding-bottom:0; }
+  body.m-shell #nav2-rail-btn{ display:none; }
+  body.m-shell #sidebar.nav2 .tab-btn, body.m-shell #sidebar.nav2 .nav2-item{ min-height:44px; font-size:15px; }
+  body.m-shell #sidebar.nav2 #command-palette-hint.nav2-search{ display:flex; height:44px; }
+  body.m-shell .nav2-foot{ padding-bottom:max(12px, env(safe-area-inset-bottom)); }
+  body.m-shell #m-menu-btn svg, body.m-shell #m-settings-btn svg{ width:22px; height:22px; display:block; margin:auto; }
+  #m-bottomnav .m-bn-i svg{ width:22px; height:22px; display:block; margin:0 auto; }
+
+  /* a tab's own controls (notes list, planner form, cram options, refresh) now sit in the main area */
+  body:not(.m-shell) #m-tabctx:empty{ display:none; }
+  body:not(.m-shell) #m-tabctx{ margin:0 0 16px; padding:14px 16px; border:1px solid var(--border); border-radius:12px; background:var(--panel); }
+  body:not(.m-shell) #m-tabctx > div{ margin:0 !important; }
+  @media (min-width:1180px){
+    body.nav2-ctxcol:not(.m-shell) #main-inner{ max-width:1180px; display:grid; grid-template-columns:300px minmax(0, 1fr); column-gap:22px; align-items:start; }
+    body.nav2-ctxcol:not(.m-shell) #main-inner > *{ grid-column:2; }
+    body.nav2-ctxcol:not(.m-shell) #main-inner > #m-tabctx{ grid-column:1; grid-row:1 / span 60; position:sticky; top:0; max-height:calc(100vh - 64px); overflow:auto; margin:0; }
+  }
+  /* Data Management summary */
+  .dm-stats{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; margin:10px 0 4px; }
+  .dm-stats > div{ border:1px solid var(--border); border-radius:10px; padding:10px; background:var(--panel2); display:flex; flex-direction:column; gap:2px; min-width:0; }
+  .dm-stats strong{ font-size:15px; color:var(--text); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .dm-stats span{ font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; }
+  /* floating Focus Mode button clears the sidebar */
+  body:not(.m-shell) #focus-mode-btn{ left:276px; right:auto; }
+  body.nav-rail:not(.m-shell) #focus-mode-btn{ left:80px; }
+  body.focus-mode:not(.m-shell) #focus-mode-btn{ left:12px; }
+  @media (prefers-reduced-motion: reduce){ #sidebar.nav2{ transition:none; } }
+  /* NAV2_CSS_END */
   /* ACADEMY_CSS_START */
   .ac-row{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:10px 0; }
   .ac-rate{ font-size:13px; color:var(--muted); display:inline-flex; align-items:center; gap:6px; }
@@ -4462,39 +4612,22 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
 
 <header id="m-topbar" role="banner"><button type="button" id="m-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">☰</button><div id="m-title">Home</div><div id="m-track"></div><button type="button" id="m-settings-btn" aria-label="Settings">⚙️</button></header><nav id="m-bottomnav" aria-label="Main sections"><button type="button" class="m-bn" data-tab="home" aria-label="Home"><span class="m-bn-i" aria-hidden="true">🏠</span><span class="m-bn-t">Home</span></button><button type="button" class="m-bn" data-tab="academy" aria-label="Academy"><span class="m-bn-i" aria-hidden="true">🎓</span><span class="m-bn-t">Learn</span></button><button type="button" class="m-bn" data-tab="quizzes" aria-label="Practice"><span class="m-bn-i" aria-hidden="true">🧠</span><span class="m-bn-t">Practice</span></button><button type="button" class="m-bn" data-tab="exam" aria-label="Exams"><span class="m-bn-i" aria-hidden="true">📝</span><span class="m-bn-t">Exams</span></button><button type="button" class="m-bn" data-tab="readiness" aria-label="Progress"><span class="m-bn-i" aria-hidden="true">📈</span><span class="m-bn-t">Progress</span></button></nav>
 <div id="m-backdrop" aria-hidden="true"></div>
-<div id="sidebar">
-  <div id="sidebar-header">
-    <h1>🔐 CYBERSEC-OS</h1>
-    <div class="sub">Note taker &amp; quiz builder for your cybersecurity course</div>
-    <div id="sys-status-line"><span class="status-led" id="sys-led"></span><span>SYSTEM ONLINE</span><span id="sys-clock"></span></div>
-    <div id="theme-picker" role="group" aria-label="Color theme">
-      <button class="theme-swatch-btn" data-theme="dark" title="Dark (default)" aria-label="Dark theme"><span class="theme-swatch theme-swatch-dark"></span></button>
-      <button class="theme-swatch-btn" data-theme="light" title="Light" aria-label="Light theme"><span class="theme-swatch theme-swatch-light"></span></button>
-      <button class="theme-swatch-btn" data-theme="violet" title="Violet accent" aria-label="Violet accent theme"><span class="theme-swatch theme-swatch-violet"></span></button>
-      <button id="sound-toggle-btn" class="theme-swatch-btn" title="Toggle sound effects" aria-label="Toggle sound effects" style="margin-left:4px;">🔊</button>
-      <button id="density-toggle-btn" class="theme-swatch-btn" title="Toggle Compact/Comfortable layout density" aria-label="Toggle layout density" style="margin-left:4px; font-size:13px;">⬍</button>
-      <button id="text-size-btn" class="theme-swatch-btn" title="Cycle text size (Normal → Large → X-Large)" aria-label="Cycle text size" style="margin-left:4px; font-size:12px; font-weight:700;">A</button>
-      <button id="acr-expand-btn" class="theme-swatch-btn" aria-pressed="true" aria-label="Show what abbreviations stand for in questions" title="Abbreviation meanings: ON (tap to hide)" style="margin-left:4px; font-size:11px; font-weight:700;">(ab)</button>
-      <button id="dyslexia-toggle-btn" class="theme-swatch-btn" title="Toggle dyslexia-friendly font" aria-label="Toggle dyslexia-friendly font" style="margin-left:4px; font-size:12px; font-weight:700;">Aa</button>
+<div id="sidebar" class="nav2">
+  <div id="nav2-shell">
+    <div class="nav2-top">
+      <div class="nav2-brand" id="nav2-brand">
+        <img class="nav2-logo" src="icons/icon-192.png" alt="" width="36" height="36">
+        <div class="nav2-brand-text"><div class="nav2-brand-name">JIRSN CYBERSEC</div><div class="nav2-brand-sub">CERTIFICATION ACADEMY</div></div>
+        <button type="button" id="nav2-rail-btn" class="nav2-iconbtn" aria-controls="sidebar" aria-expanded="true" aria-label="Collapse sidebar"></button>
+      </div>
+      <div id="sys-status-line"><span class="status-led" id="sys-led"></span><span>SYSTEM ONLINE</span><span id="sys-clock"></span></div>
+      <div class="nav2-cert">
+        <button type="button" id="nav2-cert-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="nav2-cert-pop"><span class="nav2-cert-ic" aria-hidden="true">?</span><span class="nav2-cert-text"><span class="nav2-cert-k">Active certification</span><span class="nav2-cert-name" id="nav2-cert-name">Choose a certification</span><span class="nav2-cert-sub" id="nav2-cert-sub"></span></span><span class="nav2-cert-chev" aria-hidden="true"></span></button>
+        <div id="nav2-cert-pop" role="listbox" aria-label="Certification" hidden></div>
+      </div>
+      <button type="button" id="command-palette-hint" class="nav2-search" data-tip="Quick search (Ctrl+K)" aria-label="Quick search (Ctrl+K)"><span class="nav2-search-ic" aria-hidden="true"></span><span class="nav2-search-t">Quick search</span><kbd class="nav2-kbd" id="nav2-kbd">Ctrl K</kbd></button>
     </div>
-    <div id="active-track-badge"></div>
-    <button id="settings-open-btn" class="sidebar-util-btn" title="Display, study goal and data settings" aria-label="Open settings">⚙️ Settings</button>
-    <button id="switch-track-btn" title="Switch between Network+, Security+, and Linux Fundamentals">🔀 Switch Track</button>
-    <button id="binary-chart-btn" title="Binary ↔ Decimal octet cheat sheet" aria-label="Open binary to decimal conversion cheat sheet">🔢 Binary/Decimal Chart</button>
-    <button id="cram-sheet-btn" class="sidebar-util-btn" title="Condensed, printable term reference organized by exam domain" aria-label="Open cram sheet">📋 Cram Sheet</button>
-    <button id="replay-tour-btn" class="sidebar-util-btn" title="Replay the app walkthrough" aria-label="Replay onboarding tour">🧭 App Tour</button>
-    <div class="sidebar-util-row">
-      <button id="backup-data-btn" class="sidebar-util-btn" title="Download a backup file of all your notes, quiz history, XP, and flashcard progress">💾 Backup</button>
-      <button id="restore-data-btn" class="sidebar-util-btn" title="Restore your data from a previously downloaded backup file">📤 Restore</button>
-    </div>
-    <input type="file" id="restore-data-input" accept="application/json,.json" style="display:none;">
-    <div class="sidebar-util-row">
-      <button id="export-md-btn" class="sidebar-util-btn" title="Export all your notes as a single Markdown (.md) file you can edit in any text editor">📄 Export Notes (.md)</button>
-      <button id="import-md-btn" class="sidebar-util-btn" title="Import notes from a Markdown file exported by this app (adds new notes, doesn't overwrite existing ones)">📥 Import Notes (.md)</button>
-    </div>
-    <input type="file" id="import-md-input" accept=".md,text/markdown,text/plain" style="display:none;">
-    <div id="command-palette-hint" title="Press Ctrl+K (or Cmd+K) anytime to search notes, flashcards, quiz questions and PBQs, jump to a tab, or fire a quick action">⌘K Quick Jump</div>
-    <button id="shortcuts-hint-btn" class="sidebar-util-btn" title="View all keyboard shortcuts (or press ?)" aria-label="View keyboard shortcuts" style="margin-top:6px;">⌨️ Keyboard Shortcuts</button>
+    <div class="nav2-scroll" id="nav2-scroll">
     <div id="tab-bar" role="navigation" aria-label="Main sections">
       <button class="tab-btn tab-btn-home active" data-tab="home" title="Your landing page — quick stats, recommendations, and shortcuts to everything else">🏠 Home</button>
       <div class="tab-group-label">Study</div>
@@ -4536,6 +4669,37 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
         <button class="tab-btn" data-tab="dashboard" title="XP, streaks, domain mastery (including a radar chart), activity heatmap, and score trends">📊 Dashboard</button>
         <button class="tab-btn" data-tab="readiness" title="Exam readiness: raw vs weighted vs unofficial 100–900 estimate, fresh-question confidence, Cold Run trend, domains, PBQs and command line">🎯 Readiness</button>
       </div>
+    </div>
+    </div>
+    <div class="nav2-foot" id="nav2-foot"></div>
+    <div id="nav2-legacy" hidden>
+    <div id="theme-picker" role="group" aria-label="Color theme">
+      <button class="theme-swatch-btn" data-theme="dark" title="Dark (default)" aria-label="Dark theme"><span class="theme-swatch theme-swatch-dark"></span></button>
+      <button class="theme-swatch-btn" data-theme="light" title="Light" aria-label="Light theme"><span class="theme-swatch theme-swatch-light"></span></button>
+      <button class="theme-swatch-btn" data-theme="violet" title="Violet accent" aria-label="Violet accent theme"><span class="theme-swatch theme-swatch-violet"></span></button>
+      <button id="sound-toggle-btn" class="theme-swatch-btn" title="Toggle sound effects" aria-label="Toggle sound effects" style="margin-left:4px;">🔊</button>
+      <button id="density-toggle-btn" class="theme-swatch-btn" title="Toggle Compact/Comfortable layout density" aria-label="Toggle layout density" style="margin-left:4px; font-size:13px;">⬍</button>
+      <button id="text-size-btn" class="theme-swatch-btn" title="Cycle text size (Normal → Large → X-Large)" aria-label="Cycle text size" style="margin-left:4px; font-size:12px; font-weight:700;">A</button>
+      <button id="acr-expand-btn" class="theme-swatch-btn" aria-pressed="true" aria-label="Show what abbreviations stand for in questions" title="Abbreviation meanings: ON (tap to hide)" style="margin-left:4px; font-size:11px; font-weight:700;">(ab)</button>
+      <button id="dyslexia-toggle-btn" class="theme-swatch-btn" title="Toggle dyslexia-friendly font" aria-label="Toggle dyslexia-friendly font" style="margin-left:4px; font-size:12px; font-weight:700;">Aa</button>
+    </div>
+    <div id="active-track-badge"></div>
+    <button id="settings-open-btn" class="sidebar-util-btn" title="Display, study goal and data settings" aria-label="Open settings">⚙️ Settings</button>
+    <button id="switch-track-btn" title="Switch between Network+, Security+, and Linux Fundamentals">🔀 Switch Track</button>
+    <button id="binary-chart-btn" title="Binary ↔ Decimal octet cheat sheet" aria-label="Open binary to decimal conversion cheat sheet">🔢 Binary/Decimal Chart</button>
+    <button id="cram-sheet-btn" class="sidebar-util-btn" title="Condensed, printable term reference organized by exam domain" aria-label="Open cram sheet">📋 Cram Sheet</button>
+    <button id="replay-tour-btn" class="sidebar-util-btn" title="Replay the app walkthrough" aria-label="Replay onboarding tour">🧭 App Tour</button>
+    <div class="sidebar-util-row">
+      <button id="backup-data-btn" class="sidebar-util-btn" title="Download a backup file of all your notes, quiz history, XP, and flashcard progress">💾 Backup</button>
+      <button id="restore-data-btn" class="sidebar-util-btn" title="Restore your data from a previously downloaded backup file">📤 Restore</button>
+    </div>
+    <input type="file" id="restore-data-input" accept="application/json,.json" style="display:none;">
+    <div class="sidebar-util-row">
+      <button id="export-md-btn" class="sidebar-util-btn" title="Export all your notes as a single Markdown (.md) file you can edit in any text editor">📄 Export Notes (.md)</button>
+      <button id="import-md-btn" class="sidebar-util-btn" title="Import notes from a Markdown file exported by this app (adds new notes, doesn't overwrite existing ones)">📥 Import Notes (.md)</button>
+    </div>
+    <input type="file" id="import-md-input" accept=".md,text/markdown,text/plain" style="display:none;">
+    <button id="shortcuts-hint-btn" class="sidebar-util-btn" title="View all keyboard shortcuts (or press ?)" aria-label="View keyboard shortcuts" style="margin-top:6px;">⌨️ Keyboard Shortcuts</button>
     </div>
   </div>
 
@@ -5319,7 +5483,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
   let storageRepairCount = 0;
   (function repairStoredData(){
     const ARR = ['cybersec_notes_v1', 'cybersec_missed_queue_v1', 'cybersec_badges_seen_v1', 'cybersec_activity_log_v1'];
-    const OBJ = ['cybersec_progress_v1', 'cybersec_xp_v1', 'cybersec_flashcard_mastery_v1', 'cybersec_exposure_v1', 'cybersec_cli_mastery_v1', 'cybersec_cli_lab_v1', 'cybersec_cmd_cards_v1', 'cybersec_ports_v1', 'cybersec_simrec_v1', 'cybersec_attacks_v1', 'cybersec_helpdrill_v1', 'cybersec_atc_v1', 'cybersec_acronyms_v1', 'cybersec_recognition_v1', 'cybersec_cmdquery_v1', 'cybersec_invest_v1', 'cybersec_evidence_v1', 'cybersec_soc_v1', 'cybersec_qsb_v1', 'cybersec_study_planner_v1', 'cybersec_daily_challenge_v1', 'cybersec_career_checklist_v1', 'cybersec_reconops_v1', 'cybersec_jobsim_v1', 'cybersec_exam_inprogress_v1', 'cybersec_recent_examq_v1', 'cybersec_traps_v1', 'cybersec_academy_v1'];
+    const OBJ = ['cybersec_nav_v1', 'cybersec_progress_v1', 'cybersec_xp_v1', 'cybersec_flashcard_mastery_v1', 'cybersec_exposure_v1', 'cybersec_cli_mastery_v1', 'cybersec_cli_lab_v1', 'cybersec_cmd_cards_v1', 'cybersec_ports_v1', 'cybersec_simrec_v1', 'cybersec_attacks_v1', 'cybersec_helpdrill_v1', 'cybersec_atc_v1', 'cybersec_acronyms_v1', 'cybersec_recognition_v1', 'cybersec_cmdquery_v1', 'cybersec_invest_v1', 'cybersec_evidence_v1', 'cybersec_soc_v1', 'cybersec_qsb_v1', 'cybersec_study_planner_v1', 'cybersec_daily_challenge_v1', 'cybersec_career_checklist_v1', 'cybersec_reconops_v1', 'cybersec_jobsim_v1', 'cybersec_exam_inprogress_v1', 'cybersec_recent_examq_v1', 'cybersec_traps_v1', 'cybersec_academy_v1'];
     const ELEM_OBJ = new Set(['cybersec_missed_queue_v1', 'cybersec_activity_log_v1']);
     let ls; try{ ls = window.localStorage; if(!ls) return; }catch(e){ return; }
     const bad = {};
@@ -6668,31 +6832,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
   }
   function layoutTabsForTrack(track){
     try{ applyTrackUiExtras(track); }catch(e){}
-    const bar = document.getElementById('tab-bar'); if(!bar || !bar.querySelectorAll) return;
-    const btns = {}; Array.from(bar.querySelectorAll('.tab-btn')).forEach(b => { const t = b.getAttribute('data-tab'); if(t && t !== 'home') btns[t] = b; });
-    if(!Object.keys(btns).length) return;
-    if(!layoutTabsForTrack.original) layoutTabsForTrack.original = Array.from(bar.querySelectorAll('.tab-group-label')).map(l => [l.textContent, Array.from(l.nextElementSibling ? l.nextElementSibling.querySelectorAll('.tab-btn') : []).map(b => b.getAttribute('data-tab'))]);
-    const layout = NAV_LAYOUTS[track] || layoutTabsForTrack.original;
-    Array.from(bar.querySelectorAll('.tab-group-label, .tab-group, .tab-group-more-btn')).forEach(n => n.remove());
-    const used = new Set();
-    const addGroup = (label, tabs, more) => {
-      const list = tabs.filter(t => btns[t] && !used.has(t)); if(!list.length) return;
-      let head;
-      if(more){
-        head = document.createElement('button'); head.type = 'button'; head.className = 'tab-group-more-btn'; head.setAttribute('aria-expanded', 'false');
-      }else{ head = document.createElement('div'); head.className = 'tab-group-label'; head.textContent = label; }
-      const g = document.createElement('div'); g.className = 'tab-group';
-      list.forEach(t => { used.add(t); g.appendChild(btns[t]); });
-      bar.appendChild(head); bar.appendChild(g);
-      if(more){
-        let open = false; try{ open = localStorage.getItem(NAV_MORE_KEY) === '1'; }catch(e){}
-        const set = o => { g.classList.toggle('nav-collapsed', !o); head.setAttribute('aria-expanded', String(o)); head.innerHTML = `<span>${o ? '▾' : '▸'} More tools (${list.length})</span><span>${o ? 'Hide' : 'Show'}</span>`; };
-        set(open || list.includes(typeof currentView !== 'undefined' ? currentView : ''));
-        head.addEventListener('click', () => { const o = g.classList.contains('nav-collapsed'); set(o); try{ lsSet(NAV_MORE_KEY, o ? '1' : '0'); }catch(e){} });
-      }
-    };
-    layout.forEach(([label, tabs]) => addGroup(label, tabs, false));
-    if(NAV_LAYOUTS[track]) addGroup('More tools', Object.keys(btns), true);
+    nav2BuildSections(track);
   }
   /* NAV_LAYOUT_END */
   function setActiveTrack(key){
@@ -6840,6 +6980,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
   }
   function persistXpState(){
     lsSet(XP_KEY, JSON.stringify(xpState));
+    try{ nav2Footer(); }catch(e){}
   }
   function todayDateStr(){
     const d = new Date();
@@ -47945,14 +48086,14 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
   const M_TAB_NAMES = { home: 'Home', notes: 'Notes', flashcards: 'Flashcards', climastery: 'CLI Mastery', ports: 'Ports', attacks: 'Attacks', acronyms: 'Acronyms', recognition: 'Recognition', cmdquery: 'Commands & Queries', planner: 'Study Planner',
     quizzes: 'Quizzes', exam: 'Exam Mode', reconops: 'Recon Ops', analyst: 'Analyst Training', invest: 'Investigations', soc: 'SOC Simulator', academy: 'Academy', jobsim: 'Job Sim', careerprep: 'Career Prep', cram: 'Cram Sheet',
     dashboard: 'Dashboard', readiness: 'Readiness' };
-  const M_MOVE_SECTIONS = { notes: 'notes-tab', planner: 'planner-tab', cram: 'cram-tab' };
+  const M_MOVE_SECTIONS = { notes: 'notes-tab', planner: 'planner-tab', cram: 'cram-tab', dashboard: 'dashboard-tab', readiness: 'readiness-tab' };
   const mShellMQ = (typeof window !== 'undefined' && window.matchMedia) ? window.matchMedia('(max-width: 860px)') : null;
   let mMoved = null; // { el, marker }
   function mIsShell(){ return !!(mShellMQ && mShellMQ.matches); }
   function mSetDrawer(open){
     document.body.classList.toggle('m-drawer-open', !!open);
     const b = document.getElementById('m-menu-btn');
-    if(b){ b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.textContent = open ? '✕' : '☰'; b.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); }
+    if(b){ b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.innerHTML = navIcon(open ? 'x' : 'menu'); b.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); }
   }
   function mRestoreMoved(){
     if(mMoved && mMoved.marker.parentNode){ mMoved.marker.parentNode.insertBefore(mMoved.el, mMoved.marker); mMoved.marker.remove(); }
@@ -48027,7 +48168,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
     const title = document.getElementById('m-title');
     if(title) title.textContent = M_TAB_NAMES[tab] || 'CyberSec Study';
     const tr = document.getElementById('m-track'), badge = document.getElementById('active-track-badge');
-    if(tr) tr.textContent = badge ? badge.textContent.replace(/\s*track$/i, '') : '';
+    if(tr) tr.textContent = (typeof nav2CertShort === 'function' && activeTrack) ? nav2CertShort() : (badge ? badge.textContent.replace(/\s*track$/i, '') : '');
     if(tab !== 'exam') document.body.classList.remove('exam-active');
     document.body.classList.remove('m-note-open');
     try{ mBottomNavSync(tab); }catch(e){}
@@ -48035,10 +48176,11 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
     if(shell && mLastTab !== tab){ try{ window.scrollTo(0, 0); }catch(e){} try{ const mn = document.getElementById('main'); if(mn) mn.scrollTop = 0; }catch(e){} }
     mLastTab = tab;
     mRestoreMoved();
-    if(shell){
-      mSetDrawer(false);
+    if(shell) mSetDrawer(false);
+    { /* nav2: the tab's own controls live in the main area on every screen size */
       const id = M_MOVE_SECTIONS[tab], el = id && document.getElementById(id), box = document.getElementById('m-tabctx');
       if(el && box){ const marker = document.createComment('m-shell:' + id); el.parentNode.insertBefore(marker, el); box.appendChild(el); mMoved = { el, marker }; }
+      document.body.classList.toggle('nav2-ctxcol', !shell && !!(el && box) && (tab === 'notes' || tab === 'planner'));
     }
   }
   (function initMobileShell(){
@@ -48047,7 +48189,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
     if(bd) bd.addEventListener('click', () => mSetDrawer(false));
     const sb = document.getElementById('sidebar');
     // any navigation from the menu closes it
-    if(sb) sb.addEventListener('click', e => { const t = e.target && e.target.closest ? e.target.closest('.tab-btn, #switch-track-btn, #cram-sheet-btn, #replay-tour-btn') : null; if(t && mIsShell()) setTimeout(() => mSetDrawer(false), 0); });
+    if(sb) sb.addEventListener('click', e => { const t = e.target && e.target.closest ? e.target.closest('.tab-btn, #switch-track-btn, #cram-sheet-btn, #replay-tour-btn, #command-palette-hint') : null; if(t && mIsShell()) setTimeout(() => mSetDrawer(false), 0); });
     document.addEventListener('keydown', e => { if(e.key === 'Escape' && document.body.classList.contains('m-drawer-open')) mSetDrawer(false); });
     const onChange = () => mobileShellAfterSwitch(typeof currentView !== 'undefined' ? currentView : 'home');
     if(mShellMQ){ if(mShellMQ.addEventListener) mShellMQ.addEventListener('change', onChange); else if(mShellMQ.addListener) mShellMQ.addListener(onChange); }
@@ -48143,6 +48285,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
   /* EXAM_SAVE_END */
   function switchTab(tab){
     currentView = tab;
+    try{ nav2Sync(tab); }catch(e){}
     try{ queueMicrotask(() => { try{ if(tab === 'exam' || tab === 'home') renderSavedExamCards(); }catch(e){} try{ if(tab === 'exam') renderExamQuickStart(); }catch(e){} try{ if(tab === 'quizzes') renderQuizQuickStart(); }catch(e){} try{ initPanelIntros(); }catch(e){} }); }catch(e){}
     try{ queueMicrotask(() => { try{ mobileShellAfterSwitch(tab); }catch(e){} }); }catch(e){}
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === tab));
@@ -55838,9 +55981,10 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
   /* ---------- Theme ---------- */
   const THEME_KEY = 'cybersec_theme_v1';
   function applyTheme(name){
-    document.body.classList.remove('theme-light', 'theme-violet');
+    document.body.classList.remove('theme-light', 'theme-violet', 'theme-redtail');
     if(name === 'light') document.body.classList.add('theme-light');
     if(name === 'violet') document.body.classList.add('theme-violet');
+    if(name === 'redtail') document.body.classList.add('theme-redtail');
     document.querySelectorAll('.theme-swatch-btn').forEach(btn => {
       btn.classList.toggle('active', btn.getAttribute('data-theme') === name);
     });
@@ -55907,27 +56051,26 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
   /* UI round 6: one Settings sheet for display, study and data options. It calls the same functions as the
      sidebar's icon row, so both stay in sync. */
   function settingsSheetHtml(){
-    const theme = document.body.classList.contains('theme-light') ? 'light' : document.body.classList.contains('theme-violet') ? 'violet' : 'dark';
+    const theme = document.body.classList.contains('theme-light') ? 'light' : document.body.classList.contains('theme-violet') ? 'violet' : document.body.classList.contains('theme-redtail') ? 'redtail' : 'dark';
     let ts = 'normal'; try{ ts = localStorage.getItem(TEXT_SIZE_KEY) || 'normal'; }catch(e){}
     const seg = (name, opts, cur) => `<div class="st-seg" role="radiogroup">${opts.map(([v, l]) => `<button type="button" class="st-opt${String(v) === String(cur) ? ' on' : ''}" role="radio" aria-checked="${String(v) === String(cur)}" data-set="${name}" data-v="${v}">${l}</button>`).join('')}</div>`;
     const sw = (name, on) => `<button type="button" class="st-switch${on ? ' on' : ''}" role="switch" aria-checked="${on}" data-set="${name}"><span></span></button>`;
     const row = (t, d, ctl) => `<div class="st-row"><div class="st-l"><div class="st-t">${t}</div>${d ? `<div class="st-d">${d}</div>` : ''}</div><div class="st-c">${ctl}</div></div>`;
     const tr = (typeof TRACKS !== 'undefined' && TRACKS[activeTrack]) ? TRACKS[activeTrack].label : 'None';
     return `<div class="st-panel" role="dialog" aria-modal="true" aria-labelledby="st-title">
-      <div class="st-head"><h2 id="st-title">⚙️ Settings</h2><button type="button" class="st-x" id="st-close" aria-label="Close settings">✕</button></div>
+      <div class="st-head"><h2 id="st-title">Settings</h2><button type="button" class="st-x" id="st-close" aria-label="Close settings">✕</button></div>
       <div class="st-group">Study</div>
       ${row('Daily goal', 'XP to earn each day. A correct answer is worth about 10 XP.', seg('goal', DAILY_GOALS.map(g => [g, g]), dailyGoalXp()))}
       ${row('Certification track', escapeHtml(tr), '<button type="button" class="btn st-btn" data-act="track">Switch</button>')}
       ${row('Abbreviation meanings', 'Show what acronyms stand for in questions.', sw('acr', !!acrExpandOn))}
-      <div class="st-group">Display</div>
-      ${row('Theme', '', seg('theme', [['dark', 'Dark'], ['light', 'Light'], ['violet', 'Violet']], theme))}
+      <div class="st-group" id="st-appearance">Appearance</div>
+      ${row('Theme', '', seg('theme', [['dark', 'Dark'], ['light', 'Light'], ['violet', 'Violet'], ['redtail', 'Redtail']], theme))}
       ${row('Text size', '', seg('text', [['normal', 'A'], ['large', 'A+'], ['xlarge', 'A++']], ts))}
       ${row('Compact layout', 'Tighter spacing to fit more on screen.', sw('density', document.body.classList.contains('density-compact')))}
       ${row('Dyslexia-friendly font', '', sw('dys', document.body.classList.contains('dyslexia-font')))}
       ${row('Sound effects', '', sw('sound', !!soundEnabled))}
       <div class="st-group">Your data</div>
-      <div class="st-note">Everything is saved on this device only. Back up regularly, and restore the file on another device to move your progress.</div>
-      <div class="st-actions"><button type="button" class="btn st-btn" data-act="backup">💾 Back up</button><button type="button" class="btn st-btn" data-act="restore">📤 Restore</button><button type="button" class="btn st-btn" data-act="export">📄 Export notes</button><button type="button" class="btn st-btn" data-act="import">📥 Import notes</button></div>
+      ${row('Data Management', 'Back up, restore, export or import your notes and progress.', '<button type="button" class="btn st-btn" data-act="data">Open</button>')}
       <div class="st-group">Help</div>
       <div class="st-actions"><button type="button" class="btn st-btn" data-act="tour">🧭 Replay app tour</button></div>
     </div>`;
@@ -55947,6 +56090,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
           else if(k === 'dys') applyDyslexiaFont(!document.body.classList.contains('dyslexia-font'));
           else if(k === 'sound') toggleSound();
           else if(k === 'acr') setAcrExpand(!acrExpandOn);
+          else if(act === 'data' || act === 'back'){ ov.innerHTML = act === 'data' ? dataSheetHtml() : settingsSheetHtml(); const f = document.getElementById('st-close'); if(f && f.focus) f.focus(); return; }
           else if(act){ const map = { backup:'backup-data-btn', restore:'restore-data-btn', export:'export-md-btn', import:'import-md-btn', track:'switch-track-btn', tour:'replay-tour-btn' };
             if(act === 'track' || act === 'tour') closeSettings();
             const t = document.getElementById(map[act]); if(t) t.click(); return; }
@@ -55967,11 +56111,11 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
   /* ---------- Onboarding walkthrough ---------- */
   const ONBOARDING_KEY = 'cybersec_onboarding_seen_v1';
   const ONBOARDING_STEPS = [
-    { selector: '#sidebar-header h1', title: 'Welcome to CYBERSEC-OS', desc: 'This is your all-in-one study command center — notes, flashcards, quizzes, full practice exams, and more, all working offline and saved right on this device.' },
-    { selector: '#tab-bar', title: 'Your Study Sections', desc: 'The sidebar is grouped by purpose: Study (Notes, Flashcards), Practice (Quizzes, Exam Mode), and beyond. Click any tile to jump there.' },
-    { selector: '#switch-track-btn', title: 'Switch Tracks Anytime', desc: 'Studying more than one cert? Use this to swap between Network+, Security+, CySA+, and Linux Fundamentals — your notes and progress stay scoped to each track.' },
-    { selector: '#command-palette-hint', title: 'Quick Jump', desc: 'Press Ctrl+K (or ⌘K on Mac) from anywhere to search across your note bodies, flashcards, quiz questions, and PBQs — not just titles — jump to a tab, or fire off a quick action without touching the mouse.' },
-    { selector: '.tab-btn[data-tab="dashboard"]', title: 'Track Your Progress', desc: 'The Dashboard shows your XP, streaks, domain-by-domain mastery (including a radar chart!), a study-activity heatmap, and score trends over time.' }
+    { selector: '#nav2-brand', title: 'Welcome to JIRSN CyberSec Academy', desc: 'Your study command center: lessons, notes, flashcards, practice exams and labs. It works offline and saves everything on this device.' },
+    { selector: '#nav2-cert-btn', title: 'Your certification', desc: 'Switch between CySA+, Security+, Network+ and the other tracks here. Notes and progress stay with each track.' },
+    { selector: '#command-palette-hint', title: 'Quick search', desc: 'Press Ctrl+K (or Cmd+K on Mac) anywhere to search notes, flashcards, questions and PBQs, or jump to any section.' },
+    { selector: '#tab-bar', title: 'Navigation', desc: 'Sections are grouped by purpose: Workspace, Knowledge Center, Training Operations, Reference Library and System. Click a section title to collapse it, or use the panel button at the top to shrink the sidebar to icons.' },
+    { selector: '#nav2-foot', title: 'Your progress', desc: 'Your level, analyst rank and XP toward the next level. Settings and Data Management are one click away here too.' }
   ];
   let obStepIndex = 0;
 
@@ -56162,6 +56306,262 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
     if(img.complete && img.naturalWidth === 0 && img.getAttribute('src')) hide();
   })();
 
+  /* NAV2_START: JIRSN CyberSec Academy sidebar. Sections, 64px icon rail with tooltips, certification
+     selector, XP footer, Data Management. Tab buttons are moved and restyled, never recreated, so the
+     click handlers bound at startup keep working. Everything here is defined lazily (no top-level consts),
+     so it is safe to call from code that runs earlier during startup. */
+  /* Icons: Lucide (https://lucide.dev), ISC License. Path data embedded so the app stays offline. */
+  function navIcon(name, cls){
+    const P = navIcon.P || (navIcon.P = {
+      'layout-dashboard': '<rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>',
+      'gauge': '<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
+      'calendar': '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
+      'chart-column': '<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
+      'graduation-cap': '<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
+      'file-text': '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+      'layers': '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
+      'case-sensitive': '<path d="m3 15 4-8 4 8"/><path d="M4 13h6"/><circle cx="18" cy="12" r="3"/><path d="M21 9v6"/>',
+      'scan-eye': '<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/>',
+      'shield-alert': '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/>',
+      'clipboard-check': '<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
+      'circle-help': '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+      'terminal': '<polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/>',
+      'file-search': '<path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M4.268 21a2 2 0 0 0 1.727 1H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3"/><path d="m9 18-1.5-1.5"/><circle cx="5" cy="14" r="3"/>',
+      'code': '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+      'search': '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+      'monitor': '<rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/>',
+      'crosshair': '<circle cx="12" cy="12" r="10"/><line x1="22" x2="18" y1="12" y2="12"/><line x1="6" x2="2" y1="12" y2="12"/><line x1="12" x2="12" y1="6" y2="2"/><line x1="12" x2="12" y1="22" y2="18"/>',
+      'briefcase': '<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
+      'scroll-text': '<path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/>',
+      'network': '<rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/>',
+      'binary': '<rect x="14" y="14" width="4" height="6" rx="2"/><rect x="6" y="4" width="4" height="6" rx="2"/><path d="M6 20h4"/><path d="M14 10h4"/><path d="M6 14h2v6"/><path d="M14 4h2v6"/>',
+      'rocket': '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>',
+      'settings': '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+      'palette': '<circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>',
+      'database': '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/>',
+      'keyboard': '<path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/>',
+      'compass': '<path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/><circle cx="12" cy="12" r="10"/>',
+      'chevron-down': '<path d="m6 9 6 6 6-6"/>',
+      'chevrons-up-down': '<path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/>',
+      'panel-left-close': '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/>',
+      'panel-left-open': '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m14 9 3 3-3 3"/>',
+      'menu': '<line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>',
+      'x': '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+      'check': '<path d="M20 6 9 17l-5-5"/>',
+      'target': '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+      'circle': '<circle cx="12" cy="12" r="10"/>'
+    });
+    return `<svg class="${cls || 'nav2-ic'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${P[name] || P.circle}</svg>`;
+  }
+  function nav2Meta(){
+    if(nav2Meta.m) return nav2Meta.m;
+    return (nav2Meta.m = {
+      labels: { home: 'Dashboard', readiness: 'Exam Readiness', planner: 'Study Planner', dashboard: 'Progress Analytics',
+        academy: 'Academy', notes: 'Study Notes', flashcards: 'Flashcards', acronyms: 'Acronym Library', recognition: 'Recognition Drills', attacks: 'Attack Comparisons',
+        exam: 'Practice Exams', quizzes: 'Practice Quizzes', climastery: 'Command Line Lab', analyst: 'Log Analysis', cmdquery: 'Commands & Queries',
+        invest: 'Investigations', soc: 'SOC Simulator', reconops: 'Recon Ops', jobsim: 'Job Simulations',
+        cram: 'Cram Sheets', ports: 'Ports & Protocols', careerprep: 'Career Prep' },
+      icons: { home: 'layout-dashboard', readiness: 'gauge', planner: 'calendar', dashboard: 'chart-column',
+        academy: 'graduation-cap', notes: 'file-text', flashcards: 'layers', acronyms: 'case-sensitive', recognition: 'scan-eye', attacks: 'shield-alert',
+        exam: 'clipboard-check', quizzes: 'circle-help', climastery: 'terminal', analyst: 'file-search', cmdquery: 'code',
+        invest: 'search', soc: 'monitor', reconops: 'crosshair', jobsim: 'briefcase',
+        cram: 'scroll-text', ports: 'network', careerprep: 'rocket' },
+      sections: [
+        ['workspace', 'Workspace', ['home', 'readiness', 'planner', 'dashboard']],
+        ['knowledge', 'Knowledge Center', ['academy', 'notes', 'flashcards', 'acronyms', 'recognition', 'attacks']],
+        ['training', 'Training Operations', ['exam', 'quizzes', 'climastery', 'analyst', 'cmdquery', 'invest', 'soc', 'reconops', 'jobsim']],
+        ['reference', 'Reference Library', ['cram', 'ports', '@binary', 'careerprep']]
+      ],
+      always: ['home', 'cram', 'ports'],
+      acts: [['binary', 'Binary/Decimal Reference', 'binary'], ['settings', 'Settings', 'settings'], ['appearance', 'Appearance', 'palette'],
+        ['data', 'Data Management', 'database'], ['shortcuts', 'Keyboard Shortcuts', 'keyboard'], ['tour', 'App Tour', 'compass']],
+      certs: { cysa: ['CompTIA CySA+', 'Cybersecurity Analyst · CS0-004', 'CS+'], security_plus: ['CompTIA Security+', 'Security fundamentals · SY0-701', 'S+'],
+        network_plus: ['CompTIA Network+', 'Networking · N10-009', 'N+'], securityx: ['CompTIA SecurityX', 'Security architect · CAS-005', 'SX'],
+        cloud_plus: ['CompTIA Cloud+', 'Cloud operations · CV0-004', 'C+'], linux_plus: ['CompTIA Linux+', 'Linux administration · XK0-006', 'L+'],
+        secai: ['CompTIA SecAI+', 'AI security · CY0-001', 'AI+'], linux_fundamentals: ['Linux Fundamentals', 'Hack The Box path', 'LF'] },
+      ranks: [[1, 'Trainee Analyst'], [2, 'SOC Analyst I'], [4, 'SOC Analyst II'], [7, 'Senior Analyst'], [11, 'Threat Hunter'], [16, 'Incident Lead'], [21, 'SOC Principal']]
+    });
+  }
+  function nav2Load(){
+    try{ const r = JSON.parse(localStorage.getItem('cybersec_nav_v1'));
+      if(r && typeof r === 'object' && !Array.isArray(r)) return { rail: !!r.rail, closed: Array.isArray(r.closed) ? r.closed.filter(x => typeof x === 'string').slice(0, 20) : ['more'] }; }catch(e){}
+    return { rail: false, closed: ['more'] };
+  }
+  function nav2Save(s){ try{ lsSet('cybersec_nav_v1', JSON.stringify({ rail: !!s.rail, closed: s.closed || [] })); }catch(e){} }
+  function nav2Rank(level){ let r = 'Trainee Analyst'; nav2Meta().ranks.forEach(([min, name]) => { if(level >= min) r = name; }); return r; }
+  function nav2CertShort(){ const c = nav2Meta().certs[activeTrack]; return c ? c[0].replace(/^CompTIA /, '') : (TRACKS[activeTrack] ? TRACKS[activeTrack].label : ''); }
+  /* reusable nav row: an existing tab button gets an icon and a label; an action row is created once */
+  function nav2Enhance(btn){
+    if(!btn || btn.getAttribute('data-nav2')) return;
+    const t = btn.getAttribute('data-tab'), M = nav2Meta();
+    const label = M.labels[t] || String(btn.textContent || '').replace(/^[^A-Za-z0-9]+/, '').trim();
+    btn.setAttribute('data-nav2', '1');
+    if(btn.getAttribute('title')){ btn.setAttribute('data-desc', btn.getAttribute('title')); btn.removeAttribute('title'); }
+    btn.setAttribute('data-tip', label);
+    btn.classList.add('nav2-item');
+    btn.innerHTML = navIcon(M.icons[t] || 'circle') + `<span class="nav2-label">${escapeHtml(label)}</span>`;
+  }
+  function nav2Acts(){
+    if(nav2Acts.a) return nav2Acts.a;
+    const a = {};
+    nav2Meta().acts.forEach(([act, label, icon]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'nav2-item nav2-act';
+      b.setAttribute('data-act', act); b.setAttribute('data-tip', label); b.innerHTML = navIcon(icon) + `<span class="nav2-label">${escapeHtml(label)}</span>`; a[act] = b; });
+    return (nav2Acts.a = a);
+  }
+  function nav2BuildSections(track){
+    const bar = document.getElementById('tab-bar'); if(!bar || !bar.querySelectorAll) return;
+    const M = nav2Meta(), st = nav2Load(), acts = nav2Acts();
+    const btns = {}; Array.from(bar.querySelectorAll('.tab-btn')).forEach(b => { const t = b.getAttribute('data-tab'); if(t){ btns[t] = b; nav2Enhance(b); } });
+    if(!Object.keys(btns).length) return;
+    const lay = (typeof NAV_LAYOUTS !== 'undefined' && track) ? NAV_LAYOUTS[track] : null;
+    const rel = new Set(M.always);
+    if(lay) lay.forEach(([, ts]) => ts.forEach(t => rel.add(t))); else Object.keys(btns).forEach(t => rel.add(t));
+    Array.from(bar.children).forEach(n => n.remove());
+    const used = new Set();
+    const mk = (id, title, items) => {
+      items = items.filter(Boolean); if(!items.length) return;
+      const open = !st.closed.includes(id);
+      const sec = document.createElement('div'); sec.className = 'nav2-sec'; sec.setAttribute('data-sec', id);
+      sec.innerHTML = `<button type="button" class="nav2-sec-head" aria-expanded="${open}" aria-controls="nav2-list-${id}"><span>${escapeHtml(title)}</span>${navIcon('chevron-down')}</button>`;
+      const list = document.createElement('div'); list.className = 'nav2-list'; list.id = 'nav2-list-' + id; if(!open) list.hidden = true;
+      items.forEach(x => list.appendChild(x)); sec.appendChild(list); bar.appendChild(sec);
+    };
+    M.sections.forEach(([id, title, tabs]) => mk(id, title, tabs.map(t => {
+      if(t.charAt(0) === '@') return acts[t.slice(1)];
+      if(btns[t] && rel.has(t) && !used.has(t)){ used.add(t); return btns[t]; } return null; })));
+    mk('more', 'More Tools', Object.keys(btns).filter(t => !used.has(t)).map(t => { used.add(t); return btns[t]; }));
+    mk('system', 'System', ['settings', 'appearance', 'data', 'shortcuts', 'tour'].map(a => acts[a]));
+    nav2Cert();
+    try{ nav2Sync(typeof currentView !== 'undefined' ? currentView : 'home'); }catch(e){}
+  }
+  function nav2Sync(tab){
+    document.querySelectorAll('#tab-bar .tab-btn').forEach(b => { if(b.getAttribute('data-tab') === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+    const a = document.querySelector('#tab-bar .tab-btn[data-tab="' + tab + '"]');
+    const list = a && a.closest ? a.closest('.nav2-list') : null;
+    if(list && list.hidden){ list.hidden = false; const h = list.parentNode.querySelector('.nav2-sec-head'); if(h) h.setAttribute('aria-expanded', 'true'); }
+    nav2Footer();
+  }
+  function nav2Cert(){
+    const c = nav2Meta().certs[activeTrack];
+    const n = document.getElementById('nav2-cert-name'), s = document.getElementById('nav2-cert-sub'), ic = document.querySelector('#nav2-cert-btn .nav2-cert-ic'), b = document.getElementById('nav2-cert-btn');
+    if(n) n.textContent = c ? c[0] : (activeTrack && TRACKS[activeTrack] ? TRACKS[activeTrack].label : 'Choose a certification');
+    if(s) s.textContent = c ? c[1] : '';
+    if(ic) ic.textContent = c ? c[2] : '?';
+    if(b) b.setAttribute('data-tip', 'Certification: ' + (c ? c[0] : 'not chosen'));
+  }
+  function nav2CertOpen(open){
+    const pop = document.getElementById('nav2-cert-pop'), btn = document.getElementById('nav2-cert-btn'); if(!pop || !btn) return;
+    if(open && document.body.classList.contains('nav-rail') && !mIsShell()){ openTrackGate(); return; }
+    if(!open){ pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); return; }
+    const M = nav2Meta();
+    pop.innerHTML = Object.keys(TRACKS).map(k => { const c = M.certs[k] || [TRACKS[k].label, '', TRACKS[k].label.slice(0, 2)]; const sel = k === activeTrack;
+      return `<button type="button" class="nav2-cert-opt" role="option" aria-selected="${sel}" data-track="${k}" tabindex="-1"><span class="nav2-cert-ic" aria-hidden="true">${escapeHtml(c[2])}</span><span class="nav2-cert-text"><span class="nav2-cert-name">${escapeHtml(c[0])}</span><span class="nav2-cert-sub">${escapeHtml(c[1])}</span></span>${sel ? navIcon('check') : ''}</button>`; }).join('');
+    pop.hidden = false; btn.setAttribute('aria-expanded', 'true');
+    const f = pop.querySelector('[aria-selected="true"]') || pop.querySelector('.nav2-cert-opt'); if(f) f.focus();
+  }
+  function nav2Footer(){
+    const el = document.getElementById('nav2-foot'); if(!el || typeof xpState === 'undefined' || !xpState) return;
+    const xp = Math.max(0, Number(xpState.xp) || 0), lv = levelFromXp(xp), into = xpIntoLevel(xp), pct = Math.round(into / XP_PER_LEVEL * 100), rank = nav2Rank(lv);
+    el.innerHTML = `<div class="nav2-lvl" role="img" aria-label="Level ${lv}, ${escapeHtml(rank)}" data-tip="Level ${lv} · ${escapeHtml(rank)} · ${into}/${XP_PER_LEVEL} XP">${lv}</div>
+      <div class="nav2-xp-body"><div class="nav2-xp-top"><span class="nav2-rank">${escapeHtml(rank)}</span><span class="nav2-xp-lv">Level ${lv}</span></div>
+      <div class="nav2-xp-bar" role="progressbar" aria-label="XP toward level ${lv + 1}" aria-valuemin="0" aria-valuemax="${XP_PER_LEVEL}" aria-valuenow="${into}"><span style="width:${pct}%"></span></div>
+      <div class="nav2-xp-sub">${into} / ${XP_PER_LEVEL} XP · ${xp.toLocaleString()} total</div></div>
+      <div class="nav2-foot-actions"><button type="button" class="nav2-iconbtn nav2-act" data-act="settings" aria-label="Settings" data-tip="Settings">${navIcon('settings')}</button><button type="button" class="nav2-iconbtn nav2-act" data-act="data" aria-label="Data management" data-tip="Data management">${navIcon('database')}</button></div>`;
+  }
+  function nav2SetRail(on, save){
+    document.body.classList.toggle('nav-rail', !!on);
+    const b = document.getElementById('nav2-rail-btn');
+    if(b){ b.innerHTML = navIcon(on ? 'panel-left-open' : 'panel-left-close'); b.setAttribute('aria-expanded', String(!on)); const l = on ? 'Expand sidebar' : 'Collapse sidebar'; b.setAttribute('aria-label', l); b.setAttribute('data-tip', l); }
+    if(save){ const st = nav2Load(); st.rail = !!on; nav2Save(st); }
+    nav2Tip(null);
+  }
+  function nav2Tip(el){
+    let t = document.getElementById('nav2-tip');
+    if(!el || !document.body.classList.contains('nav-rail') || mIsShell()){ if(t) t.classList.remove('show'); return; }
+    if(!t){ t = document.createElement('div'); t.id = 'nav2-tip'; t.setAttribute('role', 'tooltip'); document.body.appendChild(t); }
+    t.textContent = el.getAttribute('data-tip') || '';
+    const r = el.getBoundingClientRect(); t.style.left = Math.round(r.right + 10) + 'px'; t.style.top = Math.round(r.top + r.height / 2) + 'px';
+    t.classList.add('show');
+  }
+  function nav2StorageKb(){
+    let n = 0; try{ for(let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); if(k && k.indexOf('cybersec_') === 0) n += k.length + String(localStorage.getItem(k) || '').length; } }catch(e){}
+    return Math.max(1, Math.round(n * 2 / 1024));
+  }
+  function dataSheetHtml(){
+    const nNotes = (typeof notes !== 'undefined' && Array.isArray(notes)) ? notes.length : 0;
+    const row = (t, d, ctl) => `<div class="st-row"><div class="st-l"><div class="st-t">${t}</div>${d ? `<div class="st-d">${d}</div>` : ''}</div><div class="st-c">${ctl}</div></div>`;
+    return `<div class="st-panel" role="dialog" aria-modal="true" aria-labelledby="dm-title">
+      <div class="st-head"><h2 id="dm-title">Data Management</h2><button type="button" class="st-x" id="st-close" aria-label="Close data management">✕</button></div>
+      <div class="st-note">Everything is stored in this browser on this device. Back up regularly, and restore the file on another device to move your progress.</div>
+      <div class="dm-stats"><div><strong>${nNotes}</strong><span>notes</span></div><div><strong>${nav2StorageKb()} KB</strong><span>saved data</span></div><div><strong>${escapeHtml(nav2CertShort() || 'None')}</strong><span>active track</span></div></div>
+      <div class="st-group">Full backup</div>
+      ${row('Back up everything', 'Downloads one .json file with your notes, progress, exams, flashcards and settings.', '<button type="button" class="btn st-btn" data-act="backup">Download backup</button>')}
+      ${row('Restore from a backup', 'Loads a backup file you saved earlier.', '<button type="button" class="btn st-btn" data-act="restore">Choose file</button>')}
+      <div class="st-group">Notes files</div>
+      ${row('Export notes', 'Saves all notes as one Markdown (.md) file.', '<button type="button" class="btn st-btn" data-act="export">Export .md</button>')}
+      ${row('Import notes', 'Adds notes from a Markdown file exported by this app. Existing notes are kept.', '<button type="button" class="btn st-btn" data-act="import">Import .md</button>')}
+      <div class="st-actions"><button type="button" class="btn st-btn" data-act="back">Back to Settings</button></div>
+    </div>`;
+  }
+  function openDataManager(){
+    openSettings();
+    const ov = document.getElementById('settings-sheet'); if(!ov) return;
+    ov.innerHTML = dataSheetHtml();
+    const x = document.getElementById('st-close'); if(x && x.focus) x.focus();
+  }
+  function nav2ExpandAll(){ document.querySelectorAll('#tab-bar .nav2-list[hidden]').forEach(l => { l.hidden = false; const h = l.parentNode.querySelector('.nav2-sec-head'); if(h) h.setAttribute('aria-expanded', 'true'); }); }
+  function nav2DoAct(act){
+    if(act === 'settings') openSettings();
+    else if(act === 'appearance'){ openSettings(); const g = document.getElementById('st-appearance'); if(g && g.scrollIntoView) g.scrollIntoView({ block: 'start' }); }
+    else if(act === 'data') openDataManager();
+    else if(act === 'shortcuts') openShortcutsModal();
+    else if(act === 'tour'){ if(!mIsShell()) nav2SetRail(false, false); nav2ExpandAll(); const b = document.getElementById('replay-tour-btn'); if(b) b.click(); }
+    else if(act === 'binary') openBinaryChart();
+    if(act !== 'tour' && mIsShell()) mSetDrawer(false);
+  }
+  (function nav2Init(){
+    const sb = document.getElementById('sidebar'); if(!sb || !document.getElementById('nav2-shell')) return;
+    Object.assign(M_TAB_NAMES, nav2Meta().labels);
+    const logo = document.querySelector('.nav2-logo');
+    if(logo){ const hide = () => { logo.style.display = 'none'; }; logo.addEventListener('error', hide); if(logo.complete && logo.naturalWidth === 0 && logo.getAttribute('src')) hide(); }
+    const si = document.querySelector('.nav2-search-ic'); if(si) si.innerHTML = navIcon('search');
+    const ch = document.querySelector('.nav2-cert-chev'); if(ch) ch.innerHTML = navIcon('chevrons-up-down');
+    const kbd = document.getElementById('nav2-kbd'); try{ if(kbd && /Mac|iPhone|iPad/.test(navigator.platform || '')) kbd.textContent = '⌘K'; }catch(e){}
+    const mb = document.getElementById('m-menu-btn'); if(mb) mb.innerHTML = navIcon('menu');
+    const ms = document.getElementById('m-settings-btn'); if(ms) ms.innerHTML = navIcon('settings');
+    const bnIcons = { home: 'layout-dashboard', academy: 'graduation-cap', quizzes: 'target', exam: 'clipboard-check', readiness: 'gauge' };
+    document.querySelectorAll('#m-bottomnav .m-bn').forEach(b => { const i = b.querySelector('.m-bn-i'); const ic = bnIcons[b.getAttribute('data-tab')]; if(i && ic) i.innerHTML = navIcon(ic); });
+    nav2SetRail(nav2Load().rail && !mIsShell(), false);
+    sb.addEventListener('click', e => {
+      const t = e.target && e.target.closest ? e.target : null; if(!t) return;
+      const head = t.closest('.nav2-sec-head');
+      if(head){ const list = document.getElementById(head.getAttribute('aria-controls')); if(!list) return; const open = list.hidden; list.hidden = !open; head.setAttribute('aria-expanded', String(open));
+        const id = head.parentNode.getAttribute('data-sec'), st = nav2Load(); st.closed = st.closed.filter(x => x !== id); if(!open) st.closed.push(id); nav2Save(st); return; }
+      if(t.closest('#nav2-rail-btn')){ nav2SetRail(!document.body.classList.contains('nav-rail'), true); return; }
+      if(t.closest('#nav2-cert-btn')){ const pop = document.getElementById('nav2-cert-pop'); nav2CertOpen(!pop || pop.hidden); return; }
+      const opt = t.closest('.nav2-cert-opt');
+      if(opt){ const k = opt.getAttribute('data-track'); nav2CertOpen(false); if(k && k !== activeTrack) setActiveTrack(k); const b = document.getElementById('nav2-cert-btn'); if(b && b.focus) b.focus(); if(mIsShell()) mSetDrawer(false); return; }
+      const act = t.closest('.nav2-act'); if(act){ nav2DoAct(act.getAttribute('data-act')); }
+    });
+    sb.addEventListener('keydown', e => {
+      const pop = document.getElementById('nav2-cert-pop'); if(!pop || pop.hidden) return;
+      const opts = Array.from(pop.querySelectorAll('.nav2-cert-opt')), i = opts.indexOf(document.activeElement);
+      if(e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); nav2CertOpen(false); const b = document.getElementById('nav2-cert-btn'); if(b) b.focus(); }
+      else if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){ e.preventDefault(); const n = opts[(i + (e.key === 'ArrowDown' ? 1 : -1) + opts.length) % opts.length]; if(n) n.focus(); }
+      else if(e.key === 'Home' || e.key === 'End'){ e.preventDefault(); const n = e.key === 'Home' ? opts[0] : opts[opts.length - 1]; if(n) n.focus(); }
+      else if(e.key === 'Tab') nav2CertOpen(false);
+    });
+    document.addEventListener('click', e => { const pop = document.getElementById('nav2-cert-pop'); if(pop && !pop.hidden && !(e.target.closest && e.target.closest('.nav2-cert'))) nav2CertOpen(false); });
+    const tipOf = e => (e.target && e.target.closest) ? e.target.closest('[data-tip]') : null;
+    sb.addEventListener('mouseover', e => { const el = tipOf(e); if(el) nav2Tip(el); });
+    sb.addEventListener('mouseout', e => { const el = tipOf(e); if(el && !(e.relatedTarget && el.contains(e.relatedTarget))) nav2Tip(null); });
+    sb.addEventListener('focusin', e => { const el = tipOf(e); if(el) nav2Tip(el); else nav2Tip(null); });
+    sb.addEventListener('focusout', () => nav2Tip(null));
+    const sc = document.getElementById('nav2-scroll'); if(sc) sc.addEventListener('scroll', () => nav2Tip(null), { passive: true });
+    nav2BuildSections(typeof activeTrack !== 'undefined' ? activeTrack : null);
+    nav2Footer();
+  })();
+  /* NAV2_END */
   /* ---------- Boot sequence ---------- */
   const BOOT_SESSION_KEY = 'cybersec_boot_shown_v1';
   function runBootSequence(onDone){
@@ -56205,7 +56605,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
   const EXAM_DATE_KEY = 'cybersec_exam_date_v1';
   const BACKUP_KEYS = [
     STORAGE_KEY, TRACK_KEY, MISSED_QUEUE_KEY, PROGRESS_KEY, XP_KEY,
-    SOUND_KEY, FC_MASTERY_KEY, BADGE_SEEN_KEY, ACTIVITY_LOG_KEY, THEME_KEY, EXAM_DATE_KEY,
+    SOUND_KEY, FC_MASTERY_KEY, BADGE_SEEN_KEY, ACTIVITY_LOG_KEY, THEME_KEY, 'cybersec_nav_v1', EXAM_DATE_KEY,
     EXPOSURE_STORAGE_KEY, EXAM_POLICY_KEY, EXAM_SUPPLEMENTAL_KEY, CLI_MASTERY_KEY, CLI_LAB_KEY, 'cybersec_cmd_cards_v1', 'cybersec_ports_v1', 'cybersec_simrec_v1', 'cybersec_attacks_v1', 'cybersec_helpdrill_v1', 'cybersec_atc_v1', 'cybersec_acronyms_v1', 'cybersec_recognition_v1', 'cybersec_cmdquery_v1', 'cybersec_invest_v1', 'cybersec_evidence_v1', 'cybersec_soc_v1', 'cybersec_qsb_v1',
     'cybersec_daily_goal_v1', 'cybersec_study_planner_v1', 'cybersec_daily_challenge_v1', 'cybersec_career_checklist_v1', 'cybersec_reconops_v1', 'cybersec_jobsim_v1', 'cybersec_exam_inprogress_v1', 'cybersec_recent_examq_v1', 'cybersec_exam_instant_feedback_v1', 'cybersec_text_size_v1', 'cybersec_density_v1', 'cybersec_dyslexia_font_v1', 'cybersec_acr_expand_v1', 'cybersec_traps_v1', 'cybersec_academy_v1'
   ];

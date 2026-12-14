@@ -56,7 +56,7 @@ try{
   ok('known misprints in the official lists carry a note', ['ASN', 'EPSS', 'YAML', 'DNS', 'DES', 'URL', 'ISO'].every(k => A.find(a => a.acr === k).note));
   ok('functions never contain the acronym itself', A.filter(a => a.acr.length > 2 && new RegExp('\\b' + a.acr.replace(/[^A-Za-z0-9]/g, '.') + '\\b').test(a.desc)).length === 0);
   ok('backup includes acronym progress', H.BACKUP_KEYS.includes('cybersec_acronyms_v1'));
-  ok('mobile tab name registered', H.M_TAB_NAMES.acronyms === 'Acronyms');
+  ok('mobile tab name registered', H.M_TAB_NAMES.acronyms === 'Acronym Library');
   H.switchTab('acronyms');
   ok('tab opens with CySA+... or default list and stats', document.getElementById('acronyms-panel').style.display === 'block' && /acronyms in set/.test(document.getElementById('acr-area').innerHTML));
   document.getElementById('acr-set').value = 'cysa'; document.getElementById('acr-cat').value = 'all'; document.getElementById('acr-deck-size').value = '10'; document.getElementById('acr-front').value = 'acr';

@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-13 (night): JIRSN CyberSec Academy sidebar redesign
+- New 260px sidebar: JIRSN emblem and branding, system status, a compact certification selector (replaces Switch Track), a Ctrl+K quick-search field, and collapsible sections — Workspace, Knowledge Center, Training Operations, Reference Library, More Tools (tools not central to the active track) and System. Choices are remembered.
+- Collapsible 64px icon rail with tooltips; remembered. Lucide icons replace the emoji in the sidebar, phone top bar and bottom bar. 38px rows, subtle hover, accent bar on the current page, visible keyboard focus.
+- Footer: level, analyst rank (display-only, from your level) and XP toward the next level, with Settings and Data Management buttons.
+- Data Management: one dialog for backup, restore, export and import, with a storage summary. Settings gains an Appearance group and a Redtail theme (crimson, gunmetal, charcoal, muted silver).
+- Each section's own controls (notes list, planner form, cram options, refresh buttons) now sit in the main area; Notes and Planner use a side column on wide screens.
+- Thinner, quieter scrollbars and fainter scanlines. Every feature stays reachable on every track; no progress or settings change. PBQ Simulator was not added because there is no standalone PBQ mode yet (PBQs run inside Exam Mode).
+- Sources: tools/nav2/nav2.css and nav2.js, applied by tools/inject_nav2.py. New test: tests/nav2.test.js (27 checks); three tests updated for the new mobile titles.
+
 ## 2026-12-13 (later): Sentinel Hawk branding
 - Home now opens with a banner of the owner's Sentinel Hawk image ("JIRSN CyberSec Academy — Detect. Analyze. Respond. Certify."). If the image file is missing, only the text shows.
 - Launch screen: the full hawk fills the screen as one continuous image (head at the top), with the unchanged boot animation in a dark glass panel at the bottom.

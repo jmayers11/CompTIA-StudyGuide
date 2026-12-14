@@ -589,3 +589,10 @@ Useful commands:
 ## Session 83 (2026-12-13, Claude): Sentinel Hawk branding
 - Owner chose Home banner + launch splash. Files: images/ (source, hero webp x2, boot webp, splash/*.jpg), tools/make_brand_images.py, tools/inject_brand.py (BASE edits: splash links, CSS, banner markup, JS image fallback), sw.js v38, tests/brand-images.test.js. Deployed 19:41.
 - Follow-up: owner thought the hawk looked duplicated (my mockup stacked banner + boot screen). Boot screen now shows the full hawk continuously with the log in a glass panel at the bottom; iOS splashes are full-bleed. sw.js v39. Deployed 19:46.
+
+## Session 84 (2026-12-13, Claude): sidebar redesign (nav2)
+- Sidebar rebuilt per owner spec. Edit tools/nav2/nav2.css and tools/nav2/nav2.js, then run tools/inject_nav2.py (idempotent, edits BASE between NAV2 markers) and build. Do not hand-edit the sidebar in index.html.
+- Tab buttons stay in the #tab-bar markup (patch.py still inserts Academy there); nav2BuildSections() moves them into sections at runtime and restyles them. Original utility buttons live hidden in #nav2-legacy so their handlers keep working (Settings/Data Management click them).
+- New key cybersec_nav_v1 {rail, closed[]} in BACKUP_KEYS and storage-repair OBJ. Analyst rank is display-only (nav2Meta().ranks).
+- Verified in a real browser preview: 44/44 (all 8 tracks, all 22 sections reachable, every item opens its panel, dialogs, rail, sections, overflow). tests/nav2.test.js added; acronyms/analyst-training/recognition mobile-title assertions updated. Deployed 20:19.
+- Not done: PBQ Simulator nav item (no standalone PBQ mode exists).

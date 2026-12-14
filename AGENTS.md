@@ -48,6 +48,10 @@ Bash equivalent: `for f in tests/*.test.js; do node "$f" academy_build.html >/de
 - **For non-Academy changes** (anything outside the Academy markers), make the change in `index.html` **and** the same change in the base file. Otherwise the next Academy build drops it. Check with `fc` or `diff` that the build only differs from `index.html` where you expect.
 - `index LIVE.html` and the dated backups are the owner's copies. Don't edit them.
 
+## Sidebar (nav2)
+- The sidebar is built by `tools/inject_nav2.py` from `tools/nav2/nav2.css` and `tools/nav2/nav2.js` (edits the base between NAV2 markers). Edit those files, re-run the injector, then build.
+- Other base injectors: `tools/inject_recall_cards.py`, `tools/inject_pwa.py`, `tools/inject_brand.py`. All are safe to re-run.
+
 ## Academy source files (`academy_src/`)
 | File | Purpose |
 |---|---|

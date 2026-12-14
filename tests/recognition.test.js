@@ -52,7 +52,7 @@ try{
   ok('ids unique', new Set(I.map(i => i.id)).size === I.length);
   ok('every item has prompt, answer and explanation', I.every(i => i.p && i.a && i.w && i.w.length > 8));
   ok('backup includes recognition progress', H.BACKUP_KEYS.includes('cybersec_recognition_v1'));
-  ok('mobile tab name registered', H.M_TAB_NAMES.recognition === 'Recognition');
+  ok('mobile tab name registered', H.M_TAB_NAMES.recognition === 'Recognition Drills');
   H.switchTab('recognition');
   ok('tab opens with all type cards', document.getElementById('recognition-panel').style.display === 'block' && (document.getElementById('rec-area').innerHTML.match(/rec-go/g) || []).length === 12);
   document.getElementById('rec-count').value = 'all';

@@ -60,7 +60,7 @@ try{
   ok('multi-select items exist', qs.filter(([d, q]) => q.n > 1).length >= 5);
   ok('artifacts use reserved example addresses or private ranges only', D.every(d => (d.art.match(/\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b/g) || []).every(ip => /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|192\.0\.2\.|198\.51\.100\.|203\.0\.113\.|8\.8\.8\.8$|20\.190\.|52\.96\.|45\.83\.|185\.220\.|91\.240\.|102\.89\.)/.test(ip))));
   ok('backup includes Analyst Training progress', H.BACKUP_KEYS.includes('cybersec_atc_v1'));
-  ok('mobile tab name registered', H.M_TAB_NAMES.analyst === 'Analyst Training');
+  ok('mobile tab name registered', H.M_TAB_NAMES.analyst === 'Log Analysis');
   H.switchTab('analyst');
   ok('tab opens the panel', document.getElementById('analyst-panel').style.display === 'block' && /atc-card/.test(document.getElementById('atc-area').innerHTML));
   // run a SIEM session: answer every question wrong, then check missed review
