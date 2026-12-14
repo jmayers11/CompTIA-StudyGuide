@@ -38,7 +38,7 @@ const windowObj = new Proxy({ localStorage, document, addEventListener(){}, remo
   { get(t, p){ if(p in t) return t[p]; if(p in globalThis) return globalThis[p]; return anything(); } });
 
 const BASE = code;
-const hooked = BASE.replace(/\}\)\(\);\s*$/, '  ;globalThis.__hooks = { campaignRegistry, cmpGet, cmpMission, cmpUnlocked, cmpMState, cmpState, cmpSubmit, cmpStats, cmpXpEarned, cmpMaxXp, cmpSelfCheck, cmpReportMarkdown, cmpFill, cmpSeedShuffle, cmpMissionHtml, cmpLandingHtml, cmpQScore, cmpAllPassed, campaignBadgeDefs, BACKUP_KEYS, xp: () => xpState.xp, evLen: () => evidenceLoad().ev.length, exams: () => progressHistory.examAttempts.length };\n})();');
+const hooked = BASE.replace(/\}\)\(\);\s*$/, '  ;globalThis.__hooks = { campaignRegistry, cmpGet, cmpMission, cmpUnlocked, cmpMState, cmpState, cmpSubmit, cmpStats, cmpXpEarned, cmpMaxXp, cmpSelfCheck, cmpReportMarkdown, cmpFill, cmpSeedShuffle, cmpMissionHtml, cmpLandingHtml, cmpQScore, cmpBriefHtml, cmpDebriefHtml, cmpExecHtml, cmpRightDyn, cmpUi, cmpMastered, cmpAllPassed, campaignBadgeDefs, BACKUP_KEYS, xp: () => xpState.xp, evLen: () => evidenceLoad().ev.length, exams: () => progressHistory.examAttempts.length };\n})();');
 globalThis.pdfjsLib = anything(); globalThis.JSZip = anything(); globalThis.sessionStorage = localStorage; globalThis.getComputedStyle = () => anything(); globalThis.HTMLElement = function(){}; globalThis.Element = function(){};
 class Ev { constructor(t){ this.type = t; } }
 let pendingReader = null;
@@ -70,6 +70,15 @@ try{
   ok('no single-choice key is the uniquely longest option', C.missions.every(m => m.questions.filter(q => q.type !== 'multi').every(q => { const L = q.options.map(o => o.text.length), mx = Math.max(...L); return !(L.filter(x => x === mx).length === 1 && q.options[L.indexOf(mx)].id === q.correctOptionId); })));
   ok('only mission 1 is open at the start', H.cmpUnlocked(C, M('BF-01')) && !H.cmpUnlocked(C, M('BF-02')));
   ok('a locked mission cannot be submitted', H.cmpSubmit('black-feather', 'BF-02') === null);
+  ok('Operations Campaigns has its own page and sidebar entry, separate from SOC shifts', /data-tab="campaigns"/.test(html) && /<div id="campaigns-panel"[^>]*>\s*<div id="campaign-area">/.test(html) && html.indexOf('id="campaign-area"') > html.indexOf('id="campaigns-panel"') && /data-go-campaigns/.test(html));
+  const land0 = H.cmpLandingHtml(C, false);
+  ok('fresh landing: Begin Operation, 0% complete, later missions locked, adversary not revealed', /Begin Operation/.test(land0) && /0%/.test(land0) && (land0.match(/disabled aria-disabled="true"/g) || []).length >= 8 && !/threat_actor\.webp/.test(land0) && !/black_feather_symbol\.webp/.test(land0));
+  const brief = H.cmpBriefHtml(C, M('BF-01'));
+  ok('cinematic briefing: location, TALON line, scene art, begin and skip, no answers', /Finance, floor 4/.test(brief) && /TALON/.test(brief) && /corporate_office\.webp/.test(brief) && /Begin investigation/.test(brief) && /Skip briefing/.test(brief) && !/look-alike sender/.test(brief));
+  const wsHtml = H.cmpMissionHtml(C, M('BF-01'));
+  ok('workstation: briefing, investigation and case-file panels with mobile tabs and collapse toggles', /id="cmp-pl"/.test(wsHtml) && /id="cmp-pr"/.test(wsHtml) && /class="cmp-pc"/.test(wsHtml) && /data-mtab="case"/.test(wsHtml) && /data-tog="l"/.test(wsHtml));
+  ok('evidence viewer groups sources (email, network) and offers filters', /data-filt="Email"/.test(wsHtml) && /data-cat="Network and data"/.test(wsHtml));
+  ok('text-heavy concept art (fake logs, numbers, reports) is never used as mission art', !/(data_exfiltration|threat_intelligence|auth_log_analysis|endpoint_compromise|containment_recovery|phishing_email_alert)\.webp/.test(html));
   const x0 = H.xp(), ev0 = H.evLen(), ex0 = H.exams();
   const html0 = H.cmpMissionHtml(C, M('BF-01'));
   ok('answer key and feedback stay hidden before submitting', !/look-alike sender/.test(html0) && !/correctOption/.test(html0) && /data-submit/.test(html0));
@@ -118,6 +127,15 @@ try{
   ok('campaign progress is in backups', H.BACKUP_KEYS.includes('cybersec_campaigns_v1'));
   const land = H.cmpLandingHtml(C2, false);
   ok('landing shows 8/8, XP and the separation note', /8\/8/.test(land) && /5,000/.test(land) && /do not count toward certification readiness/.test(land));
+  ok('completed landing reveals the adversary dossier and offers the executive briefing', /threat_actor\.webp/.test(land) && /Executive briefing/.test(land) && /100%/.test(land));
+  const db = H.cmpDebriefHtml(C2, H.cmpMission(C2, 'BF-08'));
+  ok('mission debrief: completion screen, after-action report, achievements, executive briefing next', /Mission (complete|mastered)/.test(db) && /After-action report/.test(db) && /Campaign complete: badge/.test(db) && /data-exec/.test(db));
+  ok('mastery needs 100/100 without a hint (BF-01 was hint-assisted at 100)', !H.cmpMastered('black-feather', 'BF-01') && H.cmpMastered('black-feather', 'BF-02'));
+  const ex = H.cmpExecHtml(C2);
+  ok('executive briefing: competency record and report call to action', /Competency record/.test(ex) && /Write the final incident report/.test(ex));
+  const dyn = H.cmpRightDyn(C2);
+  ok('case file builds IOCs and a timeline from marked evidence across missions', /203\.0\.113\.77/.test(dyn.ioc) && /IP address/.test(dyn.ioc) && /E01/.test(dyn.tl) && /E53/.test(dyn.tl));
+  ok('reduced motion and lazy-loaded artwork are supported', /prefers-reduced-motion: reduce\)\{ \.cmp-stage, \.cmp-anim/.test(html) && /loading="lazy"/.test(H.cmpLandingHtml(C2, false)));
   const fs = require('fs'), path = require('path');
   ok('campaign images exist for offline use', C2.missions.concat([{ art: C2.banner }]).every(m => !m.art || fs.existsSync(path.join(__dirname, '..', m.art))));
 }catch(err){ errors.push(err.message + ' ' + (err.stack || '').split('\n')[1]); }

@@ -1,6 +1,6 @@
 # Security Operations Campaigns
 
-Campaigns live in SOC Simulator → **Security Operations Campaigns**. They are fictional, synthetic training scenarios and are kept separate from certification readiness.
+Campaigns have their own page: sidebar → Operations · Apply → **Operations Campaigns**. They are fictional, synthetic training scenarios and are kept separate from certification readiness.
 
 ## Adding a campaign
 1. Create `campaigns/<id>/` with `data/campaign.json` (same schema as Operation Black Feather), `evidence/*.csv` (`id,time_utc,source,synthetic_event`), `images/*.webp`, optional `data/extras.json` (subtitle, storyline, focus, objectives, mission subtitles, report criteria) and optional `FINAL_REPORT_TEMPLATE.md` (its `##` headings become the report sections).
@@ -19,3 +19,6 @@ No application code changes are needed; the landing page lists every installed c
 
 ## Content notes for Operation Black Feather (v2)
 Decisions were rewritten on 2026-12-14 with a difficulty curve (2 → 5 decisions, 2 → 4 key evidence lines), select-all questions with partial credit and balanced option lengths. Edit campaigns/black-feather/data/build_content.py, run it, then tools/make_campaigns.py. Question types: "single" (correctOptionId) and "multi" (correctOptionIds; needs at least one wrong option). The content is self-reviewed, not independently validated.
+
+## Immersion (optional, per campaign)
+`data/extras.json` can include `immersion` (hero, talon, badges, reportArt, executiveArt, missionArt per mission, locations, narrative and debrief lines, organization, adversary with symbolAfter/imageAfter mission IDs), `competencies` ([name, [mission IDs]]) and `estimatedTime`. Paths starting with `/` are taken from the app root (for example `/images/source/operations/<id>/x.webp`). Artwork is decorative only: never use images whose text could be mistaken for evidence or that reveal answers.

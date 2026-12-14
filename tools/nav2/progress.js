@@ -336,7 +336,7 @@
   function talonRole(tab){
     const R = { home: 'Training advisor', dashboard: 'Training advisor', planner: 'Training advisor',
       academy: 'Cybersecurity instructor', notes: 'Cybersecurity instructor', flashcards: 'Cybersecurity instructor', acronyms: 'Cybersecurity instructor', cram: 'Cybersecurity instructor', ports: 'Cybersecurity instructor',
-      soc: 'Supervising analyst', invest: 'Investigation mentor',
+      soc: 'Supervising analyst', campaigns: 'Supervising analyst', invest: 'Investigation mentor',
       climastery: 'Technical instructor', cmdquery: 'Technical instructor', analyst: 'Technical instructor', recognition: 'Technical instructor', reconops: 'Technical instructor', jobsim: 'Technical instructor', attacks: 'Technical instructor',
       exam: 'Performance analyst', quizzes: 'Performance analyst', readiness: 'Performance analyst', careerprep: 'Career development advisor' };
     return R[tab] || 'Training advisor';

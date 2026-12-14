@@ -41,6 +41,7 @@
       'x': '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
       'check': '<path d="M20 6 9 17l-5-5"/>',
       'target': '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+      'flag': '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/>',
       'circle': '<circle cx="12" cy="12" r="10"/>'
     });
     return `<svg class="${cls || 'nav2-ic'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${P[name] || P.circle}</svg>`;
@@ -52,20 +53,20 @@
         academy: 'Academy', notes: 'Study Notes', flashcards: 'Flashcards', acronyms: 'Acronym Library', recognition: 'Recognition Drills', attacks: 'Attack Comparisons',
         exam: 'Practice Exams', quizzes: 'Practice Quizzes', climastery: 'Command Line Lab', analyst: 'Log Analysis', cmdquery: 'Commands & Queries',
         invest: 'Investigations', soc: 'SOC Simulator', reconops: 'Recon Ops', jobsim: 'Job Simulations',
-        cram: 'Cram Sheets', ports: 'Ports & Protocols', careerprep: 'Career Prep' },
+        cram: 'Cram Sheets', ports: 'Ports & Protocols', careerprep: 'Career Prep', campaigns: 'Operations Campaigns' },
       icons: { home: 'layout-dashboard', readiness: 'gauge', planner: 'calendar', dashboard: 'chart-column',
         academy: 'graduation-cap', notes: 'file-text', flashcards: 'layers', acronyms: 'case-sensitive', recognition: 'scan-eye', attacks: 'shield-alert',
         exam: 'clipboard-check', quizzes: 'circle-help', climastery: 'terminal', analyst: 'file-search', cmdquery: 'code',
         invest: 'search', soc: 'monitor', reconops: 'crosshair', jobsim: 'briefcase',
-        cram: 'scroll-text', ports: 'network', careerprep: 'rocket' },
+        cram: 'scroll-text', ports: 'network', careerprep: 'rocket', campaigns: 'flag' },
       sections: [
         ['workspace', 'Workspace', ['home', 'dashboard']],
         ['academy', 'Academy · Learn', ['academy', 'notes', 'flashcards', 'acronyms', 'cram', 'ports', '@binary', 'planner']],
-        ['operations', 'Operations · Apply', ['soc', 'invest', 'analyst', 'climastery', 'cmdquery', 'recognition', 'reconops', 'jobsim', 'attacks']],
+        ['operations', 'Operations · Apply', ['campaigns', 'soc', 'invest', 'analyst', 'climastery', 'cmdquery', 'recognition', 'reconops', 'jobsim', 'attacks']],
         ['certification', 'Certification · Validate', ['exam', 'quizzes', 'readiness']],
         ['career', 'Career', ['careerprep']]
       ],
-      always: ['home', 'cram', 'ports'],
+      always: ['home', 'cram', 'ports', 'campaigns'],
       acts: [['binary', 'Binary/Decimal Reference', 'binary'], ['settings', 'Settings', 'settings'], ['appearance', 'Appearance', 'palette'],
         ['data', 'Data Management', 'database'], ['shortcuts', 'Keyboard Shortcuts', 'keyboard'], ['tour', 'App Tour', 'compass']],
       certs: { cysa: ['CompTIA CySA+', 'Cybersecurity Analyst · CS0-004', 'CS+'], security_plus: ['CompTIA Security+', 'Security fundamentals · SY0-701', 'S+'],
@@ -129,7 +130,7 @@
   }
   function nav2Sync(tab){
     try{ const tp = document.getElementById('talon-panel'); if(tp && tp.classList.contains('open')) setTimeout(talonRender, 0); }catch(e){}
-    try{ if(tab === 'soc' && typeof cmpData === 'function' && cmpData().ui.view === 'campaigns') setTimeout(cmpRender, 0); }catch(e){}
+    try{ document.body.classList.toggle('ops-wide', ['campaigns', 'soc', 'invest', 'analyst', 'recognition', 'reconops', 'jobsim', 'attacks', 'cmdquery', 'climastery', 'dashboard', 'readiness'].includes(tab)); }catch(e){}
     document.querySelectorAll('#tab-bar .tab-btn').forEach(b => { if(b.getAttribute('data-tab') === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     const a = document.querySelector('#tab-bar .tab-btn[data-tab="' + tab + '"]');
     const list = a && a.closest ? a.closest('.nav2-list') : null;

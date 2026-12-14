@@ -294,5 +294,8 @@ if 'campaignBadgeDefs());' not in h: h = h.replace("].concat(progBadgeDefs());",
 once("'cybersec_bg_v1', 'cybersec_xpl_v1', EXAM_DATE_KEY,", "'cybersec_bg_v1', 'cybersec_xpl_v1', 'cybersec_campaigns_v1', EXAM_DATE_KEY,", "'cybersec_campaigns_v1', EXAM_DATE_KEY,")
 once("    const OBJ = ['cybersec_nav_v1', 'cybersec_xpl_v1',", "    const OBJ = ['cybersec_nav_v1', 'cybersec_xpl_v1', 'cybersec_campaigns_v1',", "'cybersec_xpl_v1', 'cybersec_campaigns_v1',")
 
+# ---------- 12) Operations Campaigns page (tools/campaigns/inject_campaigns_tab.py) ----------
+exec(open(os.path.join(APP, 'tools', 'campaigns', 'inject_campaigns_tab.py'), encoding='utf-8').read())
+
 open(BASE, 'w', encoding='utf-8', newline='\n').write(h)
 print('nav2 applied to base:', 'id="nav2-shell"' in h, '| js', 'NAV2_END' in h, '| css', 'NAV2_CSS_END' in h)

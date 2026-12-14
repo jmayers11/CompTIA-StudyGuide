@@ -3,7 +3,7 @@
 // MAINTENANCE NOTE: index.html is fetched network-first (see the fetch handler below), so page
 // updates appear on the next load without any change here. Bump CACHE_VERSION only when sw.js
 // itself or the list of cached library URLs changes, so old caches are cleared.
-const CACHE_VERSION = 'v42';
+const CACHE_VERSION = 'v43';
 const CACHE_NAME = `cybersec-notes-${CACHE_VERSION}`;
 
 // Everything needed for the app to run fully offline: the app shell itself plus the
@@ -29,6 +29,19 @@ const OPTIONAL_URLS = [
   './images/hero-hawk-1254.webp',
   './images/bot-hawk-128.webp',
   './images/campaigns/black-feather/banner.webp',
+  './images/campaigns/black-feather/immersion/black_feather_symbol.webp',
+  './images/campaigns/black-feather/immersion/corporate_office.webp',
+  './images/campaigns/black-feather/immersion/enterprise_datacenter.webp',
+  './images/campaigns/black-feather/immersion/executive_briefing_room.webp',
+  './images/campaigns/black-feather/immersion/final_incident_report.webp',
+  './images/campaigns/black-feather/immersion/global_threat_map.webp',
+  './images/campaigns/black-feather/immersion/lateral_movement.webp',
+  './images/campaigns/black-feather/immersion/operations_badges.webp',
+  './images/campaigns/black-feather/immersion/rivershore_headquarters.webp',
+  './images/campaigns/black-feather/immersion/rivershore_hq_night.webp',
+  './images/campaigns/black-feather/immersion/soc_operations_center.webp',
+  './images/campaigns/black-feather/immersion/talon_operations_avatar.webp',
+  './images/campaigns/black-feather/immersion/threat_actor.webp',
   './images/campaigns/black-feather/soc.webp',
   './images/campaigns/black-feather/infrastructure.webp',
   './images/campaigns/black-feather/intelligence.webp',

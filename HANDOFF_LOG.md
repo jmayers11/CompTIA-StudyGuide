@@ -634,3 +634,9 @@ Useful commands:
 - XP keys: cmp:<campaign>:<mission>, cmp:<campaign>:all, cmp:<campaign>:report (progOnce ledger). Badge via campaignBadgeDefs() appended to BADGE_DEFS. TALON via campaignTalonActions().
 - Gaps to raise with the owner: the pack's decisions have length tells and some throwaway distractors; storyline/objectives text was taken from the pack's concept board into data/extras.json; mission art is 244x139 (soft when large); answer keys are in the page source (offline, not tamper-proof).
 
+## Session 92 (2026-12-14, Claude): Operations Campaigns immersive UX
+- New tab 'campaigns' (tools/campaigns/inject_campaigns_tab.py via inject_nav2.py section 12): button, campaigns-tab, campaigns-panel with #campaign-area, switchTab branch, M_BN_GROUP. nav2.js: label/icon 'flag', first in Operations, in `always`, body.ops-wide toggle in nav2Sync.
+- campaigns.js views rewritten: landing, cinematic brief/debrief/exec, 3-panel workstation (cmp-pl/cmp-pc/cmp-pr), mobile tabs (ui.mtab), collapse (ui.hideL/hideR), ui.skipCine, st.briefed/openedTs. Logic functions (grading, XP, storage) unchanged.
+- extras.json immersion block (mission art, locations, narrative, debrief lines, organization, adversary reveal rules, competencies, estimatedTime); make_campaigns.py copies '/images/...' paths into images/campaigns/<id>/immersion/.
+- Unused on purpose: auth_log_analysis, containment_recovery, data_exfiltration, endpoint_compromise, phishing_email_alert, threat_intelligence (text conflicts with evidence).
+

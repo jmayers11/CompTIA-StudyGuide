@@ -2,7 +2,13 @@
   "subtitle": "A multi-mission SOC investigation",
   "difficultyRange": "Progressive (Foundation to Capstone)",
   "storyline": "Rivershore Technologies, a growing fictional technology company, begins to see a series of security incidents that look unrelated. What starts as a routine phishing alert grows into a coordinated intrusion that resembles a fictional threat cluster known as Black Feather. Work the case from the first report to the executive briefing.",
-  "focus": ["Detection", "Analysis", "Investigation", "Response", "Reporting"],
+  "focus": [
+    "Detection",
+    "Analysis",
+    "Investigation",
+    "Response",
+    "Reporting"
+  ],
   "objectives": [
     "Analyze and correlate security logs",
     "Identify and investigate attack indicators",
@@ -22,10 +28,153 @@
     "BF-08": "Present findings and recommendations"
   },
   "reportCriteria": [
-    ["timeline", "Accurate timeline", "Events in order with UTC times and evidence IDs."],
-    ["citations", "Evidence citations", "Each claim points to evidence IDs."],
-    ["scope", "Scope and impact with uncertainty", "Affected assets and accounts, what is known and what is not."],
-    ["containment", "Justified containment and recovery", "Actions taken or recommended, with reasons and validation gates."],
-    ["recs", "Actionable recommendations with owners", "Each recommendation has an owner and a deadline."]
+    [
+      "timeline",
+      "Accurate timeline",
+      "Events in order with UTC times and evidence IDs."
+    ],
+    [
+      "citations",
+      "Evidence citations",
+      "Each claim points to evidence IDs."
+    ],
+    [
+      "scope",
+      "Scope and impact with uncertainty",
+      "Affected assets and accounts, what is known and what is not."
+    ],
+    [
+      "containment",
+      "Justified containment and recovery",
+      "Actions taken or recommended, with reasons and validation gates."
+    ],
+    [
+      "recs",
+      "Actionable recommendations with owners",
+      "Each recommendation has an owner and a deadline."
+    ]
+  ],
+  "estimatedTime": "About 2 to 4 hours (estimate)",
+  "immersion": {
+    "note": "Decorative artwork only. Images that show logs, indicators, reports or numbers are not used, because their contents conflict with the mission evidence.",
+    "hero": "/images/source/operations/black-feather/rivershore_hq_night.webp",
+    "talon": "/images/source/operations/black-feather/talon_operations_avatar.webp",
+    "badges": "/images/source/operations/black-feather/operations_badges.webp",
+    "reportArt": "/images/source/operations/black-feather/final_incident_report.webp",
+    "executiveArt": "/images/source/operations/black-feather/executive_briefing_room.webp",
+    "missionArt": {
+      "BF-01": "/images/source/operations/black-feather/corporate_office.webp",
+      "BF-02": "/images/source/operations/black-feather/soc_operations_center.webp",
+      "BF-03": "/images/source/operations/black-feather/enterprise_datacenter.webp",
+      "BF-04": "/images/source/operations/black-feather/lateral_movement.webp",
+      "BF-05": "/images/source/operations/black-feather/global_threat_map.webp",
+      "BF-06": "/images/source/operations/black-feather/rivershore_hq_night.webp",
+      "BF-07": "/images/source/operations/black-feather/rivershore_headquarters.webp",
+      "BF-08": "/images/source/operations/black-feather/executive_briefing_room.webp"
+    },
+    "locations": {
+      "BF-01": "Rivershore HQ · Finance, floor 4",
+      "BF-02": "Rivershore SOC · Identity desk",
+      "BF-03": "Rivershore HQ · Workstation FIN-07",
+      "BF-04": "Rivershore data center · File services",
+      "BF-05": "Rivershore SOC · Threat intelligence cell",
+      "BF-06": "Rivershore network edge · Proxy and DLP",
+      "BF-07": "Rivershore incident command",
+      "BF-08": "Rivershore HQ · Executive boardroom"
+    },
+    "narrative": {
+      "BF-01": "A finance employee just pressed Report Phish. The gateway let the message through. Start with the headers and what the user did next.",
+      "BF-02": "Identity alerts are arriving for the same employee. Read the sign-ins in order before you decide anything.",
+      "BF-03": "EDR on the finance workstation has a new chain of events. Trace the parent and child processes.",
+      "BF-04": "Authentication logs from the file servers just landed. Watch which account touches which host.",
+      "BF-05": "Threat intelligence sent a bulletin that looks familiar. Weigh each source and check its dates.",
+      "BF-06": "Network monitoring flagged a large outbound transfer. Line up sizes and times before you conclude.",
+      "BF-07": "The incident commander wants a plan, and the business wants its laptop back.",
+      "BF-08": "The executives are in the room. Say what you know, what you do not, and who owns what next."
+    },
+    "debrief": {
+      "BF-01": "The report checked out. The case is open and the user is in scope.",
+      "BF-02": "The account story is clear. Now find out what happened on the machine.",
+      "BF-03": "The workstation is contained. Next, see where the attacker went from there.",
+      "BF-04": "Scope just grew beyond one host. Leadership wants to know who is behind this.",
+      "BF-05": "You have a working hypothesis and hunting indicators. Now assess what may have left the network.",
+      "BF-06": "Legal and privacy are engaged. Time to plan containment and recovery.",
+      "BF-07": "The plan is set and the open items have owners. The executives are waiting.",
+      "BF-08": "Briefing delivered. Write the final incident report to close the operation."
+    },
+    "adversary": {
+      "name": "Black Feather (fictional cluster)",
+      "symbol": "/images/source/operations/black-feather/black_feather_symbol.webp",
+      "image": "/images/source/operations/black-feather/threat_actor.webp",
+      "symbolAfter": "BF-04",
+      "imageAfter": "BF-05",
+      "profile": [
+        "A fictional threat cluster used only in this training story.",
+        "Techniques seen in the case: invoice phishing, MFA push fatigue, inbox-rule hiding and a script loader.",
+        "Attribution in this case stays a hypothesis at low-to-moderate confidence."
+      ]
+    },
+    "organization": {
+      "name": "Rivershore Technologies (fictional)",
+      "image": "/images/source/operations/black-feather/rivershore_headquarters.webp",
+      "facts": [
+        [
+          "Sector",
+          "Technology services"
+        ],
+        [
+          "Headquarters",
+          "Harbor District (fictional)"
+        ],
+        [
+          "Staff",
+          "About 1,200"
+        ],
+        [
+          "Security team",
+          "24x7 SOC, two tiers"
+        ]
+      ]
+    }
+  },
+  "competencies": [
+    [
+      "Detection and triage",
+      [
+        "BF-01",
+        "BF-02"
+      ]
+    ],
+    [
+      "Endpoint and lateral analysis",
+      [
+        "BF-03",
+        "BF-04"
+      ]
+    ],
+    [
+      "Threat intelligence",
+      [
+        "BF-05"
+      ]
+    ],
+    [
+      "Impact assessment",
+      [
+        "BF-06"
+      ]
+    ],
+    [
+      "Response and recovery",
+      [
+        "BF-07"
+      ]
+    ],
+    [
+      "Executive communication",
+      [
+        "BF-08"
+      ]
+    ]
   ]
 }
