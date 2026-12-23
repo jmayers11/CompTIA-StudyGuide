@@ -289,5 +289,12 @@ exec(open(os.path.join(APP, 'tools', 'nav2', 'jirsn_inject.py'), encoding='utf-8
 # ---------- 15) Content-rights cleanup: notes, rewritten questions, naming, About & Legal ----------
 exec(open(os.path.join(APP, 'tools', 'content_rights', 'inject_content_rights.py'), encoding='utf-8').read())
 
+# ---------- 16) First Five Minutes (tools/welcome/) ----------
+exec(open(os.path.join(APP, 'tools', 'welcome', 'inject_welcome.py'), encoding='utf-8').read())
+
+# ---------- 17) Explanations for older questions (banks/explanations.json, by question ID) ----------
+_ex = json.load(open(os.path.join(APP, 'banks', 'explanations.json'), encoding='utf-8'))
+block('  /* EXPLANATIONS_START */', '/* EXPLANATIONS_END */', '  /* EXPLANATIONS_START */\n  /* Reasons for older questions that had none; source of truth is banks/explanations.json. An existing reason always wins. */\n  const EXPLANATIONS = ' + json.dumps(_ex, ensure_ascii=False).replace('</', '<\\/') + ';\n  (function(){ const qh = t => { t = String(t || \'\'); let x = 5381; for(let k = 0; k < t.length; k++) x = ((x << 5) + x + t.charCodeAt(k)) >>> 0; return \'#\' + x.toString(36) + t.length.toString(36); };\n    [RAW_QUESTION_BANK, RAW_CYSA_BANK].forEach(b => b.forEach(q => { if(q.why || q.explanation) return; const e = EXPLANATIONS[q.oid || qh(q.question)]; if(e) q.why = e; })); })();\n  /* EXPLANATIONS_END */\n', '  const STATIC_QUESTION_BANK = RAW_QUESTION_BANK.map(q => ({\n')
+
 open(BASE, 'w', encoding='utf-8', newline='\n').write(h)
 print('nav2 applied to base:', 'id="nav2-shell"' in h, '| js', 'NAV2_END' in h, '| css', 'NAV2_CSS_END' in h)

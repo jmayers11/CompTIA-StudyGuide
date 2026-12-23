@@ -10,6 +10,21 @@ Useful commands:
 
 
 
+
+
+## 2026-12-23 — Explanations for every CySA+ and Network+ question
+- 781 short, original explanations added (Network+ 504, CySA+ 277). Security+ already had them all. Source: banks/explanations.json, keyed by question ID; an existing reason always wins.
+- Five questions reworded (one doubtful WAN question, four that referred to an exam note, tip or study guide). Same IDs.
+- Still without explanations: A+ Core 1 (159) and A+ Core 2 (209).
+- Tests: tests/welcome.test.js (22). sw.js v48.
+
+## 2026-12-23 — First Five Minutes: welcome page, first case, level check, link preview
+- New visitors (no track, no saved progress) see a welcome page with three choices: first case, Find my level, or choose a certification. Existing users go straight to the app. Reopen from Settings > Welcome page.
+- First case "The Invoice Rule": five decisions with hints and an after-action report. 25 XP once.
+- Find my level: 15 CySA+ questions from outside the practice exams (5/4/4/2 by domain), unofficial level, first-week plan, exam-date hand-off to the Study Planner, reasons for every answer. Results go to the normal history.
+- Link preview: description, Open Graph tags and images/social-card.jpg. Boot screen greets new users correctly.
+- Source: tools/welcome/. New key cybersec_welcome_v1 (in Backup and storage repair). Tests: tests/welcome.test.js (19). sw.js v47.
+
 ## 2026-12-23 — Course-derived questions retired, Linux Fundamentals merged into Linux+
 - Removed 759 quiz-only questions first written from third-party course notes (CySA+ 587, Security+ 160, Network+ 12). Practice exams are unchanged. IDs: banks/retired_questions.json.
 - Six Network+ port-check questions used in practice exams were rewritten with the same IDs.
