@@ -78,10 +78,11 @@
   }
   function nav2Load(){
     try{ const r = JSON.parse(localStorage.getItem('cybersec_nav_v1'));
-      if(r && typeof r === 'object' && !Array.isArray(r)) return { rail: !!r.rail, closed: Array.isArray(r.closed) ? r.closed.filter(x => typeof x === 'string').slice(0, 20) : ['more'] }; }catch(e){}
-    return { rail: false, closed: ['more'] };
+      if(r && typeof r === 'object' && !Array.isArray(r)) return { rail: !!r.rail, closed: Array.isArray(r.closed) ? r.closed.filter(x => typeof x === 'string').slice(0, 20) : ['more'],
+        simple: r.simple === true, used: Array.isArray(r.used) ? r.used.filter(x => typeof x === 'string').slice(0, 30) : [] }; }catch(e){}
+    return { rail: false, closed: ['more'], simple: false, used: [] };
   }
-  function nav2Save(s){ try{ lsSet('cybersec_nav_v1', JSON.stringify({ rail: !!s.rail, closed: s.closed || [] })); }catch(e){} }
+  function nav2Save(s){ try{ lsSet('cybersec_nav_v1', JSON.stringify({ rail: !!s.rail, closed: s.closed || [], simple: !!s.simple, used: s.used || [] })); }catch(e){} }
   function nav2Rank(level){ let r = 'Recruit'; nav2Meta().ranks.forEach(([min, name]) => { if(level >= min) r = name; }); return r; }
   function nav2CertCode(){ const c = nav2Meta().certs[activeTrack]; return c ? (c[1].split(' · ')[1] || c[0]) : nav2CertShort(); }
   function nav2CertShort(){ const c = nav2Meta().certs[activeTrack]; return c ? c[0].replace(/^CompTIA /, '') : (TRACKS[activeTrack] ? TRACKS[activeTrack].label : ''); }
@@ -103,6 +104,15 @@
       b.setAttribute('data-act', act); b.setAttribute('data-tip', label); b.innerHTML = navIcon(icon) + `<span class="nav2-label">${escapeHtml(label)}</span>`; a[act] = b; });
     return (nav2Acts.a = a);
   }
+  /* Simple menu (new users): the essentials for the chosen certification, plus any other tool the person opens.
+     Existing users keep the full menu. The switch is in the menu itself and in Settings. */
+  function nav2Essentials(track){
+    const extra = { cysa: ['soc'], security_plus: ['jobsim'], network_plus: ['jobsim'], linux_plus: ['climastery'] }[track] || [];
+    return [['s-start', 'Start', ['home']], ['s-learn', 'Learn', ['academy', 'notes', 'flashcards']], ['s-practice', 'Practice', ['quizzes'].concat(extra, ['campaigns'])],
+      ['s-exams', 'Exams', ['exam']], ['s-progress', 'Progress', ['readiness', 'dashboard']]];
+  }
+  function nav2SimpleTabs(track){ const t = new Set(); nav2Essentials(track).forEach(x => x[2].forEach(k => t.add(k))); nav2Load().used.forEach(k => t.add(k)); return t; }
+  function nav2SetSimple(on){ const st = nav2Load(); st.simple = !!on; nav2Save(st); try{ nav2BuildSections(activeTrack); }catch(e){} try{ mBottomNavSync(currentView); }catch(e){} }
   function nav2BuildSections(track){
     const bar = document.getElementById('tab-bar'); if(!bar || !bar.querySelectorAll) return;
     const M = nav2Meta(), st = nav2Load(), acts = nav2Acts();
@@ -121,6 +131,18 @@
       const list = document.createElement('div'); list.className = 'nav2-list'; list.id = 'nav2-list-' + id; if(!open) list.hidden = true;
       items.forEach(x => list.appendChild(x)); sec.appendChild(list); bar.appendChild(sec);
     };
+    document.body.classList.toggle('nav-simple', st.simple);
+    if(st.simple){
+      nav2Essentials(track).forEach(([id, title, tabs]) => mk(id, title, tabs.map(t => { if(btns[t] && !used.has(t)){ used.add(t); return btns[t]; } return null; })));
+      mk('s-used', 'Tools you\u2019ve opened', st.used.filter(t => btns[t] && !used.has(t)).map(t => { used.add(t); return btns[t]; }));
+      const total = Object.keys(btns).length, b = document.createElement('button'); b.type = 'button'; b.className = 'nav2-item nav2-all'; b.setAttribute('data-menu', 'full'); b.setAttribute('data-tip', 'Show all ' + total + ' tools');
+      b.innerHTML = navIcon('chevrons-up-down') + `<span class="nav2-label">Show all ${total} tools</span>`;
+      mk('s-more', 'More', [b, acts.settings]);
+      /* buttons that aren't shown stay in the page, hidden, so search, links and shortcuts can still open them */
+      const rest = document.createElement('div'); rest.hidden = true; rest.id = 'nav2-rest'; Object.keys(btns).forEach(t => { if(!used.has(t)) rest.appendChild(btns[t]); }); bar.appendChild(rest);
+      nav2Cert(); try{ nav2Sync(typeof currentView !== 'undefined' ? currentView : 'home'); }catch(e){}
+      return;
+    }
     M.sections.forEach(([id, title, tabs]) => mk(id, title, tabs.map(t => {
       if(t.charAt(0) === '@') return acts[t.slice(1)];
       if(btns[t] && rel.has(t) && !used.has(t)){ used.add(t); return btns[t]; } return null; })));
@@ -130,6 +152,8 @@
     try{ nav2Sync(typeof currentView !== 'undefined' ? currentView : 'home'); }catch(e){}
   }
   function nav2Sync(tab){
+    /* simple menu: a tool opened from search or a link joins the menu */
+    try{ const st = nav2Load(); if(st.simple && activeTrack && document.querySelector('#nav2-rest .tab-btn[data-tab="' + tab + '"]')){ st.used = st.used.filter(x => x !== tab).concat(tab); nav2Save(st); nav2BuildSections(activeTrack); return; } }catch(e){}
     try{ const tp = document.getElementById('talon-panel'); if(tp && tp.classList.contains('open')) setTimeout(talonRender, 0); }catch(e){}
     try{ jxSync(tab); }catch(e){}
     try{ document.body.classList.toggle('ops-wide', ['home', 'campaigns', 'soc', 'invest', 'analyst', 'recognition', 'reconops', 'jobsim', 'attacks', 'cmdquery', 'climastery', 'dashboard', 'readiness'].includes(tab)); }catch(e){}
@@ -245,6 +269,7 @@
       if(t.closest('#nav2-cert-btn')){ const pop = document.getElementById('nav2-cert-pop'); nav2CertOpen(!pop || pop.hidden); return; }
       const opt = t.closest('.nav2-cert-opt');
       if(opt){ const k = opt.getAttribute('data-track'); nav2CertOpen(false); if(k && k !== activeTrack) setActiveTrack(k); const b = document.getElementById('nav2-cert-btn'); if(b && b.focus) b.focus(); if(mIsShell()) mSetDrawer(false); return; }
+      const mn = t.closest('[data-menu]'); if(mn){ nav2SetSimple(mn.getAttribute('data-menu') !== 'full'); const f = document.querySelector('#tab-bar .nav2-sec-head'); if(f && f.focus) f.focus(); return; }
       const act = t.closest('.nav2-act'); if(act){ nav2DoAct(act.getAttribute('data-act')); }
     });
     sb.addEventListener('keydown', e => {

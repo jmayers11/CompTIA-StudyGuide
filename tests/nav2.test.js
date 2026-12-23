@@ -38,7 +38,7 @@ const windowObj = new Proxy({ localStorage, document, addEventListener(){}, remo
   { get(t, p){ if(p in t) return t[p]; if(p in globalThis) return globalThis[p]; return anything(); } });
 
 const BASE = code;
-const hooked = BASE.replace(/\}\)\(\);\s*$/, '  ;globalThis.__hooks = { nav2Meta, nav2Rank, nav2Load, dataSheetHtml, settingsSheetHtml, M_TAB_NAMES, NAV_LAYOUTS, BACKUP_KEYS, ONBOARDING_STEPS };\n})();');
+const hooked = BASE.replace(/\}\)\(\);\s*$/, '  ;globalThis.__hooks = { nav2Essentials, nav2SimpleTabs, nav2SetSimple, nav2Save, mSubnavTabs, NAV_LAYOUTS, TRACKS, nav2Meta, nav2Rank, nav2Load, dataSheetHtml, settingsSheetHtml, M_TAB_NAMES, NAV_LAYOUTS, BACKUP_KEYS, ONBOARDING_STEPS };\n})();');
 globalThis.pdfjsLib = anything(); globalThis.JSZip = anything(); globalThis.sessionStorage = localStorage; globalThis.getComputedStyle = () => anything(); globalThis.HTMLElement = function(){}; globalThis.Element = function(){};
 class Ev { constructor(t){ this.type = t; } }
 let pendingReader = null;
@@ -71,6 +71,16 @@ try{
   ok('no emoji in nav labels', Object.values(M.labels).concat(M.acts.map(a => a[1])).every(l => !/[\u{1F300}-\u{1FAFF}☀-➿]/u.test(l)));
   ok('every certification track has selector text', Object.keys(M.certs).length === 7 && Object.values(M.certs).every(c => c[0] && c[2]));
   ok('analyst rank is derived from level', H.nav2Rank(1) === 'Recruit' && H.nav2Rank(4) === 'Recruit' && H.nav2Rank(5) === 'Junior Analyst' && H.nav2Rank(12) === 'SOC Analyst' && H.nav2Rank(25) === 'Threat Hunter' && H.nav2Rank(30) === 'Incident Commander' && H.nav2Rank(40) === 'Redtail Elite');
+  // simple menu
+  const tr = Object.keys(H.TRACKS), flat = t => [].concat(...H.nav2Essentials(t).map(x => x[2]));
+  ok('simple menu: 9 to 11 real tools per certification, no repeats, plain section names', tr.every(t => { const f = flat(t); return f.length >= 9 && f.length <= 11 && new Set(f).size === f.length && f.every(k => btnTabs.has(k)); }) && H.nav2Essentials('cysa').map(x => x[1]).join() === 'Start,Learn,Practice,Exams,Progress');
+  ok('existing users keep the full menu', boot({ cybersec_track_v1: 'cysa' }).nav2Load().simple === false && boot({ cybersec_track_v1: 'cysa', cybersec_nav_v1: '{"rail":true,"closed":["more"]}' }).nav2Load().simple === false);
+  ok('damaged simple-menu data is ignored', (() => { const X = boot({ cybersec_track_v1: 'cysa', cybersec_nav_v1: '{"simple":"yes","used":"x"}' }).nav2Load(); return X.simple === false && Array.isArray(X.used); })());
+  const Z = boot({ cybersec_track_v1: 'cysa', cybersec_nav_v1: '{"rail":true,"closed":["more"],"simple":true,"used":["acronyms"]}' });
+  ok('phone sub-tabs match the simple menu, plus opened tools', (() => { const a = Z.mSubnavTabs('quizzes'); return a.includes('quizzes') && a.includes('soc') && a.includes('campaigns') && a.includes('acronyms') && !a.includes('analyst') && !a.includes('cmdquery'); })());
+  Z.nav2SetSimple(false);
+  ok('switching to the full menu keeps other menu settings', (() => { const a = Z.nav2Load(); return a.simple === false && a.rail === true && a.used.join() === 'acronyms' && Z.mSubnavTabs('quizzes').includes('analyst'); })());
+  ok('menu switch in Settings and a Show all button in the menu', /data-set="menu"/.test(Z.settingsSheetHtml()) && /data-menu', 'full'/.test(html));
   const st = H.nav2Load();
   ok('corrupted nav preferences fall back safely', typeof st.rail === 'boolean' && Array.isArray(st.closed));
   ok('nav preference key is backed up', H.BACKUP_KEYS.includes('cybersec_nav_v1'));

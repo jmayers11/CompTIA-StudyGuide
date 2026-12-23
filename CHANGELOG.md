@@ -4,6 +4,11 @@
 
 
 
+
+## 2026-12-23 — Simple menu for new users
+- New visitors start with about 10 essentials (Start, Learn, Practice, Exams, Progress). Other tools join "Tools you've opened" when used. "Show all 23 tools" in the menu; Settings > Menu switches Simple/Full. Phone sub-tabs match.
+- Existing users keep the full menu. Stored in cybersec_nav_v1 (simple, used). Code: tools/nav2/nav2.js, tools/welcome/inject_welcome.py. Tests: tests/nav2.test.js (35). sw.js v49.
+
 ## 2026-12-23 — Explanations for every CySA+ and Network+ question
 - 781 short, original explanations added (Network+ 504, CySA+ 277). Security+ already had them all. Source: banks/explanations.json, keyed by question ID; an existing reason always wins.
 - Five questions reworded (one doubtful WAN question, four that referred to an exam note, tip or study guide). Same IDs.

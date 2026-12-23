@@ -502,4 +502,8 @@
   .jx-pick-t{ font-weight:700; font-size:14px; color:var(--text); } body:not(.theme-light) .jx-pick-t{ color:#e8eef5; }
   .jx-pick-s{ font-size:12px; color:#8fa3b8; line-height:1.35; }
   .jx-pick.ext .jx-pick-t{ color:#8fd9ec; }
+  /* simple menu */
+  #sidebar.nav2 .nav2-all{ border:1px dashed var(--border); color:var(--text); font-weight:600; margin-bottom:4px; }
+  #sidebar.nav2 .nav2-all:hover{ border-color:var(--accent); }
+  #nav2-rest[hidden]{ display:none !important; }
   /* NAV2_CSS_END */
