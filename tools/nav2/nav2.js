@@ -72,7 +72,7 @@
       certs: { cysa: ['CompTIA CySA+', 'Cybersecurity Analyst · CS0-004', 'CS+'], security_plus: ['CompTIA Security+', 'Security fundamentals · SY0-701', 'S+'],
         network_plus: ['CompTIA Network+', 'Networking · N10-009', 'N+'], securityx: ['CompTIA SecurityX', 'Security architect · CAS-005', 'SX'],
         cloud_plus: ['CompTIA Cloud+', 'Cloud operations · CV0-004', 'C+'], linux_plus: ['CompTIA Linux+', 'Linux administration · XK0-006', 'L+'],
-        secai: ['CompTIA SecAI+', 'AI security · CY0-001', 'AI+'], linux_fundamentals: ['Linux Fundamentals', 'Hack The Box path', 'LF'] },
+        secai: ['CompTIA SecAI+', 'AI security · CY0-001', 'AI+'] },
       ranks: [[1, 'Recruit'], [5, 'Junior Analyst'], [10, 'SOC Analyst'], [20, 'Threat Hunter'], [30, 'Incident Commander'], [40, 'Redtail Elite']]
     });
   }
@@ -83,6 +83,7 @@
   }
   function nav2Save(s){ try{ lsSet('cybersec_nav_v1', JSON.stringify({ rail: !!s.rail, closed: s.closed || [] })); }catch(e){} }
   function nav2Rank(level){ let r = 'Recruit'; nav2Meta().ranks.forEach(([min, name]) => { if(level >= min) r = name; }); return r; }
+  function nav2CertCode(){ const c = nav2Meta().certs[activeTrack]; return c ? (c[1].split(' · ')[1] || c[0]) : nav2CertShort(); }
   function nav2CertShort(){ const c = nav2Meta().certs[activeTrack]; return c ? c[0].replace(/^CompTIA /, '') : (TRACKS[activeTrack] ? TRACKS[activeTrack].label : ''); }
   /* reusable nav row: an existing tab button gets an icon and a label; an action row is created once */
   function nav2Enhance(btn){
@@ -191,7 +192,7 @@
     return `<div class="st-panel" role="dialog" aria-modal="true" aria-labelledby="dm-title">
       <div class="st-head"><h2 id="dm-title"><img class="jx-thumb" src="assets/jirsn/cards/data.webp" alt="" width="40" height="40">Data Management</h2><button type="button" class="st-x" id="st-close" aria-label="Close data management">✕</button></div>
       <div class="st-note">Everything is stored in this browser on this device. Back up regularly, and restore the file on another device to move your progress.</div>
-      <div class="dm-stats"><div><strong>${nNotes}</strong><span>notes</span></div><div><strong>${nav2StorageKb()} KB</strong><span>saved data</span></div><div><strong>${escapeHtml(nav2CertShort() || 'None')}</strong><span>active track</span></div></div>
+      <div class="dm-stats"><div><strong>${nNotes}</strong><span>notes</span></div><div><strong>${nav2StorageKb()} KB</strong><span>saved data</span></div><div><strong>${escapeHtml(nav2CertCode() || 'None')}</strong><span>active track</span></div></div>
       <div class="st-group">Full backup</div>
       ${row('Back up everything', 'Downloads one .json file with your notes, progress, exams, flashcards and settings.', '<button type="button" class="btn st-btn" data-act="backup">Download backup</button>')}
       ${row('Restore from a backup', 'Loads a backup file you saved earlier.', '<button type="button" class="btn st-btn" data-act="restore">Choose file</button>')}

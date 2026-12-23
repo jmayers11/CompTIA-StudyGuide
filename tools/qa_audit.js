@@ -134,7 +134,7 @@ function flagItem(q){
 
 // ---------- load banks ----------
 const BANKS = { network_plus: 'RAW_QUESTION_BANK', security_plus: 'RAW_SECPLUS_BANK', aplus_core1: 'RAW_APLUS_CORE1_BANK', aplus_core2: 'RAW_APLUS_CORE2_BANK',
-  linux_fundamentals: 'RAW_LINUXFUND_BANK', cysa: 'RAW_CYSA_BANK', secai: 'RAW_SECAI_BANK', linux_plus: 'RAW_LINUXPLUS_BANK', cloud_plus: 'RAW_CLOUDPLUS_BANK', securityx: 'RAW_SECURITYX_BANK' };
+  cysa: 'RAW_CYSA_BANK', secai: 'RAW_SECAI_BANK', linux_plus: 'RAW_LINUXPLUS_BANK', cloud_plus: 'RAW_CLOUDPLUS_BANK', securityx: 'RAW_SECURITYX_BANK' };
 const banks = {};
 for(const [k, v] of Object.entries(BANKS)){ const b = lit(v); if(b) banks[k] = b.map(q => Object.assign({}, q)); }
 // apply the CySA+ exhibit rewrites exactly as the app does at load time

@@ -8,6 +8,23 @@ Useful commands:
 
 ---
 
+
+
+## 2026-12-23 — Course-derived questions retired, Linux Fundamentals merged into Linux+
+- Removed 759 quiz-only questions first written from third-party course notes (CySA+ 587, Security+ 160, Network+ 12). Practice exams are unchanged. IDs: banks/retired_questions.json.
+- Six Network+ port-check questions used in practice exams were rewritten with the same IDs.
+- Linux Fundamentals track removed (494 questions, 13 PBQs). Its 10 original notes are now "Linux+ Basics". A saved Linux Fundamentals track opens Linux+, the user's own notes move there, and old exam results stay in the history.
+- Retired questions also leave the saved review queue. Tests: tests/note-rename.test.js (17 checks). sw.js cache v46.
+
+## 2026-12-23 — Content cleanup, CompTIA naming, About & Legal
+- Built-in notes: 131 notes retired (third-party course material and class logistics), 157 kept with neutral titles and labels, about 40 passages reworded, 23 original notes added (180 total). Source of truth: banks/notes/seed_notes.json + tools/content_rights/new_notes.py.
+- Saved notes: unedited copies of retired notes are removed on load; edited copies stay with the user's text; renamed notes follow the new title. Replacement notes are added once for affected tracks. Tests: tests/note-rename.test.js (12 checks).
+- Questions: 37 rewritten with original wording, same question IDs, practice exams and history unchanged. A few others had a course name or "according to the text" removed. Source: tools/content_rights/question_rewrites.py.
+- Naming: certification names now read "CompTIA ..." in the certification lists, selectors, page headers and Academy titles; the phone header chip shows the exam code.
+- Settings > About & Legal: independence statement, trademarks, draft terms and draft privacy notice; a short notice on the track picker.
+- Deploy gate: build.py --deploy runs tools/content_rights/check_copied_text.py and stops if text is too close to a local reference file. Standard facts can be allowed in allowed_phrases.json after review.
+- sw.js cache v45.
+
 ## 2026-12-14 — Study Notes domain chooser, Flashcards deck chooser
 - Study Notes: "Browse by domain" cards above the list (All notes, each official domain of the active track, Other notes) with real note counts. Picking one filters the list; search and tag filters still apply on top. The choice is per track and not stored.
 - Flashcards: "Choose a deck" cards (My notes, Quick Recall, Built-in bank, Due for review, Acronyms) with real counts. They drive the existing source buttons; Acronyms opens the Acronym Library. Nothing removed.

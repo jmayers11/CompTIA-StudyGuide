@@ -1,5 +1,5 @@
 # CompTIA-StudyGuide
-CompTIA Study Guide App: a single-file, offline-capable study app (`index.html` + `sw.js`) for Network+, Security+, CySA+, A+ and Linux Fundamentals, with notes, quizzes, flashcards, exam mode, Cold Run mock exams and PBQs.
+CompTIA Study Guide App: a single-file, offline-capable study app (`index.html` + `sw.js`) for Network+, Security+, CySA+, A+, Linux+, Cloud+, SecurityX and SecAI+, with notes, quizzes, flashcards, exam mode, Cold Run mock exams and PBQs.
 
 Live: https://jmayers11.github.io/CompTIA-StudyGuide/
 
@@ -32,7 +32,7 @@ The old selector kept a rolling list of the last 250 questions served (about 3 e
 - Strict and Balanced never select on correctness.
 - When the pool runs low, rules relax one tier at a time. Domain weighting stays intact and an exam is never refused.
 - Question IDs are a fingerprint of the question text: the same hash the old recent-exam list used. That list is imported once, so existing history carries over.
-- 91 networking-basics and packet-tool questions (from the HTB traffic-analysis notes) are kept in the bank but left out of Security+ exams unless you tick *Include supplemental packet-analysis questions*.
+- Some recall-style questions are kept for quizzes and left out of Security+ exams unless you opt in.
 - After each exam, a *Question freshness* panel shows:
   - new vs repeated questions
   - % unique

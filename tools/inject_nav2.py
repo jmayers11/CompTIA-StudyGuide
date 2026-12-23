@@ -97,8 +97,8 @@ once("""    mRestoreMoved();
       document.body.classList.toggle('nav2-ctxcol', !shell && !!(el && box) && (tab === 'notes' || tab === 'planner'));
     }""", 'nav2: the tab\'s own controls live in the main area')
 once("    if(tr) tr.textContent = badge ? badge.textContent.replace(/\\s*track$/i, '') : '';",
-     "    if(tr) tr.textContent = (typeof nav2CertShort === 'function' && activeTrack) ? nav2CertShort() : (badge ? badge.textContent.replace(/\\s*track$/i, '') : '');",
-     "typeof nav2CertShort === 'function'")
+     "    if(tr) tr.textContent = (typeof nav2CertCode === 'function' && activeTrack) ? nav2CertCode() : (badge ? badge.textContent.replace(/\\s*track$/i, '') : '');",
+     "typeof nav2CertCode === 'function'")
 # Settings: Appearance group with Redtail, data actions move into Data Management
 once("    const theme = document.body.classList.contains('theme-light') ? 'light' : document.body.classList.contains('theme-violet') ? 'violet' : 'dark';",
      "    const theme = document.body.classList.contains('theme-light') ? 'light' : document.body.classList.contains('theme-violet') ? 'violet' : document.body.classList.contains('theme-redtail') ? 'redtail' : 'dark';",
@@ -227,24 +227,7 @@ h = re.sub(r"(<h[234][^>]*>)\s*(📋|🔌|🛡️|🧪|🔤|🧠|🧾|🖥️|�
 
 once('    <div id="nav2-legacy" hidden>', '    <!-- Original sidebar controls, kept hidden: scripts, shortcuts and tests still use their IDs. The visible versions are in the sidebar System section and Data Management. -->\n    <div id="nav2-legacy" hidden aria-hidden="true">', 'id="nav2-legacy" hidden aria-hidden="true"')
 
-# ---------- 8) built-in note renamed (no third-party course names); saved copies follow the new name ----------
-_OLD_T = "Network+ Gap-Fill: PoE Power Modes, Ethernet Frame Fields & Fiber Optics Math (Professor Messer Course Notes)"
-_NEW_T = "Network+ Gap-Fill: PoE Power Modes, Ethernet Frame Fields & Fiber Optics Math"
-_OLD_M = "CompTIA Network+ N10-009 — Professor Messer Course Notes Gap-Fill"
-_NEW_M = "CompTIA Network+ N10-009 — Gap-Fill"
-once("      topic: '" + _OLD_T + "',\n      module: '" + _OLD_M + "',", "      topic: '" + _NEW_T + "',\n      module: '" + _NEW_M + "',", "      topic: '" + _NEW_T + "',")
-once("""  function hydrateNotes(list){
-    const seeds = getSeedByTopic();
-    list.forEach(n => {
-""", """  /* Built-in notes that were renamed: old title -> [new title, old module, new module]. Saved copies are
-     renamed on load so their stored text still matches the built-in note. */
-  const SEED_TOPIC_RENAMES = { '""" + _OLD_T + """': ['""" + _NEW_T + """', '""" + _OLD_M + """', '""" + _NEW_M + """'] };
-  function hydrateNotes(list){
-    const seeds = getSeedByTopic();
-    list.forEach(n => {
-      if(n && SEED_TOPIC_RENAMES[n.topic]){ const r = SEED_TOPIC_RENAMES[n.topic]; n.topic = r[0]; if(n.module === r[1]) n.module = r[2]; }
-""", "const SEED_TOPIC_RENAMES = {")
-
+# ---------- 8) (moved) built-in note titles are handled in section 15 ----------
 
 # ---------- 9) Study-Bot avatar: the owner's red-tailed hawk badge (tools/make_bot_avatar.py) ----------
 once('<div id="bot-mascot" title="Study bot">🤖</div>',
@@ -302,6 +285,9 @@ exec(open(os.path.join(APP, 'tools', 'nav2', 'home_wide.py'), encoding='utf-8').
 
 # ---------- 14) JIRSN redesign (tools/nav2/jirsn_inject.py) ----------
 exec(open(os.path.join(APP, 'tools', 'nav2', 'jirsn_inject.py'), encoding='utf-8').read())
+
+# ---------- 15) Content-rights cleanup: notes, rewritten questions, naming, About & Legal ----------
+exec(open(os.path.join(APP, 'tools', 'content_rights', 'inject_content_rights.py'), encoding='utf-8').read())
 
 open(BASE, 'w', encoding='utf-8', newline='\n').write(h)
 print('nav2 applied to base:', 'id="nav2-shell"' in h, '| js', 'NAV2_END' in h, '| css', 'NAV2_CSS_END' in h)

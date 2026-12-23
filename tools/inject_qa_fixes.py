@@ -8,7 +8,7 @@ import sys, os, json, glob, importlib.util
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'index_backup_2026-12-01_before-academy.html')
 CERTS = {'network_plus': 'RAW_QUESTION_BANK', 'security_plus': 'RAW_SECPLUS_BANK', 'aplus_core1': 'RAW_APLUS_CORE1_BANK', 'aplus_core2': 'RAW_APLUS_CORE2_BANK',
-         'linux_fundamentals': 'RAW_LINUXFUND_BANK', 'cysa': 'RAW_CYSA_BANK', 'secai': 'RAW_SECAI_BANK', 'linux_plus': 'RAW_LINUXPLUS_BANK',
+         'cysa': 'RAW_CYSA_BANK', 'secai': 'RAW_SECAI_BANK', 'linux_plus': 'RAW_LINUXPLUS_BANK',
          'cloud_plus': 'RAW_CLOUDPLUS_BANK', 'securityx': 'RAW_SECURITYX_BANK'}
 FX = {}
 OVERRIDES = []
@@ -51,7 +51,7 @@ def put(h, tag, anchor, js):
         return h[:a] + js + h[b:]
     assert h.count(anchor) == 1, anchor
     i = h.index(anchor); return h[:i] + js.lstrip('\n') + h[i:]
-early = ['network_plus', 'security_plus', 'aplus_core1', 'aplus_core2', 'linux_fundamentals', 'cysa']
+early = ['network_plus', 'security_plus', 'aplus_core1', 'aplus_core2', 'cysa']
 h = put(h, 'A', '  const STATIC_QUESTION_BANK = RAW_QUESTION_BANK.map(', block(early, True))
 h = put(h, 'B', '  const QUESTION_BANKS = {\n', block([c for c in CERTS if c not in early], False))
 open(BASE, 'w', encoding='utf-8').write(h)

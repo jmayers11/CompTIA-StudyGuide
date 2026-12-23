@@ -24,10 +24,10 @@ check('correct option never more than 1.3x the longest distractor', bad.length =
 check('correct option longest in at most 50% of questions', longest / bank.length <= 0.5, `${longest}/${bank.length}`);
 const pos = [0, 0, 0, 0]; bank.forEach(q => pos[q.correct[0]]++);
 check('no answer position used more than 40%', Math.max(...pos) / bank.length <= 0.4, pos.join('/'));
-check('track defined', /cloud_plus: \{ label: 'Cloud\+', icon: '[^']+', cert: 'cloud_plus'/.test(h));
-check('certification: 90 questions, 90 minutes, passing 750', /cloud_plus: \{ label: 'Cloud\+ \(CV0-004\)', passingScore: 750, domains: CLOUDPLUS_DOMAINS, examQuestions: 90, examMinutes: 90 \}/.test(h));
+check('track defined', /cloud_plus: \{ label: 'CompTIA Cloud\+', icon: '[^']+', cert: 'cloud_plus'/.test(h));
+check('certification: 90 questions, 90 minutes, passing 750', /cloud_plus: \{ label: 'CompTIA Cloud\+ \(CV0-004\)', passingScore: 750, domains: CLOUDPLUS_DOMAINS, examQuestions: 90, examMinutes: 90 \}/.test(h));
 check('bank registered with objectives', /cloud_plus: transformBank\(RAW_CLOUDPLUS_BANK\)\.map/.test(h));
-check('exam and note selectors list Cloud+', (h.match(/<option value="cloud_plus">Cloud\+ \(CV0-004\)<\/option>/g) || []).length >= 2);
+check('exam and note selectors list Cloud+', (h.match(/<option value="cloud_plus">CompTIA Cloud\+ \(CV0-004\)<\/option>/g) || []).length >= 2);
 check('readiness config for CV0-004', /cloud_plus: \{ code: 'CV0-004'/.test(h) && /const CLOUDPLUS_OBJS = \[/.test(h));
 const pq0 = h.indexOf('/* CLOUDPLUS_PBQ_START */'), pq1 = h.indexOf('/* CLOUDPLUS_PBQ_END */');
 const PBQ = pq0 > 0 ? h.slice(pq0, pq1).split('\n').filter(l => l.includes('/* Cloud+ */')).map(l => JSON.parse(l.replace('/* Cloud+ */', '').trim().replace(/,$/, ''))) : [];
@@ -50,6 +50,6 @@ check('other tracks\' practice exams kept', (ALLF.secai || []).length === 5 && (
 const ac0 = h.indexOf('const ACRONYMS = ['), ac1 = h.indexOf('];\n', ac0);
 const clSet = JSON.parse(h.slice(ac0 + 17, ac1 + 1)).filter(x => x.sets.includes('cl'));
 check('Cloud+ acronym set has 100+ entries with Cloud+ meaning, description and scenario', clSet.length >= 100 && clSet.every(x => x.exp.cl && x.desc && x.scen));
-check('Cloud+ acronyms listed, default on the track and in the menu', /cl: 'Cloud\+ CV0-004'/.test(h) && /<option value="cl">Cloud\+ CV0-004 \(\d+\)<\/option>/.test(h) && /activeTrack === 'cloud_plus' \? 'cl'/.test(h) && /cloud_plus: \[\['Learn', \[[^\]]*'acronyms'/.test(h));
+check('Cloud+ acronyms listed, default on the track and in the menu', /cl: 'Cloud\+ CV0-004'/.test(h) && /<option value="cl">CompTIA Cloud\+ CV0-004 \(\d+\)<\/option>/.test(h) && /activeTrack === 'cloud_plus' \? 'cl'/.test(h) && /cloud_plus: \[\['Learn', \[[^\]]*'acronyms'/.test(h));
 console.log(`cloudplus-bank: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

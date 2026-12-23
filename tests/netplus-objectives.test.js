@@ -23,7 +23,7 @@ function arr(name) {
 }
 const bank = arr('RAW_QUESTION_BANK');
 // Questions about the exam itself (length, time, scoring, PBQ strategy) have no content objective.
-const EXAM_FORMAT = /N10-009\) (has up to|exam is scored)|total time allowed for the CompTIA Network\+|performance-based question \(PBQ\), what is generally the best first step/;
+const EXAM_FORMAT = /N10-009\) (has up to|exam is scored)|total time allowed for the CompTIA Network\+|performance-based question \(PBQ\), what is generally the best first step|N10-009 exam\. What is the maximum number of questions|finish the CompTIA Network\+ N10-009 exam|performance-based question opens with/;
 const untagged = bank.filter(q => !q.obj && !EXAM_FORMAT.test(q.question));
 check('every Network+ question has an objective tag', untagged.length === 0, untagged.slice(0, 3).map(q => q.question.slice(0, 60)).join(' | '));
 const badObj = bank.filter(q => q.obj && !valid.has(q.obj));

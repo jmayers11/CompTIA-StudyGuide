@@ -1,0 +1,17 @@
+  /* LEGAL_START */
+  /* About & Legal sheet (Settings sheet pattern). Draft text; have a lawyer review it before selling the app. */
+  function legalSheetHtml(){
+    const sec = (id, t, ps) => `<details class="lg-sec"${id === 'about' ? ' open' : ''}><summary>${t}</summary>${ps.map(p => `<p>${p}</p>`).join('')}</details>`;
+    return `<div class="st-panel" role="dialog" aria-modal="true" aria-labelledby="lg-title">
+      <div class="st-head"><h2 id="lg-title">About &amp; Legal</h2><button type="button" class="st-x" id="st-close" aria-label="Close About and Legal">✕</button></div>
+      <div class="st-note"><strong>Independent study app.</strong> JIRSN CyberSec Academy is not affiliated with, authorized by or endorsed by CompTIA.</div>
+      ${sec('about', 'About', ['JIRSN CyberSec Academy helps students prepare for CompTIA certification exams. The practice questions, labs and lessons are written for this app. They are not real exam questions.', 'Some study content and artwork was created with the help of AI tools. Mistakes are possible, so check important facts against the official exam objectives and vendor documentation.', 'Practice scores are unofficial estimates. They do not predict a pass or a CompTIA score.'])}
+      ${sec('marks', 'Trademarks', ['CompTIA, CompTIA A+, CompTIA Network+, CompTIA Security+, CompTIA CySA+, CompTIA Linux+, CompTIA Cloud+, CompTIA SecurityX and CompTIA SecAI+ are trademarks or registered trademarks of CompTIA, Inc. They are used here only to say which exam the material helps you prepare for.', 'Short forms in the app, such as CySA+ or Security+, refer to those CompTIA certifications. Other product names belong to their owners.'])}
+      ${sec('terms', 'Terms of use (draft)', ['You may use this app for your own study. You may not resell it, republish its questions or lessons, or present them as your own.', 'Practise security techniques only on systems you own or have written permission to test.', 'The app is provided as it is, without a promise that it is error-free or that you will pass an exam. To the extent the law allows, JIRSN is not liable for losses that come from using it. Nothing here limits rights that the law gives you.', 'Your saved data stays in your browser. Keep backups, because clearing browser data deletes it.'])}
+      ${sec('privacy', 'Privacy (draft)', ['There are no accounts, no advertising and no analytics in this app. Your notes, answers and progress are saved in this browser on this device and are not sent to JIRSN.', 'Loading the app contacts two outside services: the website host (GitHub Pages) and a public library host (cdnjs, run through Cloudflare), which supplies the tools that read PDF and PowerPoint files. Like any website, they receive your IP address and basic browser details. Files you import are read on your device and are not uploaded.', 'Backup and export files are saved to your device. You choose whether to share them. To delete your data, clear this site\'s data in your browser.'])}
+      <div class="st-note">Draft of December 23, 2026.</div>
+      <div class="st-actions"><button type="button" class="btn st-btn" data-act="back">Back to Settings</button></div>
+    </div>`;
+  }
+  function openLegal(){ openSettings(); const ov = document.getElementById('settings-sheet'); if(!ov) return; ov.innerHTML = legalSheetHtml(); const x = document.getElementById('st-close'); if(x && x.focus) x.focus(); }
+  /* LEGAL_END */

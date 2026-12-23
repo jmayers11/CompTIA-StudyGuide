@@ -38,7 +38,7 @@ for l in lessons:
     assert m['lessons'][l['n'] - 1] == l['title'], (m['lessons'][l['n'] - 1], l['title'])
 js = lambda o: json.dumps(o, ensure_ascii=False).replace('</', '<\\/')
 # Extra courses live in academy_src/courses/<track key>/ (curriculum.py with META and MODULES, plus lessons_*.py).
-courses = {'cysa': {'key': 'cysa', 'title': 'CySA+ CS0-004', 'brand': 'JIRSN Cyber Academy · CySA+ CS0-004',
+courses = {'cysa': {'key': 'cysa', 'title': 'CompTIA CySA+ CS0-004', 'brand': 'JIRSN Cyber Academy · CompTIA CySA+ CS0-004',
   'intro': 'A self-paced course built on the official CS0-004 objectives. Each lesson is a slide presentation with diagrams, a worked demonstration, checkpoints, a scenario exercise and an assessment. Original study material; not affiliated with CompTIA.',
   'modules': mods, 'lessons': lessons}}
 for cdir in sorted(glob.glob(D + 'courses/*/')):
@@ -88,7 +88,7 @@ rep('</style>', open(D + 'academy.css', encoding='utf-8').read() + '</style>')
 rep('        <button class="tab-btn" data-tab="soc" ', '        <button class="tab-btn" data-tab="academy" title="Academy: self-paced courses with slide lessons, demonstrations, checkpoints and assessments">🎓 Academy</button>\n        <button class="tab-btn" data-tab="soc" ')
 rep('  <div id="soc-tab" style="display:none;"></div>', '  <div id="soc-tab" style="display:none;"></div>\n  <div id="academy-tab" style="display:none;"></div>')
 rep('    <div id="soc-panel" style="display:none;">', '''    <div id="academy-panel" style="display:none;">
-      <h2 id="academy-heading"><span class="ui-ic" data-ic="graduation-cap" aria-hidden="true"></span>JIRSN Cyber Academy · CySA+ CS0-004</h2>
+      <h2 id="academy-heading"><span class="ui-ic" data-ic="graduation-cap" aria-hidden="true"></span>JIRSN Cyber Academy · CompTIA CySA+ CS0-004</h2>
       <div class="qz-pool-info panel-intro" id="academy-intro" style="margin-top:0;">A self-paced course built on the official CS0-004 objectives. Each lesson is a slide presentation with diagrams, a worked demonstration, checkpoints, a scenario exercise and an assessment. Original study material; not affiliated with CompTIA.</div>
       <div id="academy-area" style="margin-top:12px;"></div>
     </div>

@@ -25,18 +25,18 @@ check('correct option longest in at most 50% of questions', longest / bank.lengt
 const pos = [0, 0, 0, 0]; bank.forEach(q => pos[q.correct[0]]++);
 check('no answer position used more than 40%', Math.max(...pos) / bank.length <= 0.4, pos.join('/'));
 // wiring
-check('track defined', /secai: \{ label: 'SecAI\+', icon: '[^']+', cert: 'secai'/.test(h));
-check('certification: 60 questions, 60 minutes, passing 600', /secai: \{ label: 'SecAI\+ \(CY0-001\)', passingScore: 600, domains: SECAI_DOMAINS, examQuestions: 60, examMinutes: 60 \}/.test(h));
+check('track defined', /secai: \{ label: 'CompTIA SecAI\+', icon: '[^']+', cert: 'secai'/.test(h));
+check('certification: 60 questions, 60 minutes, passing 600', /secai: \{ label: 'CompTIA SecAI\+ \(CY0-001\)', passingScore: 600, domains: SECAI_DOMAINS, examQuestions: 60, examMinutes: 60 \}/.test(h));
 check('domain weights 17/40/24/19', /0\.17[\s\S]{0,120}0\.40[\s\S]{0,120}0\.24[\s\S]{0,120}0\.19/.test(h.slice(h.indexOf('const SECAI_DOMAINS'), h.indexOf('const SECAI_DOMAINS') + 600)));
 check('bank registered', /secai: transformBank\(RAW_SECAI_BANK\)/.test(h));
-check('exam and note selectors list SecAI+', (h.match(/<option value="secai">SecAI\+ \(CY0-001\)<\/option>/g) || []).length >= 2);
+check('exam and note selectors list SecAI+', (h.match(/<option value="secai">CompTIA SecAI\+ \(CY0-001\)<\/option>/g) || []).length >= 2);
 check('nav layout for the track', /secai: \[\['Learn'/.test(h));
 // SecAI+ acronym set
 const ai0 = h.indexOf('const ACRONYMS = ['), ai1 = h.indexOf('];\n', ai0);
 const ACR = JSON.parse(h.slice(ai0 + 17, ai1 + 1)), aiSet = ACR.filter(x => x.sets.includes('ai'));
 check('SecAI+ acronym set has 40+ entries, each with meaning, description and scenario', aiSet.length >= 40 && aiSet.every(x => (x.exp.ai || x.exp.cysa || x.exp.sec) && x.desc && x.scen));
 check('core SecAI+ acronyms present', ['LLM', 'RAG', 'MCP', 'ATLAS', 'TEE', 'HITL', 'XAI', 'GAN', 'OWASP', 'SBOM'].every(k => aiSet.some(x => x.acr === k)));
-check('acronym list selectable and default for the SecAI+ track', /<option value="ai">SecAI\+ CY0-001 \(\d+\)<\/option>/.test(h) && /activeTrack === 'secai' \? 'ai'/.test(h));
+check('acronym list selectable and default for the SecAI+ track', /<option value="ai">CompTIA SecAI\+ CY0-001 \(\d+\)<\/option>/.test(h) && /activeTrack === 'secai' \? 'ai'/.test(h));
 check('acronyms in the SecAI+ menu', /secai: \[\['Learn', \[('academy', )?'notes', 'flashcards', 'acronyms'\]/.test(h));
 // SecAI+ PBQs
 const pq0 = h.indexOf('/* SECAI_PBQ_START */'), pq1 = h.indexOf('/* SECAI_PBQ_END */');

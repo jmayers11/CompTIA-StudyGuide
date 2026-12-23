@@ -3,7 +3,7 @@
 Read this file first, then `HANDOFF_LOG.md` (latest entry at the top), then `ACADEMY_PROGRESS.md`.
 
 ## The project
-- **What it is:** an offline, single-file study app (`index.html`, about 7.7 MB) for CompTIA Network+, Security+, Linux Fundamentals and CySA+.
+- **What it is:** an offline, single-file study app (`index.html`, about 7.7 MB) for CompTIA Network+, Security+, CySA+, Linux+, Cloud+, SecurityX and SecAI+.
 - **Who uses it:** the owner, John, on iPhone, iPad and Windows.
 - **Current focus:** the CySA+ exam CS0-004. The owner has a voucher.
 - **Not a git repo locally.** The owner uploads changed files to GitHub (`jmayers11/CompTIA-StudyGuide`) by hand. At the end of every session, list exactly which files changed.
@@ -13,6 +13,7 @@ Read this file first, then `HANDOFF_LOG.md` (latest entry at the top), then `ACA
 1. **Copyright:**
    - No Professor Messer content, and no copying from any copyrighted course, book or practice test.
    - Everything must be original writing.
+   - Built-in notes: edit banks/notes/seed_notes.json, never the array in BASE. Never paste text from a course, book, slide deck or quiz; the deploy runs a copied-text check.
    - The PDFs and EPUBs in this folder are the owner's reference books. Do not copy text from them into the app.
 2. **Back up before modifying.** Copy `index.html` to `index_backup_<date>_before-<change>.html` first. `academy_src/build.py --deploy` does this for you.
 3. **Never lose progress data:**

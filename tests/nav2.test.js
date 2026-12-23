@@ -69,7 +69,7 @@ try{
   ok('sections follow the three pillars (Academy, Operations, Certification)', M.sections.map(s => s[1]).join('|') === 'Workspace|Academy · Learn|Operations · Apply|Certification · Validate|Career');
   ok('System actions: Settings, Appearance, Data Management, Keyboard Shortcuts, App Tour, plus Binary/Decimal', ['settings', 'appearance', 'data', 'shortcuts', 'tour', 'binary'].every(a => M.acts.some(x => x[0] === a)));
   ok('no emoji in nav labels', Object.values(M.labels).concat(M.acts.map(a => a[1])).every(l => !/[\u{1F300}-\u{1FAFF}☀-➿]/u.test(l)));
-  ok('every certification track has selector text', Object.keys(M.certs).length >= 8 && Object.values(M.certs).every(c => c[0] && c[2]));
+  ok('every certification track has selector text', Object.keys(M.certs).length === 7 && Object.values(M.certs).every(c => c[0] && c[2]));
   ok('analyst rank is derived from level', H.nav2Rank(1) === 'Recruit' && H.nav2Rank(4) === 'Recruit' && H.nav2Rank(5) === 'Junior Analyst' && H.nav2Rank(12) === 'SOC Analyst' && H.nav2Rank(25) === 'Threat Hunter' && H.nav2Rank(30) === 'Incident Commander' && H.nav2Rank(40) === 'Redtail Elite');
   const st = H.nav2Load();
   ok('corrupted nav preferences fall back safely', typeof st.rail === 'boolean' && Array.isArray(st.closed));

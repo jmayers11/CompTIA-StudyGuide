@@ -32,6 +32,9 @@ finally:
     os.remove(js)
 
 if '--deploy' in sys.argv:
+    # Copied-text check: a passage too close to a reference book, slide deck or quiz stops the deploy.
+    if subprocess.call([sys.executable, os.path.join(APP, 'tools', 'content_rights', 'check_copied_text.py'), OUT]) != 0:
+        sys.exit('NOT DEPLOYED: copied-text check failed (see above)')
     stamp = datetime.datetime.now().strftime('%Y-%m-%d_%H%M')
     os.makedirs(os.path.join(APP, 'backups', 'deploys'), exist_ok=True)
     bak = os.path.join(APP, 'backups', 'deploys', f'index_backup_{stamp}_before-academy-build.html')

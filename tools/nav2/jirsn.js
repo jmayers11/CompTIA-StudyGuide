@@ -45,7 +45,7 @@
     if(!h2 && panel && panel.querySelector){ const f = panel.querySelector('h2'); if(f && norm(f.textContent).indexOf(norm(label)) === 0) h2 = f; }
     if(h2){ ctx = (h2.textContent || '').trim(); h2.classList.add('jx-h2-hidden'); }
     if(ctx && ctx.toLowerCase().replace(/[^a-z]/g, '') === label.toLowerCase().replace(/[^a-z]/g, '')) ctx = '';
-    let cert = ''; try{ cert = nav2CertShort(); }catch(e){}
+    let cert = ''; try{ const mc = nav2Meta().certs[activeTrack]; cert = mc ? mc[0] : ''; }catch(e){}
     h.style.backgroundImage = `url('assets/jirsn/headers/${tab}.webp')`;
     h.querySelector('.jx-eyebrow').textContent = 'JIRSN / Certification Academy' + (cert ? ' · ' + cert : '');
     h.querySelector('.jx-title').textContent = label;

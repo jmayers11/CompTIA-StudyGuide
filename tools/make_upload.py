@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, '_github_upload')
 MARK = os.path.join(OUT, '.last_upload')
 SKIP_DIRS = {'backups', '_github_upload', '__pycache__', 'node_modules', 'Non App Folders', '.git'}
-SKIP_FILES = {'academy_build.html', 'index LIVE.html', 'index_backup_2026-12-01_before-academy.html'}
+SKIP_FILES = {'CONTENT_RIGHTS.md', 'academy_build.html', 'index LIVE.html', 'index_backup_2026-12-01_before-academy.html'}
 
 def skip(rel):
     parts = rel.split(os.sep)

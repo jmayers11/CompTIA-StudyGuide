@@ -25,9 +25,9 @@ check('correct option longest in at most a third of questions', longest / bank.l
 const pos = [0, 0, 0, 0]; bank.forEach(q => pos[q.correct[0]]++);
 check('no answer position used more than 40%', Math.max(...pos) / bank.length <= 0.4, pos.join('/'));
 check('bank registered with objectives', /securityx: transformBank\(RAW_SECURITYX_BANK\)\.map/.test(h));
-check('exam and note selectors list SecurityX', (h.match(/<option value="securityx">SecurityX \(CAS-005\)<\/option>/g) || []).length >= 2);
-check('track and menu present', /securityx: \{ label: 'SecurityX', icon:/.test(h) && /securityx: \[\['Learn', \[/.test(h));
-check('certification is pass/fail with 90 questions / 165 minutes', /securityx: \{ label: 'SecurityX \(CAS-005\)', passingScore: 700, passFail: true, practiceTarget: 75, domains: SECURITYX_DOMAINS, examQuestions: 90, examMinutes: 165 \}/.test(h));
+check('exam and note selectors list SecurityX', (h.match(/<option value="securityx">CompTIA SecurityX \(CAS-005\)<\/option>/g) || []).length >= 2);
+check('track and menu present', /securityx: \{ label: 'CompTIA SecurityX', icon:/.test(h) && /securityx: \[\['Learn', \[/.test(h));
+check('certification is pass/fail with 90 questions / 165 minutes', /securityx: \{ label: 'CompTIA SecurityX \(CAS-005\)', passingScore: 700, passFail: true, practiceTarget: 75, domains: SECURITYX_DOMAINS, examQuestions: 90, examMinutes: 165 \}/.test(h));
 check('domain weights 20/27/31/22', /key: 'grc',\s+label: '1\.0 Governance, Risk, and Compliance', weight: 0\.20/.test(h) && /key: 'engineering',\s+label: '3\.0 Security Engineering',\s+weight: 0\.31/.test(h));
 check('pass/fail display: blueprint, results banner, gauge and readiness avoid a 100-900 figure', /pass\/fail exam, no published score · practice target/.test(h) && /PRACTICE SCORE \$\{pfPct\}% · PRACTICE TARGET/.test(h) && /label: pf \? 'Practice score' : 'Unofficial estimate'/.test(h) && /practice score \(no published SecurityX score\)/.test(h));
 check('readiness config for CAS-005', /securityx: \{ code: 'CAS-005'/.test(h) && /const SECURITYX_OBJS = \[/.test(h));
@@ -51,6 +51,6 @@ check('other tracks\' practice exams kept', (ALLF.cloud_plus || []).length >= 3 
 const ac0 = h.indexOf('const ACRONYMS = ['), ac1 = h.indexOf('];\n', ac0);
 const sxSet = JSON.parse(h.slice(ac0 + 17, ac1 + 1)).filter(x => x.sets.includes('sx'));
 check('SecurityX acronym set has 120+ entries with meaning, description and scenario', sxSet.length >= 120 && sxSet.every(x => x.exp.sx && x.desc && x.scen));
-check('SecurityX acronyms listed, default on the track and in the menu', /sx: 'SecurityX CAS-005'/.test(h) && /<option value="sx">SecurityX CAS-005 \(\d+\)<\/option>/.test(h) && /activeTrack === 'securityx' \? 'sx'/.test(h) && /securityx: \[\['Learn', \[[^\]]*'acronyms'/.test(h));
+check('SecurityX acronyms listed, default on the track and in the menu', /sx: 'SecurityX CAS-005'/.test(h) && /<option value="sx">CompTIA SecurityX CAS-005 \(\d+\)<\/option>/.test(h) && /activeTrack === 'securityx' \? 'sx'/.test(h) && /securityx: \[\['Learn', \[[^\]]*'acronyms'/.test(h));
 console.log(`securityx-bank: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

@@ -32,7 +32,7 @@ SecurityX has no scaled score, so the app must not show a 100-900 estimate for i
    - Add a subnetting trainer and troubleshooting labs (CLI), a ports/protocols drill refresh, and an Academy course (about 15 modules).
    - Add the newer features: readiness by objective, adaptive, trends and results.
 3. **SecAI+ (smallest exam, closest to CySA+):** track, ~350 questions, ~30 PBQs, 5 practice exams (60 q / 60 min), acronyms, Academy course (~10 modules).
-4. **Linux+:** track (separate from the HTB Linux Fundamentals track), ~500 questions, PBQs, terminal labs reusing the CLI lab engine, 10 practice exams, Academy course.
+4. **Linux+:** track (replaced the old Linux Fundamentals track), ~500 questions, PBQs, terminal labs reusing the CLI lab engine, 10 practice exams, Academy course.
 5. **Cloud+:** track, ~500 questions, PBQs (architecture choice, IaC/YAML reading, scaling, troubleshooting), 10 practice exams, Academy course.
 6. **SecurityX:** track, ~500 harder scenario questions, PBQs, 10 practice exams (pass/fail reporting), Academy course.
 
