@@ -99,7 +99,7 @@
       <ol class="wf-time"><li><b>07:38</b> A stolen password is used. Mia denies two prompts.</li><li><b>07:41</b> She approves one, and the attacker is in.</li><li><b>07:44</b> A rule hides replies about invoices.</li><li><b>07:58</b> You end the sessions and reset the account.</li><li><b>Next</b> Review sent mail and call any supplier who got new bank details.</li></ol>
       <h2>What you practiced</h2><ul class="wf-skills">${C.skills.map(s => `<li>${escapeHtml(s[0])}<small>CySA+ objective ${s[1]}</small></li>`).join('')}</ul>
       <div class="wf-cta"><button type="button" class="wf-btn main" data-wf="level">Find my level<small>15 questions and a starter plan</small></button><button type="button" class="wf-btn" data-wf="campaign">Try a bigger case<small>Operation Black Feather</small></button></div>
-      <button type="button" class="wf-link" data-wf="dash">Go to my dashboard</button></div>`);
+      <button type="button" class="wf-link" data-share="case">Get a card to share</button><br><button type="button" class="wf-link" data-wf="dash">Go to my dashboard</button></div>`);
   }
   /* ---- level check: uses only questions outside the practice exams ---- */
   const WF_MIX = { secops: 5, vulnmgmt: 4, ir_mgmt: 4, reporting: 2 };

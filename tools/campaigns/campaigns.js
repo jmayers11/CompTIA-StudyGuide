@@ -308,7 +308,7 @@
       </div></section>
       <div class="cmp-stats"><div><b>${st.passed}/${st.total}</b><span>Missions complete</span></div><div><b>${mastered}</b><span>Mastered</span></div><div><b>${st.avg === null ? '—' : st.avg + '/100'}</b><span>Average best score</span></div><div><b>${st.evidence === null ? '—' : st.evidence + '%'}</b><span>Key evidence found</span></div><div><b>${st.firstTry}</b><span>Passed first try</span></div><div><b>${st.xp.toLocaleString()}</b><span>Campaign XP</span></div></div>
       <section class="cmp-card"><h4>${cmpIcon('trending-up')} Competency record</h4>${comps.map(k => `<div class="cmp-comp"><div class="cmp-comp-top"><span>${escapeHtml(k.name)}</span><b>${k.val}%${k.mastered ? ' · mastered' : ''}</b></div><div class="cmp-bar"><span style="width:${k.val}%"></span></div></div>`).join('')}</section>
-      <div class="cmp-res-actions cmp-center"><button type="button" class="btn primary" data-report="1">${cmpIcon('file-text')} Write the final incident report</button><button type="button" class="btn" data-map="1">Campaign map</button></div>`;
+      <div class="cmp-res-actions cmp-center"><button type="button" class="btn primary" data-report="1">${cmpIcon('file-text')} Write the final incident report</button>${cmpAllPassed(c) ? '<button type="button" class="btn" data-share="campaign">Get your result card</button>' : ''}<button type="button" class="btn" data-map="1">Campaign map</button></div>`;
   }
 
   /* ---------- mission workstation ---------- */

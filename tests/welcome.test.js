@@ -38,7 +38,7 @@ const windowObj = new Proxy({ localStorage, document, addEventListener(){}, remo
   { get(t, p){ if(p in t) return t[p]; if(p in globalThis) return globalThis[p]; return anything(); } });
 
 const BASE = code;
-const hooked = BASE.replace(/\}\)\(\);\s*$/, '  ;globalThis.__hooks = { WF_CASE, WF_MIX, wfIsNew, wfLevelPool, wfLevelScore, wfPlan, wfHome, wfGo, wfMissionPick, wfLevelPick, wfLoad, getS: () => wfS, html: () => document.getElementById("wf-root").innerHTML, getTrack: () => activeTrack, PRACTICE_FORMS, EXPOSURE_SUPPLEMENTAL_SET, exposure, evidenceLoad, hist: () => progressHistory, xp: () => xpState.xp, QUESTION_BANKS, STATIC_QUESTION_BANK, EXPLANATIONS, BACKUP_KEYS };\n})();');
+const hooked = BASE.replace(/\}\)\(\);\s*$/, '  ;globalThis.__hooks = { shareData, campaignRegistry, cmpAllPassed, jxAnalyticsTop, WF_CASE, WF_MIX, wfIsNew, wfLevelPool, wfLevelScore, wfPlan, wfHome, wfGo, wfMissionPick, wfLevelPick, wfLoad, getS: () => wfS, html: () => document.getElementById("wf-root").innerHTML, getTrack: () => activeTrack, PRACTICE_FORMS, EXPOSURE_SUPPLEMENTAL_SET, exposure, evidenceLoad, hist: () => progressHistory, xp: () => xpState.xp, QUESTION_BANKS, STATIC_QUESTION_BANK, EXPLANATIONS, BACKUP_KEYS };\n})();');
 globalThis.pdfjsLib = anything(); globalThis.JSZip = anything(); globalThis.sessionStorage = localStorage; globalThis.getComputedStyle = () => anything(); globalThis.HTMLElement = function(){}; globalThis.Element = function(){};
 class Ev { constructor(t){ this.type = t; } }
 let pendingReader = null;
@@ -89,6 +89,12 @@ try{
   ok('every CySA+, Security+ and Network+ question has an explanation', ['cysa', 'security_plus', 'network_plus'].every(ck => H.QUESTION_BANKS[ck].length > 1000 && noWhy(ck).length === 0));
   { const ids = new Set([].concat(H.QUESTION_BANKS.cysa, H.QUESTION_BANKS.network_plus).map(id)); ok('every stored explanation belongs to a question', Object.keys(H.EXPLANATIONS).every(k => ids.has(k)) && Object.values(H.EXPLANATIONS).every(t => t.split(' ').length >= 7)); }
   ok('no question points to an "exam note", "exam tip" or study guide', !Object.values(H.QUESTION_BANKS).some(b => b.some(q => /according to the exam (note|tip)|the exam tip|study guide/i.test(q.question))));
+  const sc = H.shareData('case'), rk = H.shareData('rank');
+  ok('result cards use real results only', sc && sc.big === H.wfLoad().mission.r + ' of 5' && rk && /^Level \d+$/.test(rk.big) && H.shareData('campaign') === null && boot({ cybersec_track_v1: 'cysa' }).shareData('rank') === null && H.shareData('case') === null);
+  { const reg = H.campaignRegistry()[0], ms = {}; reg.missions.forEach(m => { ms[m.id] = { passed: true, attempts: [{ score: 90, passed: true, ts: 1 }] }; });
+    const C2 = boot({ cybersec_track_v1: 'cysa', cybersec_campaigns_v1: JSON.stringify({ v: 1, c: { [reg.id]: { missions: ms } } }) }), k = C2.shareData('campaign'); ok('campaign card appears only when every mission is passed', k && k.big === reg.missions.length + ' of ' + reg.missions.length && k.title === reg.title && require('fs').existsSync(require('path').join(__dirname, '..', k.art))); }
+  ok('no web address on the cards until the app has its own domain', /const SHARE_URL = '';/.test(html) && !/github\.io/.test(html.slice(html.indexOf('SHARE_START'), html.indexOf('SHARE_END'))));
+  ok('every card says it is not a certification; the name is never stored; no upload code', /Not a CompTIA certification or exam score/.test(html) && !/lsSet\([^)]*name/i.test(html.slice(html.indexOf('SHARE_START'), html.indexOf('SHARE_END'))) && !/fetch\(|XMLHttpRequest|sendBeacon/.test(html.slice(html.indexOf('SHARE_START'), html.indexOf('SHARE_END'))));
   ok('welcome data is in Backup/Restore', H.BACKUP_KEYS.includes('cybersec_welcome_v1'));
   ok('link preview: title, description and an image that exists', /property="og:title"/.test(html) && /name="description"/.test(html) && /og:image" content="https:\/\/jmayers11\.github\.io\/CompTIA-StudyGuide\/images\/social-card\.jpg"/.test(html) && fs.existsSync(require('path').join(__dirname, '..', 'images', 'social-card.jpg')));
   ok('boot screen greets new and returning users correctly; welcome page can be reopened from Settings', /WELCOME, ANALYST/.test(html) && /WELCOME BACK/.test(html) && !/NET\+\/SEC\+\/LINUX/.test(html) && /data-act="welcome"/.test(html));

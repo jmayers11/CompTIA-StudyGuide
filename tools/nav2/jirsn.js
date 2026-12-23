@@ -72,7 +72,7 @@
       [String(o.reviewQueueCount), 'Questions to review', 'In your spaced review queue']];
     const week = digest.domainList, weak = week[0] || null;
     const bars = week.map((d, i) => `<div class="jx-dom${i === 0 ? ' weak' : ''}"><div class="jx-dom-top"><span>${escapeHtml(d.label)}</span><em>${d.pct}%</em></div><div class="jx-bar"><span style="width:${d.pct}%"></span></div><div class="jx-dom-n">${d.correct} of ${d.total} correct</div></div>`).join('');
-    return `<section class="jx-kpis">${kpi.map(k => `<article class="jx-kpi"><b>${escapeHtml(k[0])}</b><span>${escapeHtml(k[1])}</span><small>${escapeHtml(k[2])}</small></article>`).join('')}</section>
+    return `${xpState.xp > 0 ? '<div class="jx-share"><button type="button" class="btn" data-share="rank">Share my rank</button></div>' : ''}<section class="jx-kpis">${kpi.map(k => `<article class="jx-kpi"><b>${escapeHtml(k[0])}</b><span>${escapeHtml(k[1])}</span><small>${escapeHtml(k[2])}</small></article>`).join('')}</section>
       <div class="jx-duo${weak ? '' : ' one'}">
         <article class="jx-card"><small class="jx-k">This week</small><h2 class="jx-h">Accuracy by domain</h2>
           <p class="jx-muted">${digest.sessionsThisWeek} session${digest.sessionsThisWeek === 1 ? '' : 's'} · ${digest.questionsThisWeek} question${digest.questionsThisWeek === 1 ? '' : 's'} in the last 7 days. Lifetime accuracy by domain is further down.</p>

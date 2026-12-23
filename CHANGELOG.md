@@ -5,6 +5,11 @@
 
 
 
+
+## 2026-12-23 — Shareable result cards
+- Images for study rank, first case and campaign, drawn on the device (share sheet or save). Optional name, never stored. Every card says it is not a CompTIA certification or exam score. No web address until the app has its own domain (SHARE_URL in tools/welcome/share.js).
+- Tests: tests/welcome.test.js (26). sw.js v50.
+
 ## 2026-12-23 — Simple menu for new users
 - New visitors start with about 10 essentials (Start, Learn, Practice, Exams, Progress). Other tools join "Tools you've opened" when used. "Show all 23 tools" in the menu; Settings > Menu switches Simple/Full. Phone sub-tabs match.
 - Existing users keep the full menu. Stored in cybersec_nav_v1 (simple, used). Code: tools/nav2/nav2.js, tools/welcome/inject_welcome.py. Tests: tests/nav2.test.js (35). sw.js v49.

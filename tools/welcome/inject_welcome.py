@@ -2,6 +2,8 @@
 WF = os.path.join(APP, 'tools', 'welcome')
 block('  /* WELCOME_CSS_START */', '/* WELCOME_CSS_END */', open(os.path.join(WF, 'welcome.css'), encoding='utf-8').read(), '</style>')
 block('  /* WELCOME_START */', '/* WELCOME_END */', open(os.path.join(WF, 'welcome.js'), encoding='utf-8').read(), '  /* ---------- Boot sequence ---------- */\n')
+block('  /* SHARE_CSS_START */', '/* SHARE_CSS_END */', open(os.path.join(WF, 'share.css'), encoding='utf-8').read(), '</style>')
+block('  /* SHARE_START */', '/* SHARE_END */', open(os.path.join(WF, 'share.js'), encoding='utf-8').read(), '  /* ---------- Boot sequence ---------- */\n')
 once("""    if(!savedTrack){
       openTrackGate();
     }else{""", """    if(!savedTrack){
