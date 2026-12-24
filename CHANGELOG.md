@@ -6,6 +6,11 @@
 
 
 
+## 2026-12-23 — CompTIA Security+ SY0-801
+- Security+ now has two exam versions, SY0-801 and SY0-701. Choose on Practice Exams or in Settings. New visitors start on 801; anyone with saved data stays on 701. Each version keeps its own exam history.
+- 1,921 questions for 801 (1,577 existing, 344 new), 5 practice exams that rise to Gauntlet level, 10 new PBQs, 7 notes, the official 106 acronyms, and readiness for all 27 objectives. SY0-701 content is unchanged.
+- Code: tools/sy0801/, banks/secplus801_*. Saved in cybersec_secplus_v1. Tests: tests/sy0801.test.js. sw.js v51.
+
 ## 2026-12-23 — Shareable result cards
 - Images for study rank, first case and campaign, drawn on the device (share sheet or save). Optional name, never stored. Every card says it is not a CompTIA certification or exam score. No web address until the app has its own domain (SHARE_URL in tools/welcome/share.js).
 - Tests: tests/welcome.test.js (26). sw.js v50.

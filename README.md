@@ -776,3 +776,7 @@ Tracked in `PHASE3_CHECKLIST.md`. This step hardens how the app handles saved an
 ### Notes
 - Practice scores are not an official CompTIA prediction. CompTIA's scaled scoring is proprietary.
 - Third-party practice exams (for example, Professor Messer's) are kept out of this app on purpose, so they stay independent readiness checks.
+
+
+## Security+ SY0-801 (December 2026)
+Security+ covers SY0-801 and SY0-701. Pick the version printed on your voucher on the Practice Exams page or in Settings. The English SY0-701 exam retires on June 11, 2027. Questions are original and unofficial.

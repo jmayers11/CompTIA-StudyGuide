@@ -14,6 +14,11 @@ Useful commands:
 
 
 
+
+## 2026-12-23 — SY0-801 work in progress (nothing visible in the app)
+- SY0801_MAP.md: topic map of the official objectives. tools/sy0801/: topics.txt, map.js, check_bank.py (length, duplicates, structure).
+- banks/secplus801_a.py (51, AI), _b.py (90, Domain 5 gaps), _c.py (17, Gauntlet-level AI), _d.py (37, Domain 2 gaps), _e.py (59, Domain 4 gaps). _f.py (44, Domains 1 and 3 gaps). All 298 MC written; every gap in SY0801_MAP.md is covered. Next: tag the existing 1,720 questions (801 objective or 701 only), 8 PBQs, 5 exams (1-2 levels 1-2, 3-4 harder, 5 Gauntlet and left out of readiness), version choice. Owner's rule: each topic rises from level 1 (foundation) to 2 (applied) to 3 (Gauntlet, like CySA+ exams 19-20); no throwaway wrong answers. Not injected yet. Next batches: 5.4-5.6 and 5.1-5.3; 2.x and 4.x gaps; 1.x and 3.x gaps; then PBQs, tagging, exams, version choice.
+
 ## 2026-12-23 — Shareable result cards
 - Images for study rank, first case and campaign, drawn on the device (share sheet or save). Optional name, never stored. Every card says it is not a CompTIA certification or exam score. No web address until the app has its own domain (SHARE_URL in tools/welcome/share.js).
 - Tests: tests/welcome.test.js (26). sw.js v50.
@@ -691,3 +696,13 @@ Useful commands:
 - tools/nav2/jirsn.js (JIRSN_START/END block): jxPages (subtitles), jxSync(tab) called from nav2Sync (shared #jx-head at top of #main-inner; hides the panel's matching h2; body.jx-on hides .sec-banner), jxAnalyticsTop/jxWireAnalytics/jxQuizDomain. tools/nav2/jirsn_inject.py (inject_nav2.py section 14) rewires renderDashboard and adds dialog thumbnails. Data Management thumbnail lives in nav2.js dataSheetHtml.
 - Not done: per-page "choice" layouts from the preview (they are layout examples only), App Tour thumbnail, optional reward art.
 
+
+## 2026-12-23: Security+ SY0-801 built, waiting for John's approval (NOT deployed; live index.html unchanged)
+- Existing questions tagged: 1,577 fit SY0-801, 143 are SY0-701 only. Hand decisions: `banks/secplus801_overrides.json`; run `node tools/sy0801/tag.js`.
+- New: 344 questions (`banks/secplus801_a-g.py`), 10 PBQs (`secplus801_pbqs.py`), 7 notes (`banks/notes/sy0801_notes.py`), official acronym list of 106 (`banks/sy0801_acronyms.py`).
+- `python3 tools/sy0801/build_exams.py` writes `banks/secplus801_data.json` (exams 801-805). Rebuilding after a question edit can reshuffle exams, so avoid it once users have taken them.
+- Injected as section 18 of `inject_nav2.py`. The version is stored in `cybersec_secplus_v1` ({v, notes}). New visitors get 801; anyone with saved data stays on 701. Attempts carry `ver`.
+- Test: `tests/sy0801.test.js`. The other tests that use a fake store now pin SY0-701.
+- To deploy after approval: bump sw.js to v51, run ft.sh 1 and 2, update CHANGELOG/README, make the upload folder.
+
+- John approved SY0-801 and it was DEPLOYED 2026-12-23 (sw v51, all tests passed). Next: retire 701 after June 11, 2027; smaller first download; A+ explanations.
