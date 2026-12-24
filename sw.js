@@ -3,22 +3,20 @@
 // MAINTENANCE NOTE: index.html is fetched network-first (see the fetch handler below), so page
 // updates appear on the next load without any change here. Bump CACHE_VERSION only when sw.js
 // itself or the list of cached library URLs changes, so old caches are cleared.
-const CACHE_VERSION = 'v51';
+const CACHE_VERSION = 'v52';
 const CACHE_NAME = `cybersec-notes-${CACHE_VERSION}`;
 
-// Everything needed for the app to run fully offline: the app shell itself plus the
-// two CDN libraries used only by the PDF-import feature.
+// The app page. Content packs (pack-*.js) are stored by the page itself once it is running (tools/packs/loader.js).
 const URLS_TO_CACHE = [
-  './',
-  './index.html',
-  'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js',
-  'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
-  'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'
+  './index.html'
 ];
 
 // Install-app files (manifest and icons). Cached best-effort: a missing icon must never
 // stop the service worker installing, or the app would lose offline support.
 const OPTIONAL_URLS = [
+  'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',
   './manifest.webmanifest',
   './icons/icon.svg',
   './icons/icon-192.png',
@@ -120,10 +118,10 @@ const OPTIONAL_URLS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      // cache:'reload' bypasses the browser's HTTP cache, so a new service worker never
-      // pre-caches a stale copy of index.html left over from the previous deploy.
-      .then((cache) => cache.addAll(URLS_TO_CACHE.map((url) => new Request(url, { cache: 'reload' })))
-        .then(() => Promise.all(OPTIONAL_URLS.map((url) => cache.add(new Request(url, { cache: 'reload' })).catch(() => {})))))
+      // cache:'no-cache' checks with the server, so a stale page is never stored, but a copy that was
+      // just downloaded isn't downloaded a second time.
+      .then((cache) => cache.addAll(URLS_TO_CACHE.map((url) => new Request(url, { cache: 'no-cache' })))
+        .then(() => Promise.all(OPTIONAL_URLS.map((url) => cache.add(new Request(url, { cache: 'no-cache' })).catch(() => {})))))
       .then(() => self.skipWaiting())
   );
 });
@@ -163,8 +161,12 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // A content pack's address changes whenever its content does, so a stored copy never needs checking.
+  const isPack = url.origin === self.location.origin && /\/pack-[a-z0-9_]+\.js$/.test(url.pathname) && url.searchParams.has('v');
+
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
+      if(isPack && cachedResponse) return cachedResponse;
       const networkFetch = fetch(event.request).then((networkResponse) => {
         if(networkResponse && networkResponse.status === 200){
           const responseClone = networkResponse.clone();
