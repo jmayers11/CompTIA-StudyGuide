@@ -5155,6 +5155,11 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
   .spv-opt b{ font-size:15px; } .spv-opt span{ font-size:12px; color:var(--muted); line-height:1.4; }
   .spv-opt:hover{ border-color:rgba(var(--accent-rgb),0.55); } .spv-opt:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
   .spv-opt.on{ border-color:var(--accent); background:rgba(var(--accent-rgb),0.12); }
+  #spv-home{ display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin:0 0 14px; padding:10px 14px; border:1px solid var(--border); border-radius:12px; background:var(--panel); }
+  .spv-home-t{ display:flex; flex-direction:column; gap:2px; text-align:left; min-width:0; } .spv-home-t b{ font-size:14px; } .spv-home-t span{ font-size:12px; color:var(--muted); }
+  .spv-segs{ display:inline-flex; border:1px solid var(--border); border-radius:10px; overflow:hidden; }
+  .spv-seg{ font:inherit; font-size:14px; font-weight:700; min-height:44px; padding:0 18px; border:0; background:transparent; color:var(--muted); cursor:pointer; }
+  .spv-seg.on{ background:var(--accent); color:var(--bg); } .spv-seg:focus-visible{ outline:2px solid var(--accent); outline-offset:-3px; }
   @media (max-width:420px){ .spv-row{ grid-template-columns:1fr; } }
   /* SECPLUS_CSS_END */
   /* PACKS_CSS_START */
@@ -6188,7 +6193,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
 <script id="jpack-loader">
 /* Content pack loader: runs before the app. See tools/packs/. */
 (function(){
-  var M = {"network_plus":{"u":"pack-network_plus.js?v=6f8ea72306","n":1215,"l":91},"security_plus":{"u":"pack-security_plus.js?v=88de67149f","n":1720},"aplus_core1":{"u":"pack-aplus_core1.js?v=562e28f255","n":161},"aplus_core2":{"u":"pack-aplus_core2.js?v=32539c370f","n":209},"cysa":{"u":"pack-cysa.js?v=9f6cddd55a","n":2298,"l":110},"secai":{"u":"pack-secai.js?v=7b42d0c867","n":289,"l":41},"linux_plus":{"u":"pack-linux_plus.js?v=6aa61bfb55","n":440,"l":51},"cloud_plus":{"u":"pack-cloud_plus.js?v=18a57e5768","n":441,"l":41},"securityx":{"u":"pack-securityx.js?v=4db73ea081","n":438,"l":25},"notes":{"u":"pack-notes.js?v=3e0278f4d8","n":180}}, D = {}, bad = [], ls = function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } };
+  var M = {"network_plus":{"u":"pack-network_plus.js?v=e9d011e933","n":1215,"l":91},"security_plus":{"u":"pack-security_plus.js?v=2ff7f65ef2","n":1720},"aplus_core1":{"u":"pack-aplus_core1.js?v=562e28f255","n":161},"aplus_core2":{"u":"pack-aplus_core2.js?v=32539c370f","n":209},"cysa":{"u":"pack-cysa.js?v=9f6cddd55a","n":2298,"l":110},"secai":{"u":"pack-secai.js?v=7b42d0c867","n":289,"l":41},"linux_plus":{"u":"pack-linux_plus.js?v=6aa61bfb55","n":440,"l":51},"cloud_plus":{"u":"pack-cloud_plus.js?v=18a57e5768","n":441,"l":41},"securityx":{"u":"pack-securityx.js?v=4db73ea081","n":438,"l":25},"notes":{"u":"pack-notes.js?v=3e0278f4d8","n":180}}, D = {}, bad = [], ls = function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } };
   var J = window.JPACK = { isPacks: true, stop: false,
     put: function(n, d){ D[n] = d; }, has: function(n){ return !!M[n]; }, data: function(n){ return D[n]; }, count: function(n){ return M[n] ? M[n].n : 0; },
     lessons: function(n){ return M[n] && M[n].l || 0; },
@@ -17958,6 +17963,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
     const gPct = Math.min(100, Math.round(100 * today / goal)), cont = homeContinueTarget();
     const R = 30, C = 2 * Math.PI * R;
     document.getElementById('home-greeting').innerHTML = progCommandCenterHtml(cont);
+    try{ secplusRenderHome(); }catch(e){}
 
     { const cb = document.getElementById('hh-continue'); if(cb) cb.addEventListener('click', () => { try{ cont.go(); }catch(e){} }); }
     try{ progWireTiles(document.getElementById('home-greeting')); }catch(e){}
@@ -20641,9 +20647,19 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
       el.addEventListener('click', e => { const b = e.target.closest ? e.target.closest('[data-spv]') : null; if(b) secplusAsk(b.getAttribute('data-spv')); }); }
     const show = sel.value === 'security_plus'; el.style.display = show ? '' : 'none'; if(show) el.innerHTML = secplusCardHtml();
   }
+  /* Compact switch at the top of the dashboard, only while Security+ is the active certification. */
+  function secplusRenderHome(){
+    const home = document.getElementById('home-greeting'); if(!home || !home.parentNode) return;
+    let el = document.getElementById('spv-home');
+    if(!el){ el = document.createElement('div'); el.id = 'spv-home'; home.parentNode.insertBefore(el, home);
+      el.addEventListener('click', e => { const b = e.target.closest ? e.target.closest('[data-spv]') : null; if(b) secplusAsk(b.getAttribute('data-spv')); }); }
+    const show = activeTrack === 'security_plus'; el.style.display = show ? '' : 'none'; if(!show) return;
+    const opt = v => `<button type="button" class="spv-seg${SECPLUS_VER === v ? ' on' : ''}" role="radio" aria-checked="${SECPLUS_VER === v}" data-spv="${v}">SY0-${v}</button>`;
+    el.innerHTML = `<div class="spv-home-t"><b id="spv-hl">Exam version</b><span>${SECPLUS_VER === '801' ? 'Studying the current Security+ exam' : 'Studying the older exam, which retires June 11, 2027'}</span></div><div class="spv-segs" role="radiogroup" aria-labelledby="spv-hl">${opt('801')}${opt('701')}</div>`;
+  }
   function secplusAsk(v){
     if(v === SECPLUS_VER) return;
-    if(confirm(`Switch Security+ to SY0-${v}? The app reloads. Your notes, XP and results are kept, and each version keeps its own exam history.`)) secplusSetVer(v);
+    secplusSetVer(v); /* nothing is lost by switching, so there is no question first; an open exam still blocks it */
   }
   /* Adds the SY0-801 notes once. A note the user deletes later is not added again. */
   function secplusAddNotes(){
