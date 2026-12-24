@@ -6188,7 +6188,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
 <script id="jpack-loader">
 /* Content pack loader: runs before the app. See tools/packs/. */
 (function(){
-  var M = {"network_plus":{"u":"pack-network_plus.js?v=b6fdd15119","n":1215,"l":91},"security_plus":{"u":"pack-security_plus.js?v=4ea4f831fb","n":1720},"aplus_core1":{"u":"pack-aplus_core1.js?v=562e28f255","n":161},"aplus_core2":{"u":"pack-aplus_core2.js?v=32539c370f","n":209},"cysa":{"u":"pack-cysa.js?v=5d1deec6ed","n":2298,"l":110},"secai":{"u":"pack-secai.js?v=7b42d0c867","n":289,"l":41},"linux_plus":{"u":"pack-linux_plus.js?v=6aa61bfb55","n":440,"l":51},"cloud_plus":{"u":"pack-cloud_plus.js?v=18a57e5768","n":441,"l":41},"securityx":{"u":"pack-securityx.js?v=4db73ea081","n":438,"l":25},"notes":{"u":"pack-notes.js?v=aaa4069c5a","n":180}}, D = {}, bad = [], ls = function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } };
+  var M = {"network_plus":{"u":"pack-network_plus.js?v=6f8ea72306","n":1215,"l":91},"security_plus":{"u":"pack-security_plus.js?v=88de67149f","n":1720},"aplus_core1":{"u":"pack-aplus_core1.js?v=562e28f255","n":161},"aplus_core2":{"u":"pack-aplus_core2.js?v=32539c370f","n":209},"cysa":{"u":"pack-cysa.js?v=9f6cddd55a","n":2298,"l":110},"secai":{"u":"pack-secai.js?v=7b42d0c867","n":289,"l":41},"linux_plus":{"u":"pack-linux_plus.js?v=6aa61bfb55","n":440,"l":51},"cloud_plus":{"u":"pack-cloud_plus.js?v=18a57e5768","n":441,"l":41},"securityx":{"u":"pack-securityx.js?v=4db73ea081","n":438,"l":25},"notes":{"u":"pack-notes.js?v=3e0278f4d8","n":180}}, D = {}, bad = [], ls = function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } };
   var J = window.JPACK = { isPacks: true, stop: false,
     put: function(n, d){ D[n] = d; }, has: function(n){ return !!M[n]; }, data: function(n){ return D[n]; }, count: function(n){ return M[n] ? M[n].n : 0; },
     lessons: function(n){ return M[n] && M[n].l || 0; },
@@ -7982,10 +7982,10 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
   /* EXPLANATIONS_START */
   /* Reasons for older questions that had none; source of truth is banks/explanations.json. An existing reason always wins. */
   const EXPLANATIONS = {};
-  /* Corrected A+ questions (banks/aplus_corrections.py). They keep their IDs. */
-  const APLUS_FIXES = {};
+  /* Corrected questions (banks/aplus_corrections.py, banks/accuracy_fixes.py). They keep their IDs. */
+  const ACCURACY_FIXES = {};
   (function(){ const qh = t => { t = String(t || ''); let x = 5381; for(let k = 0; k < t.length; k++) x = ((x << 5) + x + t.charCodeAt(k)) >>> 0; return '#' + x.toString(36) + t.length.toString(36); };
-    [RAW_APLUS_CORE1_BANK, RAW_APLUS_CORE2_BANK].forEach(b => b.forEach(q => { const id = q.oid || qh(q.question), f = APLUS_FIXES[id]; if(!f) return; q.oid = id; if(f.q) q.question = f.q; q.options = f.o.slice(); q.correct = f.c.slice(); }));
+    [RAW_APLUS_CORE1_BANK, RAW_APLUS_CORE2_BANK, RAW_QUESTION_BANK, RAW_SECPLUS_BANK, RAW_CYSA_BANK].forEach(b => b.forEach(q => { const id = q.oid || qh(q.question), f = ACCURACY_FIXES[id]; if(!f) return; q.oid = id; if(f.q) q.question = f.q; if(f.o){ q.options = f.o.slice(); q.correct = f.c.slice(); delete q.trap; } if(f.y){ q.why = f.y; delete q.explanation; } }));
     [RAW_QUESTION_BANK, RAW_CYSA_BANK, RAW_APLUS_CORE1_BANK, RAW_APLUS_CORE2_BANK].forEach(b => b.forEach(q => { if(q.why || q.explanation) return; const e = EXPLANATIONS[q.oid || qh(q.question)]; if(e) q.why = e; })); })();
   /* EXPLANATIONS_END */
   /* SY0801_DATA_START */
