@@ -1,13 +1,14 @@
 // Service worker for JIRSN CyberSec Academy — enables full offline use after the first online load.
 //
-// MAINTENANCE NOTE: index.html is fetched network-first (see the fetch handler below), so page
+// MAINTENANCE NOTE: app.html (the app) and index.html (the front page) are fetched network-first (see the fetch handler below), so page
 // updates appear on the next load without any change here. Bump CACHE_VERSION only when sw.js
 // itself or the list of cached library URLs changes, so old caches are cleared.
-const CACHE_VERSION = 'v59';
+const CACHE_VERSION = 'v60';
 const CACHE_NAME = `cybersec-notes-${CACHE_VERSION}`;
 
 // The app page. Content packs (pack-*.js) are stored by the page itself once it is running (tools/packs/loader.js).
 const URLS_TO_CACHE = [
+  './app.html',
   './index.html'
 ];
 
@@ -18,6 +19,13 @@ const OPTIONAL_URLS = [
   'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
   'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',
   './manifest.webmanifest',
+  './legal.html',
+  './front-quiz.webp',
+  './front-term.webp',
+  './front-camp.webp',
+  './front-quiz-phone.webp',
+  './front-term-phone.webp',
+  './front-camp-phone.webp',
   './icons/icon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -138,7 +146,7 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// The app page itself is fetched network-first, so an updated index.html shows up on the
+// The app page itself is fetched network-first, so an updated page shows up on the
 // very next load instead of one load later; the cached copy is used only when offline.
 // Everything else (the CDN libraries) stays cache-first with a background refresh.
 self.addEventListener('fetch', (event) => {
@@ -146,7 +154,7 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(event.request.url);
   const isAppPage = event.request.mode === 'navigate' ||
-    (url.origin === self.location.origin && (url.pathname.endsWith('/') || url.pathname.endsWith('/index.html')));
+    (url.origin === self.location.origin && (url.pathname.endsWith('/') || /\/(index|app|legal)\.html$/.test(url.pathname)));
 
   if(isAppPage){
     event.respondWith(
@@ -156,7 +164,7 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseClone));
         }
         return networkResponse;
-      }).catch(() => caches.match(event.request).then((cached) => cached || caches.match('./index.html')))
+      }).catch(() => caches.match(event.request).then((cached) => cached || caches.match(/\/legal\.html$/.test(url.pathname) ? './legal.html' : './app.html')))
     );
     return;
   }

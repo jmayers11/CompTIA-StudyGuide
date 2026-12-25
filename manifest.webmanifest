@@ -3,7 +3,7 @@
   "short_name": "CyberSec",
   "description": "Offline CompTIA study app: CySA+, Security+, Network+ and more, with practice exams, labs and flashcards.",
   "id": "./",
-  "start_url": "./",
+  "start_url": "./app.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
