@@ -3,7 +3,7 @@
 // MAINTENANCE NOTE: app.html (the app) and index.html (the front page) are fetched network-first (see the fetch handler below), so page
 // updates appear on the next load without any change here. Bump CACHE_VERSION only when sw.js
 // itself or the list of cached library URLs changes, so old caches are cleared.
-const CACHE_VERSION = 'v63';
+const CACHE_VERSION = 'v64';
 const CACHE_NAME = `cybersec-notes-${CACHE_VERSION}`;
 
 // The app page. Content packs (pack-*.js) are stored by the page itself once it is running (tools/packs/loader.js).
