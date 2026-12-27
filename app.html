@@ -5170,6 +5170,32 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
   @keyframes pkspin{ to{ transform:rotate(360deg); } }
   @media (prefers-reduced-motion:reduce){ .pk-spin{ animation:none; } }
   /* PACKS_CSS_END */
+  /* HOME_FIRST_CSS_START */
+  /* ---- Dashboard: the next step first ---- */
+  #home-hero.home-hero{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); align-items:stretch; min-height:148px; }
+  #home-hero.home-hero img{ grid-column:2; grid-row:1; width:100%; height:100%; min-height:0; max-height:none; aspect-ratio:auto; position:absolute; inset:0 0 0 auto; width:56%; object-fit:cover; object-position:60% 22%; -webkit-mask-image:linear-gradient(90deg, transparent, #000 42%); mask-image:linear-gradient(90deg, transparent, #000 42%); }
+  #home-hero .home-hero-text{ grid-column:1; grid-row:1; position:relative; align-self:center; background:none !important; border-top:none; padding:18px 8px 18px 22px; }
+  body.ops-wide:not(.m-shell) #home-hero.home-hero img{ max-height:none; }
+  #home-greeting{ display:flex; flex-direction:column; }
+  #home-greeting .cc-head{ order:1; } #home-greeting .cc-actions{ order:2; margin-bottom:12px; } #home-greeting .cc-kpis{ order:3; margin-bottom:4px; } #home-greeting .cc-note{ order:4; } #home-greeting .cc-tiles{ order:5; margin-top:4px; }
+  #home-saved-exam{ display:none; }  /* 'Continue training' already resumes a saved exam; Discard is on the exam page */
+  #spv-home{ padding:8px 12px; }
+  .status-row{ display:grid; grid-template-columns:34px minmax(0,1fr) auto; gap:10px; }
+  .status-row .st-chip{ display:grid; place-items:center; width:34px; height:34px; border-radius:9px; font-size:11.5px; font-weight:800; color:var(--accent); background:rgba(var(--accent-rgb),0.12); border:1px solid rgba(var(--accent-rgb),0.28); }
+  .status-row .st-txt{ min-width:0; display:flex; flex-direction:column; gap:1px; text-align:left; }
+  .status-row .status-row-label{ min-width:0; font-family:inherit; font-size:14px; }
+  .status-row .status-row-meta{ flex:none; font-family:inherit; font-size:12px; }
+  .status-row .status-row-tag{ font-family:inherit; font-size:12px; font-weight:700; letter-spacing:0; text-transform:none; color:var(--muted); margin-left:0; }
+  .status-row .status-row-tag.on{ color:var(--accent); } .status-row .status-row-tag.pass{ color:var(--green, #22c55e); }
+  .daily-fact-def.clamp{ display:-webkit-box; -webkit-line-clamp:5; -webkit-box-orient:vertical; overflow:hidden; }
+  .daily-fact-more{ background:none; border:none; padding:8px 0; min-height:32px; font:inherit; font-size:13px; font-weight:700; color:var(--accent); cursor:pointer; }
+  @media (max-width:760px){
+    #home-hero.home-hero{ min-height:104px; } #home-hero .home-hero-text{ padding:12px 6px 12px 14px; } #home-hero .home-hero-eyebrow{ letter-spacing:0.08em; } #home-hero .home-hero-sub{ display:none; }
+    #home-greeting .cc-head{ margin-bottom:10px; } #home-greeting .cc-actions{ gap:8px; grid-template-columns:minmax(0,1fr) !important; } #home-greeting .cc-actions .hh-continue{ white-space:normal; min-width:0; }
+    #home-greeting .cc-kpis .cc-cert{ grid-column:1 / -1; }
+    #spv-home{ flex-wrap:nowrap; } #spv-home .spv-home-t span{ display:none; }
+  }
+  /* HOME_FIRST_CSS_END */
   /* ACADEMY_CSS_START */
   .ac-row{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:10px 0; }
   .ac-rate{ font-size:13px; color:var(--muted); display:inline-flex; align-items:center; gap:6px; }
@@ -5534,7 +5560,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
           <div id="home-countdown"></div>
           <div id="home-daily-fact"></div>
           <div id="home-status-board"></div>
-          <div class="dash-section-title home-act-title" style="margin-top:6px;">System Activity Log</div>
+          <div class="dash-section-title home-act-title" style="margin-top:6px;">Recent activity</div>
           <div class="term-feed" id="home-activity-feed"></div>
           <div id="home-card-grid" hidden aria-hidden="true"></div>
         </div>
@@ -6194,7 +6220,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
 <script id="jpack-loader">
 /* Content pack loader: runs before the app. See tools/packs/. */
 (function(){
-  var M = {"network_plus":{"u":"pack-network_plus.js?v=77a1352046","n":1215,"l":91},"security_plus":{"u":"pack-security_plus.js?v=9bcc9940a9","n":1720,"l":59},"aplus_core1":{"u":"pack-aplus_core1.js?v=5b29481f97","n":336,"l":34},"aplus_core2":{"u":"pack-aplus_core2.js?v=315dc630d7","n":381,"l":39},"cysa":{"u":"pack-cysa.js?v=9f6cddd55a","n":2298,"l":110},"secai":{"u":"pack-secai.js?v=000b43e484","n":289,"l":41},"linux_plus":{"u":"pack-linux_plus.js?v=3fb136d6a5","n":440,"l":51},"cloud_plus":{"u":"pack-cloud_plus.js?v=b887f6c018","n":441,"l":41},"securityx":{"u":"pack-securityx.js?v=81c2d5a391","n":438,"l":25},"notes":{"u":"pack-notes.js?v=3e0278f4d8","n":180}}, D = {}, bad = [], ls = function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } };
+  var M = {"network_plus":{"u":"pack-network_plus.js?v=77a1352046","n":1215,"l":91},"security_plus":{"u":"pack-security_plus.js?v=9bcc9940a9","n":1720,"l":59},"aplus_core1":{"u":"pack-aplus_core1.js?v=5b29481f97","n":336,"l":34},"aplus_core2":{"u":"pack-aplus_core2.js?v=315dc630d7","n":381,"l":39},"cysa":{"u":"pack-cysa.js?v=9f6cddd55a","n":2298,"l":110},"secai":{"u":"pack-secai.js?v=000b43e484","n":289,"l":41},"linux_plus":{"u":"pack-linux_plus.js?v=3fb136d6a5","n":440,"l":51},"cloud_plus":{"u":"pack-cloud_plus.js?v=b887f6c018","n":441,"l":41},"securityx":{"u":"pack-securityx.js?v=81c2d5a391","n":438,"l":25},"notes":{"u":"pack-notes.js?v=e8bff78f73","n":180}}, D = {}, bad = [], ls = function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } };
   var J = window.JPACK = { isPacks: true, stop: false,
     put: function(n, d){ D[n] = d; }, has: function(n){ return !!M[n]; }, data: function(n){ return D[n]; }, count: function(n){ return M[n] ? M[n].n : 0; },
     lessons: function(n){ return M[n] && M[n].l || 0; },
@@ -16612,14 +16638,17 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
       <div class="daily-fact-card hud-corners">
         <div class="daily-fact-header">
           <span class="status-led"></span>
-          <span>Daily Knowledge Briefing</span>
-          <button class="daily-fact-reroll" id="daily-fact-reroll-btn" title="Show another random fact">🎲 New Entry</button>
+          <span>Term of the day</span>
+          <button class="daily-fact-reroll" id="daily-fact-reroll-btn" title="Show another term">Another one</button>
         </div>
         <div class="daily-fact-term">${escapeHtml(fact.term)}</div>
-        <div class="daily-fact-def">${escapeHtml(fact.def)}</div>
-        <div class="daily-fact-source">📎 ${escapeHtml(fact.noteTopic)} — ${escapeHtml(trackLabel)}</div>
+        <div class="daily-fact-def${fact.def.length > 260 ? ' clamp' : ''}">${escapeHtml(fact.def)}</div>
+        ${fact.def.length > 260 ? '<button type="button" class="daily-fact-more" id="daily-fact-more" aria-expanded="false">Show more</button>' : ''}
+        <div class="daily-fact-source">${escapeHtml(fact.noteTopic)} — ${escapeHtml(trackLabel)}</div>
       </div>
     `;
+    const moreBtn = document.getElementById('daily-fact-more');
+    if(moreBtn) moreBtn.addEventListener('click', () => { const open = el.querySelector('.daily-fact-def').classList.toggle('clamp') === false; moreBtn.textContent = open ? 'Show less' : 'Show more'; moreBtn.setAttribute('aria-expanded', String(open)); });
     const rerollBtn = document.getElementById('daily-fact-reroll-btn');
     if(rerollBtn){
       rerollBtn.addEventListener('click', () => {
@@ -18031,6 +18060,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
 
     renderDailyFact();
 
+    const TRACK_CHIPS = { aplus_core1:'A1', aplus_core2:'A2', network_plus:'N+', security_plus:'S+', cysa:'CS+', securityx:'SX', cloud_plus:'C+', linux_plus:'L+', secai:'AI+' };
     const boardEl = document.getElementById('home-status-board');
     if(boardEl){
       const rows = Object.keys(TRACKS).map(key => {
@@ -18045,14 +18075,14 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
         }
         const isActive = activeTrack === key;
         return `<div class="status-row ${isActive ? 'status-row-active' : ''}" data-track="${key}">
-          <span class="status-led ${ledClass}"></span>
-          <span class="status-row-label">${t.icon} ${escapeHtml(t.label)}</span>
-          <span class="status-row-meta">${noteCount} note${noteCount===1?'':'s'} · ${attempts.length} exam run${attempts.length===1?'':'s'}</span>
-          <span class="status-row-tag">${statusText}${isActive ? ' · ACTIVE' : ''}</span>
+          <span class="st-chip" aria-hidden="true">${escapeHtml(TRACK_CHIPS[key] || '')}</span>
+          <span class="st-txt"><span class="status-row-label">${escapeHtml(t.label)}</span>
+          <span class="status-row-meta">${attempts.length ? `${attempts.length} exam${attempts.length===1?'':'s'} taken · last ${attempts[attempts.length - 1].passed ? 'passed' : 'not passed'}` : 'No exams taken yet'}</span></span>
+          <span class="status-row-tag${isActive ? ' on' : attempts.length && attempts[attempts.length - 1].passed ? ' pass' : ''}">${isActive ? 'Studying now' : 'Switch'}</span>
         </div>`;
       }).join('');
       boardEl.innerHTML = `
-        <div class="dash-section-title" style="margin-top:6px;">Track Status Board</div>
+        <div class="dash-section-title" style="margin-top:6px;">Your certifications</div>
         <div class="status-board hud-corners">${rows}</div>
       `;
       boardEl.querySelectorAll('.status-row').forEach(row => {
@@ -18665,7 +18695,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
       ${recentHtml ? `<div class="dash-section-title">Recent activity</div>${recentHtml}` : ''}
       <details class="jx-more"><summary>Additional study metrics</summary>${gaugeRow}
         <div class="dash-stat-grid">${statCards.map(s => `<div class="dash-stat-card"><div class="dash-stat-value">${s.value}</div><div class="dash-stat-label">${s.label}</div></div>`).join('')}</div></details>
-      <div class="dash-section-title">System Activity Log</div>
+      <div class="dash-section-title">Recent activity</div>
       <div class="term-feed" id="dash-activity-feed"></div>
     `;
     renderActivityFeed('dash-activity-feed');
@@ -20696,7 +20726,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
   function secplusRenderHome(){
     const home = document.getElementById('home-greeting'); if(!home || !home.parentNode) return;
     let el = document.getElementById('spv-home');
-    if(!el){ el = document.createElement('div'); el.id = 'spv-home'; home.parentNode.insertBefore(el, home);
+    if(!el){ el = document.createElement('div'); el.id = 'spv-home'; home.parentNode.insertBefore(el, home.nextSibling);
       el.addEventListener('click', e => { const b = e.target.closest ? e.target.closest('[data-spv]') : null; if(b) secplusAsk(b.getAttribute('data-spv')); }); }
     const show = activeTrack === 'security_plus'; el.style.display = show ? '' : 'none'; if(!show) return;
     const opt = v => `<button type="button" class="spv-seg${SECPLUS_VER === v ? ' on' : ''}" role="radio" aria-checked="${SECPLUS_VER === v}" data-spv="${v}">SY0-${v}</button>`;
@@ -22762,7 +22792,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
   const HOME_LAB_GUIDE = [
     { title:'Why bother building a home lab?', body:'Certs prove you know the vocabulary — a home lab proves you can actually do the work. It gives you real, honest talking points for interviews ("I built a segmented network and caught my own simulated attack in a SIEM") instead of just reciting definitions. Everything below can be done for free.' },
     { title:'What you need (hardware)', body:'One reasonably modern computer with at least 8GB of RAM (16GB+ is more comfortable) is enough — you do not need multiple physical machines or a cloud budget. An old laptop works fine as a dedicated lab box if you have one lying around, but running everything as virtual machines on your everyday computer is completely normal too.' },
-    { title:'Step 1 — Install a free hypervisor', body:'Install VirtualBox (free, cross-platform) or VMware Workstation Player (free for personal use). This is the software that lets you run several virtual computers ("VMs") on your one physical machine, fully isolated from each other and from your real network.' },
+    { title:'Step 1 — Install a free hypervisor', body:'Install VirtualBox (free, cross-platform) or VMware Workstation Pro (free; needs a Broadcom account). This is the software that lets you run several virtual computers ("VMs") on your one physical machine, fully isolated from each other and from your real network.' },
     { title:'Step 2 — Build a virtual network with a router/firewall VM', body:'Download pfSense (free, open-source firewall/router OS) and install it as a VM with two virtual network adapters: one bridged to the internet for updates, and one attached to an internal-only virtual network. Every other lab VM you build plugs into that internal-only network — so nothing you do in the lab ever touches your real home network or the wider internet.' },
     { title:'Step 3 — Add target machines', body:'Microsoft offers free 180-day evaluation ISOs for Windows Server and time-limited Windows 10/11 evaluation images for exactly this kind of lab use. Install a Windows Server VM (try configuring it as a domain controller — great Network+/Security+ practice) and a Windows 10/11 VM as a simulated "employee workstation," both attached to the internal network behind pfSense.' },
     { title:'Step 4 — Add an attacker machine', body:'Download Kali Linux (free) and run it as a VM on the same internal network. Kali comes pre-loaded with the recon and enumeration tools used throughout this app\'s Recon Ops tab — nmap, Wireshark, and dozens more — so you can practice against machines you actually own.' },
