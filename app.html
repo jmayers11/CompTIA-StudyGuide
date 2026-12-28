@@ -6185,7 +6185,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
 
     <div class="bc-section">
       <h3>Full CIDR ↔ subnet mask reference (/1 – /32)</h3>
-      <p>The slash number is how many of the 32 total bits are 1s (network bits). E.g. /24 = the first 24 bits are 1s = the first three octets are 255, last octet is 0 → <strong>255.255.255.0</strong>. Yes — your professor is right.</p>
+      <p>The slash number is how many of the 32 total bits are 1s (network bits). E.g. /24 = the first 24 bits are 1s = the first three octets are 255, last octet is 0 → <strong>255.255.255.0</strong>.</p>
       <div class="bc-table-wrap">
       <table class="bc-table compact">
         <tr><th>CIDR</th><td>/1</td><td>/2</td><td>/3</td><td>/4</td><td>/5</td><td>/6</td><td>/7</td><td>/8</td></tr>
@@ -6220,7 +6220,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
 <script id="jpack-loader">
 /* Content pack loader: runs before the app. See tools/packs/. */
 (function(){
-  var M = {"network_plus":{"u":"pack-network_plus.js?v=77a1352046","n":1215,"l":91},"security_plus":{"u":"pack-security_plus.js?v=9bcc9940a9","n":1720,"l":59},"aplus_core1":{"u":"pack-aplus_core1.js?v=5b29481f97","n":336,"l":34},"aplus_core2":{"u":"pack-aplus_core2.js?v=315dc630d7","n":381,"l":39},"cysa":{"u":"pack-cysa.js?v=9f6cddd55a","n":2298,"l":110},"secai":{"u":"pack-secai.js?v=000b43e484","n":289,"l":41},"linux_plus":{"u":"pack-linux_plus.js?v=3fb136d6a5","n":440,"l":51},"cloud_plus":{"u":"pack-cloud_plus.js?v=b887f6c018","n":441,"l":41},"securityx":{"u":"pack-securityx.js?v=81c2d5a391","n":438,"l":25},"notes":{"u":"pack-notes.js?v=e8bff78f73","n":180}}, D = {}, bad = [], ls = function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } };
+  var M = {"network_plus":{"u":"pack-network_plus.js?v=77a1352046","n":1215,"l":91},"security_plus":{"u":"pack-security_plus.js?v=9bcc9940a9","n":1720,"l":59},"aplus_core1":{"u":"pack-aplus_core1.js?v=5b29481f97","n":336,"l":34},"aplus_core2":{"u":"pack-aplus_core2.js?v=315dc630d7","n":381,"l":39},"cysa":{"u":"pack-cysa.js?v=9f6cddd55a","n":2298,"l":110},"secai":{"u":"pack-secai.js?v=000b43e484","n":289,"l":41},"linux_plus":{"u":"pack-linux_plus.js?v=3fb136d6a5","n":440,"l":51},"cloud_plus":{"u":"pack-cloud_plus.js?v=b887f6c018","n":441,"l":41},"securityx":{"u":"pack-securityx.js?v=81c2d5a391","n":438,"l":25},"notes":{"u":"pack-notes.js?v=fb4ba8a332","n":180}}, D = {}, bad = [], ls = function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } };
   var J = window.JPACK = { isPacks: true, stop: false,
     put: function(n, d){ D[n] = d; }, has: function(n){ return !!M[n]; }, data: function(n){ return D[n]; }, count: function(n){ return M[n] ? M[n].n : 0; },
     lessons: function(n){ return M[n] && M[n].l || 0; },
@@ -21495,18 +21495,18 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
       tier: 'Beginner',
       title: 'Operation Home Perimeter',
       desc: 'Client wants a baseline inventory of every device on their network — host discovery and a first-pass port scan.',
-      backstory: 'Inlane Freight (small branch office) has brought you in for a light-touch network assessment before their insurance renewal. They just want to know: what\'s actually connected to this network, and what\'s reachable? Your target scope for this engagement is your own home network — substitute your router\'s LAN range (commonly 192.168.1.0/24 or 192.168.0.0/24 — check your device\'s Wi-Fi/network settings if unsure) and your own PC\'s IP anywhere you see a placeholder below.',
+      backstory: 'A small freight office has brought you in for a light-touch network assessment before their insurance renewal. They just want to know: what\'s actually connected to this network, and what\'s reachable? Your target scope for this engagement is your own home network — substitute your router\'s LAN range (commonly 192.168.1.0/24 or 192.168.0.0/24 — check your device\'s Wi-Fi/network settings if unsure) and your own PC\'s IP anywhere you see a placeholder below. Scan only networks and devices that you own or have written permission to test. Run the scans from a second device (or a virtual machine with a bridged network adapter): a PC that scans itself skips its own firewall. On Windows, leave out sudo and open the terminal as administrator.',
       phases: [
         {
           id: 'p1',
           title: 'Phase 1 — Map the client\'s live hosts',
           objective: 'Find out how many devices on your home network are actually online right now, without touching a single port yet.',
           commands: [
-            'nmap <your-LAN-range>/24 -sn -oA homerecon'
+            'nmap <your-LAN-range> -sn -oA homerecon'
           ],
           findingsPrompt: 'How many hosts came back "up"? List the IPs you found (you don\'t need device names yet).',
           checkpoints: [
-            { id:'c1', question:'What does the -sn flag actually disable, and what discovery method did Nmap fall back to on your local segment (check with --packet-trace if you want to confirm)?' }
+            { id:'c1', question:'What does the -sn flag actually disable, and what discovery method does Nmap use on your local segment (check with --packet-trace if you want to confirm)?' }
           ]
         },
         {
@@ -21518,7 +21518,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
           ],
           findingsPrompt: 'What ports came back open on your own machine? Were any surprising?',
           checkpoints: [
-            { id:'c1', question:'For any port marked filtered instead of open/closed, what\'s the most likely explanation on a home PC (hint: think about what\'s running locally)?' }
+            { id:'c1', question:'For any port marked filtered instead of open/closed, what\'s the most likely explanation on a home PC (hint: think about the PC\'s own firewall)?' }
           ]
         },
         {
@@ -21585,8 +21585,8 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
       id: 'op-silent-recon',
       tier: 'Advanced',
       title: 'Operation Silent Recon',
-      desc: 'Client has a host-based firewall in place and wants to know what a quieter, evasion-aware scan reveals versus a loud default one.',
-      backstory: 'Final phase of the engagement. The client (you) has Windows Firewall or a similar host firewall enabled on the target PC. They want two things: proof that firewall rules actually change what a scanner sees, and a demonstration of the quieter techniques from the evasion notes. This one\'s slower and more comparison-driven than the earlier ops.',
+      desc: 'The client has a host firewall and wants proof that its rules work, and that scans show up in the logs.',
+      backstory: 'Final phase of the engagement. The client (you) has Windows Firewall or a similar host firewall enabled on the target PC. They want two things: proof that the firewall rules change what a scanner sees, and a check that the firewall log shows the scans. Turn on logging of dropped packets first, and scan from a second device, because a PC that scans itself skips its own firewall.',
       phases: [
         {
           id: 'p1',
@@ -21615,14 +21615,14 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
         {
           id: 'p3',
           title: 'Phase 3 — Timing comparison',
-          objective: 'Run the same scan at two different timing templates and compare speed vs. what gets reported.',
+          objective: 'Run the same scan at two speeds, then look at how each one appears in the firewall log.',
           commands: [
             'sudo nmap <your-PC-IP> -sS -p 1-1000 -T2 --stats-every=5s',
             'sudo nmap <your-PC-IP> -sS -p 1-1000 -T4 --stats-every=5s'
           ],
-          findingsPrompt: 'How much faster was -T4 than -T2? Did either miss anything the other one caught?',
+          findingsPrompt: 'How much faster was -T4 than -T2? How many log entries per minute did each one leave?',
           checkpoints: [
-            { id:'c1', question:'If you were actually trying to avoid detection on a real client engagement, which of these two timing templates would you pick, and why is that a trade-off rather than a free win?' }
+            { id:'c1', question:'An alert that counts 100 ports per minute would catch the -T4 scan. How would you change the rule so that it also catches the slow one, and what would that cost you in false alarms?' }
           ]
         }
       ]
@@ -21642,10 +21642,10 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
             output: 'Nmap scan report for 10.0.4.22\nHost is up (0.0021s latency).\nPORT     STATE SERVICE\n22/tcp   open  ssh\n80/tcp   open  http\n443/tcp  open  https\n3389/tcp open  ms-wbt-server\n8080/tcp open  http-proxy',
             question: 'Given this is an Internet-facing server, what should jump out as the biggest concern?',
             options: [
-              { text:'Port 3389 (RDP) is open to what appears to be an Internet-facing host', correct:true, feedback:'Correct — RDP directly exposed to the Internet is a classic ransomware entry point (brute force or credential stuffing against it). It should be closed or restricted to a VPN/jump host.' },
-              { text:'Port 22 (SSH) being open is the biggest problem', correct:false, feedback:'SSH being open isn\'t inherently alarming — it\'s a standard, expected admin service. The badly-placed RDP port is the more serious finding here.' },
-              { text:'Having both port 80 and 443 open is unusual and suspicious', correct:false, feedback:'Running both HTTP and HTTPS is completely normal for a public web server (often 80 just redirects to 443).' },
-              { text:'Nothing here is concerning for an Internet-facing server', correct:false, feedback:'An exposed RDP port on an Internet-facing host is a real, common attack vector — this scan does show something worth flagging.' }
+            { text:"Port 3389 (RDP) can be reached from the Internet", correct:true, feedback:"Exposed RDP is a common way in for ransomware groups. Close it, or allow it only through a VPN or gateway with MFA." },
+            { text:"Port 22 (SSH) is open next to the web server ports", correct:false, feedback:"SSH should be limited to known addresses too, but with keys it is a common and safer admin service than open RDP." },
+            { text:"Port 80 is open although port 443 is already in use", correct:false, feedback:"This is normal. Port 80 often only redirects visitors to HTTPS." },
+            { text:"Port 8080 shows that a second web service is running", correct:false, feedback:"Worth checking, because it may be a test or admin page, but open RDP is the more serious finding." }
             ]
           },
           findingsPrompt: 'In your own words, what would you write in a ticket/report about this finding?',
@@ -21659,10 +21659,10 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
             output: 'PORT     STATE    SERVICE\n22/tcp   open     ssh\n23/tcp   closed   telnet\n445/tcp  filtered microsoft-ds',
             question: 'What does the "filtered" state on port 445 most likely indicate, compared to "closed"?',
             options: [
-              { text:'A firewall or ACL is silently dropping probes to that port, so Nmap can\'t determine open/closed', correct:true, feedback:'Correct — "filtered" means Nmap received no response (or an ICMP unreachable), consistent with a firewall dropping the packets. "Closed" means a response WAS received (a RST), just saying nothing is listening.' },
-              { text:'Port 445 is definitely open but running a stealth service', correct:false, feedback:'Filtered doesn\'t mean open — it means Nmap couldn\'t determine the state at all because something (usually a firewall) is blocking the probe.' },
-              { text:'"Filtered" and "closed" mean exactly the same thing', correct:false, feedback:'They\'re different: closed means a RST was received (a real response); filtered means no usable response came back at all, usually due to filtering.' },
-              { text:'The scan simply failed and should be re-run', correct:false, feedback:'This isn\'t a failure — "filtered" is a legitimate, meaningful Nmap result that tells you something about the network path.' }
+            { text:"A firewall is probably dropping the probes to that port", correct:true, feedback:"\"Filtered\" means that Nmap got no answer, or an ICMP error, so it can't tell. A closed port would answer with a RST." },
+            { text:"The port is open, but the service refused the connection", correct:false, feedback:"A refused connection is a RST, and Nmap reports that as closed." },
+            { text:"The port is closed, because the host sent no answer at all", correct:false, feedback:"It is the other way round: a closed port does answer, with a RST." },
+            { text:"The host went offline before the scan reached port 445", correct:false, feedback:"The other ports in the same scan answered. One silent port points to a filter." }
             ]
           },
           findingsPrompt: 'How would you explain the difference between "closed" and "filtered" to someone new to scanning?',
@@ -21676,10 +21676,10 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
             output: 'Time     Src            Dst           Flags\n10:02:01 198.51.100.9   10.0.1.5:80   SYN\n10:02:01 198.51.100.14  10.0.1.5:80   SYN\n10:02:01 198.51.100.31  10.0.1.5:80   SYN\n10:02:01 198.51.100.47  10.0.1.5:80   SYN\n10:02:01 198.51.100.62  10.0.1.5:80   SYN\n... (thousands more SYNs, no matching SYN-ACK/ACK completions, from hundreds of distinct source IPs, all in the same second)',
             question: 'What does this packet pattern most likely represent?',
             options: [
-              { text:'A distributed SYN flood (DoS) attack against 10.0.1.5 on port 80', correct:true, feedback:'Correct — a massive volume of SYNs from many distinct source IPs with no completed handshakes is the signature of a SYN flood, usually distributed (DDoS) given the source diversity.' },
-              { text:'Normal traffic from a popular website suddenly going viral', correct:false, feedback:'Legitimate traffic spikes still complete TCP handshakes (SYN, SYN-ACK, ACK) — the total absence of completions here points to an attack, not organic load.' },
-              { text:'A misconfigured load balancer health check', correct:false, feedback:'A health check would come from one or a few known monitoring IPs, not hundreds of distinct external sources, and would normally complete the handshake.' },
-              { text:'A routine port scan of a single host', correct:false, feedback:'A port scan targets many PORTS on one host from one source; this is many SOURCES hitting one port — a volumetric attack pattern, not a scan.' }
+            { text:"A SYN flood from a large number of addresses against one server", correct:true, feedback:"Thousands of SYNs and no completed handshakes are typical. The addresses may be spoofed, so there can be fewer attackers than it seems." },
+            { text:"A sudden rush of real visitors to a popular website", correct:false, feedback:"Real visitors complete the handshake (SYN, SYN-ACK, ACK) and then ask for pages." },
+            { text:"Health checks from a load balancer that is set up wrongly", correct:false, feedback:"Health checks come from a few known addresses and normally complete the connection." },
+            { text:"A port scan of one host by a large group of scanners", correct:false, feedback:"A scan tries many ports. Here everything goes to port 80." }
             ]
           },
           findingsPrompt: 'What immediate mitigation steps would you recommend based on this capture?',
@@ -21693,10 +21693,10 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
             output: 'PORT    STATE SERVICE VERSION\n21/tcp  open  ftp     vsftpd 2.3.4\n80/tcp  open  http    Apache httpd 2.4.58',
             question: 'Why should "vsftpd 2.3.4" specifically stand out to an analyst who recognizes it?',
             options: [
-              { text:'vsftpd 2.3.4 is a version with a well-known publicly disclosed backdoor vulnerability', correct:true, feedback:'Correct — vsftpd 2.3.4 was the subject of a well-documented 2011 backdoor incident; seeing this exact version string should immediately trigger a check for compromise and an upgrade.' },
-              { text:'FTP is inherently insecure so any FTP version is equally alarming', correct:false, feedback:'FTP\'s cleartext transmission is a separate, real concern, but this specific version string flags a known historical backdoor — a much more urgent, specific issue than "FTP exists."' },
-              { text:'Apache httpd 2.4.58 is the more urgent finding here', correct:false, feedback:'2.4.58 is a relatively current Apache release with no comparable red flag — the FTP version is the one that should draw immediate attention.' },
-              { text:'Nothing in this banner output warrants any follow-up', correct:false, feedback:'A specific vulnerable version string like this is exactly the kind of detail a vulnerability management or SOC analyst should never wave off.' }
+            { text:"Copies of this version were once shipped with a backdoor", correct:true, feedback:"In 2011, attackers replaced the vsftpd 2.3.4 download with a version that contained a backdoor. Check the server for compromise and replace the software." },
+            { text:"FTP sends passwords in clear text, whatever the version is", correct:false, feedback:"True, and a good reason to use SFTP, but it applies to every FTP server and not to this version in particular." },
+            { text:"This version is too old to support encrypted FTP (FTPS)", correct:false, feedback:"vsftpd supported TLS long before this version. Its known problem is more serious." },
+            { text:"It is much older than the Apache version on the same server", correct:false, feedback:"Age is a hint, but the Apache version should be updated too. This exact FTP version has a known backdoor." }
             ]
           },
           findingsPrompt: 'If you saw this in a real scan, what would your very next research step be?',
@@ -21719,7 +21719,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
     const contentEl = document.getElementById('reconops-content');
     if(!reconOpsActiveScenario){
       let html = `<div class="ops-safety-banner">🛡️ <b>Scope reminder:</b> only run these commands against devices you own or otherwise have explicit permission to scan (your own PC, your own home network). Scanning anything else without authorization is illegal, even with tools this "harmless."</div>`;
-      html += `<h2>Recon Ops</h2><p class="qz-pool-info">Fictional client engagements built from the enumeration/evasion notes in this app — but every command runs for real against your own hardware. Pick an operation below.</p>`;
+      html += `<h2>Recon Ops</h2><p class="qz-pool-info">Fictional client jobs with real commands that you run on your own network and devices. Pick an operation below.</p>`;
       html += `<div class="ops-scenario-grid">`;
       RECON_SCENARIOS.forEach(s => {
         const prog = reconOpsScenarioProgress(s);
@@ -21778,7 +21778,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
         });
         if(picked !== null && picked !== undefined){
           const chosenOpt = phase.interpret.options[picked];
-          html += `<div class="jobsim-decision-feedback ${chosenOpt.correct ? 'correct' : 'incorrect'}">${escapeHtml(chosenOpt.feedback)}</div>`;
+          html += `<div class="jobsim-decision-feedback ${chosenOpt.correct ? 'correct' : 'incorrect'}">${chosenOpt.correct ? '✅ Correct — ' : '❌ Not quite — '}${escapeHtml(chosenOpt.feedback)}</div>`;
         }
         html += `</div>`;
       }
@@ -21893,12 +21893,12 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
         {
           id:'p1', title:'Phase 1 — Initial Triage',
           objective:'Review the reported email details and decide whether this warrants further investigation.',
-          evidence:'From: "Accounts Payable Support" <ap-support@0ffice365-verify.com>\nSubject: URGENT: Invoice #48213 Payment Failed — Action Required\nBody: "Your recent payment could not be processed. Click here within 24 hours to avoid account suspension: hxxp://office365-verify-secure[.]com/login"\nReceived by: jsmith@company.com\nReported: 3 minutes after receipt',
+          evidence:'From: "Accounts Payable Support" <ap-support@0ffice365-verify.com>\nSubject: URGENT: Invoice #48213 Payment Failed — Action Required\nBody: "Your recent payment could not be processed. Click here within 24 hours to avoid account suspension: hxxp://office365-verify-secure[.]com/login"\nReceived by: jsmith@company.com\nReceived: 10:07 AM. Reported: 10:13 AM',
           decision:{ question:'Based on this evidence alone, what should you do first?', options:[
-            { text:'Immediately delete the ticket — it\'s obviously spam and not worth SOC time', correct:false, feedback:'Even "obvious" phishing should be triaged and logged — you need to check if others received it and whether anyone clicked before closing it out.' },
-            { text:'Check the sender domain, URL, and whether other employees received the same email before deciding next steps', correct:true, feedback:'Correct. Confirming scope (who else got it) and validating the indicators (domain age, URL reputation) comes before deciding on containment or user notification.' },
-            { text:'Reply to the sender asking them to confirm if it\'s legitimate', correct:false, feedback:'Never reply to a suspected phishing sender — this confirms your email is active and invites more targeting.' },
-            { text:'Forward the email to the entire company as a warning immediately', correct:false, feedback:'Premature — you haven\'t confirmed scope or whether this is a targeted or mass campaign yet, and mass-forwarding a phishing email risks accidental clicks.' }
+            { text:"Block the sender's domain at the gateway and close the ticket", correct:false, feedback:"Blocking the domain helps, but closing the ticket now leaves two questions open: who else received the email, and did anyone click?" },
+            { text:"Check the domain and link, and search for other recipients", correct:true, feedback:"Confirm the indicators (domain age, URL reputation) and the scope first. That tells you what to contain and whom to warn." },
+            { text:"Open the link on your own workstation to see if the page is harmful", correct:false, feedback:"Never open a suspicious link on a work PC. Use a sandbox or a URL analysis service." },
+            { text:"Warn the whole company by forwarding the reported email", correct:false, feedback:"A warning may be needed later, but forwarding the email spreads a live phishing link to more people." }
           ]},
           findingsPrompt:'What indicators in this email point to phishing? List at least 3.',
           checkpoints:[{ id:'c1', question:'What OSINT/tools would you use to check the reputation of the URL and sending domain?' }]
@@ -21908,10 +21908,10 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
           objective:'Determine how many other users received this email and whether anyone interacted with it.',
           evidence:'Email gateway search: 14 total recipients across 3 departments.\nMail flow log: 1 recipient (jsmith@company.com) clicked the link at 10:09 AM, 4 minutes before reporting it.\nEDR log: new process spawned on jsmith\'s workstation at 10:09:32 AM: powershell.exe -enc <base64 blob>',
           decision:{ question:'Given that a user clicked the link AND a suspicious PowerShell process spawned right after, what is your priority action?', options:[
-            { text:'Isolate jsmith\'s workstation from the network immediately, then continue investigating', correct:true, feedback:'Correct — with clear evidence of code execution following a click, containment comes first to stop potential lateral movement or data exfiltration while you investigate.' },
-            { text:'Wait until you\'ve fully reverse-engineered the PowerShell payload before taking any action', correct:false, feedback:'Too slow — active malicious execution needs immediate containment; deep analysis can happen after isolation.' },
-            { text:'Call jsmith and ask them to restart their computer', correct:false, feedback:'A simple restart won\'t contain an active compromise and could even trigger persistence mechanisms or alert an attacker watching the session.' },
-            { text:'Ignore the PowerShell process since EDR didn\'t flag it as malicious automatically', correct:false, feedback:'Encoded PowerShell commands are a classic living-off-the-land technique specifically used to evade signature-based detection — this needs human judgment, not just automated flags.' }
+            { text:"Isolate the workstation from the network, then keep investigating", correct:true, feedback:"A click followed by encoded PowerShell is strong evidence that code ran. Containment comes first, so the attacker can't spread or steal data while you investigate." },
+            { text:"Decode the PowerShell command first, so you know what you are containing", correct:false, feedback:"Decoding matters, but it can wait. Every minute the host stays connected gives the attacker time to act." },
+            { text:"Ask jsmith to restart the PC and run a full antivirus scan", correct:false, feedback:"A restart destroys evidence in memory and doesn't remove persistence, and encoded PowerShell often gets past antivirus." },
+            { text:"Reset jsmith's password and watch the workstation for more alerts", correct:false, feedback:"The reset will be needed, but the code still runs on the PC and could capture the new password too." }
           ]},
           findingsPrompt:'Write a one-paragraph scope summary: how many users, what happened, what\'s the current status.',
           checkpoints:[{ id:'c1', question:'What\'s the difference between containment and eradication in this scenario — what would eradication actually involve here?' }]
@@ -21927,10 +21927,10 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
           id:'p4', title:'Phase 4 — Report & Remediate',
           objective:'Close out the incident: what needs to happen operationally and what gets documented.',
           decision:{ question:'Which of the following should be part of your remediation and reporting, at minimum?', options:[
-            { text:'Reimage jsmith\'s workstation, block the malicious domain/URL at the perimeter, force a password reset for jsmith, and write an incident report with timeline and IOCs', correct:true, feedback:'Correct — this covers eradication (reimage), prevention of recurrence (blocking), credential hygiene (reset, since credentials may have been exposed), and documentation (report).' },
-            { text:'Just block the URL — the workstation is probably fine since nothing else happened', correct:false, feedback:'A host with confirmed malicious code execution should never be assumed clean without reimaging or thorough forensic clearance.' },
-            { text:'Delete all logs related to the incident once it\'s resolved to keep the ticket queue clean', correct:false, feedback:'Never delete incident evidence/logs — they\'re needed for the incident report, potential legal/compliance requirements, and future reference.' },
-            { text:'No report is needed since the user didn\'t lose any data', correct:false, feedback:'Documentation is required regardless of impact — it feeds lessons-learned, metrics (MTTD/MTTR), and may be needed for compliance or insurance purposes.' }
+            { text:"Reimage the PC, block the domain, reset the password and write the report", correct:true, feedback:"This covers eradication (reimage), prevention (block), credentials that may be exposed (reset) and documentation (report)." },
+            { text:"Block the domain, delete the scheduled task and the file, then return the PC", correct:false, feedback:"You only know about the changes you found. After confirmed code execution, a reimage is the safe way to be sure the PC is clean." },
+            { text:"Reimage the PC and reset the password; a report is needed only if data was lost", correct:false, feedback:"The report is needed either way: for the timeline, the indicators, the lessons learned and possible compliance duties." },
+            { text:"Reimage the PC, then clear the related logs and alerts so the ticket can close", correct:false, feedback:"Never delete incident evidence. The report, an audit or a legal case may depend on it." }
           ]},
           findingsPrompt:'Draft a 3-4 sentence incident summary as if writing the closing note on this ticket.',
           checkpoints:[{ id:'c1', question:'What details would you include in the "lessons learned" section of a post-incident review for this case?' }]
@@ -21946,12 +21946,12 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
         {
           id:'p1', title:'Phase 1 — Review the Findings',
           objective:'Look over the top findings and decide what actually matters most.',
-          evidence:'1) CVE-2025-XXXX — Critical RCE in a public-facing web server (CVSS 9.8), exploit available in the wild\n2) CVE-2024-YYYY — High privilege escalation on an internal file server (CVSS 7.8), no known public exploit\n3) Missing security patch (Medium, CVSS 5.3) on 12 internal workstations, no known exploit\n4) Self-signed TLS certificate (Low, CVSS 3.1) on an internal dev/test server not used in production',
+          evidence:'1) CVE-2025-XXXX — Critical RCE in a public-facing web server (CVSS 9.8), exploit available in the wild\n2) CVE-2024-YYYY — High privilege escalation on an internal file server (CVSS 7.8), no known public exploit\n3) Missing security patch (Medium, CVSS 5.3) on 12 internal servers, no known exploit\n4) Self-signed TLS certificate (Low, CVSS 3.1) on an internal dev/test server not used in production',
           decision:{ question:'Which finding should be prioritized FIRST for remediation?', options:[
-            { text:'Finding #1 — critical RCE on the public-facing server with an active exploit', correct:true, feedback:'Correct. Severity + exposure (Internet-facing) + active exploitation combine to make this the clear top priority regardless of CVSS alone.' },
-            { text:'Finding #3 — because it affects the most machines (12 workstations)', correct:false, feedback:'Affected count matters less than severity and exposure here — a medium-severity, non-exploited finding on internal workstations is lower risk than a critical, actively-exploited, Internet-facing RCE.' },
-            { text:'Finding #4 — because certificate issues are quick to fix', correct:false, feedback:'Ease of fix shouldn\'t override risk-based prioritization — this is a low-severity finding on a non-production system.' },
-            { text:'All findings should be worked in the order they appear on the report', correct:false, feedback:'Scan reports aren\'t pre-sorted by actual business risk — prioritization requires analyst judgment, not just reading top-to-bottom.' }
+            { text:"Finding #1: the critical RCE on the public-facing server, already exploited", correct:true, feedback:"High severity, exposure to the Internet and an exploit already in use make this the clear first choice." },
+            { text:"Finding #3: the missing patch, because it affects the most servers", correct:false, feedback:"The number of systems matters less than severity and exposure. This one is medium, internal and has no known exploit." },
+            { text:"Finding #2: privilege escalation, because attackers need it after getting in", correct:false, feedback:"It comes next, but it is internal and has no public exploit. The exposed server is how an attacker gets in at all." },
+            { text:"Finding #4: the certificate, because it can be fixed before the meeting", correct:false, feedback:"Quick fixes are tempting, but this is a low finding on a test server. Risk sets the order, not effort." }
           ]},
           findingsPrompt:'For each of the 4 findings, write one sentence justifying its priority tier (Critical/High/Medium/Low).',
           checkpoints:[{ id:'c1', question:'What additional context (beyond CVSS score) would you want before finalizing a priority ranking?' }]
@@ -21980,10 +21980,10 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
           id:'p1', title:'Phase 1 — Clarify the Problem',
           objective:'A vague ticket needs clarifying questions before you can troubleshoot anything.',
           decision:{ question:'Which of these is the MOST useful first question to ask Maria?', options:[
-            { text:'"Slow when doing what specifically — opening programs, browsing the web, everything, or something else?"', correct:true, feedback:'Correct — narrowing down WHEN it\'s slow (boot, specific app, general) is the fastest way to narrow the likely cause before you touch the machine.' },
-            { text:'"Have you tried turning it off and on again?"', correct:false, feedback:'Worth trying eventually, but asking this FIRST without any diagnostic info wastes a troubleshooting step and doesn\'t help you understand the actual problem.' },
-            { text:'"What\'s your computer\'s serial number?"', correct:false, feedback:'Not useful yet — you don\'t need asset details before understanding the symptom.' },
-            { text:'No question needed — just remote in and check Task Manager', correct:false, feedback:'Reasonable eventually, but a quick clarifying question first often narrows where to even look, saving time.' }
+            { text:"\"When is it slow: at startup, in one program, or in everything?\"", correct:true, feedback:"Knowing when it is slow narrows the likely cause before you touch the machine." },
+            { text:"\"Have you turned the computer off and on again since it started?\"", correct:false, feedback:"Worth asking soon, but a restart can hide the symptom and tells you little about the cause." },
+            { text:"\"What is the asset tag, so I can check if the PC is due for replacement?\"", correct:false, feedback:"You will need the asset tag, but first you need to understand the problem. Two days of slowness doesn't mean the PC is worn out." },
+            { text:"\"May I connect now and close the programs that use the most memory?\"", correct:false, feedback:"Connecting is a good next step. Closing programs before you know the symptom can cost her unsaved work." }
           ]},
           findingsPrompt:'List 2-3 more clarifying questions you\'d ask before touching the machine.',
           checkpoints:[{ id:'c1', question:'Maria says "it\'s slow opening anything, and has been since Monday." What would you check first once you remote in?' }]
@@ -21993,10 +21993,10 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
           objective:'You remote into Maria\'s PC.',
           evidence:'Task Manager: CPU 95% sustained, RAM 87% used.\nOne process stands out: "svhost.exe" using 40% CPU (note the spelling — not svchost.exe).',
           decision:{ question:'What does the process name "svhost.exe" (missing the "c") suggest?', options:[
-            { text:'Likely malware disguising itself as the legitimate Windows process svchost.exe', correct:true, feedback:'Correct — this is a classic malware naming trick (typosquatting a legitimate system process) to blend in and avoid casual notice.' },
-            { text:'A normal Windows spelling variation, nothing to worry about', correct:false, feedback:'There\'s no legitimate Windows process called "svhost.exe" — this misspelling is a red flag, not a normal variant.' },
-            { text:'A printer driver background process', correct:false, feedback:'Printer processes wouldn\'t impersonate a core Windows system process name.' },
-            { text:'Impossible to tell without more information, so ignore it for now', correct:false, feedback:'This is exactly the kind of anomaly that should be investigated immediately, not dismissed.' }
+            { text:"It is probably malware using a name close to svchost.exe", correct:true, feedback:"Malware often uses a name that differs from a real Windows process by one letter, so that nobody notices it." },
+            { text:"It is the 32-bit version of svchost.exe, which uses more CPU", correct:false, feedback:"There is no such version name. The real file is always called svchost.exe." },
+            { text:"It is a Windows Update helper that stops once the updates finish", correct:false, feedback:"Windows Update runs inside the real svchost.exe. No Windows component is called svhost.exe." },
+            { text:"It is a damaged copy of svchost.exe, so repair it with sfc /scannow", correct:false, feedback:"Damage changes a file's contents, not its name. Treat an unknown process with a lookalike name as suspicious." }
           ]},
           findingsPrompt:'What steps would you take to confirm whether svhost.exe is malicious (before deciding what to do about it)?',
           checkpoints:[{ id:'c1', question:'At what point does this stop being a Tier 1 help desk issue and need escalation to the security team?' }]
@@ -22025,10 +22025,10 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
           id:'p2', title:'Phase 2 — Propose Compensating Controls',
           objective:'Finance confirms the account is a shared service account used only by the integration, not a human login.',
           decision:{ question:'What\'s the most reasonable path forward?', options:[
-            { text:'Approve a time-limited exception with compensating controls: restrict the account\'s network access to only what\'s needed, enable enhanced logging/alerting on it, and require annual review', correct:true, feedback:'Correct — this is the standard GRC pattern: exceptions aren\'t usually permanent or unconditional; they\'re time-boxed and paired with controls that reduce the residual risk.' },
-            { text:'Deny the exception outright with no further discussion', correct:false, feedback:'A blanket denial without proposing alternatives isn\'t how most GRC teams operate — the goal is enabling the business while managing risk, not just saying no.' },
-            { text:'Approve a permanent, unconditional exception since the vendor confirmed it', correct:false, feedback:'Permanent, unconditional exceptions accumulate risk debt over time — even approved exceptions should have review cycles and compensating controls.' },
-            { text:'Ignore the request since it\'s not your job to talk to vendors', correct:false, feedback:'Evaluating exception requests, including understanding the technical/vendor context, is core GRC work.' }
+            { text:"Approve it for a limited time, with restricted access, logging and a yearly review", correct:true, feedback:"This is the usual pattern: an exception has an end date, extra controls that lower the risk, and a review." },
+            { text:"Deny it, because any exception to the password policy would fail the next audit", correct:false, feedback:"Auditors accept exceptions that are documented, approved and controlled. A plain refusal leaves Finance without a working system." },
+            { text:"Approve it permanently, because the vendor confirmed that changes break the integration", correct:false, feedback:"The reason is valid today, but a permanent exception is never checked again, even after the software changes." },
+            { text:"Approve it if Finance accepts the risk by email, without any extra controls", correct:false, feedback:"Someone does have to accept the risk, but the remaining risk should be lowered first, and the decision belongs in the risk register." }
           ]},
           findingsPrompt:'Draft the compensating controls you\'d formally require as conditions of approval.',
           checkpoints:[{ id:'c1', question:'Why is an annual review requirement important even after a risk has been "accepted" once?' }]
@@ -22052,10 +22052,10 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
           objective:'Decide how to handle this before jumping to conclusions.',
           evidence:'DLP Alert: user dwilliams, 340 files downloaded from \\\\fileserver\\ClientContracts\\ at 02:14 AM\nHR system note: dwilliams submitted resignation, effective in 12 days\nBaseline: dwilliams\' typical access pattern is 8 AM-6 PM, sales pipeline folders only\nVPN log: connection from a residential IP consistent with dwilliams\' home address on file',
           decision:{ question:'What should you do FIRST, before deciding this is definitely malicious?', options:[
-            { text:'Correlate this with HR context (resignation) and baseline behavior, then loop in HR/management before taking any disruptive action against the account', correct:true, feedback:'Correct — insider threat cases require careful handling; HR and management involvement early avoids legal/HR missteps while you continue investigating technically.' },
-            { text:'Immediately disable dwilliams\' account without telling anyone', correct:false, feedback:'Unilaterally disabling an employee\'s account without HR/management involvement can create legal and workplace issues — insider cases need cross-functional coordination.' },
-            { text:'Confront Derek directly by phone right now and ask him about it', correct:false, feedback:'Directly confronting a suspected insider threat before your organization has a plan can tip them off, let them cover tracks, or create HR/legal complications.' },
-            { text:'Ignore it — employees are allowed to access company files', correct:false, feedback:'The combination of resignation timing, off-hours access, and behavior far outside baseline is a classic insider threat pattern that warrants investigation, not dismissal.' }
+            { text:"Compare it with his normal behavior, then bring in HR and management", correct:true, feedback:"Insider cases need HR, Legal and management early. They decide with you on the next steps, such as disabling the account." },
+            { text:"Disable his account at once and tell HR about it in the morning", correct:false, feedback:"Disabling the account may well be next, but doing it alone can cause legal problems and warn him. Use the agreed process." },
+            { text:"Call Derek and ask him to explain the downloads before you escalate", correct:false, feedback:"A direct question warns him, gives him time to hide evidence and can harm a later legal case." },
+            { text:"Close the alert, because the VPN login came from his own home address", correct:false, feedback:"The address only shows that it was probably him. The hour, the folder, the amount and the resignation still need an explanation." }
           ]},
           findingsPrompt:'What 3 things about this activity deviate from Derek\'s established baseline?',
           checkpoints:[{ id:'c1', question:'What\'s the difference between an insider threat investigation and a typical external-attacker incident, in terms of who needs to be involved?' }]
@@ -22065,10 +22065,10 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
           objective:'Dig into what actually happened to the files.',
           evidence:'Further review: the 340 files include signed client contracts with pricing terms. File metadata shows several were renamed and copied to a personal cloud storage folder synced on Derek\'s laptop (per EDR). No files were deleted or modified — only copied.',
           decision:{ question:'Given files were copied to personal cloud storage but nothing was deleted/altered, what does this suggest about the likely motive?', options:[
-            { text:'Likely data exfiltration for personal gain (e.g. taking client info to a competitor), not sabotage — since nothing was destroyed, only copied out', correct:true, feedback:'Correct — the pattern (copy-out, no destruction) is consistent with data theft/exfiltration rather than sabotage, which would typically involve deletion or corruption.' },
-            { text:'This is definitely a ransomware attack', correct:false, feedback:'Ransomware encrypts/holds data hostage — this pattern (quiet copying, no encryption or ransom note) doesn\'t match that profile at all.' },
-            { text:'This is just normal backup behavior and not concerning', correct:false, feedback:'Copying signed client contracts with pricing to personal cloud storage, at 2 AM, days before departure, is well outside normal backup behavior.' },
-            { text:'There\'s no way to determine intent from technical evidence alone', correct:false, feedback:'While you can\'t read minds, the pattern of evidence (timing, resignation, selective high-value files, personal cloud sync, no destruction) strongly informs a reasonable operating theory, which is what threat analysis is for.' }
+            { text:"Taking client data for his own use, because files were copied, not damaged", correct:true, feedback:"Copying out without destroying anything fits data theft. It remains a working theory until the investigation is finished." },
+            { text:"Sabotage, because he acted right after handing in his resignation notice", correct:false, feedback:"The timing fits many motives. Sabotage would normally leave deleted or damaged files." },
+            { text:"Normal handover work, because he is collecting files for his replacement", correct:false, feedback:"Handover files belong on company storage, not in a personal cloud folder at 2 AM." },
+            { text:"A stolen account, because the activity happened at a very unusual hour", correct:false, feedback:"Always check this, but the VPN address and the sync folder on his own laptop point to Derek himself." }
           ]},
           findingsPrompt:'Write a scope summary: what was taken, where did it go, and what\'s your working theory?',
           checkpoints:[{ id:'c1', question:'What legal or HR steps typically follow a confirmed data exfiltration case like this?' }]
@@ -22092,10 +22092,10 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
           objective:'Figure out what you\'re actually dealing with before responding.',
           evidence:'Monitoring: inbound traffic to the web server spiked from ~500 Mbps baseline to 12 Gbps in the last 10 minutes.\nWeb server logs: thousands of GET requests per second from a wide spread of IP addresses, all requesting the homepage.\nServer CPU: pegged at 100%, response times timing out.',
           decision:{ question:'Based on this evidence, what are you most likely dealing with?', options:[
-            { text:'A volumetric/application-layer DDoS attack — the traffic spike, wide IP spread, and repetitive request pattern are classic signs', correct:true, feedback:'Correct — a sudden massive traffic spike from many distributed sources hitting the same resource is the textbook signature of a DDoS attack.' },
-            { text:'A hardware failure on the web server', correct:false, feedback:'Hardware failure wouldn\'t produce a 24x traffic spike from thousands of distinct source IPs — the traffic pattern points elsewhere.' },
-            { text:'Normal traffic from a successful marketing campaign', correct:false, feedback:'While possible in theory, the request pattern (repetitive, uniform, all hitting one endpoint) and the suddenness don\'t match typical organic traffic growth.' },
-            { text:'A DNS misconfiguration', correct:false, feedback:'A DNS issue would typically cause requests to fail to resolve, not cause a massive spike in inbound traffic volume to a resolving server.' }
+            { text:"A DDoS attack: many sources sending the same request at once", correct:true, feedback:"A sudden jump from many addresses that all ask for the same page is a typical DDoS pattern." },
+            { text:"A marketing success: more customers than the site can handle", correct:false, feedback:"Real visitors open different pages, images and products. Here every request is for the homepage." },
+            { text:"A failing web server: the CPU is overloaded and answers time out", correct:false, feedback:"The overloaded CPU is a result. A hardware fault doesn't make incoming traffic 24 times larger." },
+            { text:"A DNS fault: visitors are being sent to the wrong server address", correct:false, feedback:"With a DNS fault, traffic would drop or go elsewhere. Here it reaches the right server in huge amounts." }
           ]},
           findingsPrompt:'What specific evidence would you gather next to confirm this is a DDoS and rule out other causes?',
           checkpoints:[{ id:'c1', question:'What\'s the difference between a volumetric DDoS and an application-layer DDoS, and which does this evidence look more like?' }]
@@ -22104,10 +22104,10 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
           id:'p2', title:'Phase 2 — Respond',
           objective:'Decide on an immediate mitigation approach.',
           decision:{ question:'What is the most appropriate immediate response?', timerSeconds:25, timeoutOptIdx:3, options:[
-            { text:'Engage your CDN/DDoS mitigation provider (or enable existing DDoS protection/rate-limiting) to filter malicious traffic before it reaches your origin server', correct:true, feedback:'Correct — DDoS mitigation is best handled upstream by a provider built for absorbing/filtering volumetric attacks, rather than trying to fight it at the origin server alone.' },
-            { text:'Manually block each attacking IP address one at a time as you see them', correct:false, feedback:'With thousands of distributed source IPs, manual one-by-one blocking can\'t keep pace — this needs automated, upstream filtering.' },
-            { text:'Take the website down yourself to "make the attack stop"', correct:false, feedback:'Taking the site down voluntarily achieves the same outcome the attacker wants (denial of service) — the goal is to keep the service available, not hand over the win.' },
-            { text:'Do nothing and wait for the attack to end on its own', correct:false, feedback:'While some DDoS attacks are short-lived, actively doing nothing during a confirmed customer-impacting outage isn\'t an acceptable incident response. (Time expired — this is what happens when a real incident gets no decision: the default, do-nothing outcome.)' }
+            { text:"Turn on DDoS protection at your CDN or mitigation provider", correct:true, feedback:"The traffic has to be filtered upstream, before it fills your Internet connection." },
+            { text:"Block the attacking addresses on the web server's own firewall", correct:false, feedback:"There are thousands of addresses, and the traffic has already used your bandwidth when it reaches the server." },
+            { text:"Restart the web server with more CPU and memory to ride it out", correct:false, feedback:"More power doesn't help when the connection itself is full, and the restart adds downtime." },
+            { text:"Keep watching for ten more minutes to be sure it is an attack", correct:false, feedback:"The evidence is already clear and customers are affected. (If the time ran out: in a real incident, no decision has the same effect as waiting.)" }
           ]},
           findingsPrompt:'What internal teams/stakeholders need to be notified during an active customer-impacting DDoS?',
           checkpoints:[{ id:'c1', question:'What\'s the value of having a DDoS mitigation provider/runbook already in place BEFORE an attack happens, versus scrambling during one?' }]
@@ -22130,10 +22130,10 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
           id:'p1', title:'Phase 1 — Determine Exposure',
           objective:'Figure out if and where this vulnerable component exists in your environment.',
           decision:{ question:'What\'s the fastest, most reliable way to determine your organization\'s exposure to this zero-day?', options:[
-            { text:'Query your asset/software inventory (CMDB, vulnerability scanner\'s software inventory) for the affected component and version range', correct:true, feedback:'Correct — an accurate asset inventory is exactly what lets you answer "are we affected" quickly and confidently, rather than guessing or manually checking server by server.' },
-            { text:'Assume you\'re not affected since you haven\'t seen any alerts yet', correct:false, feedback:'Absence of alerts doesn\'t mean absence of exposure — a brand-new zero-day likely isn\'t detected by existing signatures yet.' },
-            { text:'Wait for the vendor to release a patch before doing anything', correct:false, feedback:'Waiting passively wastes critical time — you should be scoping your exposure and interim mitigations immediately, in parallel with waiting for a patch.' },
-            { text:'Manually SSH into every server in the company to check versions', correct:false, feedback:'This doesn\'t scale and is far slower than querying existing inventory/scanning tools — manual server-by-server checks should be a last resort, not the first move.' }
+            { text:"Search the asset and software inventory for the affected component versions", correct:true, feedback:"A current inventory answers \"are we affected?\" in minutes." },
+            { text:"Search the SIEM for alerts that mention the new vulnerability", correct:false, feedback:"Detection rules for a new zero-day usually don't exist yet, so no alerts proves nothing." },
+            { text:"Ask every system owner by email whether they use the component", correct:false, feedback:"Answers arrive slowly and are often wrong, because the component may be hidden inside other software." },
+            { text:"Run a full vulnerability scan of all networks before you answer", correct:false, feedback:"The scanner may not have a check for it yet, and a full scan won't finish by 10 AM." }
           ]},
           findingsPrompt:'If your organization doesn\'t have a reliable asset inventory, what would that gap cost you in a situation like this?',
           checkpoints:[{ id:'c1', question:'Why is having an accurate, current software inventory considered foundational to vulnerability management?' }]
@@ -22163,10 +22163,10 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
           objective:'Something about this finding doesn\'t add up.',
           evidence:'Scan finding: "Critical — MySQL 5.5 detected, multiple CVEs, CVSS 9.1"\nAsset record: this server was decommissioned from MySQL and migrated to PostgreSQL 8 months ago, per the change management log.',
           decision:{ question:'Given this discrepancy, what\'s your best next step?', options:[
-            { text:'Manually verify the actual running service/version on the server (e.g. via an authenticated check or direct query) before deciding whether to escalate', correct:true, feedback:'Correct — scanners can produce false positives from stale banner grabs, cached data, or misconfigurations; verifying ground truth before waking someone up is good practice.' },
-            { text:'Immediately page the on-call DBA since it says "Critical"', correct:false, feedback:'Escalating without validating first risks a costly false alarm — especially when you already have conflicting evidence (the migration record) worth checking.' },
-            { text:'Ignore the finding since you\'re fairly sure it\'s wrong', correct:false, feedback:'Being "fairly sure" isn\'t validation — dismissing findings without checking risks missing a real issue (e.g. a rollback, a missed decommission step, or a new box that got the same hostname).' },
-            { text:'Close the finding as a false positive without any documentation', correct:false, feedback:'Even confirmed false positives should be documented — undocumented dismissals make future audits and scan tuning much harder.' }
+            { text:"Check on the server itself which database and version is running", correct:true, feedback:"Two records disagree, so check the real state. It takes minutes and gives you a fact to act on." },
+            { text:"Page the on-call DBA now, because the finding is rated Critical", correct:false, feedback:"The migration record gives you a good reason to check first. Escalate as soon as the finding is confirmed." },
+            { text:"Close it as a false positive, because the change log shows a migration", correct:false, feedback:"The log may be wrong: a rollback or a forgotten old service would also explain the finding." },
+            { text:"Start another scan tomorrow and decide when you see if it repeats", correct:false, feedback:"A second scan may repeat the same mistake, and a real critical finding would stay open for another day." }
           ]},
           findingsPrompt:'What are 2-3 legitimate reasons a scanner might report an outdated/wrong service version even when the actual server has since changed?',
           checkpoints:[{ id:'c1', question:'What\'s the risk of a vulnerability management program that gets a reputation for "crying wolf" with false positives?' }]
@@ -22189,10 +22189,10 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
           id:'p1', title:'Phase 1 — Account Provisioning',
           objective:'Decide what access Priya actually needs.',
           decision:{ question:'The new-hire form has a checkbox for "Grant admin access to make setup easier." What should you do?', options:[
-            { text:'Leave it unchecked — provision Priya with standard user rights and only the specific department resources/shares her role requires (least privilege)', correct:true, feedback:'Correct — least privilege means granting only the access needed for the role. "Easier setup" isn\'t a justification for standing admin rights that create ongoing risk.' },
-            { text:'Check the box — admin access makes troubleshooting easier down the road', correct:false, feedback:'Granting standing local admin rights "just in case" is a common source of unnecessary risk (malware impact, accidental changes, policy violations) and goes against least privilege.' },
-            { text:'Give her domain admin access to be safe', correct:false, feedback:'Domain admin is a far higher privilege level than any Marketing Coordinator role would need — this would be a serious over-provisioning mistake.' },
-            { text:'Don\'t create an account at all until she asks for one', correct:false, feedback:'The new-hire ticket exists specifically so her account and access are ready before day one — provisioning proactively based on her role is the correct approach.' }
+            { text:"Leave it off, and give her only the shares and groups that her role needs", correct:true, feedback:"That is least privilege. Easier setup doesn't justify lasting admin rights." },
+            { text:"Check it for the first week, then remove it once she is set up", correct:false, feedback:"Temporary admin rights are often forgotten, and a first week full of new emails and links is a risky time to have them." },
+            { text:"Copy the rights of a colleague who has worked there for years", correct:false, feedback:"Long-time employees often collect access they no longer need. Copying it spreads the problem." },
+            { text:"Check it, and add her to extra security training in her first month", correct:false, feedback:"Training is good, but it doesn't limit what malware can do with an admin account." }
           ]},
           findingsPrompt:'What specific access (shares, groups, applications) would a Marketing Coordinator role likely need, based on least privilege?',
           checkpoints:[{ id:'c1', question:'If Priya later needs elevated access for a specific one-time task, what\'s a better approach than standing admin rights?' }]
@@ -22221,10 +22221,10 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
           id:'p1', title:'Phase 1 — Immediate Response',
           objective:'This is a live, active situation. What do you tell the employee to do RIGHT NOW, before anything else?',
           decision:{ question:'What is your immediate instruction to the employee?', timerSeconds:15, timeoutOptIdx:3, options:[
-            { text:'"Disconnect your computer from the network right now — unplug the Ethernet cable or turn off Wi-Fi — but do NOT turn off the computer or click anything on the screen"', correct:true, feedback:'Correct — isolating the machine from the network immediately can stop ransomware from spreading to shared drives/other systems, while keeping it powered on preserves evidence in memory for investigation.' },
-            { text:'"Turn off your computer immediately"', correct:false, feedback:'Powering off can destroy volatile evidence (encryption keys sometimes remain in memory) and doesn\'t stop network-based spread as fast as disconnecting — network isolation should come first.' },
-            { text:'"Pay the ransom shown on the screen to get your files back quickly"', correct:false, feedback:'Never advise paying a ransom — it doesn\'t guarantee file recovery, funds criminal activity, and is a decision for leadership/legal, never an individual employee or help desk tech.' },
-            { text:'"Just ignore it and keep working, it\'s probably nothing"', correct:false, feedback:'A ransom note on screen is about as unambiguous a security incident as it gets — this needs an urgent response, not dismissal. (Time expired — a panicked caller left on hold with no instruction is effectively getting "ignore it.")' }
+            { text:"\"Unplug the network cable or turn off Wi-Fi, and leave the computer on\"", correct:true, feedback:"Cutting the network stops the spread to shared drives, and leaving the PC on keeps evidence in memory." },
+            { text:"\"Hold the power button until the computer turns off, then leave it alone\"", correct:false, feedback:"This destroys evidence in memory. Power off only if the computer can't be disconnected from the network." },
+            { text:"\"Take a photo of the screen, then close the message and check your files\"", correct:false, feedback:"A photo is useful later. For now, the computer is still connected and may be encrypting shared drives." },
+            { text:"\"Stay on the line and don't touch anything while I look for an expert\"", correct:false, feedback:"The ransomware keeps spreading while the caller waits. (If the time ran out: a caller left without instructions is in the same position.)" }
           ]},
           findingsPrompt:'Why is "disconnect from network, don\'t power off" the right sequence rather than the reverse?',
           checkpoints:[{ id:'c1', question:'At what point in this call should you escalate to the security/incident response team?' }]
@@ -22253,17 +22253,17 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
           id:'p1', title:'Phase 1 — Gather Vendor Information',
           objective:'Before evaluating risk, you need the right information from the vendor.',
           findingsPrompt:'What documentation/information would you request from this vendor before assessing risk (think: certifications, data handling practices, breach history, subprocessors)?',
-          checkpoints:[{ id:'c1', question:'What\'s the difference between a vendor having "SOC 2 Type I" versus "SOC 2 Type II" certification, and why does the distinction matter here?' }]
+          checkpoints:[{ id:'c1', question:'What\'s the difference between a "SOC 2 Type I" and a "SOC 2 Type II" report, and why does the distinction matter here?' }]
         },
         {
           id:'p2', title:'Phase 2 — Evaluate the Findings',
           objective:'The vendor provides their SOC 2 Type II report and a data processing agreement.',
-          evidence:'SOC 2 Type II report: one qualified exception noted, related to access control logging.\nData processing agreement: vendor stores customer data in a region outside your customers\' home country.',
+          evidence:'SOC 2 Type II report: one exception noted, related to access control logging.\nData processing agreement: vendor stores customer data in a region outside your customers\' home country.',
           decision:{ question:'What\'s the appropriate next step given these two findings?', options:[
-            { text:'Flag both issues for further review — ask the vendor to explain the SOC 2 exception and confirm data residency/transfer compliance (e.g. relevant privacy law implications) before recommending approval', correct:true, feedback:'Correct — neither finding is automatically disqualifying, but both need follow-up: understanding the nature of an audit exception, and confirming legal compliance for cross-border data transfer, before you can make a sound recommendation.' },
-            { text:'Approve the vendor immediately since they at least have a SOC 2 report', correct:false, feedback:'Having a SOC 2 report is a good sign, but a qualified exception and a data residency question are exactly the kind of details that need follow-up, not a rubber stamp.' },
-            { text:'Reject the vendor automatically because of the SOC 2 exception', correct:false, feedback:'A single qualified exception doesn\'t automatically disqualify a vendor — you need to understand its nature and severity before deciding, not react reflexively.' },
-            { text:'Skip the assessment since Marketing already wants to sign this week', correct:false, feedback:'Business urgency doesn\'t override the need for risk assessment — rushing a vendor with customer data access is exactly the kind of decision GRC exists to slow down just enough to get right.' }
+            { text:"Ask the vendor about the exception, and check the rules on data location", correct:true, feedback:"Neither point rules the vendor out, but both need an answer before you can recommend approval." },
+            { text:"Approve it, because a Type II report shows that the controls worked over time", correct:false, feedback:"The report covers a period of time, but it also names a control that did not work as described." },
+            { text:"Reject it, because an exception means that the vendor failed its audit", correct:false, feedback:"Single exceptions are common. What matters is which control failed, for how long, and what the vendor did about it." },
+            { text:"Approve it if Marketing agrees to a contract with a one-year exit clause", correct:false, feedback:"An exit clause helps later. It doesn't answer whether customer data may be stored in that region now." }
           ]},
           findingsPrompt:'Draft the follow-up questions you\'d send the vendor about these two findings.',
           checkpoints:[{ id:'c1', question:'How would you communicate a "not yet, pending follow-up" status to Marketing without simply blocking their project?' }]
@@ -22286,10 +22286,10 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
           id:'p1', title:'Phase 1 — Root Cause Analysis',
           objective:'Before proposing fixes, understand WHY this is happening.',
           decision:{ question:'What\'s the best first step in addressing this finding?', options:[
-            { text:'Investigate the root cause of the delays (e.g. is it a manual process failure, a communication gap between HR and IT, missing automation?) before proposing a fix', correct:true, feedback:'Correct — a corrective action plan built without understanding root cause often treats symptoms rather than the actual problem, and the fix may not stick.' },
-            { text:'Immediately propose firing whoever forgot to revoke the accounts', correct:false, feedback:'Jumping to blame without root cause analysis misses the point — audit findings like this are almost always process gaps, not individual failures, and this approach won\'t fix the underlying issue.' },
-            { text:'Just tell IT to "be faster" going forward with no other changes', correct:false, feedback:'A vague instruction without addressing the actual process gap is unlikely to produce a measurable, sustained improvement — auditors will likely flag this as inadequate.' },
-            { text:'Mark the finding as low-risk and move on since only 30% were affected', correct:false, feedback:'Prompt access revocation is a core security control — a 30% failure rate over 6 months, including a 3-week gap, represents real risk and needs a genuine remediation plan.' }
+            { text:"Find out why access was removed late, for example a missed step, then fix it", correct:true, feedback:"A plan that doesn't address the cause treats the symptom, and the finding comes back." },
+            { text:"Remove the six open accounts and report the finding as closed", correct:false, feedback:"Remove them today, but the next person who leaves would have the same problem." },
+            { text:"Buy a tool that disables accounts automatically on the last day", correct:false, feedback:"It may be the right fix, but a tool can't help if IT is never told about the departure." },
+            { text:"Order IT to remove access within one day, and check again next year", correct:false, feedback:"A deadline without a changed process rarely lasts, and a year is too long to wait for proof." }
           ]},
           findingsPrompt:'Propose 2-3 root causes that could explain this pattern, and how you\'d confirm which one(s) are actually happening.',
           checkpoints:[{ id:'c1', question:'Why do auditors typically require a remediation plan with a timeline, not just an acknowledgment that the finding is valid?' }]
@@ -22319,10 +22319,10 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
           objective:'Figure out what technique this activity represents.',
           evidence:'EDR alert: WKS-233 (user: kthompson) attempted authentication against 14 servers in 3 minutes using NTLM.\nkthompson\'s normal access: 1 file server (Accounting share) only.\nAuthentication results: 11 failed, 3 succeeded (including the Domain Controller).',
           decision:{ question:'What technique does this pattern most closely resemble?', options:[
-            { text:'Lateral movement / credential-spraying behavior, likely following an initial compromise of WKS-233', correct:true, feedback:'Correct — rapid authentication attempts against many hosts from a single compromised machine, especially succeeding against a Domain Controller, is a classic lateral movement pattern.' },
-            { text:'A normal IT audit script checking server connectivity', correct:false, feedback:'IT audit scripts would typically run from an admin-designated host, not a junior accountant\'s workstation, and would be documented/scheduled, not an anomaly.' },
-            { text:'A printer misconfiguration', correct:false, feedback:'Printer issues don\'t generate NTLM authentication attempts against 14 different servers including a Domain Controller.' },
-            { text:'kthompson forgot her password and is retrying it on different systems', correct:false, feedback:'A user wouldn\'t manually attempt logins against servers she has no reason to access, and the speed (14 servers in 3 minutes) isn\'t human-driven.' }
+            { text:"Lateral movement with stolen credentials from WKS-233", correct:true, feedback:"One host trying many servers in minutes, with some successes, is typical of an attacker who is moving through the network." },
+            { text:"A vulnerability scan that an administrator started from WKS-233", correct:false, feedback:"Scans run from known scan hosts with a service account, not from an accountant's PC with her own account." },
+            { text:"A brute-force attack from the Internet on the accountant's account", correct:false, feedback:"Brute force means many passwords against one login. Here, one inside host tries many servers." },
+            { text:"An old saved password that a mapped drive keeps trying again", correct:false, feedback:"That would repeat failures against the same file server, not reach 14 servers with three successes." }
           ]},
           findingsPrompt:'Why is the successful authentication against the Domain Controller especially concerning here?',
           checkpoints:[{ id:'c1', question:'What\'s the difference between lateral movement and privilege escalation, and which (if either) has clearly happened so far?' }]
@@ -22331,10 +22331,10 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
           id:'p2', title:'Phase 2 — Contain the Spread',
           objective:'You need to stop this before it goes further.',
           decision:{ question:'What\'s your immediate priority?', timerSeconds:20, timeoutOptIdx:3, options:[
-            { text:'Isolate WKS-233 from the network immediately, then force a password reset/credential rotation for kthompson\'s account and any accounts used in the successful logins', correct:true, feedback:'Correct — isolating the source host stops further spread, while resetting compromised credentials prevents the attacker from continuing to use them even from elsewhere.' },
-            { text:'Only reset kthompson\'s password — no need to touch the workstation', correct:false, feedback:'If the workstation itself is compromised (e.g. malware harvesting credentials), leaving it connected lets the attacker simply capture the new password too.' },
-            { text:'Shut down the Domain Controller entirely to be safe', correct:false, feedback:'Shutting down the DC would cause a massive business outage (breaking authentication company-wide) and is disproportionate — targeted containment of the actual compromised host is the right move.' },
-            { text:'Wait to see if the activity continues before doing anything', correct:false, feedback:'With a successful authentication against a Domain Controller already confirmed, waiting risks further compromise — this needs immediate containment. (Time expired — in a real incident, indecision has the same effect as choosing to wait.)' }
+            { text:"Isolate WKS-233, then reset every credential used in those logins", correct:true, feedback:"Isolation stops the spread, and the resets keep the attacker from using the same accounts from another host." },
+            { text:"Reset kthompson's password and keep WKS-233 online for evidence", correct:false, feedback:"The attacker on WKS-233 could capture the new password. EDR isolation keeps the evidence too." },
+            { text:"Shut down the Domain Controller until the investigation is over", correct:false, feedback:"That would stop logins for the whole company and destroy evidence in memory. Contain the source host first." },
+            { text:"Watch WKS-233 a little longer to learn what the attacker wants", correct:false, feedback:"The attacker has already logged on to a Domain Controller. (If the time ran out: in a real incident, no decision has the same effect as waiting.)" }
           ]},
           findingsPrompt:'What logs would you pull from the Domain Controller to determine what the successful authentication was used for?',
           checkpoints:[{ id:'c1', question:'What\'s a "golden ticket" or similar persistence technique an attacker might attempt after reaching a Domain Controller, and why does that make DC compromise especially serious?' }]
@@ -22356,12 +22356,12 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
         {
           id:'p1', title:'Phase 1 — Analyze the Email',
           objective:'Look for what makes this suspicious.',
-          evidence:'From: "CFO - Janet Reyes" <j.reyes@compnay-hq.com> (note: the real company domain is company-hq.com)\nSubject: URGENT - Wire Transfer Needed Today\nBody: "I\'m in meetings all day and can\'t take calls. Please wire $85,000 to the new vendor account below immediately. Don\'t loop in anyone else, this is time-sensitive."\nReply-to address: janet.reyes.cfo@gmail.com',
+          evidence:'From: "CFO - Janet Reyes" <j.reyes@compnay-hq.com> (note: the real company domain is company-hq.com)\nSubject: URGENT - Wire Transfer Needed Today\nBody: "I\'m in meetings all day and can\'t take calls. Please wire $85,000 to the new vendor account below immediately. Don\'t loop in anyone else, this is time-sensitive. Janet Reyes, CFO, mobile (555) 010-0147"\nReply-to address: janet.reyes.cfo@gmail.com',
           decision:{ question:'What in this email is the clearest red flag?', options:[
-            { text:'The lookalike domain (compnay-hq.com vs. company-hq.com), combined with a reply-to address that doesn\'t match the company at all, and pressure to act urgently without verifying', correct:true, feedback:'Correct — typosquatted domains, mismatched reply-to addresses, urgency, and "don\'t tell anyone else" instructions are the textbook combination of a Business Email Compromise (BEC) attack.' },
-            { text:'The dollar amount is too specific', correct:false, feedback:'Specificity of the dollar amount isn\'t itself suspicious — real wire requests have specific amounts too. The domain mismatch and behavioral red flags are the real indicators.' },
-            { text:'CFOs never send urgent emails', correct:false, feedback:'Executives do sometimes send urgent, brief emails — that alone isn\'t the tell. It\'s the combination with the domain/reply-to mismatch and "don\'t loop in anyone else" instruction that\'s damning.' },
-            { text:'Nothing is wrong — this looks like a normal executive request', correct:false, feedback:'The lookalike domain alone should be an immediate red flag, on top of the isolation instruction ("don\'t loop in anyone else") which is a classic BEC social engineering tactic.' }
+            { text:"The sender's domain is misspelled, and replies go to a Gmail address", correct:true, feedback:"Both show that the email didn't come from the company. The pressure and secrecy in the text fit the same fraud." },
+            { text:"The amount is high, and the text gives no invoice number for the payment", correct:false, feedback:"Worth asking about, but real requests can look like this. It doesn't show who sent the email." },
+            { text:"The message is marked urgent, and executives rarely write in that way", correct:false, feedback:"Executives do send short, urgent emails. Urgency raises suspicion, but the address proves more." },
+            { text:"The CFO is travelling, and requests from abroad need a second check", correct:false, feedback:"Travel is a common excuse in these emails, but by itself it is normal." }
           ]},
           findingsPrompt:'List every red flag you can identify in this email.',
           checkpoints:[{ id:'c1', question:'Why do BEC attackers specifically instruct victims not to involve anyone else or verify by phone?' }]
@@ -22370,13 +22370,13 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
           id:'p2', title:'Phase 2 — Verify and Prevent Loss',
           objective:'AP hasn\'t sent the wire yet. What do you do to confirm this before any money moves?',
           decision:{ question:'What\'s the correct verification step?', options:[
-            { text:'Contact the real Janet Reyes directly using a known, previously-verified phone number (not any contact info from the suspicious email) to confirm whether she actually sent this request', correct:true, feedback:'Correct — always verify out-of-band using previously known-good contact information, never using any contact details supplied in the suspicious message itself.' },
-            { text:'Reply to the email asking Janet to confirm it\'s really her', correct:false, feedback:'Replying to the suspicious email only reaches the attacker, not the real Janet — this doesn\'t verify anything.' },
-            { text:'Call the phone number listed in the suspicious email to confirm', correct:false, feedback:'Any contact info provided within the suspicious message could also be controlled by the attacker — verification must use independently known-good contact details.' },
-            { text:'Go ahead and process the wire since the CFO said it was urgent', correct:false, feedback:'Processing an unverified wire transfer request, especially one showing multiple BEC red flags, risks a real and often unrecoverable financial loss.' }
+            { text:"Call the CFO on a number from the company directory and ask her directly", correct:true, feedback:"Always verify through a separate channel with contact details you already trust." },
+            { text:"Reply to the email and ask for a written confirmation", correct:false, feedback:"The reply goes to the attacker's Gmail address, and the attacker will happily confirm." },
+            { text:"Call the mobile number in the email's signature and ask the CFO", correct:false, feedback:"The attacker wrote that signature, so the number may lead to the attacker." },
+            { text:"Send a small test payment first and wait for the vendor's answer", correct:false, feedback:"The account belongs to the attacker, who would confirm the payment and keep the money." }
           ]},
           findingsPrompt:'What policy/process would you recommend AP adopt to prevent this from almost succeeding in the future?',
-          checkpoints:[{ id:'c1', question:'Why is BEC often more financially damaging per incident than malware-based attacks, even though it doesn\'t involve any hacking of systems?' }]
+          checkpoints:[{ id:'c1', question:'Why is BEC often more financially damaging per incident than malware-based attacks, even though it often involves no malware at all?' }]
         },
         {
           id:'p3', title:'Phase 3 — Report and Educate',
@@ -22394,12 +22394,12 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
       phases: [
         {
           id:'p1', title:'Phase 1 — Assess What\'s Exposed',
-          objective:'Before fixing anything, determine what data is actually in this bucket and whether it has already been accessed by anyone unauthorized.',
+          objective:'Stop the exposure, and find out what data is in this bucket and whether anyone unauthorized has already accessed it.',
           decision:{ question:'What should you check FIRST?', options:[
-            { text:'Review the bucket\'s access logs to see if any external/unauthorized parties have already accessed objects, and inventory what type of data the bucket actually contains', correct:true, feedback:'Correct — you need to know both the blast radius (has it already been accessed) and the sensitivity of the contents before you can properly scope and prioritize the response.' },
-            { text:'Immediately delete the entire bucket', correct:false, feedback:'Deleting the bucket could destroy backups the business depends on and doesn\'t tell you whether a breach already occurred — fix the exposure, don\'t destroy the asset blindly.' },
-            { text:'Assume nothing sensitive is in a bucket named "backups" and close the finding', correct:false, feedback:'A bucket named "backups" is very likely to contain sensitive data (databases, configs, credentials) — the name alone is a reason for MORE concern, not less.' },
-            { text:'Wait for the next scheduled scan to confirm the finding is still valid', correct:false, feedback:'A publicly-exposed storage bucket with potentially sensitive data is time-sensitive — waiting for the next scan cycle unnecessarily extends the exposure window.' }
+            { text:"Block public access, keep the logs, then check who read the data", correct:true, feedback:"Closing the exposure takes seconds and destroys nothing. The access logs and the contents then show how serious it was." },
+            { text:"Delete the bucket, so that nobody can download anything else", correct:false, feedback:"That could destroy the only backups, and evidence as well. Blocking public access has the same protective effect." },
+            { text:"Check the logs first, and leave the access open until that is done", correct:false, feedback:"The logs matter, but every minute with public access gives more people time to copy the data." },
+            { text:"Ask the bucket's owner, and wait for an answer before any change", correct:false, feedback:"Tell the owner, but don't wait. A production backup bucket has no good reason to be public." }
           ]},
           findingsPrompt:'What types of data would make this a critical/reportable incident if confirmed accessed, versus a lower-severity finding?',
           checkpoints:[{ id:'c1', question:'Why are misconfigured cloud storage buckets one of the most common real-world causes of data breaches?' }]
@@ -22412,7 +22412,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
         },
         {
           id:'p3', title:'Phase 3 — Prevent Recurrence',
-          objective:'Leadership wants to know how this happens again.',
+          objective:'Leadership wants to know how you will keep this from happening again.',
           findingsPrompt:'Propose a preventive control that would catch this class of misconfiguration automatically in the future (think: CSPM policy-as-code, guardrails, default-deny bucket policies).',
           checkpoints:[{ id:'c1', question:'Why is "prevent by default" (e.g. blocking public bucket creation org-wide) generally more effective than relying on scans to catch misconfigurations after the fact?' }]
         }
@@ -22429,10 +22429,10 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
           objective:'Decide how to sequence this month\'s patch rollout.',
           evidence:'63 total CVEs patched this month.\n1 rated Critical (CVSS 9.8) — RCE in a core network service, exploitable remotely without authentication.\n40 rated Important.\n22 rated Moderate/Low.',
           decision:{ question:'How should you sequence your patch rollout?', options:[
-            { text:'Patch systems most exposed to the Critical RCE first (especially anything Internet-facing or reachable without authentication), then work through Important findings, testing on a small group before full rollout', correct:true, feedback:'Correct — risk-based sequencing (exposure + severity first) combined with a staged rollout (test group before full fleet) balances speed against the risk of a bad patch breaking production.' },
-            { text:'Patch all 200 systems simultaneously with no testing to move as fast as possible', correct:false, feedback:'Patching everything at once without any testing risks a widespread outage if the patch has compatibility issues — staged rollout is standard practice even for critical patches.' },
-            { text:'Only patch the Critical CVE and skip the other 62 this month', correct:false, feedback:'While the Critical CVE is top priority, ignoring 40 Important-rated CVEs entirely leaves meaningful risk unaddressed — they still need to be worked, just after the Critical one.' },
-            { text:'Wait a full month to see if anyone else reports patch problems before installing anything', correct:false, feedback:'Waiting a full month leaves a known, actively-exploitable Critical RCE unpatched far too long — some staged testing is appropriate, but not a month-long delay on a Critical finding.' }
+            { text:"The Critical RCE on exposed systems first, after a short test on a small group", correct:true, feedback:"Risk sets the order, and a quick test on a few systems lowers the chance that the patch breaks production." },
+            { text:"All 200 systems tonight, because a CVSS score of 9.8 leaves no time for testing", correct:false, feedback:"Speed matters, but a faulty patch on every system at once could cause an outage of its own." },
+            { text:"The Critical patch this month, and the 40 Important ones together next month", correct:false, feedback:"The Critical one comes first, but attackers also use Important flaws. They belong in this month's cycle too." },
+            { text:"Workstations first, because there are more of them and their users click links", correct:false, feedback:"This flaw needs no click. Systems that can be reached over the network are at risk first." }
           ]},
           findingsPrompt:'Which systems in your fleet would you prioritize patching first, and why (think about exposure and criticality, not just server vs. workstation)?',
           checkpoints:[{ id:'c1', question:'What\'s a reasonable target SLA for patching a Critical, actively-exploitable RCE versus a Low-severity finding?' }]
@@ -22455,10 +22455,10 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
           id:'p1', title:'Phase 1 — Immediate Triage',
           objective:'Decide what to do in the first few minutes.',
           decision:{ question:'What\'s your first priority action?', options:[
-            { text:'Immediately trigger a remote lock and locate command (via MDM), and begin the process for a remote wipe if the device isn\'t recovered quickly, while confirming whether the laptop\'s disk is encrypted', correct:true, feedback:'Correct — remote lock/locate buys you time to attempt recovery, while confirming disk encryption tells you how urgent a wipe really is; a properly encrypted lost laptop is a much lower-risk event.' },
-            { text:'Tell Marcus not to worry about it since laptops get replaced all the time', correct:false, feedback:'A lost company laptop is a potential data exposure incident — the response should start immediately, not be brushed off.' },
-            { text:'Wait 24 hours to see if the laptop turns up before taking any action', correct:false, feedback:'Waiting 24 hours before locking/locating the device gives an attacker (or anyone who finds it) a full day of unmitigated access — action should be immediate.' },
-            { text:'Ask Marcus to personally track down the rideshare driver himself with no help desk involvement', correct:false, feedback:'While contacting the rideshare company is reasonable, the help desk\'s job is to secure the device/data immediately, not delegate the entire response to the employee.' }
+            { text:"Lock and locate it through MDM, and check that the disk is encrypted", correct:true, feedback:"Locking protects the data now, locating may bring the laptop back, and encryption decides how serious the loss is." },
+            { text:"Reset his password, then give the driver a day to call back", correct:false, feedback:"The reset helps, but the laptop itself stays unlocked and untracked for a whole day." },
+            { text:"Wipe it at once, because a wiped laptop doesn't have to be reported", correct:false, feedback:"A wipe may follow, but it ends your chance to locate the laptop, and the loss must be reported either way." },
+            { text:"Order a new laptop, and let Marcus report the loss to the police first", correct:false, feedback:"Both can wait a few minutes. Protecting the data comes first." }
           ]},
           findingsPrompt:'Why does knowing whether the laptop\'s disk was encrypted change how urgently you need to respond?',
           checkpoints:[{ id:'c1', question:'What\'s the difference in appropriate response between a lost ENCRYPTED laptop versus a lost UNENCRYPTED one?' }]
@@ -22487,10 +22487,10 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
           id:'p1', title:'Phase 1 — Approach the Conversation',
           objective:'How you frame this conversation matters a lot.',
           decision:{ question:'What\'s the most effective approach for this coaching conversation?', options:[
-            { text:'Have a supportive, non-punitive conversation focused on WHY the email was convincing to him and walk through practical red flags to look for next time', correct:true, feedback:'Correct — punitive approaches to phishing training tend to make employees hide future mistakes (like real clicks) rather than report them; a supportive, educational approach improves genuine future reporting behavior.' },
-            { text:'Immediately recommend termination since this is the third failure', correct:false, feedback:'A punitive response to phishing simulation failures often backfires — employees become afraid to report REAL suspicious emails or actual mistakes, which is worse for security overall.' },
-            { text:'Publicly announce his failure in a company-wide email as a warning to others', correct:false, feedback:'Public shaming damages trust and discourages people from reporting future incidents (including their own actual mistakes) — this is counter to building a healthy security culture.' },
-            { text:'Do nothing — three failures isn\'t worth addressing', correct:false, feedback:'A repeated pattern of failing phishing simulations does warrant some follow-up (targeted coaching), even if the approach should be supportive rather than punitive.' }
+            { text:"Talk it through calmly: why it was convincing, and what to look for", correct:true, feedback:"People who aren't afraid of punishment report real clicks sooner, and that is what protects the company." },
+            { text:"Give him a written warning, so that he takes the next test seriously", correct:false, feedback:"Punishment teaches people to hide mistakes. The next real click may then go unreported." },
+            { text:"Assign the yearly training video again, and record that he watched it", correct:false, feedback:"He has already seen it. Repeating the same material doesn't show why these emails convince him." },
+            { text:"Take him off the simulations, because they clearly don't work for him", correct:false, feedback:"Then nobody would notice if he needs help, and real attackers won't leave him out." }
           ]},
           findingsPrompt:'What specific, practical red flags would you walk through with Frank based on what commonly makes phishing emails convincing?',
           checkpoints:[{ id:'c1', question:'Why might a purely punitive phishing training program actually increase an organization\'s real-world risk rather than reduce it?' }]
@@ -22507,7 +22507,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
       id: 'grc-breach-notification', category: 'grc', tier: 'Advanced',
       title: 'Data Breach: Notification Timeline Decision',
       desc: 'A confirmed data breach has occurred. Now the clock is ticking on legal notification requirements.',
-      backstory: 'You work in GRC. Security has confirmed a data breach: an attacker accessed a database containing customer names, email addresses, and partial payment card numbers for approximately 4,000 customers. The technical incident is contained. Now it\'s your job to help drive the notification and compliance response.',
+      backstory: 'You work in GRC. Security has confirmed a data breach: an attacker accessed a database containing customer names, email addresses, and payment card numbers for approximately 4,000 customers. The technical incident is contained. Now it\'s your job to help drive the notification and compliance response.',
       phases: [
         {
           id:'p1', title:'Phase 1 — Understand What Triggers Notification',
@@ -22519,10 +22519,10 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
           id:'p2', title:'Phase 2 — Build the Timeline',
           objective:'Legal confirms this breach involves data covered under a notification law requiring disclosure "without unreasonable delay," and PCI DSS obligations to the payment processor.',
           decision:{ question:'What\'s the appropriate approach to the notification timeline?', options:[
-            { text:'Work with Legal to determine the specific deadline(s) that apply, and build a timeline working backward from that deadline that still allows time for investigation completeness and clear customer communication', correct:true, feedback:'Correct — notification timelines are legal requirements, not suggestions; the plan needs to be anchored to the actual deadline while still allowing enough investigation to notify accurately.' },
-            { text:'Wait until the investigation is 100% complete with every detail before notifying anyone, regardless of how long that takes', correct:false, feedback:'Most notification laws require disclosure within a defined window regardless of whether every forensic detail is finalized — waiting for perfect completeness can violate legal deadlines.' },
-            { text:'Notify customers immediately within the hour, before confirming basic facts like what data was actually accessed', correct:false, feedback:'Premature notification with incomplete/inaccurate information can cause confusion, panic, and credibility damage — a brief, deadline-aware investigation window is appropriate.' },
-            { text:'Skip notification since the technical incident is already contained', correct:false, feedback:'Containing the technical incident doesn\'t satisfy legal notification obligations — those are separate, mandatory requirements tied to what data was exposed.' }
+            { text:"Find the legal deadlines with Legal, and plan backward from the first one", correct:true, feedback:"The deadline sets the plan, and the time until then goes into confirming the facts for the notice." },
+            { text:"Finish the full forensic report first, so that the notice has every detail", correct:false, feedback:"Most laws don't wait for the last detail. You can notify with confirmed facts and add more later." },
+            { text:"Notify all customers today, and correct the details in a later message", correct:false, feedback:"A hasty notice with wrong facts causes confusion and may need to be withdrawn. Confirm the basics first." },
+            { text:"Notify only the payment processor, because the incident is contained", correct:false, feedback:"Containment doesn't remove the duty to tell the customers whose data was exposed." }
           ]},
           findingsPrompt:'Draft a rough timeline: what needs to happen between now and the notification deadline, and in what order?',
           checkpoints:[{ id:'c1', question:'Who typically needs to be involved in drafting and approving a breach notification letter before it goes out (think roles, not just Legal)?' }]
@@ -22551,10 +22551,10 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
           id:'p2', title:'Phase 2 — Decide How to Report It',
           objective:'You find the gap is concentrated in one warehouse location with limited computer access and a language barrier with the current English-only training platform.',
           decision:{ question:'How should you handle this in your compliance report and remediation plan?', options:[
-            { text:'Report the gap transparently and accurately, along with the root cause identified and a concrete remediation plan (e.g. translated materials, alternate access methods, a revised completion deadline)', correct:true, feedback:'Correct — compliance reporting should be honest about gaps; auditors and leadership generally respond far better to "here\'s the gap, here\'s why, here\'s the fix" than to a report that hides or minimizes the issue.' },
-            { text:'Round the number up to make it look closer to 100% in the report', correct:false, feedback:'Misrepresenting compliance data is a serious integrity violation — if discovered (and it usually is, eventually), it\'s far worse than reporting an accurate gap with a remediation plan.' },
-            { text:'Leave the root cause out of the report and just show the raw percentage', correct:false, feedback:'A number with no context makes the gap look like a training failure with no path to improvement — including root cause and a plan turns a weakness into evidence you\'re actively managing risk.' },
-            { text:'Delay the report until the gap is fully closed, even if that means missing the reporting deadline', correct:false, feedback:'Missing a compliance reporting deadline to avoid showing a gap is generally worse than reporting on time with an honest gap and remediation plan.' }
+            { text:"Report the real number, with the cause and a plan to close the gap", correct:true, feedback:"Leaders and auditors can work with an honest gap that has a cause, an owner and a date." },
+            { text:"Report the real number, and leave out the cause to avoid questions", correct:false, feedback:"The questions will come anyway. Without the cause and a plan, the gap looks unmanaged." },
+            { text:"Report the office staff only, and list the warehouse as not applicable", correct:false, feedback:"The training is mandatory for everyone, so this would misstate the result." },
+            { text:"Ask for a later deadline, and report once the warehouse has finished", correct:false, feedback:"A late report hides the gap from the people who could help to close it, and may itself be a finding." }
           ]},
           findingsPrompt:'Draft the remediation plan you\'d include in the report for closing this specific gap.',
           checkpoints:[{ id:'c1', question:'Why is "we identified a gap and are fixing it" generally viewed more favorably by auditors than a report showing no gaps at all with no explanation of how that was verified?' }]
