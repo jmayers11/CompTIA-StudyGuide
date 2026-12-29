@@ -5170,6 +5170,69 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
   @keyframes pkspin{ to{ transform:rotate(360deg); } }
   @media (prefers-reduced-motion:reduce){ .pk-spin{ animation:none; } }
   /* PACKS_CSS_END */
+  /* REFS_LOOK_CSS_START */
+  /* ---- Study Planner and Cram Sheets: one column under the page title, cards, no emoji ---- */
+  .rl-card{ border:1px solid var(--border); border-radius:12px; background:var(--panel); padding:16px 18px; margin:0 0 14px; }
+  .rl-card > h2{ font-size:16px; font-weight:700; margin:0 0 4px; color:var(--text); }
+  .rl-sub{ font-size:13px; line-height:1.5; color:var(--muted); margin:0 0 12px; }
+  .rl-card .btn, .rl-act .btn, .cr-bar .btn{ text-transform:none; letter-spacing:0; font-size:14px; }
+  .rl-form{ display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:12px; align-items:end; }
+  .rl-form label{ display:block; font-size:12px; color:var(--muted); min-width:0; }
+  .rl-form .tag-module-select{ width:100%; margin:4px 0 0; min-height:42px; font-size:14px; color-scheme:dark; }
+  body.theme-light .rl-form .tag-module-select{ color-scheme:light; }
+  .rl-form .rl-wide{ grid-column:span 2; }
+  .rl-act{ display:flex; gap:10px; margin-top:14px; flex-wrap:wrap; }
+  .rl-act .btn{ min-height:42px; padding:8px 18px; }
+  .rl-times{ display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)) minmax(190px, 1.3fr); gap:8px; }
+  .rl-times .btn{ min-height:44px; margin:0; }
+  .rl-times .btn.on{ border-color:var(--accent); color:var(--accent); }
+  .rl-own{ display:flex; gap:8px; }
+  .rl-own input{ flex:1; min-width:0; background:var(--panel2); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:8px 10px; font-size:14px; }
+  .rl-own .btn{ flex:0 0 auto; }
+  #plan-session .qz-review-list{ margin-top:12px; }
+  .rl-stats{ display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; margin:10px 0; }
+  .rl-stats > div{ border:1px solid var(--border); border-radius:10px; background:var(--panel2); padding:10px 12px; }
+  .rl-stats b{ display:block; font-size:20px; color:var(--text); }
+  .rl-stats span{ font-size:12px; color:var(--muted); line-height:1.3; }
+  #planner-content .planner-week-header{ text-transform:none; letter-spacing:0; font-size:13px; font-weight:700; color:var(--text); }
+  #planner-content .planner-day-row{ box-shadow:none; }
+  #planner-tab > .qz-pool-info, #cram-tab > .qz-pool-info{ margin:0 0 12px !important; font-size:13px; line-height:1.5; }
+  /* cram sheets */
+  .cr-bar{ display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.4fr) auto; gap:12px; align-items:end; }
+  .cr-print{ display:none; }
+  .cr-count{ font-size:13px; color:var(--muted); margin:12px 0 0; }
+  details.cr-dom{ border:1px solid var(--border); border-radius:12px; background:var(--panel); margin:0 0 10px; overflow:hidden; }
+  details.cr-dom > summary, details.cr-top > summary{ list-style:none; cursor:pointer; display:grid; grid-template-columns:minmax(0, 1fr) auto 14px; gap:12px; align-items:center; }
+  details.cr-dom > summary::-webkit-details-marker, details.cr-top > summary::-webkit-details-marker{ display:none; }
+  details.cr-dom > summary{ padding:15px 18px; font-size:15px; font-weight:700; color:var(--text); border-left:3px solid var(--dc, var(--accent)); }
+  details.cr-top > summary{ padding:12px 18px; font-size:14px; color:var(--text); }
+  details.cr-dom > summary::after, details.cr-top > summary::after{ content:''; width:8px; height:8px; border-right:2px solid var(--muted); border-bottom:2px solid var(--muted); transform:rotate(45deg) translate(-2px, -2px); transition:transform .15s; }
+  details.cr-dom[open] > summary::after, details.cr-top[open] > summary::after{ transform:rotate(-135deg) translate(-2px, -2px); }
+  details.cr-dom > summary:hover, details.cr-top > summary:hover{ background:rgba(127,127,127,.07); }
+  .cr-n{ font-size:12px; font-weight:400; color:var(--muted); white-space:nowrap; }
+  details.cr-top{ border-top:1px solid var(--border); }
+  .cr-terms{ padding:2px 18px 14px; columns:2; column-gap:28px; }
+  .cr-t{ break-inside:avoid; font-size:13.5px; line-height:1.55; color:var(--muted); padding:8px 0; border-bottom:1px solid rgba(127,127,127,.18); overflow-wrap:anywhere; }
+  .cr-t b{ display:block; color:var(--text); }
+  .cr-t small{ display:block; font-size:12px; opacity:.85; }
+  .cr-t mark{ background:rgba(var(--accent-rgb, 79,209,197), .28); color:inherit; border-radius:3px; }
+  @media (max-width:860px){
+    .rl-form{ grid-template-columns:1fr 1fr; } .rl-stats{ grid-template-columns:1fr 1fr; }
+    .rl-times{ grid-template-columns:repeat(4, minmax(0, 1fr)); } .rl-own{ grid-column:1 / -1; }
+    .cr-bar{ grid-template-columns:1fr; } .cr-terms{ columns:1; }
+    .rl-form .tag-module-select, .rl-own input{ font-size:16px; }
+    .rl-act .btn{ flex:1; }
+  }
+  @media print{
+    html, body, #main{ background:#fff !important; }
+    body, body[class]{ --text:#000 !important; --muted:#333 !important; --border:#bbb !important; --panel:#fff !important; --panel2:#fff !important; }
+    #jx-head, #m-tabctx, .rl-noprint, #bot-mascot, #bot-bubble, #sgt-mascot, #sgt-bubble, #m-bottomnav, #m-topbar, #focus-mode-btn, .m-subnav, .talon-panel{ display:none !important; }
+    .cr-print{ display:block !important; font-size:16px; font-weight:700; color:#000; margin:0 0 8px; }
+    details.cr-dom > summary::after, details.cr-top > summary::after{ display:none; }
+    details.cr-dom{ border:none; background:none; overflow:visible; } details.cr-dom > summary, details.cr-top > summary{ padding:6px 0; } .cr-terms{ padding:0; }
+    .cr-t, .cr-t b, .cr-n, details.cr-dom > summary, details.cr-top > summary{ color:#000 !important; } .cr-t{ font-size:11px; padding:3px 0; }
+  }
+  /* REFS_LOOK_CSS_END */
   /* HOME_FIRST_CSS_START */
   /* ---- Dashboard: the next step first ---- */
   #home-hero.home-hero{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); align-items:stretch; min-height:148px; }
@@ -5503,18 +5566,15 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
     <div class="qz-pool-info" style="margin-top:10px;">Terminal Lab (separate section) has multi-step troubleshooting practice.</div>
   </div>
   <div id="planner-tab" style="display:none;">
-    <div class="qz-pool-info" style="margin-top:14px;">Enter your exam date and available study time — this builds a day-by-day schedule that spends more time on the domains where your quiz/exam accuracy is lowest (or unknown), with the final stretch reserved for review and full-length practice exams.</div>
-    <select id="planner-cert-select" class="tag-module-select" style="margin-top:10px;" aria-label="Study planner certification"></select>
-    <label style="display:block; margin-top:10px; font-size:12px; color:var(--muted);">Exam date</label>
-    <input type="date" id="planner-exam-date" class="tag-module-select" style="width:100%; margin-top:4px;" aria-label="Exam date">
-    <label style="display:block; margin-top:10px; font-size:12px; color:var(--muted);">Study days per week</label>
-    <input type="number" id="planner-days-per-week" class="tag-module-select" min="1" max="7" value="5" style="width:100%; margin-top:4px;" aria-label="Study days per week">
-    <label style="display:block; margin-top:10px; font-size:12px; color:var(--muted);">Minutes per study session</label>
-    <input type="number" id="planner-minutes-per-day" class="tag-module-select" min="5" max="240" step="5" value="45" style="width:100%; margin-top:4px;" aria-label="Minutes per study day">
-    <label style="display:block; margin-top:10px; font-size:12px; color:var(--muted);">CySA+ Academy pathway</label>
-    <select id="planner-academy-pathway" class="tag-module-select" style="width:100%; margin-top:4px;" aria-label="CySA+ Academy pathway"><option value="classroom">Classroom</option><option value="accelerated">Accelerated</option><option value="career">Career</option><option value="exam">Exam cram</option></select>
-    <button id="planner-generate-btn" class="btn primary" style="width:100%; margin-top:12px;">🗓️ Generate Plan</button>
-    <button id="planner-print-btn" class="btn" style="width:100%; margin-top:8px;">🖨️ Print / Save as PDF</button>
+    <div class="qz-pool-info">Set your exam date and study time. The schedule spends more days on the domains where your accuracy is lowest or still unknown, and keeps the last days for review and full practice exams.</div>
+    <div class="rl-form">
+      <label class="rl-wide">Certification<select id="planner-cert-select" class="tag-module-select" aria-label="Study planner certification"></select></label>
+      <label class="rl-wide">Exam date<input type="date" id="planner-exam-date" class="tag-module-select" aria-label="Exam date"></label>
+      <label>Study days per week<input type="number" id="planner-days-per-week" class="tag-module-select" min="1" max="7" value="5" inputmode="numeric" aria-label="Study days per week"></label>
+      <label>Minutes per session<input type="number" id="planner-minutes-per-day" class="tag-module-select" min="5" max="240" step="5" value="45" inputmode="numeric" aria-label="Minutes per study day"></label>
+      <label class="rl-wide" id="planner-path-wrap">Lesson pace<select id="planner-academy-pathway" class="tag-module-select" aria-label="CySA+ Academy pathway"><option value="classroom">Classroom</option><option value="accelerated">Accelerated</option><option value="career">Career</option><option value="exam">Exam cram</option></select></label>
+    </div>
+    <div class="rl-act"><button id="planner-generate-btn" class="btn primary">Make schedule</button><button id="planner-print-btn" class="btn">Print</button></div>
   </div>
 
   <div id="reconops-tab" style="display:none;">
@@ -5530,9 +5590,13 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
   </div>
 
   <div id="cram-tab" style="display:none;">
-    <div class="qz-pool-info" style="margin-top:14px;">A condensed, printable reference pulled from your own notes, grouped by exam domain for your active track. Good for a final pass before test day.</div>
-    <select id="cram-cert-select" class="tag-module-select" style="margin-top:10px;" aria-label="Cram sheet certification"></select>
-    <button id="cram-print-btn" class="btn" style="width:100%; margin-top:10px;">🖨️ Print / Save as PDF</button>
+    <div class="qz-pool-info">Every term from the study notes, sorted by exam domain and topic, including notes you wrote or edited. Good for a last look before test day.</div>
+    <div class="cr-bar">
+      <label class="rl-form" style="display:block;"><span style="font-size:12px;color:var(--muted);">Certification</span><select id="cram-cert-select" class="tag-module-select" aria-label="Cram sheet certification"></select></label>
+      <label class="rl-form" style="display:block;"><span style="font-size:12px;color:var(--muted);">Find a term</span><input type="search" id="cram-find" class="tag-module-select" placeholder="For example: Kerberos" autocomplete="off" aria-label="Find a term"></label>
+      <button id="cram-print-btn" class="btn" style="min-height:42px;">Print</button>
+    </div>
+    <p class="cr-count" id="cram-count" aria-live="polite"></p>
   </div>
 </div>
 
@@ -10906,7 +10970,9 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
     { /* nav2: the tab's own controls live in the main area on every screen size */
       const id = M_MOVE_SECTIONS[tab], el = id && document.getElementById(id), box = document.getElementById('m-tabctx');
       if(el && box){ const marker = document.createComment('m-shell:' + id); el.parentNode.insertBefore(marker, el); box.appendChild(el); mMoved = { el, marker }; }
-      document.body.classList.toggle('nav2-ctxcol', !shell && !!(el && box) && (tab === 'notes' || tab === 'planner'));
+      document.body.classList.toggle('nav2-ctxcol', !shell && !!(el && box) && tab === 'notes');
+      if(tab === 'planner' || tab === 'cram'){ const pn = document.getElementById(tab + '-panel'); if(box && pn && pn.parentNode) pn.parentNode.insertBefore(box, pn); }
+      else if(box && box.parentNode.firstElementChild !== box) box.parentNode.insertBefore(box, box.parentNode.firstElementChild); /* back to its usual place */
     }
   }
   (function initMobileShell(){
@@ -21180,7 +21246,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
   function buildStudyPlan(certKey, examDateStr, daysPerWeek, minutesPerDay){
     const cert = CERTIFICATIONS[certKey];
     if(!cert) return null;
-    if(!examDateStr) return { cert, error: 'Set an exam date above to generate a schedule.' };
+    if(!examDateStr) return { cert, error: 'Choose your exam date above, and your day-by-day schedule appears here.' };
     const domains = cert.domains;
     const examDate = new Date(examDateStr + 'T00:00:00');
     const today = new Date(); today.setHours(0,0,0,0);
@@ -21283,6 +21349,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
   function renderPlannerContent(){
     const content = document.getElementById('planner-content');
     const settings = persistPlannerSettings();
+    const pw = document.getElementById('planner-path-wrap'); if(pw) pw.style.display = settings.cert === 'cysa' ? '' : 'none'; /* the pace setting only changes the CySA+ course */
     const plan = buildStudyPlan(settings.cert, settings.examDate, settings.daysPerWeek, settings.minutesPerDay);
     if(!plan){
       content.innerHTML = `<div class="qz-pool-info">Pick a certification to begin.</div>`;
@@ -21291,8 +21358,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
     if(plan.error){
       content.innerHTML = `
         ${plannerSessionHtml(settings)}
-        <div class="dash-section-title" style="margin-top:16px;">🗓️ Study Planner — ${escapeHtml(plan.cert.label)}</div>
-        <div class="qz-pool-info">${escapeHtml(plan.error)}</div>
+        <div class="rl-card"><h2>Your schedule</h2><p class="rl-sub" style="margin:0;">${escapeHtml(plan.error)}</p></div>
       `;
       wirePlannerSessions(settings);
       return;
@@ -21323,7 +21389,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
       if(entry.review){
         return `${weekHeader}<div class="planner-day-row planner-day-review">
           <div class="planner-day-date">${escapeHtml(dateLabel)}</div>
-          <div class="planner-day-domain">🎓 ${escapeHtml(entry.label)}</div>
+          <div class="planner-day-domain">${escapeHtml(entry.label)}</div>
           <div class="planner-day-minutes">${entry.minutes} min</div>
         </div>`;
       }
@@ -21337,12 +21403,10 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
 
     content.innerHTML = `
       ${plannerSessionHtml(settings)}
-      <div class="dash-section-title" style="margin-top:16px;">🗓️ Study Planner — ${escapeHtml(plan.cert.label)}</div>
-      <div class="qz-pool-info">${plan.totalDaysLeft} day${plan.totalDaysLeft===1?'':'s'} until your exam · ${plan.schedule.length} study session${plan.schedule.length===1?'':'s'} · last ${plan.reviewDays} day${plan.reviewDays===1?'':'s'} reserved for review and practice exams.</div>
-      <div class="dash-section-title" style="margin-top:16px;">Domain focus (official exam weight × how much you still need it)</div>
-      ${weightRows}
-      <div class="dash-section-title" style="margin-top:16px;">Day-by-day schedule</div>
-      <div class="planner-schedule">${rowsHtml}</div>
+      <div class="rl-card"><h2>Your schedule for ${escapeHtml(plan.cert.label)}</h2>
+      <p class="rl-sub">${plan.totalDaysLeft} day${plan.totalDaysLeft===1?'':'s'} until your exam · ${plan.schedule.length} study session${plan.schedule.length===1?'':'s'} · last ${plan.reviewDays} day${plan.reviewDays===1?'':'s'} reserved for review and practice exams.</p>
+      <div class="planner-schedule">${rowsHtml}</div></div>
+      <div class="rl-card"><h2>Why these domains</h2><p class="rl-sub">A longer bar means more study days: the official exam weight combined with how much practice you still need.</p>${weightRows}</div>
     `;
     wirePlannerSessions(settings);
   }
@@ -21356,19 +21420,19 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
     const cysa = certKey === 'cysa';
     let nb = 0; try{ nb = cysa ? weaknessEntries('cysa').length : 0; }catch(e){}
     const steps = [];
-    const q = n => cysa ? { label: `🎯 Adaptive questions · ${n}`, mins: Math.ceil(n * 1.2), go: () => { const A = buildAdaptiveSet(n); startQuizWith(A.questions, 'adaptive'); } }
-                        : { label: `❓ Quiz · ${n} questions`, mins: Math.ceil(n * 1.2), go: () => { switchTab('quizzes'); const c = document.getElementById('quiz-question-count'); if(c) c.value = String(n); } };
-    if(m <= 7){ steps.push(nb >= 3 ? { label: '📓 Review 4 notebook entries', mins: 5, go: () => switchTab('readiness') } : q(4)); }
-    else if(m <= 20){ if(nb >= 3) steps.push({ label: '📓 Practice my notebook (up to 10)', mins: 8, go: () => startNotebookPractice() }); steps.push(q(nb >= 3 ? 6 : 12)); }
-    else if(m <= 40){ steps.push(q(15)); steps.push(cysa ? { label: '🧪 One Analyst Training drill', mins: 8, go: () => switchTab('analyst') } : { label: '🃏 Flashcards: due for review', mins: 8, go: () => switchTab('flashcards') }); if(nb >= 3) steps.push({ label: '📓 Notebook review', mins: 5, go: () => startNotebookPractice() }); }
-    else { steps.push(q(20)); if(cysa){ steps.push({ label: '🕵️ One Investigation case (beginner or intermediate)', mins: 15, go: () => switchTab('invest') }); steps.push({ label: '🖥️ One SOC shift (Tier 1 + Tier 2)', mins: 15, go: () => switchTab('soc') }); steps.push({ label: '🧩 PBQ workout · 5', mins: 15, go: () => { switchTab('exam'); startPbqWorkout(5); } }); }
-      else steps.push({ label: '🎓 Exam Mode: Quick 20 with PBQs', mins: 25, go: () => switchTab('exam') });
-      if(m >= 90) steps.push({ label: '🎓 Or replace everything with a full practice exam (165 min)', mins: 165, go: () => switchTab('exam') }); }
+    const q = n => cysa ? { label: `Adaptive questions · ${n}`, mins: Math.ceil(n * 1.2), go: () => { const A = buildAdaptiveSet(n); startQuizWith(A.questions, 'adaptive'); } }
+                        : { label: `Quiz · ${n} questions`, mins: Math.ceil(n * 1.2), go: () => { switchTab('quizzes'); const c = document.getElementById('quiz-question-count'); if(c) c.value = String(n); } };
+    if(m <= 7){ steps.push(nb >= 3 ? { label: 'Review 4 notebook entries', mins: 5, go: () => switchTab('readiness') } : q(4)); }
+    else if(m <= 20){ if(nb >= 3) steps.push({ label: 'Practice my notebook (up to 10)', mins: 8, go: () => startNotebookPractice() }); steps.push(q(nb >= 3 ? 6 : 12)); }
+    else if(m <= 40){ steps.push(q(15)); steps.push(cysa ? { label: 'One Analyst Training drill', mins: 8, go: () => switchTab('analyst') } : { label: 'Flashcards: due for review', mins: 8, go: () => switchTab('flashcards') }); if(nb >= 3) steps.push({ label: 'Notebook review', mins: 5, go: () => startNotebookPractice() }); }
+    else { steps.push(q(20)); if(cysa){ steps.push({ label: 'One Investigation case (beginner or intermediate)', mins: 15, go: () => switchTab('invest') }); steps.push({ label: 'One SOC shift (Tier 1 + Tier 2)', mins: 15, go: () => switchTab('soc') }); steps.push({ label: 'PBQ workout · 5', mins: 15, go: () => { switchTab('exam'); startPbqWorkout(5); } }); }
+      else steps.push({ label: 'Exam Mode: Quick 20 with PBQs', mins: 25, go: () => switchTab('exam') });
+      if(m >= 90) steps.push({ label: 'Or replace everything with a full practice exam (165 min)', mins: 165, go: () => switchTab('exam') }); }
     if(cysa && m >= 15 && typeof acNextLesson === 'function'){
       try{ acUseCourse('cysa'); }catch(e){}
       const next = acNextLesson();
       if(next){
-        steps.push({ label: `🎓 Academy lesson: ${next.title} (5-minute study block)`, mins: 5, academy: true, go: () => { switchTab('academy'); if(typeof acOpen === 'function') acOpen(next.id); } });
+        steps.push({ label: `Academy lesson: ${next.title} (5-minute study block)`, mins: 5, academy: true, go: () => { switchTab('academy'); if(typeof acOpen === 'function') acOpen(next.id); } });
         const budget = Math.max(m * 1.35, m + 5), total = () => steps.filter(x => x.mins < 165).reduce((a,x) => a + x.mins, 0);
         while(total() > budget){ const drop = [...steps.keys()].reverse().find(i => !steps[i].academy && steps[i].mins < 165); if(drop === undefined) break; steps.splice(drop,1); }
       }
@@ -21390,18 +21454,19 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
   function plannerSessionHtml(settings){
     const W = plannerWeekSummary(settings.cert), P = v => v === null ? '—' : Math.round(v * 100) + '%';
     const SRC = { exam: 'exam', quiz: 'quiz', atc: 'drill', inv: 'case', soc: 'SOC', academy: 'lesson' };
-    return `<div class="dash-section-title">⏱️ I have time now</div>
-      <div class="qz-pool-info" style="margin-top:0;">Pick how long you have and the planner builds a session from your current weak spots. Short sessions count: five focused minutes is real practice.</div>
-      <div class="cmdc-start-row" role="group" aria-label="Session length">${[5, 15, 30, 60].map(n => `<button type="button" class="btn plan-len" data-min="${n}">${n} min</button>`).join('')}
-        <label>Custom <input type="number" id="plan-custom-min" min="5" max="240" step="5" value="${plannerCustomMin}" style="width:70px;" aria-label="Custom session length in minutes"> min</label><button type="button" class="btn" id="plan-custom-go">Build</button></div>
-      <div id="plan-session"></div>
-      <div class="dash-section-title" style="margin-top:16px;">This week</div>
-      <div class="exposure-stat-grid">${exposureStat(W.n, 'answers in the last 7 days')}${exposureStat(P(W.acc), 'accuracy this week')}${exposureStat(W.days, 'days you studied')}${exposureStat(W.objs, 'objectives practiced')}</div>
-      <div class="qz-pool-info">${W.n ? `By activity: ${Object.keys(W.bySrc).map(k => `${W.bySrc[k]} ${SRC[k] || k}`).join(' · ')}. ` : 'Nothing logged in the last 7 days yet. No problem: start wherever you are. '}${W.lastN ? `Last week: ${W.lastN} answers at ${P(W.lastAcc)}. ` : ''}${W.weakest ? `Weakest objective this week: <strong>${escapeHtml(W.weakest)}</strong>.` : ''}</div>
-      <div class="qz-pool-info">No streaks here. Missing a day doesn't reset anything, and the schedule below always starts from today.</div>`;
+    const st = (v, l) => `<div><b>${escapeHtml(String(v))}</b><span>${l}</span></div>`;
+    return `<div class="rl-card rl-noprint"><h2>Study now</h2>
+      <p class="rl-sub">How long do you have? You get a session built from your weak spots. Even five minutes counts.</p>
+      <div class="rl-times" role="group" aria-label="Session length">${[5, 15, 30, 60].map(n => `<button type="button" class="btn plan-len" data-min="${n}">${n} min</button>`).join('')}
+        <div class="rl-own"><input type="number" id="plan-custom-min" min="5" max="240" step="5" value="${plannerCustomMin}" inputmode="numeric" aria-label="Your own session length in minutes"><button type="button" class="btn" id="plan-custom-go">Use minutes</button></div></div>
+      <div id="plan-session"></div></div>
+      <div class="rl-card rl-noprint"><h2>This week</h2>
+      <div class="rl-stats">${st(W.n, 'answers in the last 7 days')}${st(P(W.acc), 'accuracy')}${st(W.days, 'days studied')}${st(W.objs, 'objectives practiced')}</div>
+      <p class="rl-sub" style="margin:0;">${W.n ? `By activity: ${Object.keys(W.bySrc).map(k => `${W.bySrc[k]} ${SRC[k] || k}`).join(' · ')}. ` : 'Nothing logged in the last 7 days yet. No problem: start wherever you are. '}${W.lastN ? `Last week: ${W.lastN} answers at ${P(W.lastAcc)}. ` : ''}${W.weakest ? `Weakest objective this week: <strong>${escapeHtml(W.weakest)}</strong>.` : ''} Missing a day doesn't reset anything: the schedule always starts from today.</p></div>`;
   }
   function wirePlannerSessions(settings){
     const show = mins => {
+      document.querySelectorAll('.plan-len').forEach(b => b.classList.toggle('on', +b.getAttribute('data-min') === mins));
       const box = document.getElementById('plan-session'); if(!box) return;
       const steps = plannerSessionSteps(mins, settings.cert), total = steps.filter(s => s.mins < 165).reduce((a, s) => a + s.mins, 0);
       box.innerHTML = `<div class="qz-review-list">${steps.map((s, i) => `<div class="qz-review-item" style="display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;"><span>${escapeHtml(s.label)} <span class="atc-tag">about ${s.mins} min</span></span><button type="button" class="btn primary plan-step" data-i="${i}">Start</button></div>`).join('')}</div><div class="qz-pool-info">About ${total} minutes in total. Stop whenever you need to; finished answers are saved.</div>`;
@@ -21428,47 +21493,58 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
     renderCramSheetContent();
   }
 
+  let cramData = [];
+  function cramTermHtml(t, q, withTopic){
+    let a = escapeHtml(t.term), b = escapeHtml(t.def);
+    if(q){ const r = new RegExp('(' + escapeHtml(q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'); a = a.replace(r, '<mark>$1</mark>'); b = b.replace(r, '<mark>$1</mark>'); }
+    return `<div class="cr-t"><b>${a}</b>${b}${withTopic ? `<small>${escapeHtml(t.noteTopic)}</small>` : ''}</div>`;
+  }
+  /* Terms are written into the page only when a topic is opened, so the page stays short and fast. */
+  function cramFill(el){ const box = el.querySelector('.cr-terms'); if(box && !box.firstChild){ const g = cramData[+el.getAttribute('data-d')].topics[+el.getAttribute('data-t')]; box.innerHTML = g.terms.map(t => cramTermHtml(t)).join(''); } }
+  function cramTopicName(t){ return t.replace(/^(A\+|Network\+|Security\+|CySA\+)( Core \d)?:? (?=\S)/, '').replace(/ \([A-Z0-9]+-[0-9]+\)$/, ''); }
+  function cramPlural(n, w){ return `${n.toLocaleString()} ${w}${n === 1 ? '' : 's'}`; }
   function renderCramSheetContent(){
-    const certKey = document.getElementById('cram-cert-select').value;
-    const cert = CERTIFICATIONS[certKey];
-    const domains = cert.domains;
-    const pools = {};
-    domains.forEach(d => pools[d.key] = []);
-    const unassigned = [];
+    const certKey = document.getElementById('cram-cert-select').value, cert = CERTIFICATIONS[certKey];
+    const el = document.getElementById('cram-content'), cnt = document.getElementById('cram-count'), find = document.getElementById('cram-find');
+    const groups = cert.domains.map(d => ({ key: d.key, label: d.label, topics: [] })), other = { key: '', label: 'Other notes', topics: [] };
     notes.forEach(n => {
-      const nCert = n.examCert || 'network_plus';
-      if(nCert !== certKey) return;
-      const terms = parseNoteTerms(n);
-      if(n.examDomain && pools[n.examDomain]){
-        pools[n.examDomain].push(...terms);
-      }else{
-        unassigned.push(...terms);
-      }
+      if((n.examCert || 'network_plus') !== certKey) return;
+      const terms = parseNoteTerms(n); if(!terms.length) return;
+      (groups.find(g => g.key === n.examDomain) || other).topics.push({ topic: n.topic || 'Untitled note', terms });
     });
-    const contentEl = document.getElementById('cram-content');
-    const totalTerms = domains.reduce((s,d) => s + pools[d.key].length, 0) + unassigned.length;
-    if(totalTerms === 0){
-      contentEl.innerHTML = `<div class="cram-empty">No notes found for ${escapeHtml(cert.label)} yet — load or write some notes first, then come back here.</div>`;
+    cramData = groups.concat(other).filter(g => g.topics.length);
+    const total = cramData.reduce((s, g) => s + g.topics.reduce((a, t) => a + t.terms.length, 0), 0);
+    if(find && !find.getAttribute('data-on')){ find.setAttribute('data-on', '1'); let h = null; find.addEventListener('input', () => { clearTimeout(h); h = setTimeout(renderCramSheetContent, 180); }); }
+    if(!total){
+      if(cnt) cnt.textContent = '';
+      el.innerHTML = `<div class="rl-card"><h2>No terms for ${escapeHtml(cert.label)} yet</h2><p class="rl-sub" style="margin:0;">There are no study notes for this certification. Its lessons and flashcards cover the same topics, or add your own notes and they appear here.</p></div>`;
       return;
     }
-    let html = `<h2>${escapeHtml(cert.label)} — Cram Sheet</h2><p class="qz-pool-info">${totalTerms} term${totalTerms===1?'':'s'} across ${domains.length} domain${domains.length===1?'':'s'}, pulled from your own notes.</p>`;
-    domains.forEach(d => {
-      const items = pools[d.key];
-      if(items.length === 0) return;
-      html += `<div class="cram-domain-block"><div class="cram-domain-title">${escapeHtml(d.label)} (${items.length})</div><div class="cram-term-grid">`;
-      items.forEach(t => {
-        html += `<div class="cram-term"><b>${escapeHtml(t.term)}:</b> ${escapeHtml(t.def)}</div>`;
-      });
-      html += `</div></div>`;
-    });
-    if(unassigned.length > 0){
-      html += `<div class="cram-domain-block"><div class="cram-domain-title">Unassigned / Other (${unassigned.length})</div><div class="cram-term-grid">`;
-      unassigned.forEach(t => {
-        html += `<div class="cram-term"><b>${escapeHtml(t.term)}:</b> ${escapeHtml(t.def)}</div>`;
-      });
-      html += `</div></div>`;
+    const q = (find && find.value || '').trim();
+    if(q.length > 1){
+      const lq = q.toLowerCase(), hits = [];
+      cramData.forEach(g => g.topics.forEach(t => t.terms.forEach(x => { const inTerm = x.term.toLowerCase().includes(lq); if(inTerm || x.def.toLowerCase().includes(lq)) hits.push([inTerm ? 0 : 1, x]); })));
+      hits.sort((a, b) => a[0] - b[0]);
+      if(cnt) cnt.textContent = hits.length ? `${cramPlural(hits.length, 'match').replace('matchs', 'matches')}${hits.length > 60 ? ', showing the first 60' : ''}` : 'No matches. Try a shorter word.';
+      el.innerHTML = hits.length ? `<div class="rl-card"><div class="cr-terms" style="padding:0;">${hits.slice(0, 60).map(x => cramTermHtml(x[1], q, true)).join('')}</div></div>` : '';
+      return;
     }
-    contentEl.innerHTML = html;
+    if(cnt) cnt.textContent = `${cramPlural(total, 'term')} in ${cramPlural(cramData.length, 'domain')}. Open a domain, then a topic.`;
+    el.innerHTML = `<div class="cr-print">${escapeHtml(cert.label)} cram sheet</div>` + cramData.map((g, d) => {
+      const n = g.topics.reduce((a, t) => a + t.terms.length, 0);
+      return `<details class="cr-dom" style="--dc:${g.key ? domainColor(g.key) : 'var(--muted)'};"><summary><span>${escapeHtml(g.label)}</span><span class="cr-n">${cramPlural(n, 'term')}</span></summary>${g.topics.map((t, k) =>
+        `<details class="cr-top" data-d="${d}" data-t="${k}"><summary><span>${escapeHtml(cramTopicName(t.topic))}</span><span class="cr-n">${t.terms.length}</span></summary><div class="cr-terms"></div></details>`).join('')}</details>`;
+    }).join('');
+    el.querySelectorAll('.cr-top').forEach(x => x.addEventListener('toggle', () => { if(x.open) cramFill(x); }));
+  }
+  /* Prints the topics that are open; if none is open, the whole sheet. Afterwards the page looks as before. */
+  function cramPrint(){
+    const el = document.getElementById('cram-content'), tops = Array.from(el.querySelectorAll('.cr-top')), doms = Array.from(el.querySelectorAll('.cr-dom'));
+    const any = tops.some(t => t.open && t.parentNode.open), was = tops.concat(doms).map(x => [x, x.open, x.style.display]);
+    tops.forEach(t => { const on = any ? t.open && t.parentNode.open : true; if(on){ cramFill(t); t.open = true; } else t.style.display = 'none'; });
+    doms.forEach(d => { const on = Array.from(d.querySelectorAll('.cr-top')).some(t => t.style.display !== 'none'); d.open = on; if(!on) d.style.display = 'none'; });
+    const back = () => { window.removeEventListener('afterprint', back); was.forEach(([x, o, s]) => { x.open = o; x.style.display = s; }); };
+    window.addEventListener('afterprint', back); window.print();
   }
 
   /* ---------- Recon Ops: real-command practice scenarios ---------- */
@@ -23238,7 +23314,7 @@ body.m-shell #notes-tab #notes-toolbar #notes-module-select{ margin-top:0 !impor
     if(file) importBackupFile(file);
     e.target.value = '';
   });
-  document.getElementById('cram-print-btn').addEventListener('click', () => window.print());
+  document.getElementById('cram-print-btn').addEventListener('click', () => cramPrint());
 
   ['exam-cert-select', 'exam-cert-input'].forEach(packSelect);
   load();
